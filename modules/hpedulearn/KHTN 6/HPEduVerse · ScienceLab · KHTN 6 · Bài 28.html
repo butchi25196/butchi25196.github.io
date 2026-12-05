@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HPEduVerse · ScienceLab · KHTN 6 · Bài 28: Nấm</title>
+<style>
+  :root {
+    /* Brand Colors - STRICTLY FOR TOP NAVIGATION ONLY */
+    --nav-navy: #0B2B4D;
+    --nav-coral: #FF6036;
+
+    /* Clean Light Laboratory Palette */
+    --ws-bg: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+
+    --primary: #059669;       /* Lab Emerald */
+    --primary-hover: #047857;
+    --primary-light: #ECFDF5;
+    --cyan: #0284C7;          /* Bio-Cyan */
+    --cyan-light: #F0F9FF;
+    --amber: #D97706;         /* Solar Amber */
+    --amber-light: #FFFBEB;
+    --crimson: #DC2626;       /* Hazard Crimson */
+    --crimson-light: #FEF2F2;
+
+    --text-main: #0F172A;
+    --text-sub: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--ws-bg);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 1. TOP NAVIGATION (56px, #0B2B4D ONLY) */
+  .top-nav {
+    height: 56px;
+    background-color: var(--nav-navy);
+    color: #FFFFFF;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #071D36;
+    flex-shrink: 0;
+    gap: 10px;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .logo-badge {
+    width: 32px;
+    height: 36px;
+    background: #FFFFFF;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .brand-text .hp { color: #FFFFFF; }
+  .brand-text .verse { color: var(--nav-coral); }
+
+  .nav-divider {
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.22);
+    flex-shrink: 0;
+  }
+
+  .subject-badge {
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+
+  .ct-pill {
+    background: rgba(255, 96, 54, 0.22);
+    border: 1px solid rgba(255, 96, 54, 0.55);
+    color: #FFD8CC;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .lesson-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #F8FAFC;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 100%;
+    flex-shrink: 0;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    font-family: inherit;
+    font-size: 11.8px;
+    font-weight: 600;
+    padding: 0 11px;
+    height: 100%;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-tab.active {
+    color: #FFFFFF;
+    border-bottom-color: var(--nav-coral);
+    background: rgba(255, 96, 54, 0.15);
+  }
+
+  .nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .nav-tool-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 6px;
+    padding: 5px 9px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11.4px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+
+  .nav-tool-btn:hover { background: rgba(255, 255, 255, 0.2); }
+  .nav-tool-btn.active {
+    background: rgba(255, 96, 54, 0.25);
+    border-color: var(--nav-coral);
+  }
+
+  /* 2. FULLSCREEN WORKSPACE (100vh - 56px, Light #F8FAFC / #FFFFFF) */
+  .workspace {
+    height: calc(100vh - 56px);
+    width: 100%;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 12px;
+    background-color: var(--ws-bg);
+    background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* LEFT CONTROL DOCK (320px, Scrollable, Crisp White Cards) */
+  .control-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .ctrl-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .ctrl-header {
+    font-size: 11.4px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pill {
+    font-size: 10.2px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #A7F3D0;
+  }
+
+  .pill.cyan {
+    background: var(--cyan-light);
+    color: var(--cyan);
+    border-color: #BAE6FD;
+  }
+
+  .pill.amber {
+    background: var(--amber-light);
+    color: var(--amber);
+    border-color: #FDE68A;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .opt-btn {
+    padding: 6px 6px;
+    border: 1px solid var(--border-strong);
+    background: #F8FAFC;
+    color: var(--text-sub);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.24;
+    transition: all 0.15s;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--primary);
+    color: var(--text-main);
+  }
+
+  .opt-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+
+  .opt-btn.cyan.active {
+    background: var(--cyan-light);
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px var(--cyan);
+  }
+
+  .opt-btn.amber.active {
+    background: var(--amber-light);
+    border-color: var(--amber);
+    color: var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5.5px 9px;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle-row:hover { border-color: var(--primary); }
+
+  .switch-tag {
+    font-size: 9.8px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: #E2E8F0;
+    color: var(--text-sub);
+  }
+
+  .switch-tag.on {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .slider-lbl {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.2px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+    height: 6px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 11.4px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .btn-secondary {
+    width: 100%;
+    background: #FFFFFF;
+    color: var(--text-main);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover { background: #F1F5F9; }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .mini-table th {
+    background: #F1F5F9;
+    color: var(--text-main);
+    font-weight: 700;
+    padding: 4px 6px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mini-table td {
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-sub);
+  }
+
+  .note-box {
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--text-sub);
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+  }
+
+  /* MAIN STAGE (Flex 1, #F8FAFC with HiDPI Canvas 2D) */
+  .main-stage {
+    background: var(--ws-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+
+  #labCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #F8FAFC;
+  }
+
+  /* BOTTOM-RIGHT .micro-lens (236x192px, frosted white glass card) */
+  .micro-lens {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 236px;
+    height: 192px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--cyan);
+    border-radius: 10px;
+    padding: 8px 10px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+    z-index: 6;
+  }
+
+  .micro-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.6px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+
+  .micro-canvas-box {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #FFFFFF;
+    overflow: hidden;
+  }
+
+  #microCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .micro-foot {
+    font-size: 9.8px;
+    font-weight: 600;
+    color: var(--text-sub);
+    line-height: 1.25;
+  }
+
+  /* BOTTOM-LEFT FLOATING STATUS PILL (.status-hud) */
+  .status-hud {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    max-width: min(580px, calc(100% - 270px));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--primary);
+    border-radius: 9px;
+    padding: 8px 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 6;
+  }
+
+  .status-hud.amber { border-left-color: var(--amber); }
+  .status-hud.crimson { border-left-color: var(--crimson); }
+
+  .hud-metrics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hud-tag {
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .status-hud.amber .hud-tag { background: var(--amber); }
+  .status-hud.crimson .hud-tag { background: var(--crimson); }
+
+  .metric-chip {
+    background: #F1F5F9;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5px 6px;
+    font-size: 10.6px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .hud-desc {
+    font-size: 11.8px;
+    line-height: 1.38;
+    color: var(--text-main);
+  }
+
+  /* BLOCK 1: UNIT TEST MODAL */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 580px;
+    padding: 16px 18px;
+    box-shadow: 0 20px 35px rgba(15, 23, 42, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .modal-head h3 {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .modal-close {
+    background: #F1F5F9;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .test-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 330px;
+    overflow-y: auto;
+    font-size: 12px;
+  }
+
+  .test-item {
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+  }
+
+  .test-item.pass { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+  .test-item.fail { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+</style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="top-nav">
+    <div class="brand-area">
+      <div class="logo-badge" title="HPEduVerse">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="28" viewBox="0 0 468 545" role="img" aria-label="HPEduVerse"><g transform="translate(20,20)" shape-rendering="geometricPrecision"><polygon points="121,156 82,179 83,360 122,383 122,323 176,322 177,417 216,439 216,245 177,223 177,279 123,280" fill="#0B2B4D"/><polygon points="296,143 223,181 223,224 296,183" fill="#0B2B4D"/><polygon points="15,142 76,106 112,125 50,161 50,366 216,472 398,366 398,161 340,127 376,110 427,140 427,388 216,505 15,385" fill="#0B2B4D"/><polygon points="88,90 221,10 358,90 333,103 333,145 337,154 339,180 316,180 317,152 322,145 320,109 220,160" fill="#0B2B4D"/><polygon points="148,141 148,183 222,225 222,181" fill="#FF6036"/><path d="M 336,191 L 224,245 L 224,439 L 264,415 L 264,346 L 337,346 L 368,318 L 368,211 Z M 326,236 L 327,304 L 276,305 L 274,264 Z" fill="#FF6036" fill-rule="evenodd"/></g></svg>
+      </div>
+      <div class="brand-text"><span class="hp">HPEdu</span><span class="verse">Verse</span></div>
+      <div class="nav-divider"></div>
+      <span class="subject-badge">ScienceLab</span>
+      <span class="ct-pill">KHTN6.C5.28 · BÀI 28: NẤM</span>
+      <span class="lesson-title">KHTN 6 · Kết nối tri thức</span>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" id="tab-btn-1" onclick="switchTab(1)">1. Đa dạng &amp; Cấu tạo (Hình 28.1–28.2)</button>
+      <button class="nav-tab" id="tab-btn-2" onclick="switchTab(2)">2. Vai trò của nấm (Hình 28.3–28.4)</button>
+      <button class="nav-tab" id="tab-btn-3" onclick="switchTab(3)">3. Tác hại &amp; Phòng chống (Hình 28.5–28.6)</button>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="nav-tool-btn active" id="btn-sound" onclick="toggleSound()" title="Bật/tắt âm thanh hiện tượng tự nhiên/sinh học">
+        <span id="sound-icon">🔊</span> <span>Âm thanh</span>
+      </button>
+      <button class="nav-tool-btn" onclick="openUnitTestModal()" title="Kiểm thử tự động V5.1">
+        🧪 Unit Test
+      </button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE -->
+  <main class="workspace">
+
+    <!-- LEFT CONTROL DOCK (320px) -->
+    <aside class="control-dock">
+
+      <!-- TAB 1 CONTROLS: ĐA DẠNG & CẤU TẠO CỦA NẤM (HÌNH 28.1 - 28.2) -->
+      <div id="dock-1" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Nhóm nấm (Hình 28.1)</span>
+            <span class="pill cyan" id="pill-t1-grp">Nấm đa bào</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-grp-multi" onclick="setFungiGroup('multi')">🍄 Nấm đa bào<br><small>(Nấm mũ điển hình)</small></button>
+            <button class="opt-btn cyan" id="btn-grp-micro" onclick="setFungiGroup('micro')">🔬 Nấm đơn bào &amp; Mốc<br><small>(Kính hiển vi 400×)</small></button>
+          </div>
+
+          <!-- Sub-options for Multicellular Mushroom -->
+          <div id="sub1-multi" style="display:flex; flex-direction:column; gap:6px;">
+            <div class="grid-3">
+              <button class="opt-btn active" id="btn-ms-straw" onclick="selectMushroom('straw')">🍄 Nấm rơm<br><small>Ăn được</small></button>
+              <button class="opt-btn" id="btn-ms-shiitake" onclick="selectMushroom('shiitake')">🟤 Nấm hương<br><small>Ăn được</small></button>
+              <button class="opt-btn amber" id="btn-ms-amanita" onclick="selectMushroom('amanita')">☠️ Nấm độc đỏ<br><small>Amanita</small></button>
+            </div>
+            <div class="toggle-row" onclick="toggleCutaway()">
+              <span>🔪 Mặt cắt dọc cấu tạo nấm mũ</span>
+              <span class="switch-tag on" id="tag-cutaway">ĐANG BẬT</span>
+            </div>
+            <div class="toggle-row" onclick="toggleSporeWind()">
+              <span>🍃 Gió nhẹ phát tán bào tử</span>
+              <span class="switch-tag on" id="tag-wind">ĐANG BẬT</span>
+            </div>
+          </div>
+
+          <!-- Sub-options for Microscopic Yeast & Mold -->
+          <div id="sub1-micro" style="display:none; flex-direction:column; gap:6px;">
+            <div class="grid-2">
+              <button class="opt-btn cyan active" id="btn-mc-yeast" onclick="selectMicroFungi('yeast')">🫧 Nấm men<br><small>Saccharomyces (Nảy chồi)</small></button>
+              <button class="opt-btn amber" id="btn-mc-mold" onclick="selectMicroFungi('mold')">🕸️ Nấm mốc bánh mì<br><small>Rhizopus (Túi bào tử)</small></button>
+            </div>
+            <div class="slider-row">
+              <div class="slider-lbl"><span>Nhiệt độ &amp; Độ ẩm nuôi cấy</span><span id="lbl-mc-env">32°C · 85%</span></div>
+              <input type="range" id="slider-mc-env" min="10" max="45" value="32" oninput="setMicroEnv(Number(this.value))">
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Interactive Parts for Mushroom -->
+        <div class="ctrl-card" id="card-mush-parts">
+          <div class="ctrl-header">
+            <span>2. Bộ phận nấm mũ (Hình 28.2)</span>
+            <span class="pill" id="pill-t1-part">Phiến nấm</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn" id="btn-mp-cap" onclick="selectMushPart('cap')">1. Mũ nấm<br><small>(Che chở bảo vệ)</small></button>
+            <button class="opt-btn active" id="btn-mp-gills" onclick="selectMushPart('gills')">2. Phiến nấm<br><small>(Chứa bào tử)</small></button>
+            <button class="opt-btn" id="btn-mp-stipe" onclick="selectMushPart('stipe')">3. Cuống nấm<br><small>(Nâng đỡ mũ nấm)</small></button>
+            <button class="opt-btn amber" id="btn-mp-ring" onclick="selectMushPart('ring')">4. Vòng cuống nấm<br><small>(Dấu hiệu nấm độc)</small></button>
+            <button class="opt-btn amber" id="btn-mp-volva" onclick="selectMushPart('volva')">5. Bao gốc<br><small>(Dấu hiệu nấm độc)</small></button>
+            <button class="opt-btn cyan" id="btn-mp-hyphae" onclick="selectMushPart('hyphae')">6. Hệ sợi nấm<br><small>(Hút chất hữu cơ)</small></button>
+          </div>
+          <button class="btn-secondary" onclick="resetSim()">↺ Làm lại mặc định</button>
+        </div>
+      </div>
+
+      <!-- TAB 2 CONTROLS: VAI TRÒ CỦA NẤM (HÌNH 28.3 - 28.4) -->
+      <div id="dock-2" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Chọn 4 vai trò thực tiễn</span>
+            <span class="pill" id="pill-t2-role">Phân giải đất</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-rl-decomp" onclick="selectRole('decomp')">🍂 1. Phân giải<br><small>Vòng tuần hoàn rừng</small></button>
+            <button class="opt-btn" id="btn-rl-food" onclick="selectRole('food')">🍄 2. Thực phẩm<br><small>Giàu đạm &amp; vitamin</small></button>
+            <button class="opt-btn amber" id="btn-rl-med" onclick="selectRole('med')">🌿 3. Dược liệu quý<br><small>Linh chi, Đông trùng</small></button>
+            <button class="opt-btn cyan" id="btn-rl-ferm" onclick="selectRole('ferm')">🥖 4. Lên men CN<br><small>Bánh mì, bia, tương</small></button>
+          </div>
+        </div>
+
+        <!-- Role 1: Decomposer slider -->
+        <div class="ctrl-card" id="card-r-decomp">
+          <div class="ctrl-header">
+            <span>2. Điều kiện phân giải mùn rừng</span>
+            <span class="pill cyan" id="pill-r-moist">Độ ẩm 80%</span>
+          </div>
+          <div class="slider-row">
+            <div class="slider-lbl"><span>Độ ẩm nền đất rừng</span><span id="lbl-r-moist">80%</span></div>
+            <input type="range" id="slider-r-moist" min="15" max="100" value="80" oninput="setForestMoisture(Number(this.value))">
+          </div>
+          <div class="note-box">
+            Hệ sợi nấm tiết enzyme phân giải lá rụng và xác thực vật thành <strong>muối khoáng &amp; mùn hữu cơ</strong> trả lại cho đất nuôi cây xanh.
+          </div>
+        </div>
+
+        <!-- Role 2: Edible mushrooms nutrition table -->
+        <div class="ctrl-card" id="card-r-food" style="display:none;">
+          <div class="ctrl-header"><span>2. Thành phần dinh dưỡng nấm ăn</span></div>
+          <table class="mini-table">
+            <thead><tr><th>Loại nấm ăn</th><th>Đạm (Protein)</th><th>Vitamin &amp; Khoáng</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Nấm rơm</strong></td><td>~21–30% (khô)</td><td>Vitamin B1, B2, C, Ca, Fe</td></tr>
+              <tr><td><strong>Nấm hương</strong></td><td>~18–25% (khô)</td><td>Tiền vitamin D, Kẽm, Kali</td></tr>
+              <tr><td><strong>Nấm kim châm</strong></td><td>~15–20% (khô)</td><td>Lysine, Vitamin nhóm B</td></tr>
+              <tr><td><strong>Mộc nhĩ đen</strong></td><td>~10–12% (khô)</td><td>Giàu Sắt (Fe), Chất xơ</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Role 3: Medicinal Fungi -->
+        <div class="ctrl-card" id="card-r-med" style="display:none;">
+          <div class="ctrl-header"><span>2. Dược liệu quý từ nấm</span></div>
+          <div class="note-box">
+            • <strong>Nấm linh chi đỏ (<em>Ganoderma lucidum</em>):</strong> Mũ nấm hoá gỗ bóng đỏ, giúp tăng cường miễn dịch, bảo vệ gan và ổn định huyết áp.<br>
+            • <strong>Đông trùng hạ thảo (<em>Cordyceps</em>):</strong> Nấm túi kí sinh trên sâu non, chứa hoạt chất cordycepin bồi bổ cơ thể.
+          </div>
+        </div>
+
+        <!-- Role 4: Dough fermentation -->
+        <div class="ctrl-card" id="card-r-ferm" style="display:none;">
+          <div class="ctrl-header">
+            <span>2. Ủ bột bánh mì bằng nấm men</span>
+            <span class="pill amber" id="pill-dough-temp">33°C · Nở tốt</span>
+          </div>
+          <div class="slider-row">
+            <div class="slider-lbl"><span>Nhiệt độ ủ bột (10°C – 65°C)</span><span id="lbl-dough-temp">33°C</span></div>
+            <input type="range" id="slider-dough-temp" min="10" max="65" value="33" oninput="setDoughTemp(Number(this.value))">
+          </div>
+          <div class="note-box">
+            Ở <strong>30–35°C</strong>, nấm men hô hấp phân giải đường tạo bọt khí <strong>CO₂</strong> làm khối bột nở xốp gấp đôi; ở &gt;55°C nấm men bị chết nên bột không nở.
+          </div>
+        </div>
+
+        <button class="btn-secondary" onclick="resetSim()">↺ Làm lại mặc định</button>
+      </div>
+
+      <!-- TAB 3 CONTROLS: TÁC HẠI & PHÒNG CHỐNG (HÌNH 28.5 - 28.6) -->
+      <div id="dock-3" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Chọn nhóm tác hại (Hình 28.5–28.6)</span>
+            <span class="pill amber" id="pill-t3-grp">Bệnh ở người</span>
+          </div>
+          <div class="grid-3">
+            <button class="opt-btn amber active" id="btn-h3-human" onclick="selectHarm('human')">🧑 Bệnh ở người<br><small>(Hắc lào, lang ben)</small></button>
+            <button class="opt-btn" id="btn-h3-crop" onclick="selectHarm('crop')">🌾 Cây trồng &amp; Cá<br><small>(Đạo ôn, thuỷ mi)</small></button>
+            <button class="opt-btn cyan" id="btn-h3-food" onclick="selectHarm('food')">🍞 Mốc &amp; Nấm độc<br><small>(Bảo quản &amp; Nhận diện)</small></button>
+          </div>
+        </div>
+
+        <!-- Sub-panel for Food Preservation & Poisonous Mushroom ID -->
+        <div class="ctrl-card" id="card-t3-preserve" style="display:none;">
+          <div class="ctrl-header">
+            <span>2. Thực hành bảo quản thực phẩm</span>
+            <span class="pill" id="pill-mold-risk">An toàn (8%)</span>
+          </div>
+          <div class="slider-row">
+            <div class="slider-lbl"><span>Nhiệt độ bảo quản (4°C – 35°C)</span><span id="lbl-p-temp">4°C</span></div>
+            <input type="range" id="slider-p-temp" min="4" max="35" value="4" oninput="setPreserveTemp(Number(this.value))">
+          </div>
+          <div class="slider-row">
+            <div class="slider-lbl"><span>Độ ẩm không khí (20% – 95%)</span><span id="lbl-p-humid">35%</span></div>
+            <input type="range" id="slider-p-humid" min="20" max="95" value="35" oninput="setPreserveHumid(Number(this.value))">
+          </div>
+          <div class="toggle-row" onclick="toggleVacuumPack()">
+            <span>📦 Đóng gói hút chân không / kín khí</span>
+            <span class="switch-tag on" id="tag-vacuum">ĐANG BẬT</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-subf-bread" onclick="setFoodView('bread')">🍞 Thí nghiệm bánh mì</button>
+            <button class="opt-btn amber" id="btn-subf-poison" onclick="setFoodView('poison')">☠️ Nấm ăn vs Nấm độc</button>
+          </div>
+        </div>
+
+        <!-- Sub-panel for Human & Crop prevention -->
+        <div class="ctrl-card" id="card-t3-hygiene">
+          <div class="ctrl-header"><span>2. Biện pháp phòng chống bệnh nấm</span></div>
+          <div class="note-box" id="t3-hygiene-text">
+            • <strong>Phòng bệnh nấm da ở người:</strong> Giữ da luôn khô ráo, sạch sẽ; không dùng chung khăn mặt, quần áo, giày dép với người mắc bệnh; dùng thuốc kháng nấm theo chỉ dẫn bác sĩ.
+          </div>
+          <button class="btn-secondary" onclick="resetSim()">↺ Đặt lại mặc định</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN STAGE -->
+    <section class="main-stage">
+      <!-- BOTTOM-RIGHT .micro-lens (236x192px) -->
+      <div class="micro-lens">
+        <div class="micro-head">
+          <span id="lens-title">🔬 Tế bào Nấm vs Thực vật</span>
+          <span id="lens-sub" style="color:var(--amber);">Dị dưỡng</span>
+        </div>
+        <div class="micro-canvas-box">
+          <canvas id="microCanvas"></canvas>
+        </div>
+        <div class="micro-foot" id="lens-foot">
+          Tế bào nấm có thành chitin, nhân thực nhưng KHÔNG có lục lạp
+        </div>
+      </div>
+
+      <!-- MAIN HiDPI CANVAS -->
+      <canvas id="labCanvas"></canvas>
+
+      <!-- BOTTOM-LEFT FLOATING STATUS PILL (.status-hud) -->
+      <div class="status-hud" id="statusHud">
+        <div class="hud-metrics" id="hudMetrics"></div>
+        <div class="hud-desc" id="hudDesc"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BLOCK 1: UNIT TEST MODAL -->
+  <div id="unitTestModal" class="modal-backdrop" onclick="if(event.target===this) closeUnitTestModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🧪 Kiểm thử tự động · KHTN6.C5.28 · Bài 28: Nấm</h3>
+        <button class="modal-close" onclick="closeUnitTestModal()">Đóng ✕</button>
+      </div>
+      <div class="test-list" id="unitTestResults"></div>
+    </div>
+  </div>
+
+  <!-- BLOCK 2: SIM-CORE -->
+  <script id="sim-core">
+    const HPEDU_META = {
+      platform: 'HPEduVerse',
+      lab: 'ScienceLab',
+      grade: 6,
+      subject: 'KHTN',
+      book: 'Kết nối tri thức với cuộc sống',
+      lessonCode: 'khtn6_bai28',
+      lessonTitle: 'Bài 28: Nấm',
+      ctgdpt2018: ['KHTN6.C5.28'],
+      version: 'V5.1'
+    };
+
+    const MUSHROOMS_DATA = {
+      straw: {
+        id: 'straw', name: 'Nấm rơm', sci: 'Volvariella volvacea', edible: true,
+        capCol: '#A8A29E', capDark: '#57534E', spots: false, hasRing: false, hasVolva: true,
+        desc: 'Nấm đảm ăn được phổ biến ở Việt Nam, mọc trên rơm rạ ẩm, có bao gốc mỏng ở chân cuống nhưng không có vòng cuống và không sặc sỡ.'
+      },
+      shiitake: {
+        id: 'shiitake', name: 'Nấm hương (Đông cô)', sci: 'Lentinula edodes', edible: true,
+        capCol: '#92400E', capDark: '#451A03', spots: false, hasRing: false, hasVolva: false,
+        desc: 'Nấm đảm ăn được giàu đạm và hương thơm đặc trưng, mũ màu nâu sẫm có vảy trắng mịn tự nhiên, mọc trên thân gỗ mục.'
+      },
+      amanita: {
+        id: 'amanita', name: 'Nấm độc đỏ (Amanita)', sci: 'Amanita muscaria', edible: false,
+        capCol: '#DC2626', capDark: '#7F1D1D', spots: true, hasRing: true, hasVolva: true,
+        desc: 'Nấm độc nguy hiểm! Nhận diện qua mũ đỏ cam rực rỡ phủ đốm trắng, có cả VÒNG CUỐNG NẤM lẫn BAO GỐC đầy đủ.'
+      }
+    };
+
+    const MUSH_PARTS = {
+      cap:    { id: 'cap',    name: '1. Mũ nấm',        desc: 'Phần tán xoè phía trên của cơ quan sinh sản (thể quả), che chở và bảo vệ các phiến nấm bên dưới.' },
+      gills:  { id: 'gills',  name: '2. Phiến nấm',      desc: 'Các lá mỏng xếp toả tròn dưới mặt mũ nấm, nơi tạo ra hàng triệu bào tử nấm phát tán theo gió để sinh sản.' },
+      stipe:  { id: 'stipe',  name: '3. Cuống nấm',      desc: 'Phần trụ thẳng đứng cấu tạo từ các bó sợi nấm xếp chặt, nâng đỡ mũ nấm lên cao giúp bào tử dễ phát tán.' },
+      ring:   { id: 'ring',   name: '4. Vòng cuống nấm', desc: 'Màng vòng bao quanh phần trên cuống nấm — dấu hiệu nhận biết quan trọng của nhiều loài nấm độc (như nấm Amanita).' },
+      volva:  { id: 'volva',  name: '5. Bao gốc',        desc: 'Lớp bao bọc ở phần gốc cuống nấm sát mặt đất — đặc điểm thường gặp ở các loài nấm độc nguy hiểm.' },
+      hyphae: { id: 'hyphae', name: '6. Hệ sợi nấm',     desc: 'Mạng lưới sợi nấm mảnh ăn sâu vào đất ẩm, rơm rạ hoặc gỗ mục để tiết enzyme tiêu hoá và hấp thụ chất hữu cơ.' }
+    };
+
+    function evaluateMoldGrowth(tempC, humidPct, vacuumPacked) {
+      const t = Number(tempC);
+      const h = Number(humidPct);
+      if (vacuumPacked) {
+        return { riskPct: 8, status: 'An toàn (Hút chân không)', safe: true };
+      }
+      // Optimal mold growth at 25-35°C and high humidity >75%
+      const tFactor = t <= 6 ? 0.08 : Math.min(1, Math.max(0.15, (t - 4) / 28));
+      const hFactor = Math.min(1, Math.max(0.1, (h - 20) / 70));
+      const riskPct = Math.min(100, Math.round(tFactor * hFactor * 100));
+      const status = riskPct >= 55 ? 'Bùng phát nấm mốc (Độc tố Aflatoxin)' : (riskPct >= 25 ? 'Nguy cơ trung bình' : 'Bảo quản tốt');
+      return { riskPct, status, safe: riskPct < 30 };
+    }
+
+    function evaluateDoughRise(tempC) {
+      const t = Number(tempC);
+      if (t > 55) return { riseRatio: 1.0, co2Rate: 0, label: 'Quá nóng (>55°C): Nấm men chết, bột không nở' };
+      if (t < 18) return { riseRatio: 1.15, co2Rate: 0.15, label: 'Nhiệt độ thấp: Nấm men hoạt động chậm' };
+      const opt = Math.exp(-Math.pow((t - 33) / 10, 2));
+      const riseRatio = Number((1 + opt * 1.15).toFixed(2));
+      return { riseRatio, co2Rate: Number(opt.toFixed(2)), label: opt > 0.8 ? 'Nhiệt độ vàng (30–35°C): Bột nở xốp gấp đôi!' : 'Đang lên men tạo bọt khí CO₂' };
+    }
+
+    const SimState = {
+      tab: 1,
+      soundOn: true,
+
+      // Tab 1
+      fungiGroup: 'multi',   // 'multi' | 'micro'
+      mushroom: 'straw',     // 'straw' | 'shiitake' | 'amanita'
+      cutaway: true,
+      sporeWind: true,
+      mushPart: 'gills',
+      microFungi: 'yeast',   // 'yeast' | 'mold'
+      microEnvTemp: 32,
+
+      // Tab 2
+      role: 'decomp',        // 'decomp' | 'food' | 'med' | 'ferm'
+      forestMoisture: 80,
+      doughTemp: 33,
+
+      // Tab 3
+      harmGroup: 'human',    // 'human' | 'crop' | 'food'
+      preserveTemp: 4,
+      preserveHumid: 35,
+      vacuumPacked: true,
+      foodView: 'bread',     // 'bread' | 'poison'
+
+      spores: [],
+      hitRegions: []
+    };
+
+    function seedSpores() {
+      SimState.spores = Array.from({ length: 24 }, (_, i) => ({
+        x: (Math.random() - 0.5) * 110,
+        y: Math.random() * 60,
+        vx: 18 + Math.random() * 24,
+        vy: 8 + Math.random() * 14,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    // Pure Biological & Natural Web Audio Engine (Zero UI Click/Beep)
+    let audioCtx = null;
+    let breezeGain = null;
+
+    function getAudioCtx() {
+      if (!SimState.soundOn) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+
+        // Soft forest breeze / fermenting CO2 effervescence noise
+        const bufSize = audioCtx.sampleRate * 2;
+        const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        let b0 = 0, b1 = 0;
+        for (let i = 0; i < bufSize; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.996 * b0 + w * 0.025;
+          b1 = 0.985 * b1 + w * 0.032;
+          d[i] = (b0 + b1 + w * 0.03) * 0.55;
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        const flt = audioCtx.createBiquadFilter();
+        flt.type = 'bandpass'; flt.frequency.value = 420; flt.Q.value = 1.4;
+        breezeGain = audioCtx.createGain(); breezeGain.gain.value = 0;
+        src.connect(flt); flt.connect(breezeGain); breezeGain.connect(audioCtx.destination);
+        src.start();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    ['pointerdown', 'keydown'].forEach(ev => {
+      window.addEventListener(ev, () => { if (SimState.soundOn) getAudioCtx(); }, { once: true });
+    });
+
+    function playNaturalRustlePulse() {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const dur = 0.28;
+      const buf = ctxA.createBuffer(1, Math.floor(ctxA.sampleRate * dur), ctxA.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / d.length) * Math.PI);
+      const src = ctxA.createBufferSource(); src.buffer = buf;
+      const flt = ctxA.createBiquadFilter(); flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(650, now);
+      flt.frequency.linearRampToValueAtTime(1150, now + dur);
+      flt.Q.value = 1.5;
+      const g = ctxA.createGain();
+      g.gain.setValueAtTime(0.055, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(flt); flt.connect(g); g.connect(ctxA.destination);
+      src.start(now);
+    }
+
+    function updateContinuousNatureAudio() {
+      if (!audioCtx || !breezeGain) return;
+      const active = SimState.soundOn && (
+        (SimState.tab === 1 && SimState.fungiGroup === 'multi' && SimState.sporeWind) ||
+        (SimState.tab === 2 && (SimState.role === 'decomp' || SimState.role === 'ferm'))
+      );
+      breezeGain.gain.setTargetAtTime(active ? 0.032 : 0, audioCtx.currentTime, 0.14);
+    }
+
+    // --- HiDPI CANVAS 2D RENDERER ---
+    const canvas = document.getElementById('labCanvas');
+    const ctx = canvas.getContext('2d');
+    const microCanvas = document.getElementById('microCanvas');
+    const mctx = microCanvas.getContext('2d');
+    let W = 820, H = 480, mW = 216, mH = 132;
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.lineTo(x + w - rad, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + rad);
+      c.lineTo(x + w, y + h - rad);
+      c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      c.lineTo(x + rad, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - rad);
+      c.lineTo(x, y + rad);
+      c.quadraticCurveTo(x, y, x + rad, y);
+      c.closePath();
+    }
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r1 = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : null;
+      W = (r1 && r1.width > 120) ? r1.width : 820;
+      H = (r1 && r1.height > 120) ? r1.height : 480;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const r2 = microCanvas.parentElement ? microCanvas.parentElement.getBoundingClientRect() : null;
+      mW = (r2 && r2.width > 60) ? r2.width : 216;
+      mH = (r2 && r2.height > 40) ? r2.height : 132;
+      microCanvas.width = Math.round(mW * dpr);
+      microCanvas.height = Math.round(mH * dpr);
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (W / rect.width);
+      const my = (e.clientY - rect.top) * (H / rect.height);
+      for (let i = SimState.hitRegions.length - 1; i >= 0; i--) {
+        const r = SimState.hitRegions[i];
+        if (mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h) {
+          r.onClick();
+          return;
+        }
+      }
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (W / rect.width);
+      const my = (e.clientY - rect.top) * (H / rect.height);
+      const hit = SimState.hitRegions.some(r => mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h);
+      canvas.style.cursor = hit ? 'pointer' : 'default';
+    });
+
+    function drawCallout(x1, y1, x2, y2, text, col) {
+      ctx.save();
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(x1, y1, 3.8, 0, Math.PI * 2); ctx.fill();
+
+      ctx.font = '700 10.6px Inter, sans-serif';
+      const tw = ctx.measureText(text).width + 13;
+      const bx = x2 < x1 ? x2 - tw : x2;
+      ctx.fillStyle = '#FFFFFF';
+      drawRoundRect(ctx, bx, y2 - 11, tw, 22, 5); ctx.fill();
+      ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#0F172A';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(text, bx + tw / 2, y2);
+      ctx.restore();
+    }
+
+    // Natural History 2D Mushroom Illustration with Longitudinal Cutaway
+    function drawNaturalHistoryMushroom(c, mushKey, cx, groundY, scale, cutaway, activePart) {
+      const m = MUSHROOMS_DATA[mushKey] || MUSHROOMS_DATA.straw;
+      c.save();
+      c.translate(cx, groundY);
+      c.scale(scale, scale);
+
+      // 6. Underground Mycelium Network (Hệ sợi nấm trắng ngà)
+      c.strokeStyle = activePart === 'hyphae' ? '#0284C7' : '#CBD5E1';
+      c.lineWidth = activePart === 'hyphae' ? 2.4 : 1.5;
+      for (let i = -5; i <= 5; i++) {
+        c.beginPath();
+        c.moveTo(i * 3, 2);
+        c.quadraticCurveTo(i * 14, 24, i * 24, 48 + Math.abs(i) * 3);
+        c.moveTo(i * 8, 18);
+        c.lineTo(i * 18 + 10, 38);
+        c.stroke();
+      }
+
+      // 3. Stipe (Cuống nấm)
+      const stipeG = c.createLinearGradient(-16, 0, 16, 0);
+      stipeG.addColorStop(0, '#E2E8F0'); stipeG.addColorStop(0.5, '#FFFFFF'); stipeG.addColorStop(1, '#CBD5E1');
+      c.fillStyle = stipeG;
+      c.strokeStyle = activePart === 'stipe' ? '#059669' : '#64748B';
+      c.lineWidth = activePart === 'stipe' ? 2.8 : 1.6;
+      c.beginPath();
+      c.moveTo(-14, 0); c.quadraticCurveTo(-11, -55, -10, -108);
+      c.lineTo(10, -108); c.quadraticCurveTo(11, -55, 14, 0);
+      c.closePath(); c.fill(); c.stroke();
+
+      // Cutaway inner hyphal bundles inside stipe
+      if (cutaway) {
+        c.strokeStyle = '#94A3B8'; c.lineWidth = 1;
+        [-4, 0, 4].forEach(lx => {
+          c.beginPath(); c.moveTo(lx, -4); c.lineTo(lx * 0.8, -102); c.stroke();
+        });
+      }
+
+      // 5. Volva (Bao gốc ở nấm rơm & nấm độc đỏ)
+      if (m.hasVolva) {
+        c.fillStyle = activePart === 'volva' ? '#FDE68A' : '#F1F5F9';
+        c.strokeStyle = activePart === 'volva' ? '#D97706' : '#64748B';
+        c.lineWidth = activePart === 'volva' ? 2.6 : 1.6;
+        c.beginPath();
+        c.moveTo(-22, 4); c.quadraticCurveTo(-24, -22, -13, -26);
+        c.lineTo(-6, -16); c.lineTo(0, -24); c.lineTo(6, -16); c.lineTo(13, -26);
+        c.quadraticCurveTo(24, -22, 22, 4); c.closePath(); c.fill(); c.stroke();
+      }
+
+      // 4. Ring / Annulus (Vòng cuống nấm - đặc trưng nấm độc Amanita)
+      if (m.hasRing) {
+        c.fillStyle = activePart === 'ring' ? '#FDE68A' : '#FFFFFF';
+        c.strokeStyle = activePart === 'ring' ? '#D97706' : '#475569';
+        c.lineWidth = activePart === 'ring' ? 2.6 : 1.6;
+        c.beginPath();
+        c.moveTo(-10, -76); c.lineTo(-24, -62); c.quadraticCurveTo(0, -56, 24, -62); c.lineTo(10, -76);
+        c.closePath(); c.fill(); c.stroke();
+      }
+
+      // 2. Gills (Phiến nấm dưới mũ)
+      c.fillStyle = activePart === 'gills' ? '#FEF3C7' : '#F8FAFC';
+      c.strokeStyle = activePart === 'gills' ? '#059669' : '#94A3B8';
+      c.lineWidth = 1.4;
+      c.beginPath();
+      c.ellipse(0, -106, 72, 16, 0, 0, Math.PI * 2);
+      c.fill(); c.stroke();
+
+      c.strokeStyle = activePart === 'gills' ? '#059669' : '#64748B';
+      c.lineWidth = 1.1;
+      for (let g = -64; g <= 64; g += 6) {
+        c.beginPath();
+        c.moveTo(g * 0.2, -106);
+        c.lineTo(g, -102 + Math.abs(g) * 0.08);
+        c.stroke();
+      }
+
+      // 1. Cap (Mũ nấm)
+      const capG = c.createRadialGradient(-20, -142, 8, 0, -120, 82);
+      capG.addColorStop(0, m.capCol);
+      capG.addColorStop(1, m.capDark);
+      c.fillStyle = capG;
+      c.strokeStyle = activePart === 'cap' ? '#0284C7' : m.capDark;
+      c.lineWidth = activePart === 'cap' ? 3 : 1.8;
+
+      c.beginPath();
+      c.moveTo(-76, -106);
+      c.bezierCurveTo(-76, -166, 76, -166, 76, -106);
+      if (cutaway) {
+        // Right half cutaway revealing gill chamber & spores
+        c.lineTo(0, -106);
+        c.lineTo(0, -148);
+        c.bezierCurveTo(-38, -148, -76, -132, -76, -106);
+      } else {
+        c.quadraticCurveTo(0, -114, -76, -106);
+      }
+      c.closePath(); c.fill(); c.stroke();
+
+      // Cutaway right half cross-section flesh
+      if (cutaway) {
+        c.fillStyle = '#FFFBEB';
+        c.strokeStyle = '#D97706'; c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(0, -148);
+        c.bezierCurveTo(38, -148, 76, -132, 76, -106);
+        c.lineTo(0, -106);
+        c.closePath(); c.fill(); c.stroke();
+
+        // Exposed radiating gills on right cutaway side
+        c.strokeStyle = activePart === 'gills' ? '#059669' : '#B45309';
+        c.lineWidth = 1.3;
+        for (let r = 8; r <= 68; r += 6) {
+          c.beginPath(); c.moveTo(r, -106); c.lineTo(r * 0.92, -94); c.stroke();
+        }
+      }
+
+      // White warts/spots on Amanita muscaria or Shiitake scales
+      if (m.spots) {
+        c.fillStyle = '#FFFFFF';
+        [[-44, -124, 5.5], [-26, -138, 6], [-12, -120, 4.5], [-56, -114, 4]].forEach(sp => {
+          c.beginPath(); c.arc(sp[0], sp[1], sp[2], 0, Math.PI * 2); c.fill();
+        });
+      }
+
+      c.restore();
+    }
+
+    function renderTab1(tSec, dt) {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+
+      if (SimState.fungiGroup === 'multi') {
+        const cx = W * 0.40, groundY = H * 0.62;
+        const m = MUSHROOMS_DATA[SimState.mushroom];
+
+        // Forest humus soil cross-section
+        const soilG = ctx.createLinearGradient(0, groundY, 0, H);
+        soilG.addColorStop(0, '#FEF3C7');
+        soilG.addColorStop(0.25, '#FDE68A');
+        soilG.addColorStop(1, '#F1F5F9');
+        ctx.fillStyle = soilG;
+        ctx.fillRect(20, groundY, W - 40, H - groundY - 12);
+        ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(20, groundY); ctx.lineTo(W - 20, groundY); ctx.stroke();
+
+        drawNaturalHistoryMushroom(ctx, SimState.mushroom, cx, groundY, 1.25, SimState.cutaway, SimState.mushPart);
+
+        // Animated spore dispersal on gentle wind
+        if (SimState.sporeWind) {
+          SimState.spores.forEach(sp => {
+            sp.x += sp.vx * dt;
+            sp.y += Math.sin(tSec * 2 + sp.phase) * 8 * dt + sp.vy * 0.25 * dt;
+            if (sp.x > 195 || sp.y > 120) {
+              sp.x = -20 + Math.random() * 70;
+              sp.y = 0;
+            }
+            ctx.fillStyle = m.edible ? '#059669' : '#DC2626';
+            ctx.beginPath(); ctx.arc(cx + sp.x, groundY - 122 + sp.y, 2.3, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+
+        // Clickable regions for 6 mushroom parts
+        SimState.hitRegions.push({ x: cx - 90, y: groundY - 200, w: 180, h: 48, onClick: () => selectMushPart('cap') });
+        SimState.hitRegions.push({ x: cx - 85, y: groundY - 150, w: 170, h: 24, onClick: () => selectMushPart('gills') });
+        SimState.hitRegions.push({ x: cx - 18, y: groundY - 125, w: 36, h: 90, onClick: () => selectMushPart('stipe') });
+        SimState.hitRegions.push({ x: cx - 32, y: groundY - 98, w: 64, h: 24, onClick: () => selectMushPart('ring') });
+        SimState.hitRegions.push({ x: cx - 30, y: groundY - 34, w: 60, h: 36, onClick: () => selectMushPart('volva') });
+        SimState.hitRegions.push({ x: cx - 120, y: groundY + 4, w: 240, h: 65, onClick: () => selectMushPart('hyphae') });
+
+        // Leader callouts
+        drawCallout(cx - 56, groundY - 165, cx - 128, groundY - 188, '1. Mũ nấm', '#0284C7');
+        drawCallout(cx + 58, groundY - 132, cx + 118, groundY - 154, '2. Phiến nấm (Bào tử)', '#059669');
+        drawCallout(cx - 12, groundY - 56, cx - 128, groundY - 62, '3. Cuống nấm', '#475569');
+        if (m.hasRing) drawCallout(cx + 22, groundY - 82, cx + 118, groundY - 88, '4. Vòng cuống nấm', '#D97706');
+        if (m.hasVolva) drawCallout(cx + 22, groundY - 16, cx + 118, groundY - 24, '5. Bao gốc', '#D97706');
+        drawCallout(cx - 48, groundY + 34, cx - 128, groundY + 42, '6. Hệ sợi nấm (Hút dinh dưỡng)', '#0284C7');
+      } else {
+        // Brightfield Microscope 400x for Yeast (Budding) & Bread Mold (Rhizopus Sporangia)
+        const cx = W * 0.40, cy = H * 0.45;
+        const R = Math.min(W * 0.33, H * 0.39);
+        const rate = Math.max(0.2, (SimState.microEnvTemp - 8) / 30);
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.12)'; ctx.shadowBlur = 16;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+        ctx.fillStyle = '#F8FAFC'; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+        if (SimState.microFungi === 'yeast') {
+          // Saccharomyces cerevisiae oval budding cells
+          const cells = [
+            { x: -55, y: -35, bud: (tSec * rate * 0.4) % 1 },
+            { x: 35,  y: -25, bud: ((tSec * rate * 0.4) + 0.35) % 1 },
+            { x: -20, y: 42,  bud: ((tSec * rate * 0.4) + 0.7) % 1 },
+            { x: 65,  y: 45,  bud: ((tSec * rate * 0.4) + 0.15) % 1 }
+          ];
+          cells.forEach(cl => {
+            const x = cx + cl.x, y = cy + cl.y;
+            ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.ellipse(x, y, 26, 19, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            // Nucleus & Vacuole
+            ctx.fillStyle = '#4F46E5'; ctx.beginPath(); ctx.arc(x - 6, y, 5.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#E0F2FE'; ctx.beginPath(); ctx.arc(x + 8, y + 3, 7, 0, Math.PI * 2); ctx.fill();
+            // Budding daughter cell
+            const br = 6 + cl.bud * 12;
+            ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(x + 24 + cl.bud * 6, y - 10, br, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          });
+        } else {
+          // Rhizopus stolonifer: Coenocytic hyphae, rhizoids, sporangiophores & black sporangia releasing spores
+          ctx.strokeStyle = '#64748B'; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.moveTo(cx - R, cy + 56); ctx.lineTo(cx + R, cy + 56); ctx.stroke();
+
+          [-65, 10, 82].forEach((sx, idx) => {
+            const bx = cx + sx;
+            // Upright sporangiophore
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(bx, cy + 56); ctx.lineTo(bx, cy - 36); ctx.stroke();
+            // Globose sporangium
+            const burst = idx === 1 && SimState.microEnvTemp >= 25;
+            ctx.fillStyle = burst ? '#94A3B8' : '#1E293B';
+            ctx.beginPath(); ctx.arc(bx, cy - 42, 22, 0, Math.PI * 2); ctx.fill();
+            if (burst) {
+              for (let p = 0; p < 10; p++) {
+                const pa = (p / 10) * Math.PI * 2 + tSec;
+                const dist = 24 + ((tSec * 25 * rate + p * 6) % 36);
+                ctx.fillStyle = '#0F172A';
+                ctx.beginPath(); ctx.arc(bx + Math.cos(pa) * dist, cy - 42 + Math.sin(pa) * dist, 2.5, 0, Math.PI * 2); ctx.fill();
+              }
+            }
+          });
+        }
+
+        // 10 µm scale bar
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(cx - 28, cy + R - 18); ctx.lineTo(cx + 28, cy + R - 18); ctx.stroke();
+        ctx.fillStyle = '#0F172A'; ctx.font = '800 10px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('10 µm · Kính hiển vi 400×', cx, cy + R - 24);
+        ctx.restore();
+
+        ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+
+    function renderTab2(tSec) {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const cx = W * 0.40, cy = H * 0.44;
+
+      if (SimState.role === 'decomp') {
+        const rate = SimState.forestMoisture / 100;
+        // Forest soil & falling leaves decomposed by mycelium -> mineral nutrients -> lush tree
+        ctx.fillStyle = '#FEF3C7'; ctx.fillRect(28, cy + 28, W - 290, 86);
+        // Fallen leaves & wood log
+        ctx.fillStyle = '#B45309';
+        ctx.beginPath(); ctx.ellipse(cx - 110, cy + 22, 34, 12, -0.15, 0, Math.PI * 2); ctx.fill();
+        // White mycelium breaking down litter
+        ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 2;
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath(); ctx.moveTo(cx - 135 + i * 10, cy + 28); ctx.lineTo(cx - 125 + i * 12, cy + 62); ctx.stroke();
+        }
+        // Moving mineral ions (N, P, K)
+        for (let i = 0; i < 7; i++) {
+          const mx = cx - 80 + ((tSec * (20 + rate * 65) + i * 34) % 210);
+          ctx.fillStyle = '#059669'; ctx.beginPath(); ctx.arc(mx, cy + 54 + Math.sin(i) * 10, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+        // Growing forest tree on right
+        ctx.strokeStyle = '#78350F'; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(cx + 125, cy + 30); ctx.lineTo(cx + 125, cy - 55); ctx.stroke();
+        ctx.fillStyle = '#059669';
+        ctx.beginPath(); ctx.arc(cx + 125, cy - 68, 36 + rate * 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#065F46'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`Lá rụng & Xác hữu cơ  —[Hệ sợi nấm · Độ ẩm ${SimState.forestMoisture}%]→  Mùn & Muối khoáng nuôi cây`, cx, cy + 132);
+      } else if (SimState.role === 'food') {
+        // 4 Edible mushrooms showcase: Straw, Shiitake, Enoki, Wood ear
+        const items = [
+          { x: cx - 135, name: 'Nấm rơm',     sub: 'Giàu đạm & Vitamin B', col: '#A8A29E' },
+          { x: cx - 45,  name: 'Nấm hương',   sub: 'Thơm ngon, tiền Vit D', col: '#92400E' },
+          { x: cx + 45,  name: 'Nấm kim châm',sub: 'Mọc cụm trắng mảnh',  col: '#FEF08A' },
+          { x: cx + 135, name: 'Mộc nhĩ đen', sub: 'Giàu Sắt & Chất xơ',   col: '#334155' }
+        ];
+        items.forEach((it, idx) => {
+          ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.6;
+          drawRoundRect(ctx, it.x - 40, cy - 75, 80, 148, 10); ctx.fill(); ctx.stroke();
+          if (idx < 2) {
+            drawNaturalHistoryMushroom(ctx, idx === 0 ? 'straw' : 'shiitake', it.x, cy + 14, 0.45, false, '');
+          } else if (idx === 2) {
+            // Enoki cluster
+            for (let k = -2; k <= 2; k++) {
+              ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 3;
+              ctx.beginPath(); ctx.moveTo(it.x + k * 4, cy + 14); ctx.lineTo(it.x + k * 6, cy - 36); ctx.stroke();
+              ctx.fillStyle = '#FACC15'; ctx.beginPath(); ctx.arc(it.x + k * 6, cy - 38, 5, 0, Math.PI * 2); ctx.fill();
+            }
+          } else {
+            // Wood ear (Mộc nhĩ)
+            ctx.fillStyle = '#334155';
+            ctx.beginPath(); ctx.ellipse(it.x, cy - 16, 22, 14, -0.2, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = '#0F172A'; ctx.font = '800 10.5px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(it.name, it.x, cy + 38);
+          ctx.fillStyle = '#059669'; ctx.font = '600 8.8px Inter, sans-serif';
+          ctx.fillText(it.sub, it.x, cy + 56);
+        });
+      } else if (SimState.role === 'med') {
+        // Ganoderma (Linh chi đỏ) & Cordyceps (Đông trùng hạ thảo)
+        [-95, 95].forEach((dx, idx) => {
+          const x = cx + dx;
+          ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2;
+          drawRoundRect(ctx, x - 82, cy - 82, 164, 168, 12); ctx.fill(); ctx.stroke();
+          if (idx === 0) {
+            // Glossy red kidney-shaped Lingzhi cap
+            ctx.fillStyle = '#78350F'; ctx.fillRect(x - 6, cy - 10, 12, 42);
+            const lg = ctx.createRadialGradient(x - 12, cy - 26, 4, x, cy - 20, 44);
+            lg.addColorStop(0, '#F59E0B'); lg.addColorStop(0.5, '#DC2626'); lg.addColorStop(1, '#7F1D1D');
+            ctx.fillStyle = lg;
+            ctx.beginPath(); ctx.ellipse(x, cy - 20, 44, 22, -0.1, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0F172A'; ctx.font = '800 11.5px Inter, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('Nấm linh chi đỏ', x, cy + 52);
+            ctx.fillStyle = '#475569'; ctx.font = '600 9.5px Inter, sans-serif';
+            ctx.fillText('Tăng miễn dịch, bảo vệ gan', x, cy + 70);
+          } else {
+            // Cordyceps caterpillar + orange stroma
+            ctx.fillStyle = '#FDE68A'; ctx.strokeStyle = '#B45309'; ctx.lineWidth = 1.6;
+            drawRoundRect(ctx, x - 24, cy + 6, 48, 16, 8); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(x + 14, cy + 6); ctx.quadraticCurveTo(x + 22, cy - 26, x + 8, cy - 48); ctx.stroke();
+            ctx.fillStyle = '#0F172A'; ctx.font = '800 11.5px Inter, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('Đông trùng hạ thảo', x, cy + 52);
+            ctx.fillStyle = '#475569'; ctx.font = '600 9.5px Inter, sans-serif';
+            ctx.fillText('Dược liệu quý bồi bổ sức khoẻ', x, cy + 70);
+          }
+        });
+      } else {
+        // Yeast dough fermentation with CO2 bubbles rising
+        const dRes = evaluateDoughRise(SimState.doughTemp);
+        const bowlY = cy + 46;
+        // Dough dome expanding with riseRatio
+        const dw = 92 * Math.sqrt(dRes.riseRatio);
+        const dh = 56 * dRes.riseRatio;
+        ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(cx, bowlY, dw, Math.PI, 0);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        // CO2 bubbles inside dough
+        if (dRes.co2Rate > 0) {
+          for (let b = 0; b < 12; b++) {
+            const bx = cx - dw * 0.65 + (b % 6) * (dw * 0.25);
+            const by = bowlY - 10 - ((tSec * 24 * dRes.co2Rate + b * 9) % (dh * 0.72));
+            ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(bx, by, 4 + dRes.co2Rate * 3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+        }
+        // Glass bowl base
+        ctx.fillStyle = '#E0F2FE'; ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 2;
+        drawRoundRect(ctx, cx - 125, bowlY, 250, 22, 8); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = dRes.co2Rate === 0 ? '#DC2626' : '#065F46';
+        ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`Nhiệt độ ủ: ${SimState.doughTemp}°C · Độ nở bột: ${Math.round(dRes.riseRatio * 100)}% (${dRes.label})`, cx, bowlY + 46);
+      }
+    }
+
+    function renderTab3(tSec) {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const cx = W * 0.40, cy = H * 0.44;
+
+      if (SimState.harmGroup === 'human') {
+        // Ringworm (Hắc lào) circular lesion on skin + microscopic fungal hyphae
+        ctx.fillStyle = '#FFEDD5'; ctx.strokeStyle = '#C2410C'; ctx.lineWidth = 2;
+        drawRoundRect(ctx, cx - 165, cy - 95, 330, 190, 20); ctx.fill(); ctx.stroke();
+
+        // Characteristic circular ringworm patch with raised red border
+        ctx.fillStyle = 'rgba(254, 202, 202, 0.55)';
+        ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 4; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.arc(cx, cy - 8, 54, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Branching dermatophyte hyphae inside lesion
+        ctx.strokeStyle = '#991B1B'; ctx.lineWidth = 1.8;
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          ctx.beginPath(); ctx.moveTo(cx, cy - 8); ctx.lineTo(cx + Math.cos(a) * 44, cy - 8 + Math.sin(a) * 44); ctx.stroke();
+        }
+        ctx.fillStyle = '#991B1B'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Nấm da (Hắc lào, lang ben): Sợi nấm kí sinh trên biểu bì gây mẩn đỏ, ngứa', cx, cy + 76);
+      } else if (SimState.harmGroup === 'crop') {
+        // Rice blast / Leaf rust & Powdery mildew on plant leaf
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2;
+        drawRoundRect(ctx, cx - 175, cy - 95, 350, 190, 16); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#16A34A'; ctx.strokeStyle = '#14532D'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(cx, cy - 12, 118, 42, -0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Diamond-shaped rice blast / rust lesions on leaf
+        [[-55, -14], [-12, -2], [36, -18], [62, 2], [-28, 12]].forEach(pt => {
+          ctx.fillStyle = '#92400E'; ctx.strokeStyle = '#FACC15'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.ellipse(cx + pt[0], cy + pt[1], 14, 6, -0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+        ctx.fillStyle = '#92400E'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Bệnh đạo ôn, gỉ sắt, phấn trắng: Nấm kí sinh làm cháy lá & giảm năng suất cây trồng', cx, cy + 74);
+      } else if (SimState.foodView === 'bread') {
+        // Bread slice preservation experiment
+        const ev = evaluateMoldGrowth(SimState.preserveTemp, SimState.preserveHumid, SimState.vacuumPacked);
+        ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#B45309'; ctx.lineWidth = 3;
+        drawRoundRect(ctx, cx - 95, cy - 82, 190, 165, 24); ctx.fill(); ctx.stroke();
+
+        // Mold colonies proportional to riskPct
+        const moldCols = Math.round((ev.riskPct / 100) * 14);
+        for (let m = 0; m < moldCols; m++) {
+          const mx = cx - 62 + (m % 4) * 40;
+          const my = cy - 48 + Math.floor(m / 4) * 34;
+          const mr = 8 + (ev.riskPct / 100) * 12;
+          ctx.fillStyle = m % 2 === 0 ? 'rgba(6, 95, 70, 0.82)' : 'rgba(30, 41, 59, 0.85)';
+          ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+        }
+
+        if (SimState.vacuumPacked) {
+          ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 4]);
+          drawRoundRect(ctx, cx - 112, cy - 96, 224, 194, 16); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.fillStyle = ev.safe ? '#065F46' : '#991B1B';
+        ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`${ev.status} · Nguy cơ nấm mốc: ${ev.riskPct}%`, cx, cy + 114);
+      } else {
+        // Side-by-side comparison: Edible Mushroom vs Poisonous Amanita
+        const gx = cx - 105, px = cx + 105, gy = cy + 48;
+        ctx.fillStyle = '#ECFDF5'; ctx.strokeStyle = '#059669'; ctx.lineWidth = 2;
+        drawRoundRect(ctx, gx - 88, gy - 145, 176, 175, 12); ctx.fill(); ctx.stroke();
+        drawNaturalHistoryMushroom(ctx, 'shiitake', gx, gy - 12, 0.72, false, '');
+        ctx.fillStyle = '#065F46'; ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('✔ NẤM ĂN ĐƯỢC (Nấm hương)', gx, gy + 18);
+
+        ctx.fillStyle = '#FEF2F2'; ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 2;
+        drawRoundRect(ctx, px - 88, gy - 145, 176, 175, 12); ctx.fill(); ctx.stroke();
+        drawNaturalHistoryMushroom(ctx, 'amanita', px, gy - 12, 0.72, false, 'ring');
+        ctx.fillStyle = '#991B1B'; ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('☠️ NẤM ĐỘC (Sặc sỡ, vòng cuống, bao gốc)', px, gy + 18);
+      }
+    }
+
+    // BOTTOM-RIGHT .micro-lens (236x192px)
+    function updateMicroLens() {
+      mctx.clearRect(0, 0, mW, mH);
+      mctx.fillStyle = '#FFFFFF';
+      mctx.fillRect(0, 0, mW, mH);
+
+      if (SimState.tab === 1) {
+        // Fungal Cell (Chitin wall, Eukaryotic nucleus, NO chloroplast) vs Plant Cell (Chloroplast)
+        const half = mW / 2;
+        // Left: Fungal Cell
+        mctx.fillStyle = '#FFFBEB'; mctx.strokeStyle = '#D97706'; mctx.lineWidth = 2;
+        drawRoundRect(mctx, 10, 20, half - 18, mH - 36, 10); mctx.fill(); mctx.stroke();
+        mctx.fillStyle = '#4F46E5'; mctx.beginPath(); mctx.arc(10 + (half - 18) / 2, mH * 0.45, 9, 0, Math.PI * 2); mctx.fill();
+        mctx.fillStyle = '#92400E'; mctx.font = '800 9px Inter, sans-serif'; mctx.textAlign = 'center';
+        mctx.fillText('TB Nấm', 10 + (half - 18) / 2, 13);
+        mctx.font = '700 8.5px Inter, sans-serif';
+        mctx.fillText('0 lục lạp (Dị dưỡng)', 10 + (half - 18) / 2, mH - 6);
+
+        // Right: Plant Cell
+        mctx.fillStyle = '#ECFDF5'; mctx.strokeStyle = '#059669'; mctx.lineWidth = 2;
+        drawRoundRect(mctx, half + 8, 20, half - 18, mH - 36, 10); mctx.fill(); mctx.stroke();
+        mctx.fillStyle = '#4F46E5'; mctx.beginPath(); mctx.arc(half + 8 + (half - 18) / 2, mH * 0.45, 8, 0, Math.PI * 2); mctx.fill();
+        [[-14, -12], [14, -10], [-12, 14], [14, 12]].forEach(cp => {
+          mctx.fillStyle = '#10B981';
+          mctx.beginPath(); mctx.ellipse(half + 8 + (half - 18) / 2 + cp[0], mH * 0.45 + cp[1], 5, 3, 0, 0, Math.PI * 2); mctx.fill();
+        });
+        mctx.fillStyle = '#065F46'; mctx.font = '800 9px Inter, sans-serif';
+        mctx.fillText('TB Thực vật', half + 8 + (half - 18) / 2, 13);
+        mctx.font = '700 8.5px Inter, sans-serif';
+        mctx.fillText('Có lục lạp (Tự dưỡng)', half + 8 + (half - 18) / 2, mH - 6);
+      } else if (SimState.tab === 2) {
+        // Biochemical summary diagram
+        mctx.fillStyle = '#ECFDF5'; drawRoundRect(mctx, 10, 12, mW - 20, mH - 24, 8); mctx.fill();
+        mctx.fillStyle = '#065F46'; mctx.font = '800 10px Inter, sans-serif'; mctx.textAlign = 'center';
+        const titles = {
+          decomp: ['Phân giải chất hữu cơ', 'Xác SV → Mùn & Khoáng'],
+          food:   ['Thực phẩm giàu đạm', 'Nấm rơm, hương, mộc nhĩ'],
+          med:    ['Dược liệu y học quý', 'Linh chi, Đông trùng hạ thảo'],
+          ferm:   ['Lên men công nghiệp', 'Đường → CO₂ + Ethanol']
+        };
+        mctx.fillText(titles[SimState.role][0], mW / 2, 48);
+        mctx.fillStyle = '#0284C7'; mctx.font = '700 9.5px Inter, sans-serif';
+        mctx.fillText(titles[SimState.role][1], mW / 2, 74);
+      } else {
+        const ev = evaluateMoldGrowth(SimState.preserveTemp, SimState.preserveHumid, SimState.vacuumPacked);
+        mctx.fillStyle = '#F1F5F9'; drawRoundRect(mctx, 16, 46, mW - 32, 22, 6); mctx.fill();
+        mctx.fillStyle = ev.safe ? '#059669' : '#DC2626';
+        drawRoundRect(mctx, 16, 46, ((mW - 32) * ev.riskPct) / 100, 22, 6); mctx.fill();
+        mctx.fillStyle = '#0F172A'; mctx.font = '800 10px Inter, sans-serif'; mctx.textAlign = 'center';
+        mctx.fillText(`Nguy cơ mốc thực phẩm: ${ev.riskPct}%`, mW / 2, 34);
+        mctx.fillStyle = '#475569'; mctx.font = '700 9px Inter, sans-serif';
+        mctx.fillText('Giữ khô ráo · Lạnh 4°C · Hút chân không', mW / 2, 92);
+      }
+    }
+
+    let lastTs = performance.now();
+    function animLoop(now) {
+      const dt = Math.min((now - lastTs) / 1000, 0.05);
+      lastTs = now;
+      const tSec = now * 0.001;
+      SimState.hitRegions = [];
+
+      updateContinuousNatureAudio();
+
+      if (SimState.tab === 1) renderTab1(tSec, dt);
+      else if (SimState.tab === 2) renderTab2(tSec);
+      else renderTab3(tSec);
+
+      updateMicroLens();
+      requestAnimationFrame(animLoop);
+    }
+
+    window.HPEduSimAPI = {
+      getInfo: () => ({
+        ...HPEDU_META,
+        tab: SimState.tab,
+        fungiGroup: SimState.fungiGroup,
+        mushroom: SimState.mushroom,
+        mushPart: SimState.mushPart,
+        role: SimState.role,
+        harmGroup: SimState.harmGroup
+      }),
+      setTab: (id) => { if ([1, 2, 3].includes(Number(id))) switchTab(Number(id)); },
+      runTests: () => runSimUnitTests(),
+      reset: () => resetSim()
+    };
+  </script>
+
+  <!-- BLOCK 3: SIM-UI (DOM Event Listeners & State Synchronization) -->
+  <script id="sim-ui">
+    function toggleSound() {
+      SimState.soundOn = !SimState.soundOn;
+      document.getElementById('btn-sound').classList.toggle('active', SimState.soundOn);
+      document.getElementById('sound-icon').textContent = SimState.soundOn ? '🔊' : '🔇';
+      if (SimState.soundOn) getAudioCtx();
+    }
+
+    function switchTab(id) {
+      SimState.tab = id;
+      [1, 2, 3].forEach(t => {
+        document.getElementById(`tab-btn-${t}`).classList.toggle('active', t === id);
+        document.getElementById(`dock-${t}`).style.display = t === id ? 'flex' : 'none';
+      });
+      syncUI();
+    }
+
+    // Tab 1
+    function setFungiGroup(grp) {
+      SimState.fungiGroup = grp;
+      playNaturalRustlePulse();
+      document.getElementById('btn-grp-multi').classList.toggle('active', grp === 'multi');
+      document.getElementById('btn-grp-micro').classList.toggle('active', grp === 'micro');
+      document.getElementById('sub1-multi').style.display = grp === 'multi' ? 'flex' : 'none';
+      document.getElementById('sub1-micro').style.display = grp === 'micro' ? 'flex' : 'none';
+      document.getElementById('card-mush-parts').style.display = grp === 'multi' ? 'flex' : 'none';
+      syncUI();
+    }
+
+    function selectMushroom(id) {
+      SimState.mushroom = id;
+      playNaturalRustlePulse();
+      ['straw', 'shiitake', 'amanita'].forEach(k => document.getElementById(`btn-ms-${k}`).classList.toggle('active', k === id));
+      syncUI();
+    }
+
+    function toggleCutaway() {
+      SimState.cutaway = !SimState.cutaway;
+      const t = document.getElementById('tag-cutaway');
+      t.textContent = SimState.cutaway ? 'ĐANG BẬT' : 'ĐANG TẮT';
+      t.classList.toggle('on', SimState.cutaway);
+      syncUI();
+    }
+
+    function toggleSporeWind() {
+      SimState.sporeWind = !SimState.sporeWind;
+      const t = document.getElementById('tag-wind');
+      t.textContent = SimState.sporeWind ? 'ĐANG BẬT' : 'ĐANG TẮT';
+      t.classList.toggle('on', SimState.sporeWind);
+      syncUI();
+    }
+
+    function selectMushPart(pt) {
+      SimState.mushPart = pt;
+      ['cap', 'gills', 'stipe', 'ring', 'volva', 'hyphae'].forEach(k => {
+        document.getElementById(`btn-mp-${k}`).classList.toggle('active', k === pt);
+      });
+      syncUI();
+    }
+
+    function selectMicroFungi(id) {
+      SimState.microFungi = id;
+      document.getElementById('btn-mc-yeast').classList.toggle('active', id === 'yeast');
+      document.getElementById('btn-mc-mold').classList.toggle('active', id === 'mold');
+      syncUI();
+    }
+
+    function setMicroEnv(t) { SimState.microEnvTemp = t; syncUI(); }
+
+    // Tab 2
+    function selectRole(r) {
+      SimState.role = r;
+      playNaturalRustlePulse();
+      ['decomp', 'food', 'med', 'ferm'].forEach(k => {
+        document.getElementById(`btn-rl-${k}`).classList.toggle('active', k === r);
+        document.getElementById(`card-r-${k}`).style.display = k === r ? 'flex' : 'none';
+      });
+      syncUI();
+    }
+
+    function setForestMoisture(v) { SimState.forestMoisture = v; syncUI(); }
+    function setDoughTemp(t) { SimState.doughTemp = t; syncUI(); }
+
+    // Tab 3
+    function selectHarm(h) {
+      SimState.harmGroup = h;
+      playNaturalRustlePulse();
+      ['human', 'crop', 'food'].forEach(k => document.getElementById(`btn-h3-${k}`).classList.toggle('active', k === h));
+      document.getElementById('card-t3-preserve').style.display = h === 'food' ? 'flex' : 'none';
+      document.getElementById('card-t3-hygiene').style.display = h !== 'food' ? 'flex' : 'none';
+      syncUI();
+    }
+
+    function setPreserveTemp(t) { SimState.preserveTemp = t; syncUI(); }
+    function setPreserveHumid(h) { SimState.preserveHumid = h; syncUI(); }
+    function toggleVacuumPack() {
+      SimState.vacuumPacked = !SimState.vacuumPacked;
+      const t = document.getElementById('tag-vacuum');
+      t.textContent = SimState.vacuumPacked ? 'ĐANG BẬT' : 'ĐANG TẮT';
+      t.classList.toggle('on', SimState.vacuumPacked);
+      syncUI();
+    }
+    function setFoodView(v) {
+      SimState.foodView = v;
+      document.getElementById('btn-subf-bread').classList.toggle('active', v === 'bread');
+      document.getElementById('btn-subf-poison').classList.toggle('active', v === 'poison');
+      syncUI();
+    }
+
+    function resetSim() {
+      if (SimState.tab === 1) {
+        SimState.cutaway = true; SimState.sporeWind = true;
+        document.getElementById('tag-cutaway').textContent = 'ĐANG BẬT'; document.getElementById('tag-cutaway').classList.add('on');
+        document.getElementById('tag-wind').textContent = 'ĐANG BẬT'; document.getElementById('tag-wind').classList.add('on');
+        selectMushPart('gills'); selectMushroom('straw'); setFungiGroup('multi');
+      } else if (SimState.tab === 2) {
+        SimState.forestMoisture = 80; SimState.doughTemp = 33;
+        selectRole('decomp');
+      } else {
+        SimState.preserveTemp = 4; SimState.preserveHumid = 35; SimState.vacuumPacked = true;
+        document.getElementById('tag-vacuum').textContent = 'ĐANG BẬT'; document.getElementById('tag-vacuum').classList.add('on');
+        setFoodView('bread'); selectHarm('human');
+      }
+    }
+
+    function syncUI() {
+      const hud = document.getElementById('statusHud');
+      const hudMetrics = document.getElementById('hudMetrics');
+      const hudDesc = document.getElementById('hudDesc');
+      hud.className = 'status-hud';
+
+      if (SimState.tab === 1) {
+        document.getElementById('pill-t1-grp').textContent = SimState.fungiGroup === 'multi' ? 'Nấm đa bào' : 'Nấm hiển vi';
+        document.getElementById('lens-title').textContent = '🔬 Tế bào Nấm vs Thực vật';
+        document.getElementById('lens-sub').textContent = 'Dị dưỡng';
+        document.getElementById('lens-foot').textContent = 'Tế bào nấm có thành chitin, nhân thực nhưng KHÔNG có lục lạp';
+
+        if (SimState.fungiGroup === 'multi') {
+          const m = MUSHROOMS_DATA[SimState.mushroom];
+          const pt = MUSH_PARTS[SimState.mushPart];
+          document.getElementById('pill-t1-part').textContent = pt.name.split('. ')[1];
+          if (!m.edible) hud.classList.add('crimson');
+
+          hudMetrics.innerHTML = `
+            <span class="hud-tag">Hình 28.1–28.2 · ${m.name}</span>
+            <span class="metric-chip">${m.sci}</span>
+            <span class="metric-chip">${m.edible ? '✔ Nấm ăn được' : '☠️ Nấm độc nguy hiểm'}</span>
+          `;
+          hudDesc.innerHTML = `<strong>${m.name}:</strong> ${m.desc} <br><strong>${pt.name}:</strong> ${pt.desc}`;
+        } else {
+          document.getElementById('lbl-mc-env').textContent = `${SimState.microEnvTemp}°C · 85%`;
+          document.getElementById('slider-mc-env').value = SimState.microEnvTemp;
+          const isYeast = SimState.microFungi === 'yeast';
+          hudMetrics.innerHTML = `
+            <span class="hud-tag">Hình 28.1 · ${isYeast ? 'Nấm men' : 'Nấm mốc bánh mì'}</span>
+            <span class="metric-chip">${isYeast ? 'Đơn bào · Nảy chồi' : 'Đa bào dạng sợi · Túi bào tử'}</span>
+            <span class="metric-chip">400×</span>
+          `;
+          hudDesc.innerHTML = isYeast
+            ? '<strong>Nấm men (<em>Saccharomyces cerevisiae</em>):</strong> Cơ thể đơn bào hình bầu dục nhân thực, sinh sản vô tính chủ yếu bằng cách <strong>nảy chồi</strong>, ứng dụng làm nở bột bánh mì và lên men rượu.'
+            : '<strong>Nấm mốc bánh mì (<em>Rhizopus stolonifer</em>):</strong> Cơ thể đa bào gồm hệ sợi nấm phân nhánh trong suốt và các cuống mang <strong>túi bào tử</strong> hình cầu đen chứa hàng nghìn bào tử.';
+        }
+      } else if (SimState.tab === 2) {
+        const rLabels = { decomp: 'Phân giải đất', food: 'Thực phẩm', med: 'Dược liệu quý', ferm: 'Lên men CN' };
+        document.getElementById('pill-t2-role').textContent = rLabels[SimState.role];
+        document.getElementById('pill-r-moist').textContent = `Độ ẩm ${SimState.forestMoisture}%`;
+        document.getElementById('lbl-r-moist').textContent = `${SimState.forestMoisture}%`;
+        document.getElementById('slider-r-moist').value = SimState.forestMoisture;
+        document.getElementById('lbl-dough-temp').textContent = `${SimState.doughTemp}°C`;
+        document.getElementById('slider-dough-temp').value = SimState.doughTemp;
+
+        const dRes = evaluateDoughRise(SimState.doughTemp);
+        document.getElementById('pill-dough-temp').textContent = `${SimState.doughTemp}°C · ${dRes.co2Rate > 0.7 ? 'Nở tốt' : (dRes.co2Rate === 0 ? 'Chết men' : 'Chậm')}`;
+
+        document.getElementById('lens-title').textContent = '🌱 Vai trò thực tiễn của Nấm';
+        document.getElementById('lens-sub').textContent = rLabels[SimState.role];
+        document.getElementById('lens-foot').textContent = 'Phân giải tự nhiên · Thực phẩm · Dược liệu · Lên men';
+
+        const descMap = {
+          decomp: `<strong>Phân giải chất hữu cơ (Độ ẩm đất ${SimState.forestMoisture}%):</strong> Nấm hoại sinh phân huỷ lá rụng, gỗ mục và xác sinh vật thành muối khoáng nuôi cây xanh, làm sạch môi trường tự nhiên.`,
+          food:   '<strong>Nguồn thực phẩm giàu dinh dưỡng:</strong> Nấm rơm, nấm hương, nấm kim châm, mộc nhĩ chứa hàm lượng đạm thực vật cao, ít chất béo và giàu vitamin B, D, khoáng chất.',
+          med:    '<strong>Làm dược liệu quý:</strong> Nấm linh chi đỏ, đông trùng hạ thảo, nấm vân chi chứa nhiều hoạt chất sinh học quý giúp tăng cường miễn dịch và bồi bổ sức khoẻ.',
+          ferm:   `<strong>Chế biến thực phẩm &amp; Lên men (${SimState.doughTemp}°C):</strong> ${dRes.label}`
+        };
+        hudMetrics.innerHTML = `<span class="hud-tag">Hình 28.3–28.4 · ${rLabels[SimState.role]}</span><span class="metric-chip">Giới Nấm (Fungi)</span>`;
+        hudDesc.innerHTML = descMap[SimState.role];
+      } else {
+        const gLabels = { human: 'Bệnh ở người', crop: 'Cây trồng & Cá', food: 'Mốc & Nấm độc' };
+        document.getElementById('pill-t3-grp').textContent = gLabels[SimState.harmGroup];
+        document.getElementById('lbl-p-temp').textContent = `${SimState.preserveTemp}°C`;
+        document.getElementById('lbl-p-humid').textContent = `${SimState.preserveHumid}%`;
+        document.getElementById('slider-p-temp').value = SimState.preserveTemp;
+        document.getElementById('slider-p-humid').value = SimState.preserveHumid;
+
+        const ev = evaluateMoldGrowth(SimState.preserveTemp, SimState.preserveHumid, SimState.vacuumPacked);
+        document.getElementById('pill-mold-risk').textContent = `${ev.safe ? 'An toàn' : 'Nguy cơ'} (${ev.riskPct}%)`;
+
+        document.getElementById('lens-title').textContent = '🛡️ Phòng chống bệnh & Nấm mốc';
+        document.getElementById('lens-sub').textContent = 'SGK Tr. 101–102';
+        document.getElementById('lens-foot').textContent = 'Tuyệt đối không ăn nấm lạ mọc hoang dại ngoài tự nhiên';
+
+        if (SimState.harmGroup === 'human') {
+          hudCard.classList.add('amber');
+          document.getElementById('t3-hygiene-text').innerHTML = '• <strong>Phòng bệnh nấm da (hắc lào, lang ben, nấm móng, nấm tóc):</strong> Giữ cơ thể khô thoáng, không mặc quần áo ẩm ướt, không dùng chung khăn mặt/giày dép với người bệnh.';
+          hudMetrics.innerHTML = `<span class="hud-tag">Hình 28.5 · Bệnh ở người</span><span class="metric-chip">Nấm da, nấm móng, nấm tóc</span>`;
+          hudDesc.innerHTML = '<strong>Bệnh do nấm ở người:</strong> Nấm sợi kí sinh trên da gây bệnh hắc lào (vết đỏ hình tròn ngứa), lang ben (đốm trắng nhạt), nấm kẽ chân, nấm móng; lây khi tiếp xúc trực tiếp hoặc dùng chung đồ dùng ẩm.';
+        } else if (SimState.harmGroup === 'crop') {
+          hudCard.classList.add('amber');
+          document.getElementById('t3-hygiene-text').innerHTML = '• <strong>Phòng bệnh nấm cho cây trồng &amp; vật nuôi:</strong> Vệ sinh đồng ruộng, chọn giống kháng bệnh, phun thuốc diệt nấm sinh học đúng liều lượng và giữ nguồn nước nuôi cá sạch.';
+          hudMetrics.innerHTML = `<span class="hud-tag">Hình 28.5 · Cây trồng & Cá</span><span class="metric-chip">Đạo ôn, gỉ sắt, phấn trắng, thuỷ mi</span>`;
+          hudDesc.innerHTML = '<strong>Bệnh do nấm ở thực vật &amp; động vật:</strong> Gây bệnh đạo ôn hại lúa, gỉ sắt cà phê, phấn trắng trên lá cây trồng và bệnh nấm thuỷ mi (sợi trắng như bông) kí sinh trên cá.';
+        } else {
+          if (!ev.safe || SimState.foodView === 'poison') hudCard.classList.add('crimson');
+          hudMetrics.innerHTML = `
+            <span class="hud-tag">Hình 28.6 · ${SimState.foodView === 'bread' ? 'Bảo quản thực phẩm' : 'Nhận diện nấm độc'}</span>
+            <span class="metric-chip">${SimState.foodView === 'bread' ? `Nguy cơ mốc: ${ev.riskPct}%` : 'Không ăn nấm hoang dại'}</span>
+          `;
+          hudDesc.innerHTML = SimState.foodView === 'bread'
+            ? '<strong>Nấm mốc làm hỏng thực phẩm:</strong> Nấm mốc <em>Aspergillus</em> phát triển mạnh trên bánh mì, hạt ngũ cốc ẩm nóng sinh độc tố <strong>Aflatoxin</strong> gây hại gan. Bảo quản bằng cách <strong>phơi khô, giữ lạnh 4°C, hút chân không</strong>.'
+            : '<strong>Phân biệt Nấm ăn được vs Nấm độc:</strong> Nấm độc (như <em>Amanita</em>) thường có <strong>màu sắc sặc sỡ</strong>, có cả <strong>vòng cuống nấm</strong> và <strong>bao gốc</strong>; tuyệt đối không hái ăn nấm dại khi chưa biết rõ nguồn gốc.';
+        }
+      }
+    }
+
+    seedSpores();
+    syncUI();
+    requestAnimationFrame(animLoop);
+  </script>
+
+  <!-- BLOCK 4: SIM-TESTS (6 AUTOMATED UNIT TESTS) -->
+  <script id="sim-tests">
+    function runSimUnitTests() {
+      const results = [];
+      const assert = (name, cond, detail) => results.push({ name, pass: Boolean(cond), detail });
+
+      assert(
+        'TC01: Đủ 3 đại diện nấm mũ chuẩn (Nấm rơm, Nấm hương ăn được; Nấm độc đỏ Amanita)',
+        Object.keys(MUSHROOMS_DATA).length === 3 &&
+        MUSHROOMS_DATA.straw.edible === true &&
+        MUSHROOMS_DATA.shiitake.edible === true &&
+        MUSHROOMS_DATA.amanita.edible === false &&
+        MUSHROOMS_DATA.amanita.hasRing && MUSHROOMS_DATA.amanita.hasVolva,
+        'Straw(edible), Shiitake(edible), Amanita(toxic + ring + volva)'
+      );
+
+      assert(
+        'TC02: Đủ 6 thành phần cấu tạo giải phẫu nấm mũ chuẩn Hình 28.2',
+        Object.keys(MUSH_PARTS).length === 6 && Boolean(MUSH_PARTS.gills && MUSH_PARTS.hyphae),
+        Object.values(MUSH_PARTS).map(p => p.name.split('. ')[1]).join(', ')
+      );
+
+      const dOpt = evaluateDoughRise(33);
+      const dHot = evaluateDoughRise(62);
+      assert(
+        'TC03: Ủ bột bánh mì ở 33°C nở gấp đôi (>2.0×) nhờ khí CO₂; ở 62°C nấm men chết (1.0×)',
+        dOpt.riseRatio > 2.0 && dHot.riseRatio === 1.0 && dHot.co2Rate === 0,
+        `33°C=${dOpt.riseRatio}×, 62°C=${dHot.riseRatio}×`
+      );
+
+      const mSafe = evaluateMoldGrowth(4, 35, true);
+      const mHotHumid = evaluateMoldGrowth(32, 90, false);
+      assert(
+        'TC04: Bảo quản lạnh 4°C + hút chân không ức chế nấm mốc (<15%); nóng ẩm 32°C/90% bùng phát (>80%)',
+        mSafe.safe && mSafe.riskPct < 15 && !mHotHumid.safe && mHotHumid.riskPct > 80,
+        `Safe=${mSafe.riskPct}%, HotHumid=${mHotHumid.riskPct}%`
+      );
+
+      switchTab(2);
+      const t2Ok = SimState.tab === 2;
+      switchTab(3);
+      const t3Ok = SimState.tab === 3;
+      switchTab(1);
+      assert(
+        'TC05: Chuyển đổi 3 Tab & API điều khiển trạng thái hoạt động ổn định',
+        t2Ok && t3Ok && SimState.tab === 1 && typeof window.HPEduSimAPI.getInfo === 'function',
+        'Tab 1 ↔ Tab 2 ↔ Tab 3 verified'
+      );
+
+      assert(
+        'TC06: HiDPI Canvas 2D & Thấu kính vi mô khởi tạo kích thước hợp lệ',
+        canvas.width > 0 && canvas.height > 0 && microCanvas.width > 0 && microCanvas.height > 0,
+        `Main=${canvas.width}x${canvas.height}, Lens=${microCanvas.width}x${microCanvas.height}`
+      );
+
+      return results;
+    }
+
+    function openUnitTestModal() {
+      const modal = document.getElementById('unitTestModal');
+      const list = document.getElementById('unitTestResults');
+      const tests = runSimUnitTests();
+      list.innerHTML = tests.map(t => `
+        <div class="test-item ${t.pass ? 'pass' : 'fail'}">
+          <strong>${t.pass ? '✔ PASS' : '✘ FAIL'}</strong> · ${t.name}
+          <div style="font-size:11px; opacity:0.85; margin-top:2px;">${t.detail}</div>
+        </div>
+      `).join('');
+      modal.classList.add('open');
+    }
+
+    function closeUnitTestModal() {
+      document.getElementById('unitTestModal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

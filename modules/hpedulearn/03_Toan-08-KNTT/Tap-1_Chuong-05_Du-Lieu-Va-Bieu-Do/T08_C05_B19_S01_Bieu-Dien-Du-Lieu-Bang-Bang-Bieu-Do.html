@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse MathLab – Toán 8 Bài 19: Biểu diễn dữ liệu bằng bảng, biểu đồ</title>
+  <style>
+    :root {
+      --navy-900: #0B2B4D;
+      --navy-800: #133B66;
+      --coral-500: #FF6036;
+      --coral-600: #E54D25;
+      --bg-app: #F3F6FA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-soft: #DCE4EF;
+      --border-strong: #B8C7DC;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --cobalt: #1D4ED8;
+      --cobalt-bg: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --teal: #059669;
+      --teal-bg: #ECFDF5;
+      --teal-border: #A7F3D0;
+      --rose: #E11D48;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FECDD3;
+      --font-sans: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* TOP HEADER */
+    .top-header {
+      height: 60px;
+      min-height: 60px;
+      background-color: var(--navy-900);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 3px solid var(--coral-500);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-safezone {
+      width: 40px;
+      height: 40px;
+      background-color: #FFFFFF;
+      border-radius: 6px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-safezone svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-org {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--coral-500);
+    }
+
+    .brand-lesson {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background-color: var(--navy-800);
+      color: #CBD5E1;
+      border: 1px solid #234E7A;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      background-color: #194A7A;
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active {
+      background-color: var(--coral-500);
+      color: #FFFFFF;
+      border-color: var(--coral-500);
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      background-color: rgba(255, 255, 255, 0.18);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* MAIN WORKSPACE */
+    .workspace {
+      flex: 1;
+      overflow: hidden;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-panel {
+      display: none;
+      width: 100%;
+      height: 100%;
+      gap: 14px;
+    }
+
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+    }
+
+    .col-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .card-header {
+      padding: 10px 14px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .pill-cobalt { background-color: var(--cobalt-bg); color: var(--cobalt); border: 1px solid var(--cobalt-border); }
+    .pill-amber  { background-color: var(--amber-bg);  color: var(--amber);  border: 1px solid var(--amber-border); }
+    .pill-teal   { background-color: var(--teal-bg);   color: var(--teal);   border: 1px solid var(--teal-border); }
+    .pill-rose   { background-color: var(--rose-bg);   color: var(--rose);   border: 1px solid var(--rose-border); }
+
+    .card-body {
+      flex: 1;
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .svg-stage {
+      width: 100%;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      min-height: 255px;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: 250px;
+      display: block;
+    }
+
+    .control-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-bg);
+    }
+
+    .preset-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+    }
+
+    .preset-btn.trap-btn {
+      border-color: var(--rose-border);
+      color: var(--rose);
+      background-color: var(--rose-bg);
+    }
+
+    .preset-btn.trap-btn.active {
+      background-color: var(--rose);
+      color: #FFFFFF;
+      border-color: var(--rose);
+    }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--navy-900);
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+    }
+
+    .formula-banner {
+      background-color: var(--cobalt-bg);
+      border: 1px solid var(--cobalt-border);
+      border-left: 4px solid var(--cobalt);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .formula-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      letter-spacing: 0.04em;
+    }
+
+    .formula-math {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--amber);
+      border-radius: 6px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .step-card.step-teal { border-left-color: var(--teal); background-color: var(--teal-bg); border-color: var(--teal-border); }
+    .step-card.step-rose { border-left-color: var(--rose); background-color: var(--rose-bg); border-color: var(--rose-border); }
+    .step-card.step-cobalt { border-left-color: var(--cobalt); }
+
+    .step-head {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .step-card.step-teal .step-head { color: var(--teal); }
+    .step-card.step-rose .step-head { color: var(--rose); }
+    .step-card.step-cobalt .step-head { color: var(--cobalt); }
+
+    .step-content {
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .mono-hl {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 7px 8px;
+      text-align: center;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--navy-900);
+    }
+
+    /* FOOTER */
+    .bottom-bar {
+      height: 36px;
+      min-height: 36px;
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--border-soft);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="logo-safezone" title="HPEduVerse Brand Symbol">
+          <svg viewBox="0 0 430 516" xmlns="http://www.w3.org/2000/svg" aria-label="HPEduVerse Logo">
+            <path fill="#0B2B4D" fill-rule="evenodd" d="M116,150 L75,174 L76,357 L116,381 L116,319 L117,318 L166,318 L168,320 L168,414 L208,438 L208,252 L207,251 L207,247 L208,246 L207,243 L208,241 L192,231 L180,225 L175,221 L167,218 L167,275 L166,276 L117,276 L116,275 Z M290,137 L214,177 L214,221 L259,196 L261,194 L270,190 L279,184 L288,180 L290,178 Z M7,139 L7,382 L22,392 L40,402 L45,406 L78,425 L83,429 L101,439 L106,443 L129,456 L134,460 L214,508 L224,503 L229,499 L252,486 L304,453 L422,382 L422,139 L375,111 L368,106 L362,107 L360,109 L332,123 L358,140 L379,152 L387,158 L387,363 L314,409 L298,418 L293,422 L216,468 L212,467 L187,452 L182,448 L149,429 L144,425 L126,415 L121,411 L108,404 L103,400 L90,393 L85,389 L72,382 L42,363 L42,158 L47,154 L103,121 L103,120 L68,102 Z M80,86 L83,89 L212,156 L215,156 L226,149 L241,142 L243,140 L312,104 L313,105 L313,142 L309,147 L307,176 L331,176 L328,147 L325,143 L325,100 L328,97 L330,97 L349,87 L349,86 L327,74 L315,66 L298,57 L276,43 L271,41 L259,33 L254,31 L214,7 Z"/>
+            <path fill="#FF6036" fill-rule="evenodd" d="M318,184 L291,198 L275,208 L261,215 L254,220 L231,232 L224,237 L224,244 L225,245 L225,248 L224,249 L224,257 L225,258 L225,438 L267,414 L267,355 L266,354 L266,345 L268,338 L329,338 L359,315 L359,209 Z M318,229 L319,230 L319,296 L318,297 L267,297 L266,296 L266,255 L268,253 L300,237 L302,237 L312,231 Z M139,137 L139,179 L141,181 L148,184 L164,194 L171,197 L173,199 L213,221 L213,177 L204,173 L202,171 L186,163 L179,158 L168,153 L150,142 Z"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-org">HPEduVerse MathLab · Toán 8 Tập 1 (KNTT) · Chương V</span>
+          <span class="brand-lesson">Bài 19: Biểu diễn dữ liệu bằng bảng, biểu đồ (Trang 93–98)</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Tiến trình bài học">
+        <button class="tab-btn active" data-tab="tab1">
+          <span class="tab-badge">1</span>Tranh · Cột · Quạt tròn (Bài 5.5)
+        </button>
+        <button class="tab-btn" data-tab="tab2">
+          <span class="tab-badge">2</span>Cột vs Đoạn thẳng (Bài 5.4, LT2)
+        </button>
+        <button class="tab-btn" data-tab="tab3">
+          <span class="tab-badge">3</span>Biểu đồ Cột kép (Bài 5.8 &amp; 5.6)
+        </button>
+      </nav>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <!-- ==================== TAB 1 ==================== -->
+      <section id="tab1" class="tab-panel active">
+        <!-- Left Column: Multi-Chart Switcher (Pictogram / Bar / Pie) on Bài 5.5 -->
+        <div class="col-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>Chuyển đổi tức thì 1 bảng dữ liệu → Biểu đồ Tranh, Cột &amp; Quạt tròn</span>
+            </div>
+            <span class="pill-tag pill-cobalt">Bài 5.5 &amp; Luyện tập 1</span>
+          </div>
+          <div class="card-body">
+            <div class="svg-stage">
+              <svg id="t1-svg" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label">Loại biểu đồ đang xem</div>
+                <div class="kpi-value" id="t1-kpi-chart">Biểu đồ cột</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Tổng số quan sát</div>
+                <div class="kpi-value" id="t1-kpi-total">40 khách</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Tỉ lệ mức "Tốt"</div>
+                <div class="kpi-value" id="t1-kpi-top">50,0%</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Mục đích nổi bật</div>
+                <div class="kpi-value" id="t1-kpi-goal">So sánh số lượng</div>
+              </div>
+            </div>
+
+            <div class="control-box">
+              <div class="preset-bar">
+                <button class="preset-btn active" data-t1-preset="bar">Bài 5.5: Biểu đồ Cột</button>
+                <button class="preset-btn" data-t1-preset="picto">Bài 5.5: Biểu đồ Tranh (1 ô = 5 khách)</button>
+                <button class="preset-btn" data-t1-preset="pie">Bài 5.5b: Biểu đồ Hình quạt tròn (%)</button>
+                <button class="preset-btn trap-btn" data-t1-preset="lt1">LT1 (tr.94): Thú 120, Chim 344, Bò sát 45</button>
+              </div>
+              <div class="slider-grid">
+                <div class="slider-item">
+                  <div class="slider-label">
+                    <span>Số khách đánh giá "Tốt" (bội của 5)</span>
+                    <span class="slider-val" id="t1-lbl-good">20 khách</span>
+                  </div>
+                  <input type="range" id="t1-slider-good" min="5" max="35" step="5" value="20" />
+                </div>
+                <div class="slider-item">
+                  <div class="slider-label">
+                    <span>Số khách đánh giá "Trung bình" (bội của 5)</span>
+                    <span class="slider-val" id="t1-lbl-mid">10 khách</span>
+                  </div>
+                  <input type="range" id="t1-slider-mid" min="5" max="25" step="5" value="10" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Selection Rules & Bài 5.5 -->
+        <div class="col-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>Quy tắc chọn loại Biểu đồ phù hợp &amp; Lời giải Bài 5.5</span>
+            </div>
+            <span class="pill-tag pill-teal" id="t1-mode-badge">Bài 5.5 Trang 97</span>
+          </div>
+          <div class="card-body">
+            <div class="formula-banner">
+              <span class="formula-title">Nguyên tắc chọn biểu đồ (SGK Toán 8 Trang 93–96)</span>
+              <span class="formula-math">Tranh (Số ít, bội đẹp)  |  Cột (Số lượng lớn/lẻ)  |  Quạt tròn (Tỉ lệ %)</span>
+            </div>
+
+            <div class="step-list" id="t1-steps"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2 ==================== -->
+      <section id="tab2" class="tab-panel">
+        <!-- Left Column: Bài 5.4, Luyện tập 2 (Storms) & HĐ3 (Fetal Weight) -->
+        <div class="col-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>Biểu đồ Đoạn thẳng theo thời gian (LT2, HĐ3) &amp; Chuyển Tranh → Cột (Bài 5.4)</span>
+            </div>
+            <span class="pill-tag pill-amber">HĐ3, LT2 &amp; Bài 5.4</span>
+          </div>
+          <div class="card-body">
+            <div class="svg-stage">
+              <svg id="t2-svg" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label">Bộ dữ liệu SGK</div>
+                <div class="kpi-value" id="t2-kpi-ds">Luyện tập 2</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Số mốc dữ liệu</div>
+                <div class="kpi-value" id="t2-kpi-cnt">5 năm</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Giá trị lớn nhất</div>
+                <div class="kpi-value" id="t2-kpi-max">130 bão (2017)</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Biểu đồ khuyên dùng</div>
+                <div class="kpi-value" id="t2-kpi-rec">Đoạn thẳng</div>
+              </div>
+            </div>
+
+            <div class="control-box">
+              <div class="preset-bar">
+                <button class="preset-btn active" data-t2-preset="lt2line">LT2 (tr.95): Bão 2014–2018 (Đoạn thẳng)</button>
+                <button class="preset-btn" data-t2-preset="lt2bar">LT2 (tr.95): Chuyển sang Biểu đồ Cột</button>
+                <button class="preset-btn" data-t2-preset="hd3">HĐ3 (tr.94): Cân nặng thai nhi (Tuần 8→40)</button>
+                <button class="preset-btn" data-t2-preset="b54">Bài 5.4 (tr.97): CLB lớp 8A (Tranh → Cột)</button>
+              </div>
+              <div class="slider-grid">
+                <div class="slider-item">
+                  <div class="slider-label">
+                    <span id="t2-title-s1">Giá trị mốc nhấn mạnh (Năm 2017 / CLB Võ)</span>
+                    <span class="slider-val" id="t2-lbl-s1">130</span>
+                  </div>
+                  <input type="range" id="t2-slider-s1" min="60" max="160" step="2" value="130" />
+                </div>
+                <div class="slider-item">
+                  <div class="slider-label">
+                    <span>Hiển thị nhãn số trên đỉnh (Bật = 1 / Tắt = 0)</span>
+                    <span class="slider-val" id="t2-lbl-lbl">Bật</span>
+                  </div>
+                  <input type="range" id="t2-slider-lbl" min="0" max="1" step="1" value="1" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Explanation & Table -->
+        <div class="col-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>Bảng thống kê chuẩn &amp; Khi nào chọn Biểu đồ Đoạn thẳng?</span>
+            </div>
+            <span class="pill-tag pill-teal" id="t2-mode-badge">Luyện tập 2 Trang 95</span>
+          </div>
+          <div class="card-body">
+            <div class="formula-banner">
+              <span class="formula-title" id="t2-banner-title">Quy tắc chọn Biểu đồ Đoạn thẳng (SGK Trang 94–95)</span>
+              <span class="formula-math" id="t2-banner-math">Biểu diễn sự thay đổi theo THỜI GIAN (nhất là khi có nhiều mốc) ⇒ Biểu đồ đoạn thẳng!</span>
+            </div>
+
+            <div class="step-list" id="t2-steps"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3 ==================== -->
+      <section id="tab3" class="tab-panel">
+        <!-- Left Column: Bài 5.8 Double Bar Chart (Grouping a vs b) & Bài 5.6 -->
+        <div class="col-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>Biểu đồ Cột kép SEA Games Việt Nam – Thái Lan (Bài 5.8) &amp; Đoàn Mỹ (Bài 5.6)</span>
+            </div>
+            <span class="pill-tag pill-cobalt">Bài 5.8 &amp; 5.6 · Trang 97–98</span>
+          </div>
+          <div class="card-body">
+            <div class="svg-stage">
+              <svg id="t3-svg" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label">Chế độ gom nhóm</div>
+                <div class="kpi-value" id="t3-kpi-mode">Theo Quốc gia</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Việt Nam (2017 / 2019)</div>
+                <div class="kpi-value" id="t3-kpi-vn">58 / 98 HCV</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Thái Lan (2017 / 2019)</div>
+                <div class="kpi-value" id="t3-kpi-th">72 / 92 HCV</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Mức tăng Việt Nam</div>
+                <div class="kpi-value" id="t3-kpi-diff">+40 HCV (+69%)</div>
+              </div>
+            </div>
+
+            <div class="control-box">
+              <div class="preset-bar">
+                <button class="preset-btn active" data-t3-preset="b58a">Bài 5.8a: Gom theo Quốc gia (So tiến bộ qua 2 kì)</button>
+                <button class="preset-btn" data-t3-preset="b58b">Bài 5.8b: Gom theo Kì SEA Games (So VN vs TL)</button>
+                <button class="preset-btn" data-t3-preset="b56">Bài 5.6 (tr.97): Huy chương Mỹ (39 V, 41 B, 33 Đ)</button>
+              </div>
+              <div class="slider-grid">
+                <div class="slider-item">
+                  <div class="slider-label">
+                    <span>HCV Việt Nam năm 2019</span>
+                    <span class="slider-val" id="t3-lbl-vn19">98 HCV</span>
+                  </div>
+                  <input type="range" id="t3-slider-vn19" min="50" max="120" step="2" value="98" />
+                </div>
+                <div class="slider-item">
+                  <div class="slider-label">
+                    <span>HCV Thái Lan năm 2019</span>
+                    <span class="slider-val" id="t3-lbl-th19">92 HCV</span>
+                  </div>
+                  <input type="range" id="t3-slider-th19" min="50" max="120" step="2" value="92" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Comparison & Interpretation -->
+        <div class="col-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>Phân biệt 2 cách gom Biểu đồ Cột kép (Bài 5.8) &amp; Lời giải Bài 5.6</span>
+            </div>
+            <span class="pill-tag pill-teal" id="t3-mode-badge">Bài 5.8a Trang 98</span>
+          </div>
+          <div class="card-body">
+            <div class="formula-banner">
+              <span class="formula-title" id="t3-banner-title">Nghệ thuật chọn trục gom nhóm trên Biểu đồ Cột kép (Bài 5.8)</span>
+              <span class="formula-math" id="t3-banner-math">Muốn so cái gì trực diện nhất → Đặt 2 cột đó SÁT CẠNH NHAU trong cùng một nhóm!</span>
+            </div>
+
+            <div class="step-list" id="t3-steps"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM BAR -->
+    <footer class="bottom-bar">
+      <div class="legend-row">
+        <span class="legend-item"><span class="dot" style="background:#1D4ED8"></span>Cobalt: Cột chính / Năm 2017 / Đoàn Việt Nam</span>
+        <span class="legend-item"><span class="dot" style="background:#D97706"></span>Amber: Mức Trung bình / Biểu tượng tranh / Thái Lan</span>
+        <span class="legend-item"><span class="dot" style="background:#059669"></span>Teal: Mức Tốt / Đường xu hướng đoạn thẳng / Năm 2019</span>
+        <span class="legend-item"><span class="dot" style="background:#E11D48"></span>Rose: Mức Kém / Cảnh báo không phù hợp biểu đồ tranh</span>
+      </div>
+      <div>HPEduVerse MathLab · Flat Geometric Minimalist · 100% Offline</div>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+       UTILITIES: VIETNAMESE DECIMAL COMMA & PIE SLICE SVG PATH
+       ========================================================================= */
+    function fmt(n, digits = 1) {
+      if (typeof n !== 'number' || !isFinite(n)) return '0';
+      const rounded = Math.round(n * Math.pow(10, digits)) / Math.pow(10, digits);
+      return rounded.toString().replace('.', ',');
+    }
+
+    function pieSlicePath(cx, cy, r, startDeg, endDeg) {
+      const rad1 = (startDeg - 90) * Math.PI / 180;
+      const rad2 = (endDeg - 90) * Math.PI / 180;
+      const x1 = cx + r * Math.cos(rad1);
+      const y1 = cy + r * Math.sin(rad1);
+      const x2 = cx + r * Math.cos(rad2);
+      const y2 = cy + r * Math.sin(rad2);
+      const largeArc = (endDeg - startDeg) > 180 ? 1 : 0;
+      return `M ${cx},${cy} L ${x1.toFixed(1)},${y1.toFixed(1)} A ${r},${r} 0 ${largeArc},1 ${x2.toFixed(1)},${y2.toFixed(1)} Z`;
+    }
+
+    /* =========================================================================
+       TAB NAVIGATION
+       ========================================================================= */
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+    /* =========================================================================
+       TAB 1: TRANH · CỘT · QUẠT TRÒN (BÀI 5.5 & LUYỆN TẬP 1)
+       ========================================================================= */
+    const t1State = {
+      preset: 'bar',
+      good: 20,
+      mid: 10
+    };
+
+    const t1SliderGood = document.getElementById('t1-slider-good');
+    const t1SliderMid = document.getElementById('t1-slider-mid');
+    const t1LblGood = document.getElementById('t1-lbl-good');
+    const t1LblMid = document.getElementById('t1-lbl-mid');
+    const t1Svg = document.getElementById('t1-svg');
+    const t1Steps = document.getElementById('t1-steps');
+    const t1ModeBadge = document.getElementById('t1-mode-badge');
+
+    document.querySelectorAll('[data-t1-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-t1-preset]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        t1State.preset = btn.getAttribute('data-t1-preset');
+        renderTab1();
+      });
+    });
+
+    t1SliderGood.addEventListener('input', () => {
+      t1State.good = parseInt(t1SliderGood.value, 10);
+      if (t1State.preset === 'lt1') t1State.preset = 'bar';
+      renderTab1();
+    });
+
+    t1SliderMid.addEventListener('input', () => {
+      t1State.mid = parseInt(t1SliderMid.value, 10);
+      if (t1State.preset === 'lt1') t1State.preset = 'bar';
+      renderTab1();
+    });
+
+    function renderTab1() {
+      const good = t1State.good;
+      const mid = t1State.mid;
+      const vGood = 5, poor = 5;
+      t1LblGood.textContent = good + ' khách';
+      t1LblMid.textContent = mid + ' khách';
+
+      const total = vGood + good + mid + poor;
+      const pctGood = (good / total) * 100;
+      const data55 = [
+        { name: 'Rất tốt', val: vGood, col: '#1D4ED8' },
+        { name: 'Tốt', val: good, col: '#059669' },
+        { name: 'Trung bình', val: mid, col: '#D97706' },
+        { name: 'Kém', val: poor, col: '#E11D48' }
+      ];
+
+      let svg = '';
+
+      if (t1State.preset === 'lt1') {
+        // Luyện tập 1 (tr.94): Thú 120, Chim 344, Bò sát 45 -> Bar chart only!
+        const ltData = [
+          { name: 'Thú', val: 120, col: '#1D4ED8' },
+          { name: 'Chim', val: 344, col: '#059669' },
+          { name: 'Bò sát', val: 45, col: '#D97706' }
+        ];
+        const ltTotal = 509;
+        document.getElementById('t1-kpi-chart').textContent = 'Biểu đồ Cột';
+        document.getElementById('t1-kpi-total').textContent = '509 loài';
+        document.getElementById('t1-kpi-top').textContent = 'Chim: 344';
+        document.getElementById('t1-kpi-goal').textContent = 'Tránh Tranh (số lẻ)';
+        t1ModeBadge.textContent = 'Luyện tập 1 Trang 94';
+        t1ModeBadge.className = 'pill-tag pill-rose';
+
+        svg += `<text x="280" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2B4D">Luyện tập 1 (Bảng 5.1): Số loài động vật (Thú 120; Chim 344; Bò sát 45)</text>`;
+        const baseY = 208, maxH = 150, maxV = 400;
+        [0, 100, 200, 300, 400].forEach(g => {
+          const y = baseY - (g / maxV) * maxH;
+          svg += `<line x1="65" y1="${y}" x2="520" y2="${y}" stroke="#E2E8F0" />`;
+          svg += `<text x="56" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748B">${g}</text>`;
+        });
+
+        ltData.forEach((d, idx) => {
+          const x = 120 + idx * 140;
+          const h = (d.val / maxV) * maxH;
+          svg += `<rect x="${x}" y="${baseY - h}" width="64" height="${h}" rx="4" fill="${d.col}" />`;
+          svg += `<text x="${x + 32}" y="${baseY - h - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="${d.col}">${d.val}</text>`;
+          svg += `<text x="${x + 32}" y="${baseY + 20}" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2B4D">${d.name}</text>`;
+        });
+
+        t1Steps.innerHTML = `
+          <div class="step-card step-rose">
+            <div class="step-head"><span>Luyện tập 1 (SGK Trang 94) · Tại sao KHÔNG chọn Biểu đồ tranh?</span><span>ƯCLN(120, 344, 45) = 1</span></div>
+            <div class="step-content">
+              Các số liệu <span class="mono-hl">120; 344; 45</span> khá lớn và <strong>không có ước chung lớn</strong> để rút gọn thành một vài biểu tượng đẹp (nếu chọn 1 biểu tượng = 10 con thì <span class="mono-hl">344</span> rất khó vẽ chính xác!).
+            </div>
+          </div>
+          <div class="step-card step-teal">
+            <div class="step-head"><span>Lựa chọn tối ưu: Biểu đồ Cột</span><span>Rõ ràng &amp; Chính xác</span></div>
+            <div class="step-content">
+              Biểu đồ cột thể hiện chính xác các giá trị lớn, lẻ như <span class="mono-hl">344</span> và giúp nhìn ngay số loài Chim gấp gần <span class="mono-hl">3</span> lần số loài Thú và gấp hơn <span class="mono-hl">7,6</span> lần số loài Bò sát!
+            </div>
+          </div>
+        `;
+      } else if (t1State.preset === 'picto') {
+        document.getElementById('t1-kpi-chart').textContent = 'Biểu đồ Tranh';
+        document.getElementById('t1-kpi-total').textContent = total + ' khách';
+        document.getElementById('t1-kpi-top').textContent = fmt(pctGood, 1) + '%';
+        document.getElementById('t1-kpi-goal').textContent = 'Trực quan (1 ô = 5)';
+        t1ModeBadge.textContent = 'Bài 5.5a (Biểu đồ tranh)';
+        t1ModeBadge.className = 'pill-tag pill-amber';
+
+        svg += `<text x="280" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2B4D">Biểu đồ tranh đánh giá chất lượng khách sạn (Quy ước: 1 hình vuông = 5 khách)</text>`;
+        data55.forEach((d, idx) => {
+          const y = 42 + idx * 46;
+          svg += `<rect x="20" y="${y}" width="110" height="36" rx="5" fill="#FFFFFF" stroke="#DCE4EF" />`;
+          svg += `<text x="75" y="${y + 22}" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2B4D">${d.name}</text>`;
+
+          svg += `<rect x="138" y="${y}" width="398" height="36" rx="5" fill="#FFFFFF" stroke="#DCE4EF" />`;
+          const countIcons = Math.round(d.val / 5);
+          for (let k = 0; k < countIcons; k++) {
+            const ix = 152 + k * 44;
+            svg += `<rect x="${ix}" y="${y + 6}" width="28" height="24" rx="4" fill="${d.col}" />`;
+            svg += `<text x="${ix + 14}" y="${y + 22}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">5</text>`;
+          }
+          svg += `<text x="524" y="${y + 22}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="${d.col}">${d.val} khách</text>`;
+        });
+
+        t1Steps.innerHTML = `
+          <div class="step-card step-cobalt">
+            <div class="step-head"><span>Bài 5.5a (SGK Trang 97) · Biểu đồ Tranh</span><span>Các số đều chia hết cho 5</span></div>
+            <div class="step-content">
+              Vì tất cả số liệu (<span class="mono-hl">5; ${good}; ${mid}; 5</span>) đều là bội của <span class="mono-hl">5</span>, ta chọn quy ước <strong>1 biểu tượng = 5 khách</strong>:<br/>
+              • Rất tốt: <span class="mono-hl">1</span> biểu tượng | Tốt: <span class="mono-hl">${good / 5}</span> biểu tượng | Trung bình: <span class="mono-hl">${mid / 5}</span> biểu tượng | Kém: <span class="mono-hl">1</span> biểu tượng.
+            </div>
+          </div>
+          <div class="step-card step-teal">
+            <div class="step-head"><span>Ưu điểm &amp; Giới hạn của Biểu đồ Tranh</span><span>Sinh động khi ít biểu tượng</span></div>
+            <div class="step-content">Biểu đồ tranh dễ hiểu, bắt mắt cho các số liệu nhỏ và là bội chung của 1 đơn vị quy ước; nhưng nếu số liệu lớn hoặc lẻ thì nên đổi sang Biểu đồ cột!</div>
+          </div>
+        `;
+      } else if (t1State.preset === 'pie') {
+        document.getElementById('t1-kpi-chart').textContent = 'Hình quạt tròn';
+        document.getElementById('t1-kpi-total').textContent = total + ' khách';
+        document.getElementById('t1-kpi-top').textContent = fmt(pctGood, 1) + '%';
+        document.getElementById('t1-kpi-goal').textContent = 'So sánh tỉ lệ %';
+        t1ModeBadge.textContent = 'Bài 5.5b Trang 97';
+        t1ModeBadge.className = 'pill-tag pill-teal';
+
+        svg += `<text x="280" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2B4D">Biểu đồ Hình quạt tròn: Tỉ lệ phần trăm đánh giá chất lượng khách sạn (Tổng = ${total})</text>`;
+
+        let curDeg = 0;
+        const cx = 165, cy = 135, r = 92;
+        data55.forEach((d, idx) => {
+          const pct = (d.val / total) * 100;
+          const sweep = (d.val / total) * 360;
+          const path = pieSlicePath(cx, cy, r, curDeg, curDeg + sweep);
+          svg += `<path d="${path}" fill="${d.col}" stroke="#FFFFFF" stroke-width="2" />`;
+
+          // Legend row on right
+          const ly = 56 + idx * 44;
+          svg += `<rect x="305" y="${ly}" width="232" height="34" rx="5" fill="#FFFFFF" stroke="#DCE4EF" />`;
+          svg += `<rect x="315" y="${ly + 9}" width="16" height="16" rx="3" fill="${d.col}" />`;
+          svg += `<text x="340" y="${ly + 21}" font-size="12" font-weight="700" fill="#0B2B4D">${d.name} (${d.val})</text>`;
+          svg += `<text x="526" y="${ly + 21}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="${d.col}">${fmt(pct, 1)}%</text>`;
+
+          curDeg += sweep;
+        });
+
+        t1Steps.innerHTML = `
+          <div class="step-card step-teal">
+            <div class="step-head"><span>Bài 5.5b (SGK Trang 97) · Muốn biểu diễn TỈ LỆ dùng biểu đồ nào?</span><span>Biểu đồ hình quạt tròn!</span></div>
+            <div class="step-content">
+              Khi cần biểu diễn <strong>tỉ lệ phần trăm</strong> của từng thành phần trong tổng thể (<span class="mono-hl">100%</span>), ta luôn chọn <strong>Biểu đồ hình quạt tròn</strong>.<br/>
+              • Rất tốt: <span class="mono-hl">${fmt((vGood / total) * 100, 1)}%</span> | Tốt: <span class="mono-hl">${fmt(pctGood, 1)}%</span> | Trung bình: <span class="mono-hl">${fmt((mid / total) * 100, 1)}%</span> | Kém: <span class="mono-hl">${fmt((poor / total) * 100, 1)}%</span>.
+            </div>
+          </div>
+          <div class="step-card step-cobalt">
+            <div class="step-head"><span>Kiểm tra tổng 100%</span><span>360° ứng với 100%</span></div>
+            <div class="step-content">Góc ở tâm của mỗi hình quạt tính bằng <span class="mono-hl">(Tỉ lệ %) × 3,6°</span>. Ví dụ mức Tốt (<span class="mono-hl">${fmt(pctGood, 1)}%</span>) có góc ở tâm là <span class="mono-hl">${fmt(pctGood * 3.6, 1)}°</span>.</div>
+          </div>
+        `;
+      } else {
+        // Default: Bài 5.5a Bar Chart
+        document.getElementById('t1-kpi-chart').textContent = 'Biểu đồ Cột';
+        document.getElementById('t1-kpi-total').textContent = total + ' khách';
+        document.getElementById('t1-kpi-top').textContent = fmt(pctGood, 1) + '%';
+        document.getElementById('t1-kpi-goal').textContent = 'So sánh số lượng';
+        t1ModeBadge.textContent = 'Bài 5.5a Trang 97';
+        t1ModeBadge.className = 'pill-tag pill-cobalt';
+
+        svg += `<text x="280" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2B4D">Biểu đồ Cột đánh giá chất lượng khách sạn (Bài 5.5a – Tổng ${total} khách)</text>`;
+        const baseY = 208, maxH = 150, maxV = 40;
+        [0, 10, 20, 30, 40].forEach(g => {
+          const y = baseY - (g / maxV) * maxH;
+          svg += `<line x1="60" y1="${y}" x2="525" y2="${y}" stroke="#E2E8F0" />`;
+          svg += `<text x="52" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748B">${g}</text>`;
+        });
+
+        data55.forEach((d, idx) => {
+          const x = 95 + idx * 112;
+          const h = (d.val / maxV) * maxH;
+          svg += `<rect x="${x}" y="${baseY - h}" width="54" height="${h}" rx="4" fill="${d.col}" />`;
+          svg += `<text x="${x + 27}" y="${baseY - h - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="${d.col}">${d.val}</text>`;
+          svg += `<text x="${x + 27}" y="${baseY + 20}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0B2B4D">${d.name}</text>`;
+        });
+
+        t1Steps.innerHTML = `
+          <div class="step-card step-cobalt">
+            <div class="step-head"><span>Bài 5.5a (SGK Trang 97) · Biểu đồ Cột</span><span>Trực quan độ lớn tuyệt đối</span></div>
+            <div class="step-content">
+              Các cột có chiều rộng bằng nhau, cách đều nhau, chiều cao tương ứng chính xác số lượng khách: <span class="mono-hl">Rất tốt (5); Tốt (${good}); Trung bình (${mid}); Kém (5)</span>.
+            </div>
+          </div>
+          <div class="step-card step-teal">
+            <div class="step-head"><span>Thử chuyển nhanh sang Tranh &amp; Quạt tròn</span><span>Cùng 1 bảng dữ liệu</span></div>
+            <div class="step-content">Nhấn các nút phía bên trái để chuyển ngay bảng dữ liệu này sang <strong>Biểu đồ tranh</strong> (mỗi ô = 5 khách) và <strong>Biểu đồ hình quạt tròn</strong> (so tỉ lệ %).</div>
+          </div>
+        `;
+      }
+
+      t1Svg.innerHTML = svg;
+    }
+
+    /* =========================================================================
+       TAB 2: CỘT VS ĐOẠN THẲNG (LUYỆN TẬP 2, HĐ3 & BÀI 5.4)
+       ========================================================================= */
+    const t2State = {
+      preset: 'lt2line',
+      s1: 130,
+      showLabels: 1
+    };
+
+    const t2SliderS1 = document.getElementById('t2-slider-s1');
+    const t2SliderLbl = document.getElementById('t2-slider-lbl');
+    const t2LblS1 = document.getElementById('t2-lbl-s1');
+    const t2LblLbl = document.getElementById('t2-lbl-lbl');
+    const t2Svg = document.getElementById('t2-svg');
+    const t2Steps = document.getElementById('t2-steps');
+    const t2ModeBadge = document.getElementById('t2-mode-badge');
+
+    document.querySelectorAll('[data-t2-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-t2-preset]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        t2State.preset = btn.getAttribute('data-t2-preset');
+        if (t2State.preset === 'lt2line' || t2State.preset === 'lt2bar') {
+          t2SliderS1.min = 60; t2SliderS1.max = 160; t2SliderS1.step = 2;
+          t2State.s1 = 130;
+        } else if (t2State.preset === 'b54') {
+          t2SliderS1.min = 3; t2SliderS1.max = 15; t2SliderS1.step = 3;
+          t2State.s1 = 9;
+        } else {
+          t2SliderS1.min = 2500; t2SliderS1.max = 4000; t2SliderS1.step = 100;
+          t2State.s1 = 3500;
+        }
+        t2SliderS1.value = t2State.s1;
+        renderTab2();
+      });
+    });
+
+    t2SliderS1.addEventListener('input', () => {
+      t2State.s1 = parseFloat(t2SliderS1.value);
+      renderTab2();
+    });
+
+    t2SliderLbl.addEventListener('input', () => {
+      t2State.showLabels = parseInt(t2SliderLbl.value, 10);
+      renderTab2();
+    });
+
+    function renderTab2() {
+      const s1 = t2State.s1;
+      const showL = t2State.showLabels === 1;
+      t2LblS1.textContent = fmt(s1, 0);
+      t2LblLbl.textContent = showL ? 'Bật' : 'Tắt';
+
+      let svg = '';
+
+      if (t2State.preset === 'hd3') {
+        // HĐ3 (tr.94): Fetal weight from week 8 to week 40
+        document.getElementById('t2-title-s1').textContent = 'Cân nặng tuần 40 (gam)';
+        const weeks = [8, 12, 16, 20, 24, 28, 32, 36, 40];
+        const weights = [1, 14, 100, 300, 600, 1000, 1700, 2600, s1];
+
+        document.getElementById('t2-kpi-ds').textContent = 'HĐ3 (tr.94)';
+        document.getElementById('t2-kpi-cnt').textContent = '9 mốc tuần';
+        document.getElementById('t2-kpi-max').textContent = `${s1} g (Tuần 40)`;
+        document.getElementById('t2-kpi-rec').textContent = 'Đoạn thẳng!';
+        t2ModeBadge.textContent = 'HĐ3 & HĐ4 Trang 94';
+
+        svg += `<text x="280" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2B4D">HĐ3 (Hình 5.2): Cân nặng thai nhi chuẩn theo tuần tuổi (gam) – Biểu đồ đoạn thẳng</text>`;
+        const baseY = 208, maxH = 152, maxV = 4000;
+        [0, 1000, 2000, 3000, 4000].forEach(g => {
+          const y = baseY - (g / maxV) * maxH;
+          svg += `<line x1="62" y1="${y}" x2="532" y2="${y}" stroke="#E2E8F0" />`;
+          svg += `<text x="54" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748B">${g}</text>`;
+        });
+
+        let ptsStr = '';
+        weeks.forEach((w, i) => {
+          const x = 80 + i * 54;
+          const y = baseY - (weights[i] / maxV) * maxH;
+          ptsStr += `${x},${y.toFixed(1)} `;
+        });
+        svg += `<polyline points="${ptsStr}" fill="none" stroke="#059669" stroke-width="2.6" />`;
+
+        weeks.forEach((w, i) => {
+          const x = 80 + i * 54;
+          const y = baseY - (weights[i] / maxV) * maxH;
+          svg += `<circle cx="${x}" cy="${y}" r="4.5" fill="#FF6036" stroke="#FFFFFF" stroke-width="1.5" />`;
+          if (showL) {
+            svg += `<text x="${x}" y="${y - 9}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0B2B4D">${weights[i]}</text>`;
+          }
+          svg += `<text x="${x}" y="${baseY + 18}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#475569">T${w}</text>`;
+        });
+
+        t2Steps.innerHTML = `
+          <div class="step-card step-cobalt">
+            <div class="step-head"><span>HĐ3 &amp; HĐ4 (SGK Trang 94) · Cân nặng thai nhi theo tuần tuổi</span><span>Nhiều mốc thời gian</span></div>
+            <div class="step-content">Bảng có tới <span class="mono-hl">9 mốc thời gian</span> (từ tuần 8 đến tuần 40) và thể hiện sự tăng trưởng liên tục theo thời gian ⇒ <strong>Biểu đồ đoạn thẳng</strong> là tối ưu nhất!</div>
+          </div>
+          <div class="step-card step-teal">
+            <div class="step-head"><span>Nhận xét xu hướng từ đường gấp khúc</span><span>Tăng nhanh giai đoạn cuối</span></div>
+            <div class="step-content">Độ dốc đoạn thẳng dựng đứng từ tuần <span class="mono-hl">28 → 40</span> (tăng từ <span class="mono-hl">1 000 g</span> lên <span class="mono-hl">${s1} g</span>) cho thấy thai nhi tăng cân nhanh nhất ở 3 tháng cuối thai kì.</div>
+          </div>
+        `;
+      } else if (t2State.preset === 'b54') {
+        // Bài 5.4 (tr.97): CLB lớp 8A (Tiếng Anh 6, Võ thuật s1=9, Nghệ thuật 6) - Pictogram side by side with Bar Chart!
+        document.getElementById('t2-title-s1').textContent = 'Số HS CLB Võ thuật (bội của 3)';
+        const clbs = [
+          { name: 'Tiếng Anh', val: 6, col: '#1D4ED8' },
+          { name: 'Võ thuật', val: s1, col: '#059669' },
+          { name: 'Nghệ thuật', val: 6, col: '#D97706' }
+        ];
+        document.getElementById('t2-kpi-ds').textContent = 'Bài 5.4 (tr.97)';
+        document.getElementById('t2-kpi-cnt').textContent = '3 CLB lớp 8A';
+        document.getElementById('t2-kpi-max').textContent = `Võ thuật (${s1} HS)`;
+        document.getElementById('t2-kpi-rec').textContent = 'Tranh → Cột';
+        t2ModeBadge.textContent = 'Bài 5.4 Trang 97';
+
+        svg += `<text x="140" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0B2B4D">Biểu đồ Tranh gốc (1 ô = 3 HS)</text>`;
+        svg += `<line x1="280" y1="14" x2="280" y2="236" stroke="#DCE4EF" stroke-width="1.5" stroke-dasharray="4,4" />`;
+        svg += `<text x="420" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0B2B4D">Biểu đồ Cột chuyển đổi</text>`;
+
+        // Left: Pictogram
+        clbs.forEach((c, i) => {
+          const y = 46 + i * 62;
+          svg += `<text x="20" y="${y + 24}" font-size="11.5" font-weight="700" fill="#0B2B4D">${c.name}</text>`;
+          const cnt = Math.round(c.val / 3);
+          for (let k = 0; k < cnt; k++) {
+            svg += `<rect x="${96 + k * 34}" y="${y + 6}" width="26" height="26" rx="4" fill="${c.col}" />`;
+            svg += `<text x="${109 + k * 34}" y="${y + 23}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#FFFFFF">3</text>`;
+          }
+        });
+
+        // Right: Bar Chart
+        const baseY = 208, maxH = 148, maxV = 15;
+        [0, 3, 6, 9, 12, 15].forEach(g => {
+          const y = baseY - (g / maxV) * maxH;
+          svg += `<line x1="316" y1="${y}" x2="540" y2="${y}" stroke="#E2E8F0" />`;
+          svg += `<text x="308" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748B">${g}</text>`;
+        });
+        clbs.forEach((c, i) => {
+          const x = 336 + i * 70;
+          const h = (c.val / maxV) * maxH;
+          svg += `<rect x="${x}" y="${baseY - h}" width="40" height="${h}" rx="3" fill="${c.col}" />`;
+          if (showL) svg += `<text x="${x + 20}" y="${baseY - h - 5}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="${c.col}">${c.val}</text>`;
+          svg += `<text x="${x + 20}" y="${baseY + 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0B2B4D">${c.name.split(' ')[0]}</text>`;
+        });
+
+        t2Steps.innerHTML = `
+          <div class="step-card step-cobalt">
+            <div class="step-head"><span>Bài 5.4a (SGK Trang 97)</span><span>Đọc biểu đồ tranh Hình 5.6</span></div>
+            <div class="step-content">Đây là <strong>biểu đồ tranh</strong>, mỗi biểu tượng ứng với <strong>3 học sinh</strong>.</div>
+          </div>
+          <div class="step-card step-teal">
+            <div class="step-head"><span>Bài 5.4b · Bảng thống kê &amp; Chuyển sang Biểu đồ Cột</span><span>Nhân số biểu tượng với 3</span></div>
+            <div class="step-content">• Tiếng Anh: <span class="mono-hl">2 × 3 = 6 HS</span> | Võ thuật: <span class="mono-hl">${s1 / 3} × 3 = ${s1} HS</span> | Nghệ thuật: <span class="mono-hl">2 × 3 = 6 HS</span> (Tổng <span class="mono-hl">${12 + s1} HS</span>).</div>
+          </div>
+        `;
+      } else {
+        // Luyện tập 2 (tr.95): Global storms 2014–2018 (99, 121, 86, s1=130, 94)
+        document.getElementById('t2-title-s1').textContent = 'Số cơn bão năm 2017';
+        const years = [2014, 2015, 2016, 2017, 2018];
+        const vals = [99, 121, 86, s1, 94];
+        const maxVItem = Math.max(...vals);
+        const maxYr = years[vals.indexOf(maxVItem)];
+        const isLine = t2State.preset === 'lt2line';
+
+        document.getElementById('t2-kpi-ds').textContent = 'Luyện tập 2';
+        document.getElementById('t2-kpi-cnt').textContent = '5 năm (14–18)';
+        document.getElementById('t2-kpi-max').textContent = `${maxVItem} (${maxYr})`;
+        document.getElementById('t2-kpi-rec').textContent = isLine ? 'Đoạn thẳng' : 'Cột (ít mốc)';
+        t2ModeBadge.textContent = 'Luyện tập 2 Trang 95';
+
+        svg += `<text x="280" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2B4D">Luyện tập 2 (Hình 5.3): Số lượng cơn bão toàn cầu 2014–2018 (${isLine ? 'Biểu đồ Đoạn thẳng' : 'Biểu đồ Cột'})</text>`;
+        const baseY = 208, maxH = 150, maxAxis = 160;
+        [0, 40, 80, 120, 160].forEach(g => {
+          const y = baseY - (g / maxAxis) * maxH;
+          svg += `<line x1="60" y1="${y}" x2="528" y2="${y}" stroke="#E2E8F0" />`;
+          svg += `<text x="52" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748B">${g}</text>`;
+        });
+
+        if (isLine) {
+          let pStr = '';
+          years.forEach((yr, i) => {
+            const x = 105 + i * 95;
+            const y = baseY - (vals[i] / maxAxis) * maxH;
+            pStr += `${x},${y.toFixed(1)} `;
+          });
+          svg += `<polyline points="${pStr}" fill="none" stroke="#1D4ED8" stroke-width="2.6" />`;
+          years.forEach((yr, i) => {
+            const x = 105 + i * 95;
+            const y = baseY - (vals[i] / maxAxis) * maxH;
+            svg += `<circle cx="${x}" cy="${y}" r="5.5" fill="${yr === maxYr ? '#FF6036' : '#1D4ED8'}" stroke="#FFFFFF" stroke-width="1.6" />`;
+            if (showL) svg += `<text x="${x}" y="${y - 10}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#0B2B4D">${vals[i]}</text>`;
+            svg += `<text x="${x}" y="${baseY + 20}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#475569">${yr}</text>`;
+          });
+        } else {
+          years.forEach((yr, i) => {
+            const x = 82 + i * 95;
+            const h = (vals[i] / maxAxis) * maxH;
+            svg += `<rect x="${x}" y="${baseY - h}" width="46" height="${h}" rx="4" fill="${yr === maxYr ? '#FF6036' : '#1D4ED8'}" />`;
+            if (showL) svg += `<text x="${x + 23}" y="${baseY - h - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#0B2B4D">${vals[i]}</text>`;
+            svg += `<text x="${x + 23}" y="${baseY + 20}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#475569">${yr}</text>`;
+          });
+        }
+
+        t2Steps.innerHTML = `
+          <div class="step-card step-cobalt">
+            <div class="step-head"><span>Luyện tập 2a (SGK Trang 95) · Bảng thống kê cơn bão 2014–2018</span><span>5 mốc thời gian</span></div>
+            <div class="step-content">Năm 2014: <span class="mono-hl">99</span> | 2015: <span class="mono-hl">121</span> | 2016: <span class="mono-hl">86</span> | 2017: <span class="mono-hl">${s1}</span> | 2018: <span class="mono-hl">94</span> cơn bão.</div>
+          </div>
+          <div class="step-card step-teal">
+            <div class="step-head"><span>Luyện tập 2b · Nếu thống kê từ năm 1970 đến nay (&gt; 50 năm)?</span><span>Không nên dùng Biểu đồ cột!</span></div>
+            <div class="step-content">Với 5 năm có thể vẽ biểu đồ cột hoặc đoạn thẳng; nhưng nếu có hơn <strong>50 năm (1970 đến nay)</strong> thì biểu đồ cột sẽ dày đặc rối mắt ⇒ bắt buộc chọn <strong>Biểu đồ đoạn thẳng</strong>!</div>
+          </div>
+        `;
+      }
+
+      t2Svg.innerHTML = svg;
+    }
+
+    /* =========================================================================
+       TAB 3: BIỂU ĐỒ CỘT KÉP (BÀI 5.8 TRANG 98 & BÀI 5.6 TRANG 97)
+       ========================================================================= */
+    const t3State = {
+      preset: 'b58a',
+      vn19: 98,
+      th19: 92
+    };
+
+    const t3SliderVN19 = document.getElementById('t3-slider-vn19');
+    const t3SliderTH19 = document.getElementById('t3-slider-th19');
+    const t3LblVN19 = document.getElementById('t3-lbl-vn19');
+    const t3LblTH19 = document.getElementById('t3-lbl-th19');
+    const t3Svg = document.getElementById('t3-svg');
+    const t3Steps = document.getElementById('t3-steps');
+    const t3ModeBadge = document.getElementById('t3-mode-badge');
+
+    document.querySelectorAll('[data-t3-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-t3-preset]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        t3State.preset = btn.getAttribute('data-t3-preset');
+        renderTab3();
+      });
+    });
+
+    t3SliderVN19.addEventListener('input', () => {
+      t3State.vn19 = parseInt(t3SliderVN19.value, 10);
+      if (t3State.preset === 'b56') t3State.preset = 'b58a';
+      renderTab3();
+    });
+
+    t3SliderTH19.addEventListener('input', () => {
+      t3State.th19 = parseInt(t3SliderTH19.value, 10);
+      if (t3State.preset === 'b56') t3State.preset = 'b58a';
+      renderTab3();
+    });
+
+    function renderTab3() {
+      const vn17 = 58, th17 = 72;
+      const vn19 = t3State.vn19, th19 = t3State.th19;
+      t3LblVN19.textContent = vn19 + ' HCV';
+      t3LblTH19.textContent = th19 + ' HCV';
+
+      const diffVN = vn19 - vn17;
+      const pctVN = (diffVN / vn17) * 100;
+
+      document.getElementById('t3-kpi-vn').textContent = `${vn17} / ${vn19} HCV`;
+      document.getElementById('t3-kpi-th').textContent = `${th17} / ${th19} HCV`;
+      document.getElementById('t3-kpi-diff').textContent = `${diffVN >= 0 ? '+' : ''}${diffVN} (${fmt(pctVN, 0)}%)`;
+
+      let svg = '';
+
+      if (t3State.preset === 'b56') {
+        // Bài 5.6 (tr.97): USA Medals (Gold 39, Silver 41, Bronze 33)
+        document.getElementById('t3-kpi-mode').textContent = 'Bài 5.6 (Mỹ)';
+        t3ModeBadge.textContent = 'Bài 5.6 Trang 97';
+
+        const usa = [
+          { name: 'Vàng', val: 39, col: '#D97706' },
+          { name: 'Bạc', val: 41, col: '#64748B' },
+          { name: 'Đồng', val: 33, col: '#FF6036' }
+        ];
+        svg += `<text x="280" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2B4D">Bài 5.6 (Hình 5.7): Số lượng huy chương của đoàn thể thao Mỹ (Tổng = 113)</text>`;
+        const baseY = 208, maxH = 150, maxV = 50;
+        [0, 10, 20, 30, 40, 50].forEach(g => {
+          const y = baseY - (g / maxV) * maxH;
+          svg += `<line x1="65" y1="${y}" x2="520" y2="${y}" stroke="#E2E8F0" />`;
+          svg += `<text x="56" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748B">${g}</text>`;
+        });
+        usa.forEach((d, i) => {
+          const x = 120 + i * 140;
+          const h = (d.val / maxV) * maxH;
+          svg += `<rect x="${x}" y="${baseY - h}" width="64" height="${h}" rx="4" fill="${d.col}" />`;
+          svg += `<text x="${x + 32}" y="${baseY - h - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="${d.col}">${d.val}</text>`;
+          svg += `<text x="${x + 32}" y="${baseY + 20}" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2B4D">Huy chương ${d.name}</text>`;
+        });
+
+        t3Steps.innerHTML = `
+          <div class="step-card step-cobalt">
+            <div class="step-head"><span>Bài 5.6 (SGK Trang 97) · Bảng thống kê đoàn Mỹ</span><span>Đọc từ biểu đồ Hình 5.7</span></div>
+            <div class="step-content">Huy chương Vàng: <span class="mono-hl">39</span> | Huy chương Bạc: <span class="mono-hl">41</span> | Huy chương Đồng: <span class="mono-hl">33</span> (Tổng <span class="mono-hl">113</span> huy chương).</div>
+          </div>
+          <div class="step-card step-teal">
+            <div class="step-head"><span>Ưu điểm của Biểu đồ Cột</span><span>Nhìn ngay loại nhiều nhất</span></div>
+            <div class="step-content">Biểu đồ cột cho thấy rõ huy chương Bạc (<span class="mono-hl">41</span>) nhiều nhất, tiếp đến là Vàng (<span class="mono-hl">39</span>) và Đồng (<span class="mono-hl">33</span>).</div>
+          </div>
+        `;
+      } else {
+        const isGroupCountry = t3State.preset === 'b58a';
+        document.getElementById('t3-kpi-mode').textContent = isGroupCountry ? 'Gom Quốc gia' : 'Gom Năm thi đấu';
+        t3ModeBadge.textContent = isGroupCountry ? 'Bài 5.8a Trang 98' : 'Bài 5.8b Trang 98';
+
+        svg += `<text x="280" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2B4D">${isGroupCountry ? 'Bài 5.8a: Gom theo Quốc gia (So sự tiến bộ 2017 → 2019)' : 'Bài 5.8b: Gom theo Kì SEA Games (So trực diện Việt Nam vs Thái Lan)'}</text>`;
+
+        const baseY = 205, maxH = 142, maxV = 120;
+        [0, 30, 60, 90, 120].forEach(g => {
+          const y = baseY - (g / maxV) * maxH;
+          svg += `<line x1="56" y1="${y}" x2="530" y2="${y}" stroke="#E2E8F0" />`;
+          svg += `<text x="48" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748B">${g}</text>`;
+        });
+
+        const groups = isGroupCountry
+          ? [
+              { lbl: 'Việt Nam', b1: { v: vn17, c: '#1D4ED8', n: '2017' }, b2: { v: vn19, c: '#059669', n: '2019' } },
+              { lbl: 'Thái Lan', b1: { v: th17, c: '#1D4ED8', n: '2017' }, b2: { v: th19, c: '#059669', n: '2019' } }
+            ]
+          : [
+              { lbl: 'SEA Games 2017', b1: { v: vn17, c: '#FF6036', n: 'Việt Nam' }, b2: { v: th17, c: '#D97706', n: 'Thái Lan' } },
+              { lbl: 'SEA Games 2019', b1: { v: vn19, c: '#FF6036', n: 'Việt Nam' }, b2: { v: th19, c: '#D97706', n: 'Thái Lan' } }
+            ];
+
+        groups.forEach((gr, gi) => {
+          const gx = 120 + gi * 220;
+          const h1 = (gr.b1.v / maxV) * maxH;
+          const h2 = (gr.b2.v / maxV) * maxH;
+
+          svg += `<rect x="${gx}" y="${baseY - h1}" width="52" height="${h1}" rx="4" fill="${gr.b1.c}" />`;
+          svg += `<text x="${gx + 26}" y="${baseY - h1 - 5}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="${gr.b1.c}">${gr.b1.v}</text>`;
+
+          svg += `<rect x="${gx + 58}" y="${baseY - h2}" width="52" height="${h2}" rx="4" fill="${gr.b2.c}" />`;
+          svg += `<text x="${gx + 84}" y="${baseY - h2 - 5}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="${gr.b2.c}">${gr.b2.v}</text>`;
+
+          svg += `<text x="${gx + 55}" y="${baseY + 20}" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2B4D">${gr.lbl}</text>`;
+        });
+
+        // Legend Strip at top right inside SVG
+        const leg1 = groups[0].b1;
+        const leg2 = groups[0].b2;
+        svg += `<rect x="330" y="30" width="12" height="12" rx="2" fill="${leg1.c}" /><text x="348" y="40" font-size="11" font-weight="700" fill="#0B2B4D">${leg1.n}</text>`;
+        svg += `<rect x="425" y="30" width="12" height="12" rx="2" fill="${leg2.c}" /><text x="443" y="40" font-size="11" font-weight="700" fill="#0B2B4D">${leg2.n}</text>`;
+
+        t3Steps.innerHTML = isGroupCountry
+          ? `
+            <div class="step-card step-cobalt">
+              <div class="step-head"><span>Bài 5.8a (SGK Trang 98) · Gom cặp theo từng Quốc gia</span><span>Đặt 2017 cạnh 2019</span></div>
+              <div class="step-content">
+                Khi đặt 2 cột <strong>2017</strong> và <strong>2019</strong> sát nhau trong từng quốc gia, ta nhìn thấy ngay sự bứt phá mạnh mẽ của <strong>Việt Nam</strong> (<span class="mono-hl">${vn17} → ${vn19} HCV</span>, tăng <span class="mono-hl">${diffVN >= 0 ? '+' : ''}${diffVN} HCV</span>) so với mức tăng của Thái Lan (<span class="mono-hl">${th17} → ${th19} HCV</span>)!
+              </div>
+            </div>
+            <div class="step-card step-teal">
+              <div class="step-head"><span>Thử chuyển sang Bài 5.8b để so sánh trực diện 2 nước</span><span>Cùng 4 con số, 2 góc nhìn</span></div>
+              <div class="step-content">Nhấn nút <strong>Bài 5.8b</strong> để đổi trục gom nhóm theo kì SEA Games!</div>
+            </div>
+          `
+          : `
+            <div class="step-card step-cobalt">
+              <div class="step-head"><span>Bài 5.8b (SGK Trang 98) · Gom cặp theo từng Kì SEA Games</span><span>Đặt Việt Nam cạnh Thái Lan</span></div>
+              <div class="step-content">
+                Đặt hai cột <strong>Việt Nam</strong> và <strong>Thái Lan</strong> sát cạnh nhau giúp so sánh trực diện thứ hạng hai nước:<br/>
+                • SEA Games 2017: Thái Lan dẫn trước (<span class="mono-hl">72 > 58</span>).<br/>
+                • SEA Games 2019: Việt Nam ${vn19 >= th19 ? 'vượt lên dẫn trước' : 'bám sát'} (<span class="mono-hl">${vn19} ${vn19 >= th19 ? '≥' : '<'} ${th19}</span>)!
+              </div>
+            </div>
+            <div class="step-card step-teal">
+              <div class="step-head"><span>Bài học về tư duy Biểu diễn Dữ liệu</span><span>Chọn cách gom theo câu hỏi cần trả lời</span></div>
+              <div class="step-content">Cùng một bảng dữ liệu nhưng việc chọn yếu tố nào làm nhóm chính trên trục hoành sẽ làm nổi bật hoàn toàn khác nhau mục tiêu so sánh!</div>
+            </div>
+          `;
+      }
+
+      t3Svg.innerHTML = svg;
+    }
+
+    /* =========================================================================
+       INITIALIZE ALL 3 TABS
+       ========================================================================= */
+    renderTab1();
+    renderTab2();
+    renderTab3();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toán 7 KNTT - Bài 19: Biểu đồ đoạn thẳng | HPEduVerse MathLab</title>
+  <style>
+    :root {
+      --brand-navy: #0B2B4D;
+      --brand-coral: #FF6036;
+      --brand-white: #FFFFFF;
+      --bg-workspace: #F3F6FA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --border-line: #CBD5E1;
+      --border-strong: #94A3B8;
+      --math-cobalt: #1D4ED8;
+      --math-cobalt-soft: #EFF6FF;
+      --math-amber: #D97706;
+      --math-amber-soft: #FFFBEB;
+      --math-teal: #059669;
+      --math-teal-soft: #ECFDF5;
+      --math-rose: #E11D48;
+      --math-rose-soft: #FFF1F2;
+      --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Consolas", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-workspace);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: 60px 1fr;
+      overflow: hidden;
+    }
+
+    /* TOP NAVIGATION BAR - FLAT GEOMETRIC MINIMALIST */
+    .top-nav {
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 3px solid var(--brand-coral);
+      height: 60px;
+      overflow: hidden;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-safe-badge {
+      background-color: var(--brand-white);
+      width: 42px;
+      height: 42px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--brand-navy);
+      flex-shrink: 0;
+    }
+
+    .logo-safe-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-coral);
+    }
+
+    .brand-lesson {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+    }
+
+    .tab-btn {
+      background-color: transparent;
+      color: #E2E8F0;
+      border: 1px solid #1E4976;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      background-color: #153E6B;
+      color: var(--brand-white);
+    }
+
+    .tab-btn.active {
+      background-color: var(--brand-coral);
+      color: var(--brand-white);
+      border-color: var(--brand-coral);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+    }
+
+    .tab-btn.active .tab-num {
+      background-color: var(--brand-white);
+      color: var(--brand-navy);
+    }
+
+    /* WORKSPACE LAYOUT */
+    .workspace {
+      width: 100%;
+      height: calc(100dvh - 60px);
+      overflow: hidden;
+      padding: 12px 16px;
+      display: none;
+    }
+
+    .workspace.active {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-line);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1px solid currentColor;
+      text-transform: uppercase;
+    }
+
+    .badge-cobalt {
+      color: var(--math-cobalt);
+      background-color: var(--math-cobalt-soft);
+    }
+
+    .badge-amber {
+      color: var(--math-amber);
+      background-color: var(--math-amber-soft);
+    }
+
+    .badge-teal {
+      color: var(--math-teal);
+      background-color: var(--math-teal-soft);
+    }
+
+    .badge-rose {
+      color: var(--math-rose);
+      background-color: var(--math-rose-soft);
+    }
+
+    .panel-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .canvas-stage {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-line);
+      flex: 1;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canvas-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .control-section {
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-subtle);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .preset-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .preset-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 7px 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--math-cobalt);
+      background-color: var(--math-cobalt-soft);
+    }
+
+    .preset-btn.active {
+      background-color: var(--math-cobalt);
+      color: var(--brand-white);
+      border-color: var(--math-cobalt);
+    }
+
+    .preset-btn.trap-btn.active {
+      background-color: var(--math-rose);
+      border-color: var(--math-rose);
+      color: var(--brand-white);
+    }
+
+    .preset-sub {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 72px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--math-cobalt);
+      cursor: pointer;
+    }
+
+    .val-pill {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      padding: 3px 6px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--math-cobalt);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background-color: var(--bg-card);
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-line);
+      padding: 5px 7px;
+      text-align: center;
+    }
+
+    .data-table th {
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .data-table td:first-child, .data-table th:first-child {
+      text-align: left;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border-line);
+      border-left: 4px solid var(--math-cobalt);
+      background-color: var(--bg-card);
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .step-card.step-amber {
+      border-left-color: var(--math-amber);
+      background-color: var(--math-amber-soft);
+    }
+
+    .step-card.step-teal {
+      border-left-color: var(--math-teal);
+      background-color: var(--math-teal-soft);
+    }
+
+    .step-card.step-rose {
+      border-left-color: var(--math-rose);
+      background-color: var(--math-rose-soft);
+    }
+
+    .step-head {
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .formula-bar {
+      background-color: var(--bg-card);
+      border: 2px solid var(--brand-navy);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace.active {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR WITH LOCKED HP_Symbol_Navy_Coral LOGO -->
+    <header class="top-nav">
+      <div class="brand-group">
+        <div class="logo-safe-badge" title="HPEduVerse Brand Identity v1.3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 516" width="430" height="516" role="img" aria-label="HPEduVerse">
+            <path fill="#0B2B4D" fill-rule="evenodd" d="M116,150 L75,174 L76,357 L116,381 L116,319 L117,318 L166,318 L168,320 L168,414 L208,438 L208,252 L207,251 L207,247 L208,246 L207,243 L208,241 L192,231 L180,225 L175,221 L167,218 L167,275 L166,276 L117,276 L116,275 Z M290,137 L214,177 L214,221 L259,196 L261,194 L270,190 L279,184 L288,180 L290,178 Z M7,139 L7,382 L22,392 L40,402 L45,406 L78,425 L83,429 L101,439 L106,443 L129,456 L134,460 L214,508 L224,503 L229,499 L252,486 L304,453 L422,382 L422,139 L375,111 L368,106 L362,107 L360,109 L332,123 L358,140 L379,152 L387,158 L387,363 L314,409 L298,418 L293,422 L216,468 L212,467 L187,452 L182,448 L149,429 L144,425 L126,415 L121,411 L108,404 L103,400 L90,393 L85,389 L72,382 L42,363 L42,158 L47,154 L103,121 L103,120 L68,102 Z M80,86 L83,89 L212,156 L215,156 L226,149 L241,142 L243,140 L312,104 L313,105 L313,142 L309,147 L307,176 L331,176 L328,147 L325,143 L325,100 L328,97 L330,97 L349,87 L349,86 L327,74 L315,66 L298,57 L276,43 L271,41 L259,33 L254,31 L214,7 Z"/>
+            <path fill="#FF6036" fill-rule="evenodd" d="M318,184 L291,198 L275,208 L261,215 L254,220 L231,232 L224,237 L224,244 L225,245 L225,248 L224,249 L224,257 L225,258 L225,438 L267,414 L267,355 L266,354 L266,345 L268,338 L329,338 L359,315 L359,209 Z M318,229 L319,230 L319,296 L318,297 L267,297 L266,296 L266,255 L268,253 L300,237 L302,237 L312,231 Z M139,137 L139,179 L141,181 L148,184 L164,194 L171,197 L173,199 L213,221 L213,177 L204,173 L202,171 L186,163 L179,158 L168,153 L150,142 Z"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-kicker">HPEduVerse MathLab · Toán 7 Tập 1 – Kết nối tri thức (Chương V · Trang 100–105)</span>
+          <h1 class="brand-lesson">Bài 19: Biểu đồ đoạn thẳng</h1>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng bài học">
+        <button type="button" class="tab-btn active" data-tab="tab1">
+          <span class="tab-num">1</span>
+          <span>Đọc &amp; Phân tích biểu đồ (Tr.100–102)</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab2">
+          <span class="tab-num">2</span>
+          <span>So sánh xu hướng &amp; Độ dốc (Tr.103, 105)</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab3">
+          <span class="tab-num">3</span>
+          <span>Thực hành vẽ biểu đồ (Bài 5.12–5.13)</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==========================================
+         TAB 1: ĐỌC & PHÂN TÍCH BIỂU ĐỒ ĐOẠN THẲNG (TRANG 100-102, BÀI 5.10)
+         ========================================== -->
+    <section id="tab1" class="workspace active">
+      <!-- LEFT: INTERACTIVE LINE GRAPH SVG -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Cấu tạo &amp; Đọc Biểu đồ đoạn thẳng (Mục 1, 2 – SGK Trang 100–102)</div>
+          <span id="t1-badge" class="badge badge-cobalt">HĐ1 · Hình 5.21 (Trang 100)</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t1-svg" viewBox="0 0 680 390" aria-label="Biểu đồ đoạn thẳng tương tác">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Title Header -->
+              <rect x="16" y="10" width="648" height="30" fill="#0B2B4D"/>
+              <text id="t1-chart-title" x="340" y="29" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">HÌNH 5.21 (TRANG 100): DÂN SỐ VIỆT NAM QUA CÁC NĂM (1979 – 2019)</text>
+
+              <!-- Chart Frame -->
+              <rect x="16" y="46" width="648" height="260" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <g id="t1-grid-group"></g>
+              <g id="t1-plot-group"></g>
+
+              <!-- Bottom Active Point Inspector Strip -->
+              <rect x="16" y="314" width="648" height="66" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t1-insp-title" x="28" y="335" fill="#0B2B4D" font-size="12" font-weight="800">ĐANG DÓNG ĐIỂM DỮ LIỆU:</text>
+              <text id="t1-insp-line1" x="28" y="354" fill="#1D4ED8" font-size="12" font-weight="700"></text>
+              <text id="t1-insp-line2" x="28" y="371" fill="#059669" font-size="11.5" font-weight="700"></text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t1-formula-left">Trục ngang: Thời gian · Trục đứng: Số liệu</span>
+            <span id="t1-formula-right" style="color: var(--math-cobalt);">Xu hướng: Tăng liên tục</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SGK PRESETS, POINT SLIDER, TABLE & STEPS -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Bộ tình huống SGK &amp; Phân tích số liệu</div>
+          <span class="badge badge-teal">Trang 100–105</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn biểu đồ đoạn thẳng trong SGK Toán 7 Tập 1</div>
+            <div class="preset-grid-2">
+              <button type="button" class="preset-btn active" data-t1-preset="hd1">
+                <span>HĐ1 · Hình 5.21 (Trang 100–101)</span>
+                <span class="preset-sub">Dân số Việt Nam từ năm 1979 đến 2019</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="lt1">
+                <span>Luyện tập 1 · Hình 5.23 (Trang 101)</span>
+                <span class="preset-sub">Thứ hạng bóng đá nam Việt Nam trên FIFA</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="lt2">
+                <span>Luyện tập 2 · Hình 5.25 (Trang 102)</span>
+                <span class="preset-sub">Số lượt khách quốc tế đến Việt Nam</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="b510">
+                <span>Bài 5.10 · Hình 5.32 (Trang 105)</span>
+                <span class="preset-sub">Kỉ lục thế giới chạy 100 m (1912–2009)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Chọn mốc thời gian để gióng tọa độ và tính độ biến thiên</div>
+            <div class="slider-row">
+              <span>Mốc thời gian đang xét:</span>
+              <input type="range" id="t1-point-slider" min="0" max="4" step="1" value="1">
+              <span id="t1-point-val" class="val-pill">1989</span>
+            </div>
+          </div>
+
+          <table class="data-table" aria-label="Bảng số liệu đọc từ biểu đồ đoạn thẳng">
+            <thead>
+              <tr id="t1-table-head"></tr>
+            </thead>
+            <tbody id="t1-table-body"></tbody>
+          </table>
+
+          <div class="step-list" id="t1-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 2: SO SÁNH XU HƯỚNG & ĐỘ DỐC ĐA CHUỖI (LT3 TRANG 103 & BÀI 5.11 TRANG 105)
+         ========================================== -->
+    <section id="tab2" class="workspace">
+      <!-- LEFT: MULTI-LINE COMPARISON SVG -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">So sánh xu hướng &amp; Độ dốc đường biểu diễn (Trang 103, 105)</div>
+          <span id="t2-badge" class="badge badge-amber">Bài 5.11 · Hình 5.33 (Trang 105)</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t2-svg" viewBox="0 0 680 390" aria-label="So sánh nhiều đường biểu diễn trên biểu đồ đoạn thẳng">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Header -->
+              <rect x="16" y="10" width="648" height="30" fill="#0B2B4D"/>
+              <text id="t2-chart-title" x="340" y="29" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">BÀI 5.11 (HÌNH 5.33 - TRANG 105): SỐ DÂN BA CHÂU LỤC TỪ NĂM 1950 ĐẾN 1980</text>
+
+              <!-- Plot Frame -->
+              <rect x="16" y="46" width="648" height="258" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <g id="t2-grid-group"></g>
+              <g id="t2-plot-group"></g>
+
+              <!-- Bottom Slope & Comparison Box -->
+              <rect x="16" y="312" width="648" height="68" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t2-insp-title" x="28" y="333" fill="#0B2B4D" font-size="12" font-weight="800">ĐỐI CHIẾU TẠI MỐC THỜI GIAN &amp; ĐỘ DỐC:</text>
+              <text id="t2-insp-line1" x="28" y="352" fill="#334155" font-size="12" font-weight="700"></text>
+              <text id="t2-insp-line2" x="28" y="369" fill="#059669" font-size="12" font-weight="800"></text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t2-formula-left">Độ dốc càng thoải → Tốc độ tăng càng chậm</span>
+            <span id="t2-formula-right" style="color: var(--math-teal);">Độ dốc càng lớn → Tốc độ tăng càng nhanh</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SGK SCENARIOS (BÀI 5.11 & LT3) -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Phân tích đa đường biểu diễn (LT3 &amp; Bài 5.11)</div>
+          <span class="badge badge-cobalt">Trang 103–105</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn bài toán so sánh trong SGK Toán 7 Tập 1</div>
+            <div class="preset-grid-2">
+              <button type="button" class="preset-btn active" data-t2-preset="b511">
+                <span>Bài 5.11 · Hình 5.33 (Trang 105)</span>
+                <span class="preset-sub">Số dân Châu Âu, Châu Mĩ, Châu Phi (1950–1980)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="lt3">
+                <span>Luyện tập 3 · Hình 5.27 (Trang 103)</span>
+                <span class="preset-sub">Tỉ lệ HS biết bơi của hai tỉnh A và B (2016–2020)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Di chuyển thanh gióng dọc theo các năm để so sánh giá trị</div>
+            <div class="slider-row">
+              <span>Năm đang gióng so sánh:</span>
+              <input type="range" id="t2-year-slider" min="0" max="3" step="1" value="0">
+              <span id="t2-year-val" class="val-pill">1950</span>
+            </div>
+          </div>
+
+          <table class="data-table" aria-label="Bảng so sánh tốc độ tăng và độ dốc">
+            <thead>
+              <tr>
+                <th>Đường biểu diễn</th>
+                <th>Giá trị đầu</th>
+                <th>Giá trị cuối</th>
+                <th>Mức tăng chung</th>
+                <th>Nhận xét độ dốc</th>
+              </tr>
+            </thead>
+            <tbody id="t2-table-body"></tbody>
+          </table>
+
+          <div class="step-list" id="t2-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: THỰC HÀNH VẼ BIỂU ĐỒ ĐOẠN THẲNG (MỤC 3 TRANG 103-105 & BÀI 5.12, 5.13)
+         ========================================== -->
+    <section id="tab3" class="workspace">
+      <!-- LEFT: STEP-BY-STEP PLOTTING CANVAS -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Quy trình 4 bước vẽ Biểu đồ đoạn thẳng (SGK Trang 103–105)</div>
+          <span id="t3-badge" class="badge badge-teal">Bước 4/4 · Hoàn thiện biểu đồ</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t3-svg" viewBox="0 0 680 390" aria-label="Thực hành vẽ biểu đồ đoạn thẳng 4 bước">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Title Banner -->
+              <rect x="16" y="10" width="648" height="30" fill="#0B2B4D"/>
+              <text id="t3-chart-title" x="340" y="29" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">BÀI 5.12 (TRANG 105): NHIỆT ĐỘ TẠI HÀ NỘI VÀO MỘT NGÀY MÙA THU</text>
+
+              <!-- Plot Stage -->
+              <rect x="16" y="46" width="648" height="258" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <g id="t3-grid-group"></g>
+              <g id="t3-plot-group"></g>
+
+              <!-- Bottom Construction Status -->
+              <rect x="16" y="312" width="648" height="68" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t3-status-head" x="28" y="333" fill="#0B2B4D" font-size="12" font-weight="800">TRẠNG THÁI DỰNG HÌNH:</text>
+              <text id="t3-status-line1" x="28" y="352" fill="#334155" font-size="12"></text>
+              <text id="t3-status-line2" x="28" y="369" fill="#059669" font-size="12" font-weight="800"></text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t3-formula-left">4 Bước: Hệ trục → Chấm điểm → Nối đoạn thẳng → Ghi nhãn</span>
+            <span id="t3-formula-right" style="color: var(--math-teal);">Trục chia khoảng đều · Nối đúng thứ tự</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: EXERCISES 5.12, 5.13, CONSTRUCTION STEP SLIDER & TRAP -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Xưởng dựng biểu đồ (Bài 5.12 &amp; 5.13 – Trang 105)</div>
+          <span class="badge badge-cobalt">Thực hành vẽ</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn bài tập thực hành vẽ biểu đồ trong SGK (Trang 105)</div>
+            <div class="preset-grid-3">
+              <button type="button" class="preset-btn active" data-t3-preset="b512">
+                <span>Bài 5.12 (Trang 105)</span>
+                <span class="preset-sub">Nhiệt độ Hà Nội ngày mùa thu</span>
+              </button>
+              <button type="button" class="preset-btn" data-t3-preset="b513">
+                <span>Bài 5.13 (Trang 105)</span>
+                <span class="preset-sub">Số trận thắng 8 năm (2013–2020)</span>
+              </button>
+              <button type="button" class="preset-btn trap-btn" data-t3-preset="trap_order">
+                <span>Bẫy: Nối sai thứ tự</span>
+                <span class="preset-sub">Nối theo độ lớn thay vì thời gian</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Chọn bước dựng hình &amp; Thử chỉnh giá trị điểm trên biểu đồ</div>
+            <div class="slider-row">
+              <span>Bước vẽ biểu đồ (1 → 4):</span>
+              <input type="range" id="t3-step-slider" min="1" max="4" step="1" value="4">
+              <span id="t3-step-val" class="val-pill">Bước 4/4</span>
+            </div>
+            <div class="slider-row">
+              <span>Chọn điểm muốn chỉnh:</span>
+              <input type="range" id="t3-idx-slider" min="0" max="5" step="1" value="2">
+              <span id="t3-idx-val" class="val-pill">12 giờ</span>
+            </div>
+            <div class="slider-row">
+              <span>Giá trị tại điểm đang chọn:</span>
+              <input type="range" id="t3-val-slider" min="15" max="35" step="1" value="28">
+              <span id="t3-val-disp" class="val-pill">28 °C</span>
+            </div>
+          </div>
+
+          <table class="data-table" aria-label="Bảng số liệu dùng để vẽ biểu đồ">
+            <thead>
+              <tr id="t3-table-head"></tr>
+            </thead>
+            <tbody id="t3-table-body"></tbody>
+          </table>
+
+          <div class="step-list" id="t3-steps"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function fmtVN(num, decimals) {
+        return Number(num).toFixed(decimals).replace(".", ",");
+      }
+
+      /* =====================================================
+         TAB NAVIGATION
+         ===================================================== */
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const workspaces = document.querySelectorAll(".workspace");
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-tab");
+          tabButtons.forEach(function (b) { b.classList.remove("active"); });
+          workspaces.forEach(function (w) { w.classList.remove("active"); });
+          btn.classList.add("active");
+          const pane = document.getElementById(target);
+          if (pane) pane.classList.add("active");
+        });
+      });
+
+      /* =====================================================
+         TAB 1: ĐỌC & PHÂN TÍCH BIỂU ĐỒ ĐOẠN THẲNG
+         ===================================================== */
+      const t1Presets = {
+        hd1: {
+          badge: "HĐ1 · Hình 5.21 (Trang 100–101)",
+          title: "HÌNH 5.21 (TRANG 100): DÂN SỐ VIỆT NAM QUA CÁC NĂM TỪ 1979 ĐẾN 2019",
+          xName: "Năm",
+          yName: "Dân số (triệu người)",
+          unit: " triệu người",
+          decimals: 1,
+          yMin: 40,
+          yMax: 105,
+          yStep: 15,
+          xLabels: ["1979", "1989", "1999", "2009", "2019"],
+          yValues: [52.7, 64.4, 76.3, 85.8, 96.2],
+          trendText: "Xu hướng: Tăng liên tục từ 52,7 lên 96,2 triệu người",
+          s1: "HĐ1a (Trang 101): Từ mốc năm 1989 trên trục ngang, gióng thẳng lên điểm biểu diễn và gióng ngang sang trục đứng được dân số năm 1989 là <strong>64,4 triệu người</strong>. Dân số đạt 85,8 triệu người vào năm <strong>2009</strong>.",
+          s2: "HĐ1b (Trang 101): Các đoạn thẳng nối liên tiếp đều đi lên từ trái sang phải → Dân số nước ta từ năm 1979 đến 2019 có <strong>xu hướng tăng liên tục</strong>.",
+          s3: "Tổng mức tăng sau 40 năm (1979–2019): 96,2 − 52,7 = <strong>43,5 triệu người</strong>."
+        },
+        lt1: {
+          badge: "Luyện tập 1 · Hình 5.23 (Trang 101)",
+          title: "HÌNH 5.23 (TRANG 101): THỨ HẠNG BÓNG ĐÁ NAM VIỆT NAM TRÊN BẢNG XẾP HẠNG FIFA",
+          xName: "Năm",
+          yName: "Thứ hạng FIFA",
+          unit: " (hạng)",
+          decimals: 0,
+          yMin: 80,
+          yMax: 145,
+          yStep: 15,
+          xLabels: ["2016", "2017", "2018", "2019", "2020"],
+          yValues: [134, 112, 100, 94, 93],
+          trendText: "Con số thứ hạng giảm từ 134 xuống 93 (Thứ hạng được cải thiện cao hơn)",
+          s1: "Luyện tập 1a (Trang 101): Tên biểu đồ là 'Thứ hạng của bóng đá nam Việt Nam trên bảng xếp hạng FIFA trong các năm từ 2016 đến 2020'. Trục ngang biểu diễn Năm; trục đứng biểu diễn Thứ hạng.",
+          s2: "Luyện tập 1b (Trang 101): Gióng tọa độ tại năm 2017 được thứ hạng <strong>112</strong>; tại năm 2020 được thứ hạng <strong>93</strong>.",
+          s3: "Nhận xét thực tế: Trong bảng xếp hạng thể thao, con số thứ hạng giảm từ 134 về 93 nghĩa là vị trí xếp hạng của đội tuyển Việt Nam ngày càng thăng tiến (tăng 41 bậc)."
+        },
+        lt2: {
+          badge: "Luyện tập 2 · Hình 5.25 (Trang 102)",
+          title: "HÌNH 5.25 (TRANG 102): SỐ LƯỢT KHÁCH QUỐC TẾ ĐẾN VIỆT NAM (2015 – 2019)",
+          xName: "Năm",
+          yName: "Số lượt khách (triệu lượt)",
+          unit: " triệu lượt",
+          decimals: 1,
+          yMin: 5,
+          yMax: 20,
+          yStep: 3,
+          xLabels: ["2015", "2016", "2017", "2018", "2019"],
+          yValues: [7.9, 10.0, 12.9, 15.5, 18.0],
+          trendText: "Xu hướng: Tăng mạnh liên tục từ 7,9 lên 18,0 triệu lượt",
+          s1: "Luyện tập 2a (Trang 102): Số lượt khách quốc tế đến Việt Nam năm 2016 là <strong>10,0 triệu lượt</strong>; năm 2019 là <strong>18,0 triệu lượt</strong>.",
+          s2: "Luyện tập 2b (Trang 102): Trong giai đoạn thống kê, năm đón nhiều khách nhất là năm <strong>2019</strong> (18,0 triệu lượt); năm ít nhất là năm <strong>2015</strong> (7,9 triệu lượt).",
+          s3: "Mức tăng lớn nhất giữa 2 năm liên tiếp: Từ 2016 đến 2017 (+2,9 triệu lượt)."
+        },
+        b510: {
+          badge: "Bài 5.10 · Hình 5.32 (Trang 105)",
+          title: "HÌNH 5.32 (TRANG 105): KỈ LỤC THẾ GIỚI CHẠY CỰ LI 100 M (1912 – 2009)",
+          xName: "Năm",
+          yName: "Thời gian chạy (giây)",
+          unit: " giây",
+          decimals: 2,
+          yMin: 9.2,
+          yMax: 10.8,
+          yStep: 0.4,
+          xLabels: ["1912", "1936", "1968", "1991", "2009"],
+          yValues: [10.60, 10.20, 9.95, 9.86, 9.58],
+          trendText: "Thời gian chạy giảm từ 10,60 giây xuống 9,58 giây (Kỉ lục ngày càng nhanh hơn)",
+          s1: "Bài 5.10a (Trang 105): Gióng tại mốc năm 1991 trên biểu đồ Hình 5.32, kỉ lục thế giới chạy cự li 100 m đạt được là <strong>9,86 giây</strong>.",
+          s2: "Bài 5.10b (Trang 105): Năm 1912 kỉ lục là 10,6 giây; năm 2009 kỉ lục là 9,58 giây. Vậy từ năm 1912 đến 2009, kỉ lục thế giới đã giảm được: 10,6 − 9,58 = <strong>1,02 (giây)</strong>.",
+          s3: "Ý nghĩa: Thời gian hoàn thành 100 m giảm xuống nghĩa là tốc độ chạy của vận động viên ngày càng cao."
+        }
+      };
+
+      let currentT1Key = "hd1";
+      const t1PointSlider = document.getElementById("t1-point-slider");
+
+      function renderTab1() {
+        const cfg = t1Presets[currentT1Key];
+        const n = cfg.xLabels.length;
+        t1PointSlider.max = String(n - 1);
+        let selIdx = parseInt(t1PointSlider.value, 10);
+        if (selIdx >= n) {
+          selIdx = 0;
+          t1PointSlider.value = "0";
+        }
+
+        document.getElementById("t1-badge").textContent = cfg.badge;
+        document.getElementById("t1-chart-title").textContent = cfg.title;
+        document.getElementById("t1-point-val").textContent = cfg.xLabels[selIdx];
+
+        const gridGroup = document.getElementById("t1-grid-group");
+        const plotGroup = document.getElementById("t1-plot-group");
+        gridGroup.innerHTML = "";
+        plotGroup.innerHTML = "";
+
+        const leftX = 82;
+        const rightX = 630;
+        const topY = 74;
+        const botY = 268;
+        const plotW = rightX - leftX;
+        const plotH = botY - topY;
+
+        function mapX(idx) {
+          return leftX + (idx / (n - 1)) * plotW;
+        }
+        function mapY(val) {
+          return botY - ((val - cfg.yMin) / (cfg.yMax - cfg.yMin)) * plotH;
+        }
+
+        // Horizontal grid lines & Y ticks
+        for (let i = 0; i <= 4; i++) {
+          const val = cfg.yMin + (i / 4) * (cfg.yMax - cfg.yMin);
+          const py = mapY(val);
+
+          const gl = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          gl.setAttribute("x1", String(leftX));
+          gl.setAttribute("y1", py.toFixed(1));
+          gl.setAttribute("x2", String(rightX));
+          gl.setAttribute("y2", py.toFixed(1));
+          gl.setAttribute("stroke", i === 0 ? "#0B2B4D" : "#E2E8F0");
+          gl.setAttribute("stroke-width", i === 0 ? "2" : "1");
+          gridGroup.appendChild(gl);
+
+          const yt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          yt.setAttribute("x", String(leftX - 10));
+          yt.setAttribute("y", (py + 4).toFixed(1));
+          yt.setAttribute("text-anchor", "end");
+          yt.setAttribute("fill", "#334155");
+          yt.setAttribute("font-size", "11");
+          yt.setAttribute("font-weight", "700");
+          yt.textContent = fmtVN(val, cfg.decimals);
+          gridGroup.appendChild(yt);
+        }
+
+        // Y Axis line & Axis labels
+        const yAxis = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        yAxis.setAttribute("x1", String(leftX));
+        yAxis.setAttribute("y1", String(topY - 12));
+        yAxis.setAttribute("x2", String(leftX));
+        yAxis.setAttribute("y2", String(botY));
+        yAxis.setAttribute("stroke", "#0B2B4D");
+        yAxis.setAttribute("stroke-width", "2");
+        gridGroup.appendChild(yAxis);
+
+        const yTitle = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        yTitle.setAttribute("x", String(leftX - 46));
+        yTitle.setAttribute("y", String(topY - 14));
+        yTitle.setAttribute("fill", "#0B2B4D");
+        yTitle.setAttribute("font-size", "11");
+        yTitle.setAttribute("font-weight", "800");
+        yTitle.textContent = cfg.yName;
+        gridGroup.appendChild(yTitle);
+
+        const xTitle = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        xTitle.setAttribute("x", String(rightX + 8));
+        xTitle.setAttribute("y", String(botY + 4));
+        xTitle.setAttribute("fill", "#0B2B4D");
+        xTitle.setAttribute("font-size", "11");
+        xTitle.setAttribute("font-weight", "800");
+        xTitle.textContent = cfg.xName;
+        gridGroup.appendChild(xTitle);
+
+        // Projection lines for active point
+        const selX = mapX(selIdx);
+        const selY = mapY(cfg.yValues[selIdx]);
+
+        const projV = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        projV.setAttribute("x1", selX.toFixed(1));
+        projV.setAttribute("y1", selY.toFixed(1));
+        projV.setAttribute("x2", selX.toFixed(1));
+        projV.setAttribute("y2", String(botY));
+        projV.setAttribute("stroke", "#D97706");
+        projV.setAttribute("stroke-width", "2");
+        projV.setAttribute("stroke-dasharray", "5 3");
+        plotGroup.appendChild(projV);
+
+        const projH = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        projH.setAttribute("x1", String(leftX));
+        projH.setAttribute("y1", selY.toFixed(1));
+        projH.setAttribute("x2", selX.toFixed(1));
+        projH.setAttribute("y2", selY.toFixed(1));
+        projH.setAttribute("stroke", "#D97706");
+        projH.setAttribute("stroke-width", "2");
+        projH.setAttribute("stroke-dasharray", "5 3");
+        plotGroup.appendChild(projH);
+
+        // Polyline connecting consecutive points
+        const ptsAttr = cfg.yValues.map(function (v, idx) {
+          return mapX(idx).toFixed(1) + "," + mapY(v).toFixed(1);
+        }).join(" ");
+
+        const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        poly.setAttribute("points", ptsAttr);
+        poly.setAttribute("fill", "none");
+        poly.setAttribute("stroke", "#1D4ED8");
+        poly.setAttribute("stroke-width", "3.5");
+        plotGroup.appendChild(poly);
+
+        // Draw points & labels
+        cfg.yValues.forEach(function (v, idx) {
+          const px = mapX(idx);
+          const py = mapY(v);
+          const isSel = idx === selIdx;
+
+          // X-axis tick & label
+          const xt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          xt.setAttribute("x", px.toFixed(1));
+          xt.setAttribute("y", String(botY + 20));
+          xt.setAttribute("text-anchor", "middle");
+          xt.setAttribute("fill", isSel ? "#D97706" : "#0F172A");
+          xt.setAttribute("font-size", "11.5");
+          xt.setAttribute("font-weight", isSel ? "800" : "700");
+          xt.textContent = cfg.xLabels[idx];
+          gridGroup.appendChild(xt);
+
+          const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          dot.setAttribute("cx", px.toFixed(1));
+          dot.setAttribute("cy", py.toFixed(1));
+          dot.setAttribute("r", isSel ? "7.5" : "5.5");
+          dot.setAttribute("fill", isSel ? "#D97706" : "#1D4ED8");
+          dot.setAttribute("stroke", "#FFFFFF");
+          dot.setAttribute("stroke-width", "2");
+          dot.style.cursor = "pointer";
+          dot.addEventListener("click", function () {
+            t1PointSlider.value = String(idx);
+            renderTab1();
+          });
+          plotGroup.appendChild(dot);
+
+          const vLbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          vLbl.setAttribute("x", px.toFixed(1));
+          vLbl.setAttribute("y", (py - 12).toFixed(1));
+          vLbl.setAttribute("text-anchor", "middle");
+          vLbl.setAttribute("fill", isSel ? "#D97706" : "#1D4ED8");
+          vLbl.setAttribute("font-size", "11.5");
+          vLbl.setAttribute("font-weight", "800");
+          vLbl.textContent = fmtVN(v, cfg.decimals);
+          plotGroup.appendChild(vLbl);
+        });
+
+        // Inspector Banner
+        const curX = cfg.xLabels[selIdx];
+        const curY = cfg.yValues[selIdx];
+        document.getElementById("t1-insp-title").textContent =
+          "ĐANG DÓNG ĐIỂM THỨ " + (selIdx + 1) + "/" + n + " (" + cfg.xName + " " + curX + "):";
+        document.getElementById("t1-insp-line1").textContent =
+          "Tọa độ điểm dữ liệu: (" + curX + " ; " + fmtVN(curY, cfg.decimals) + ") → Giá trị = " + fmtVN(curY, cfg.decimals) + cfg.unit + ".";
+
+        let deltaMsg = "Đây là mốc khởi đầu của chuỗi số liệu thống kê.";
+        if (selIdx > 0) {
+          const prevY = cfg.yValues[selIdx - 1];
+          const prevX = cfg.xLabels[selIdx - 1];
+          const diff = curY - prevY;
+          const sign = diff > 0 ? "Tăng +" : (diff < 0 ? "Giảm " : "Không đổi ");
+          deltaMsg = "So với mốc trước (" + prevX + ": " + fmtVN(prevY, cfg.decimals) + "): " + sign + fmtVN(diff, cfg.decimals) + cfg.unit + ".";
+        }
+        document.getElementById("t1-insp-line2").textContent = deltaMsg;
+        document.getElementById("t1-formula-right").textContent = cfg.trendText;
+
+        // Update Table
+        const thead = document.getElementById("t1-table-head");
+        const tbody = document.getElementById("t1-table-body");
+        thead.innerHTML = "<th>" + cfg.xName + "</th>" + cfg.xLabels.map(function (l, idx) {
+          return "<th style='" + (idx === selIdx ? "background-color:#FF6036;" : "") + "'>" + l + "</th>";
+        }).join("");
+        tbody.innerHTML = "<tr><td><strong>" + cfg.yName + "</strong></td>" + cfg.yValues.map(function (v, idx) {
+          const st = idx === selIdx ? "background-color:#FFFBEB;font-weight:800;color:#D97706;" : "font-weight:700;";
+          return "<td style='" + st + "'>" + fmtVN(v, cfg.decimals) + "</td>";
+        }).join("") + "</tr>";
+
+        // Update Steps
+        document.getElementById("t1-steps").innerHTML =
+          "<div class='step-card'>" +
+            "<div class='step-head'><span>Bước 1 · Đọc giá trị từ hai trục vuông góc</span><span>SGK Tr.100–101</span></div>" +
+            "<div>" + cfg.s1 + "</div>" +
+          "</div>" +
+          "<div class='step-card step-amber'>" +
+            "<div class='step-head'><span>Bước 2 · Phân tích xu hướng tăng / giảm của các đoạn thẳng</span><span>Xu hướng</span></div>" +
+            "<div>" + cfg.s2 + "</div>" +
+          "</div>" +
+          "<div class='step-card step-teal'>" +
+            "<div class='step-head'><span>Bước 3 · Tính độ chênh lệch &amp; Nhận xét</span><span>Kết luận</span></div>" +
+            "<div>" + cfg.s3 + "</div>" +
+          "</div>";
+      }
+
+      document.querySelectorAll("[data-t1-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t1-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT1Key = btn.getAttribute("data-t1-preset");
+          t1PointSlider.value = "1";
+          renderTab1();
+        });
+      });
+
+      t1PointSlider.addEventListener("input", renderTab1);
+
+      /* =====================================================
+         TAB 2: SO SÁNH XU HƯỚNG & ĐỘ DỐC ĐA CHUỖI
+         ===================================================== */
+      const t2Presets = {
+        b511: {
+          badge: "Bài 5.11 · Hình 5.33 (Trang 105)",
+          title: "BÀI 5.11 (HÌNH 5.33 - TRANG 105): SỐ DÂN CỦA BA CHÂU LỤC TỪ NĂM 1950 ĐẾN 1980",
+          xLabels: ["1950", "1960", "1970", "1980"],
+          yName: "Số dân (triệu người)",
+          unit: " triệu",
+          yMin: 150,
+          yMax: 750,
+          series: [
+            { name: "Châu Âu", color: "#1D4ED8", vals: [547, 604, 656, 693], slopeNote: "Thoải nhất (Tăng chậm nhất)" },
+            { name: "Châu Mĩ", color: "#D97706", vals: [339, 425, 519, 619], slopeNote: "Dốc cao (Tăng nhanh)" },
+            { name: "Châu Phi", color: "#059669", vals: [221, 277, 360, 470], slopeNote: "Dốc tăng mạnh từ 1960" }
+          ],
+          s1: "Bài 5.11a (Trang 105): Quan sát hướng đi lên của cả 3 đường biểu diễn, số dân của cả 3 châu lục (Châu Âu, Châu Mĩ, Châu Phi) đều có <strong>xu hướng tăng</strong> từ năm 1950 đến năm 1980.",
+          s2: "Bài 5.11b (Trang 105): Đường biểu diễn của <strong>Châu Âu</strong> luôn nằm cao nhất → Số dân cao nhất; đường của <strong>Châu Phi</strong> luôn nằm thấp nhất → Số dân thấp nhất.",
+          s3: "Bài 5.11c (Trang 105): Dựa vào độ dốc của đường biểu diễn, đường của <strong>Châu Âu có độ dốc thoải nhất</strong> (chỉ tăng 146 triệu sau 30 năm, tương đương +26,7%) nên số dân Châu Âu <strong>tăng chậm nhất</strong>."
+        },
+        lt3: {
+          badge: "Luyện tập 3 · Hình 5.27 (Trang 103)",
+          title: "HÌNH 5.27 (TRANG 103): TỈ LỆ HỌC SINH BIẾT BƠI CỦA HAI TỈNH A VÀ B (2016 – 2020)",
+          xLabels: ["2016", "2017", "2018", "2019", "2020"],
+          yName: "Tỉ lệ biết bơi (%)",
+          unit: "%",
+          yMin: 10,
+          yMax: 70,
+          series: [
+            { name: "Tỉnh A", color: "#1D4ED8", vals: [30, 38, 45, 52, 60], slopeNote: "Tăng đều (+30%)" },
+            { name: "Tỉnh B", color: "#059669", vals: [20, 25, 35, 45, 55], slopeNote: "Tăng nhanh hơn (+35%)" }
+          ],
+          s1: "Luyện tập 3 (Trang 103): Năm 2016, tỉ lệ học sinh biết bơi của tỉnh A là <strong>30%</strong>, của tỉnh B là <strong>20%</strong> (Tỉnh A cao hơn tỉnh B là 10%).",
+          s2: "So sánh năm 2020: Năm 2020, tỉ lệ học sinh biết bơi của tỉnh A đạt <strong>60%</strong>, của tỉnh B đạt <strong>55%</strong> (Khoảng cách thu hẹp chỉ còn 5%).",
+          s3: "Nhận xét xu hướng: Từ năm 2016 đến 2020, tỉ lệ học sinh biết bơi của cả hai tỉnh A và B đều tăng rõ rệt."
+        }
+      };
+
+      let currentT2Key = "b511";
+      const t2YearSlider = document.getElementById("t2-year-slider");
+
+      function renderTab2() {
+        const cfg = t2Presets[currentT2Key];
+        const n = cfg.xLabels.length;
+        t2YearSlider.max = String(n - 1);
+        let yIdx = parseInt(t2YearSlider.value, 10);
+        if (yIdx >= n) {
+          yIdx = 0;
+          t2YearSlider.value = "0";
+        }
+
+        document.getElementById("t2-badge").textContent = cfg.badge;
+        document.getElementById("t2-chart-title").textContent = cfg.title;
+        document.getElementById("t2-year-val").textContent = cfg.xLabels[yIdx];
+
+        const gridGroup = document.getElementById("t2-grid-group");
+        const plotGroup = document.getElementById("t2-plot-group");
+        gridGroup.innerHTML = "";
+        plotGroup.innerHTML = "";
+
+        const leftX = 82;
+        const rightX = 540;
+        const topY = 74;
+        const botY = 266;
+        const plotW = rightX - leftX;
+        const plotH = botY - topY;
+
+        function mapX(idx) {
+          return leftX + (idx / (n - 1)) * plotW;
+        }
+        function mapY(val) {
+          return botY - ((val - cfg.yMin) / (cfg.yMax - cfg.yMin)) * plotH;
+        }
+
+        for (let i = 0; i <= 4; i++) {
+          const val = cfg.yMin + (i / 4) * (cfg.yMax - cfg.yMin);
+          const py = mapY(val);
+
+          const gl = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          gl.setAttribute("x1", String(leftX));
+          gl.setAttribute("y1", py.toFixed(1));
+          gl.setAttribute("x2", String(rightX));
+          gl.setAttribute("y2", py.toFixed(1));
+          gl.setAttribute("stroke", i === 0 ? "#0B2B4D" : "#E2E8F0");
+          gl.setAttribute("stroke-width", i === 0 ? "2" : "1");
+          gridGroup.appendChild(gl);
+
+          const yt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          yt.setAttribute("x", String(leftX - 10));
+          yt.setAttribute("y", (py + 4).toFixed(1));
+          yt.setAttribute("text-anchor", "end");
+          yt.setAttribute("fill", "#334155");
+          yt.setAttribute("font-size", "11");
+          yt.setAttribute("font-weight", "700");
+          yt.textContent = String(Math.round(val));
+          gridGroup.appendChild(yt);
+        }
+
+        const yAxis = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        yAxis.setAttribute("x1", String(leftX));
+        yAxis.setAttribute("y1", String(topY - 12));
+        yAxis.setAttribute("x2", String(leftX));
+        yAxis.setAttribute("y2", String(botY));
+        yAxis.setAttribute("stroke", "#0B2B4D");
+        yAxis.setAttribute("stroke-width", "2");
+        gridGroup.appendChild(yAxis);
+
+        // Active Vertical Slice Line
+        const activeX = mapX(yIdx);
+        const vLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        vLine.setAttribute("x1", activeX.toFixed(1));
+        vLine.setAttribute("y1", String(topY));
+        vLine.setAttribute("x2", activeX.toFixed(1));
+        vLine.setAttribute("y2", String(botY));
+        vLine.setAttribute("stroke", "#E11D48");
+        vLine.setAttribute("stroke-width", "2");
+        vLine.setAttribute("stroke-dasharray", "5 3");
+        plotGroup.appendChild(vLine);
+
+        cfg.xLabels.forEach(function (xl, idx) {
+          const px = mapX(idx);
+          const xt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          xt.setAttribute("x", px.toFixed(1));
+          xt.setAttribute("y", String(botY + 20));
+          xt.setAttribute("text-anchor", "middle");
+          xt.setAttribute("fill", idx === yIdx ? "#E11D48" : "#0F172A");
+          xt.setAttribute("font-size", "11.5");
+          xt.setAttribute("font-weight", idx === yIdx ? "800" : "700");
+          xt.textContent = xl;
+          gridGroup.appendChild(xt);
+        });
+
+        // Draw each series
+        cfg.series.forEach(function (ser, sIdx) {
+          const pts = ser.vals.map(function (v, idx) {
+            return mapX(idx).toFixed(1) + "," + mapY(v).toFixed(1);
+          }).join(" ");
+
+          const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+          poly.setAttribute("points", pts);
+          poly.setAttribute("fill", "none");
+          poly.setAttribute("stroke", ser.color);
+          poly.setAttribute("stroke-width", "3");
+          plotGroup.appendChild(poly);
+
+          ser.vals.forEach(function (v, idx) {
+            const px = mapX(idx);
+            const py = mapY(v);
+            const isSel = idx === yIdx;
+
+            const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            dot.setAttribute("cx", px.toFixed(1));
+            dot.setAttribute("cy", py.toFixed(1));
+            dot.setAttribute("r", isSel ? "7" : "5");
+            dot.setAttribute("fill", ser.color);
+            dot.setAttribute("stroke", "#FFFFFF");
+            dot.setAttribute("stroke-width", "2");
+            plotGroup.appendChild(dot);
+
+            const vt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            vt.setAttribute("x", px.toFixed(1));
+            vt.setAttribute("y", (py - 9).toFixed(1));
+            vt.setAttribute("text-anchor", "middle");
+            vt.setAttribute("fill", ser.color);
+            vt.setAttribute("font-size", "10.5");
+            vt.setAttribute("font-weight", "800");
+            vt.textContent = String(v);
+            plotGroup.appendChild(vt);
+          });
+
+          // Right Legend Item inside SVG
+          const legY = 82 + sIdx * 48;
+          const lBox = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          lBox.setAttribute("x", "556");
+          lBox.setAttribute("y", String(legY));
+          lBox.setAttribute("width", "98");
+          lBox.setAttribute("height", "38");
+          lBox.setAttribute("fill", "#F8FAFC");
+          lBox.setAttribute("stroke", ser.color);
+          lBox.setAttribute("stroke-width", "1.5");
+          plotGroup.appendChild(lBox);
+
+          const lTxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          lTxt.setAttribute("x", "605");
+          lTxt.setAttribute("y", String(legY + 16));
+          lTxt.setAttribute("text-anchor", "middle");
+          lTxt.setAttribute("fill", ser.color);
+          lTxt.setAttribute("font-size", "11");
+          lTxt.setAttribute("font-weight", "800");
+          lTxt.textContent = ser.name;
+          plotGroup.appendChild(lTxt);
+
+          const lVal = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          lVal.setAttribute("x", "605");
+          lVal.setAttribute("y", String(legY + 31));
+          lVal.setAttribute("text-anchor", "middle");
+          lVal.setAttribute("fill", "#0F172A");
+          lVal.setAttribute("font-size", "10.5");
+          lVal.setAttribute("font-weight", "700");
+          lVal.textContent = ser.vals[yIdx] + cfg.unit;
+          plotGroup.appendChild(lVal);
+        });
+
+        // Bottom banner
+        const yearStr = cfg.xLabels[yIdx];
+        const compArr = cfg.series.map(function (s) {
+          return s.name + ": " + s.vals[yIdx] + cfg.unit;
+        });
+        document.getElementById("t2-insp-title").textContent =
+          "SO SÁNH TẠI NĂM " + yearStr + ":";
+        document.getElementById("t2-insp-line1").textContent = compArr.join("  |  ");
+        document.getElementById("t2-insp-line2").textContent =
+          currentT2Key === "b511"
+            ? "Cao nhất: Châu Âu (" + cfg.series[0].vals[yIdx] + " triệu) · Thấp nhất: Châu Phi (" + cfg.series[2].vals[yIdx] + " triệu) · Độ dốc thoải nhất: Châu Âu."
+            : "Năm " + yearStr + ": Tỉnh A (" + cfg.series[0].vals[yIdx] + "%) cao hơn Tỉnh B (" + cfg.series[1].vals[yIdx] + "%) là " + (cfg.series[0].vals[yIdx] - cfg.series[1].vals[yIdx]) + "%.";
+
+        // Update Table
+        const tbody = document.getElementById("t2-table-body");
+        let rowsHtml = "";
+        cfg.series.forEach(function (ser) {
+          const v0 = ser.vals[0];
+          const vEnd = ser.vals[ser.vals.length - 1];
+          const diff = vEnd - v0;
+          const pctGain = (diff / v0) * 100;
+          rowsHtml += "<tr>" +
+            "<td style='color:" + ser.color + ";font-weight:800;'>" + ser.name + "</td>" +
+            "<td>" + v0 + cfg.unit + "</td>" +
+            "<td>" + vEnd + cfg.unit + "</td>" +
+            "<td>+" + diff + cfg.unit + " (+" + fmtVN(pctGain, 1) + "%)</td>" +
+            "<td><strong>" + ser.slopeNote + "</strong></td>" +
+            "</tr>";
+        });
+        tbody.innerHTML = rowsHtml;
+
+        document.getElementById("t2-steps").innerHTML =
+          "<div class='step-card'>" +
+            "<div class='step-head'><span>Bước 1 · Nhận xét xu hướng chung của các đường</span><span>Xu hướng</span></div>" +
+            "<div>" + cfg.s1 + "</div>" +
+          "</div>" +
+          "<div class='step-card step-amber'>" +
+            "<div class='step-head'><span>Bước 2 · So sánh vị trí cao / thấp giữa các đường</span><span>So sánh</span></div>" +
+            "<div>" + cfg.s2 + "</div>" +
+          "</div>" +
+          "<div class='step-card step-teal'>" +
+            "<div class='step-head'><span>Bước 3 · Đọc độ dốc đoạn thẳng để biết tốc độ tăng</span><span>Độ dốc</span></div>" +
+            "<div>" + cfg.s3 + "</div>" +
+          "</div>";
+      }
+
+      document.querySelectorAll("[data-t2-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t2-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT2Key = btn.getAttribute("data-t2-preset");
+          t2YearSlider.value = "0";
+          renderTab2();
+        });
+      });
+
+      t2YearSlider.addEventListener("input", renderTab2);
+
+      /* =====================================================
+         TAB 3: THỰC HÀNH VẼ BIỂU ĐỒ ĐOẠN THẲNG (BÀI 5.12 & 5.13)
+         ===================================================== */
+      const t3Datasets = {
+        b512: {
+          title: "BÀI 5.12 (TRANG 105): BIỂU ĐỒ NHIỆT ĐỘ TẠI HÀ NỘI VÀO MỘT NGÀY MÙA THU",
+          xName: "Thời điểm (giờ)",
+          yName: "Nhiệt độ (°C)",
+          unit: " °C",
+          yMin: 15,
+          yMax: 35,
+          xLabels: ["8 giờ", "10 giờ", "12 giờ", "14 giờ", "16 giờ", "18 giờ"],
+          vals: [22, 26, 28, 27, 24, 21],
+          isTrap: false,
+          trendConclusion: "Nhiệt độ tăng từ 8 giờ (22°C) đến cao nhất lúc 12 giờ (28°C), sau đó giảm dần đến 18 giờ (21°C)."
+        },
+        b513: {
+          title: "BÀI 5.13 (TRANG 105): SỐ TRẬN THẮNG CỦA MỘT ĐỘI BÓNG TRONG 8 NĂM (2013 – 2020)",
+          xName: "Năm",
+          yName: "Số trận thắng",
+          unit: " trận",
+          yMin: 10,
+          yMax: 45,
+          xLabels: ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020"],
+          vals: [36, 42, 15, 23, 25, 35, 32, 20],
+          isTrap: false,
+          trendConclusion: "Bài 5.13b (Trang 105): Nhìn chung số trận thắng của đội bóng qua 8 năm có xu hướng giảm (từ đỉnh 42 trận năm 2014 xuống 20 trận năm 2020)."
+        },
+        trap_order: {
+          title: "CẢNH BÁO BẪY: NỐI CÁC ĐIỂM KHÔNG THEO THỨ TỰ THỜI GIAN TRÊN TRỤC NGANG",
+          xName: "Thời điểm (giờ)",
+          yName: "Nhiệt độ (°C)",
+          unit: " °C",
+          yMin: 15,
+          yMax: 35,
+          xLabels: ["8 giờ", "10 giờ", "12 giờ", "14 giờ", "16 giờ", "18 giờ"],
+          vals: [22, 26, 28, 27, 24, 21],
+          isTrap: true,
+          trendConclusion: "SAI LẦM: Nối nhảy cóc từ điểm thấp nhất đến cao nhất làm các đoạn thẳng cắt chéo nhau! Bắt buộc phải nối hai điểm liên tiếp theo thứ tự thời gian từ trái sang phải."
+        }
+      };
+
+      let currentT3Key = "b512";
+      const t3StepSlider = document.getElementById("t3-step-slider");
+      const t3IdxSlider = document.getElementById("t3-idx-slider");
+      const t3ValSlider = document.getElementById("t3-val-slider");
+
+      function renderTab3() {
+        const cfg = t3Datasets[currentT3Key];
+        const step = parseInt(t3StepSlider.value, 10);
+        const n = cfg.xLabels.length;
+        t3IdxSlider.max = String(n - 1);
+        let editIdx = parseInt(t3IdxSlider.value, 10);
+        if (editIdx >= n) {
+          editIdx = 0;
+          t3IdxSlider.value = "0";
+        }
+
+        document.getElementById("t3-chart-title").textContent =
+          step >= 4 ? cfg.title : "(Bước 4 mới hoàn thiện tiêu đề & nhãn số liệu trên biểu đồ)";
+        document.getElementById("t3-step-val").textContent = "Bước " + step + "/4";
+        document.getElementById("t3-idx-val").textContent = cfg.xLabels[editIdx];
+        document.getElementById("t3-val-disp").textContent = cfg.vals[editIdx] + cfg.unit;
+
+        const badge = document.getElementById("t3-badge");
+        if (cfg.isTrap) {
+          badge.textContent = "BẪY: Nối sai thứ tự thời gian";
+          badge.className = "badge badge-rose";
+        } else {
+          const stepNames = [
+            "Bước 1/4 · Vẽ hai trục vuông góc",
+            "Bước 2/4 · Xác định các điểm dữ liệu",
+            "Bước 3/4 · Nối các điểm liên tiếp",
+            "Bước 4/4 · Hoàn thiện nhãn & tiêu đề"
+          ];
+          badge.textContent = stepNames[step - 1];
+          badge.className = "badge " + (step === 4 ? "badge-teal" : "badge-cobalt");
+        }
+
+        const gridGroup = document.getElementById("t3-grid-group");
+        const plotGroup = document.getElementById("t3-plot-group");
+        gridGroup.innerHTML = "";
+        plotGroup.innerHTML = "";
+
+        const leftX = 82;
+        const rightX = 626;
+        const topY = 74;
+        const botY = 266;
+        const plotW = rightX - leftX;
+        const plotH = botY - topY;
+
+        function mapX(idx) {
+          return leftX + (idx / (n - 1)) * plotW;
+        }
+        function mapY(val) {
+          return botY - ((val - cfg.yMin) / (cfg.yMax - cfg.yMin)) * plotH;
+        }
+
+        // STEP 1: Axes & Grid
+        for (let i = 0; i <= 4; i++) {
+          const val = cfg.yMin + (i / 4) * (cfg.yMax - cfg.yMin);
+          const py = mapY(val);
+          const gl = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          gl.setAttribute("x1", String(leftX));
+          gl.setAttribute("y1", py.toFixed(1));
+          gl.setAttribute("x2", String(rightX));
+          gl.setAttribute("y2", py.toFixed(1));
+          gl.setAttribute("stroke", i === 0 ? "#0B2B4D" : "#E2E8F0");
+          gl.setAttribute("stroke-width", i === 0 ? "2" : "1");
+          gridGroup.appendChild(gl);
+
+          const yt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          yt.setAttribute("x", String(leftX - 10));
+          yt.setAttribute("y", (py + 4).toFixed(1));
+          yt.setAttribute("text-anchor", "end");
+          yt.setAttribute("fill", "#334155");
+          yt.setAttribute("font-size", "11");
+          yt.setAttribute("font-weight", "700");
+          yt.textContent = String(Math.round(val));
+          gridGroup.appendChild(yt);
+        }
+
+        const yAxis = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        yAxis.setAttribute("x1", String(leftX));
+        yAxis.setAttribute("y1", String(topY - 12));
+        yAxis.setAttribute("x2", String(leftX));
+        yAxis.setAttribute("y2", String(botY));
+        yAxis.setAttribute("stroke", "#0B2B4D");
+        yAxis.setAttribute("stroke-width", "2");
+        gridGroup.appendChild(yAxis);
+
+        cfg.xLabels.forEach(function (xl, idx) {
+          const px = mapX(idx);
+          const xt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          xt.setAttribute("x", px.toFixed(1));
+          xt.setAttribute("y", String(botY + 20));
+          xt.setAttribute("text-anchor", "middle");
+          xt.setAttribute("fill", idx === editIdx ? "#D97706" : "#0F172A");
+          xt.setAttribute("font-size", "11");
+          xt.setAttribute("font-weight", idx === editIdx ? "800" : "700");
+          xt.textContent = xl;
+          gridGroup.appendChild(xt);
+        });
+
+        // STEP 3: Line segments
+        if (step >= 3) {
+          let orderIndices = cfg.vals.map(function (_, i) { return i; });
+          if (cfg.isTrap) {
+            // Sort by value instead of chronological order to demonstrate the trap
+            orderIndices.sort(function (a, b) { return cfg.vals[a] - cfg.vals[b]; });
+          }
+          const ptsAttr = orderIndices.map(function (i) {
+            return mapX(i).toFixed(1) + "," + mapY(cfg.vals[i]).toFixed(1);
+          }).join(" ");
+
+          const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+          poly.setAttribute("points", ptsAttr);
+          poly.setAttribute("fill", "none");
+          poly.setAttribute("stroke", cfg.isTrap ? "#E11D48" : "#1D4ED8");
+          poly.setAttribute("stroke-width", "3.5");
+          if (cfg.isTrap) poly.setAttribute("stroke-dasharray", "6 4");
+          plotGroup.appendChild(poly);
+        }
+
+        // STEP 2: Data points
+        if (step >= 2) {
+          cfg.vals.forEach(function (v, idx) {
+            const px = mapX(idx);
+            const py = mapY(v);
+            const isSel = idx === editIdx;
+
+            if (isSel) {
+              const pV = document.createElementNS("http://www.w3.org/2000/svg", "line");
+              pV.setAttribute("x1", px.toFixed(1));
+              pV.setAttribute("y1", py.toFixed(1));
+              pV.setAttribute("x2", px.toFixed(1));
+              pV.setAttribute("y2", String(botY));
+              pV.setAttribute("stroke", "#D97706");
+              pV.setAttribute("stroke-width", "1.5");
+              pV.setAttribute("stroke-dasharray", "4 3");
+              plotGroup.appendChild(pV);
+            }
+
+            const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            dot.setAttribute("cx", px.toFixed(1));
+            dot.setAttribute("cy", py.toFixed(1));
+            dot.setAttribute("r", isSel ? "7.5" : "5.5");
+            dot.setAttribute("fill", cfg.isTrap ? "#E11D48" : (isSel ? "#D97706" : "#1D4ED8"));
+            dot.setAttribute("stroke", "#FFFFFF");
+            dot.setAttribute("stroke-width", "2");
+            dot.style.cursor = "pointer";
+            dot.addEventListener("click", function () {
+              t3IdxSlider.value = String(idx);
+              t3ValSlider.value = String(cfg.vals[idx]);
+              renderTab3();
+            });
+            plotGroup.appendChild(dot);
+
+            // STEP 4: Value labels above each point
+            if (step >= 4) {
+              const vl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+              vl.setAttribute("x", px.toFixed(1));
+              vl.setAttribute("y", (py - 11).toFixed(1));
+              vl.setAttribute("text-anchor", "middle");
+              vl.setAttribute("fill", isSel ? "#D97706" : "#0F172A");
+              vl.setAttribute("font-size", "11");
+              vl.setAttribute("font-weight", "800");
+              vl.textContent = String(v);
+              plotGroup.appendChild(vl);
+            }
+          });
+        }
+
+        // Status lines
+        const st1 = document.getElementById("t3-status-line1");
+        const st2 = document.getElementById("t3-status-line2");
+        const stepDescriptions = [
+          "Đang thực hiện Bước 1: Vẽ hai trục vuông góc. Trục ngang ghi " + cfg.xName + "; trục đứng ghi " + cfg.yName + " từ " + cfg.yMin + " đến " + cfg.yMax + ".",
+          "Đang thực hiện Bước 2: Gióng tọa độ và đánh dấu " + n + " điểm biểu diễn (x_i ; y_i) trên mặt phẳng.",
+          "Đang thực hiện Bước 3: Dùng thước thẳng nối các điểm liên tiếp nhau bằng các đoạn thẳng theo thứ tự thời gian.",
+          "Đang thực hiện Bước 4: Ghi rõ giá trị tại mỗi điểm, tên các trục và đặt tên hoàn chỉnh cho biểu đồ."
+        ];
+        st1.textContent = stepDescriptions[step - 1];
+        st2.textContent = cfg.trendConclusion;
+        st2.setAttribute("fill", cfg.isTrap ? "#E11D48" : "#059669");
+
+        // Table
+        const thead = document.getElementById("t3-table-head");
+        const tbody = document.getElementById("t3-table-body");
+        thead.innerHTML = "<th>" + cfg.xName + "</th>" + cfg.xLabels.map(function (l, idx) {
+          return "<th style='" + (idx === editIdx ? "background-color:#FF6036;" : "") + "'>" + l + "</th>";
+        }).join("");
+        tbody.innerHTML = "<tr><td><strong>" + cfg.yName + "</strong></td>" + cfg.vals.map(function (v, idx) {
+          const st = idx === editIdx ? "background-color:#FFFBEB;font-weight:800;color:#D97706;" : "font-weight:700;";
+          return "<td style='" + st + "'>" + v + "</td>";
+        }).join("") + "</tr>";
+
+        // Steps cards
+        document.getElementById("t3-steps").innerHTML =
+          "<div class='step-card'>" +
+            "<div class='step-head'><span>Bước 1 &amp; 2 · Hệ trục vuông góc &amp; Chấm điểm tọa độ</span><span>SGK Tr.103–104</span></div>" +
+            "<div>Trục ngang biểu diễn <strong>" + cfg.xName + "</strong>; trục đứng biểu diễn <strong>" + cfg.yName + "</strong>. Đánh dấu các điểm tương ứng từ bảng số liệu.</div>" +
+          "</div>" +
+          "<div class='step-card " + (cfg.isTrap ? "step-rose" : "step-amber") + "'>" +
+            "<div class='step-head'><span>Bước 3 &amp; 4 · Nối các điểm liên tiếp &amp; Ghi chú giải</span><span>" + (cfg.isTrap ? "Sai quy tắc" : "Chuẩn SGK") + "</span></div>" +
+            "<div>" + cfg.trendConclusion + "</div>" +
+          "</div>";
+      }
+
+      document.querySelectorAll("[data-t3-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t3-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT3Key = btn.getAttribute("data-t3-preset");
+          const cfg = t3Datasets[currentT3Key];
+          t3IdxSlider.max = String(cfg.xLabels.length - 1);
+          t3IdxSlider.value = "2";
+          t3ValSlider.min = String(cfg.yMin);
+          t3ValSlider.max = String(cfg.yMax);
+          t3ValSlider.value = String(cfg.vals[2]);
+          t3StepSlider.value = "4";
+          renderTab3();
+        });
+      });
+
+      t3StepSlider.addEventListener("input", renderTab3);
+
+      t3IdxSlider.addEventListener("input", function () {
+        const cfg = t3Datasets[currentT3Key];
+        const idx = parseInt(t3IdxSlider.value, 10);
+        t3ValSlider.value = String(cfg.vals[idx]);
+        renderTab3();
+      });
+
+      t3ValSlider.addEventListener("input", function () {
+        const cfg = t3Datasets[currentT3Key];
+        const idx = parseInt(t3IdxSlider.value, 10);
+        cfg.vals[idx] = parseInt(t3ValSlider.value, 10);
+        renderTab3();
+      });
+
+      // Initialize all 3 tabs
+      renderTab1();
+      renderTab2();
+      renderTab3();
+    })();
+  </script>
+</body>
+</html>

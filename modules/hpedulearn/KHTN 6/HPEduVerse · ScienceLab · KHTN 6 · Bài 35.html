@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HPEduVerse · ScienceLab · KHTN 6 · Bài 35: Lực và biểu diễn lực</title>
+<style>
+  :root {
+    --nav-navy: #0B2B4D;
+    --nav-coral: #FF6036;
+    --ws-bg: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --primary: #059669;
+    --primary-hover: #047857;
+    --primary-light: #ECFDF5;
+    --cyan: #0284C7;
+    --cyan-light: #F0F9FF;
+    --amber: #D97706;
+    --amber-light: #FFFBEB;
+    --crimson: #DC2626;
+    --crimson-light: #FEF2F2;
+    --text-main: #0F172A;
+    --text-sub: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--ws-bg);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 1. TOP NAVIGATION (54px, Deep Navy #0B2B4D & Coral #FF6036 ONLY) */
+  .top-nav {
+    height: 54px;
+    background-color: var(--nav-navy);
+    color: #FFFFFF;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #071D36;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .logo-badge {
+    width: 30px;
+    height: 34px;
+    background: #FFFFFF;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .brand-text .hp { color: #FFFFFF; }
+  .brand-text .verse { color: var(--nav-coral); }
+
+  .nav-divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.22);
+    flex-shrink: 0;
+  }
+
+  .ct-pill {
+    background: rgba(255, 96, 54, 0.22);
+    border: 1px solid rgba(255, 96, 54, 0.55);
+    color: #FFD8CC;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .lesson-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #F8FAFC;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 100%;
+    flex-shrink: 0;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 600;
+    padding: 0 9px;
+    height: 100%;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-tab.active {
+    color: #FFFFFF;
+    border-bottom-color: var(--nav-coral);
+    background: rgba(255, 96, 54, 0.15);
+  }
+
+  .nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .nav-tool-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 6px;
+    padding: 5px 8px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+
+  .nav-tool-btn:hover { background: rgba(255, 255, 255, 0.2); }
+  .nav-tool-btn.active {
+    background: rgba(255, 96, 54, 0.25);
+    border-color: var(--nav-coral);
+  }
+
+  /* 2. FULLSCREEN LIGHT LABORATORY WORKSPACE */
+  .workspace {
+    height: calc(100vh - 54px);
+    width: 100%;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 12px;
+    background-color: var(--ws-bg);
+    background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  @media (max-width: 920px) {
+    html, body { height: auto; overflow-y: auto; }
+    .workspace {
+      height: auto;
+      grid-template-columns: 1fr;
+    }
+    .main-stage { min-height: 490px; }
+  }
+
+  /* LEFT CONTROL DOCK (.dock, 310px, smooth custom scrollbars) */
+  .dock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 3px;
+  }
+
+  .dock::-webkit-scrollbar { width: 5px; }
+  .dock::-webkit-scrollbar-track { background: transparent; }
+  .dock::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+  .dock::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+  .ctrl-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .ctrl-header {
+    font-size: 11.2px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #A7F3D0;
+  }
+
+  .pill.cyan {
+    background: var(--cyan-light);
+    color: var(--cyan);
+    border-color: #BAE6FD;
+  }
+
+  .pill.amber {
+    background: var(--amber-light);
+    color: var(--amber);
+    border-color: #FDE68A;
+  }
+
+  .pill.crimson {
+    background: var(--crimson-light);
+    color: var(--crimson);
+    border-color: #FECACA;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  .opt-btn {
+    padding: 5.5px 5px;
+    border: 1px solid var(--border-strong);
+    background: #F8FAFC;
+    color: var(--text-sub);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 10.6px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.24;
+    transition: all 0.15s;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--primary);
+    color: var(--text-main);
+  }
+
+  .opt-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+
+  .opt-btn.cyan.active {
+    background: var(--cyan-light);
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px var(--cyan);
+  }
+
+  .opt-btn.amber.active {
+    background: var(--amber-light);
+    border-color: var(--amber);
+    color: var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5.5px 9px;
+    font-size: 10.6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle-row:hover { border-color: var(--primary); }
+
+  .switch-tag {
+    font-size: 9.4px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: #E2E8F0;
+    color: var(--text-sub);
+    flex-shrink: 0;
+  }
+
+  .switch-tag.on {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .slider-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.6px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 11.4px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .btn-cyan {
+    width: 100%;
+    background: var(--cyan);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 6.5px 10px;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-cyan:hover { background: #0369A1; }
+
+  .btn-secondary {
+    width: 100%;
+    background: #FFFFFF;
+    color: var(--text-main);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover { background: #F1F5F9; }
+
+  .note-box {
+    font-size: 10.8px;
+    line-height: 1.42;
+    color: var(--text-sub);
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+  }
+
+  /* RIGHT HiDPI STAGE */
+  .main-stage {
+    background: var(--ws-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+
+  #labCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #F8FAFC;
+  }
+
+  /* TOP-LEFT HUD BAR */
+  .top-hud {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    max-width: min(565px, calc(100% - 296px));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--primary);
+    border-radius: 9px;
+    padding: 8px 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  .top-hud.amber { border-left-color: var(--amber); }
+  .top-hud.crimson { border-left-color: var(--crimson); }
+
+  .hud-metrics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .hud-tag {
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .top-hud.amber .hud-tag { background: var(--amber); }
+  .top-hud.crimson .hud-tag { background: var(--crimson); }
+
+  .metric-chip {
+    background: #F1F5F9;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5px 6px;
+    font-size: 10.4px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .hud-desc {
+    font-size: 11.6px;
+    line-height: 1.38;
+    color: var(--text-main);
+  }
+
+  /* BOTTOM-RIGHT FLOATING .micro-lens (270x195px) */
+  .micro-lens {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 270px;
+    height: 195px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--cyan);
+    border-radius: 10px;
+    padding: 8px 10px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+    z-index: 6;
+  }
+
+  .micro-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.4px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+
+  .micro-canvas-box {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #FFFFFF;
+    overflow: hidden;
+  }
+
+  #microCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .micro-foot {
+    font-size: 9.6px;
+    font-weight: 600;
+    color: var(--text-sub);
+    line-height: 1.25;
+  }
+
+  /* 1) UNIT TEST MODAL */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 580px;
+    padding: 16px 18px;
+    box-shadow: 0 20px 35px rgba(15, 23, 42, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .modal-head h3 {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .modal-close {
+    background: #F1F5F9;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .test-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 330px;
+    overflow-y: auto;
+    font-size: 12px;
+  }
+
+  .test-item {
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+  }
+
+  .test-item.pass { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+  .test-item.fail { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+</style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION (.top-nav, 54px, Deep Navy #0B2B4D & Coral #FF6036 ONLY) -->
+  <header class="top-nav">
+    <div class="brand-area">
+      <div class="logo-badge" title="HPEduVerse">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="26" viewBox="0 0 468 545" role="img" aria-label="HPEduVerse"><g transform="translate(20,20)" shape-rendering="geometricPrecision"><polygon points="121,156 82,179 83,360 122,383 122,323 176,322 177,417 216,439 216,245 177,223 177,279 123,280" fill="#0B2B4D"/><polygon points="296,143 223,181 223,224 296,183" fill="#0B2B4D"/><polygon points="15,142 76,106 112,125 50,161 50,366 216,472 398,366 398,161 340,127 376,110 427,140 427,388 216,505 15,385" fill="#0B2B4D"/><polygon points="88,90 221,10 358,90 333,103 333,145 337,154 339,180 316,180 317,152 322,145 320,109 220,160" fill="#0B2B4D"/><polygon points="148,141 148,183 222,225 222,181" fill="#FF6036"/><path d="M 336,191 L 224,245 L 224,439 L 264,415 L 264,346 L 337,346 L 368,318 L 368,211 Z M 326,236 L 327,304 L 276,305 L 274,264 Z" fill="#FF6036" fill-rule="evenodd"/></g></svg>
+      </div>
+      <div class="brand-text"><span class="hp">HPEdu</span><span class="verse">Verse</span></div>
+      <div class="nav-divider"></div>
+      <span class="ct-pill">KHTN6.C8.35 · Bài 35: Lực và biểu diễn lực</span>
+      <span class="lesson-title">KHTN 6 · Kết nối tri thức (Tr. 122–125)</span>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" id="tab-btn-1" onclick="switchTab(1)">1. Khái niệm Lực (Hình 35.1–35.2)</button>
+      <button class="nav-tab" id="tab-btn-2" onclick="switchTab(2)">2. Biểu diễn Lực bằng Mũi tên (Hình 35.3–35.4)</button>
+      <button class="nav-tab" id="tab-btn-3" onclick="switchTab(3)">3. Tác dụng của Lực &amp; Biến dạng</button>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="nav-tool-btn active" id="btn-sound" onclick="toggleSound()" title="Bật/tắt âm thanh vật lí chân thực">
+        <span id="sound-icon">🔊</span> <span id="sound-text">Âm thanh</span>
+      </button>
+      <button class="nav-tool-btn" onclick="openUnitTestModal()" title="Kiểm thử tự động V5.1">
+        🧪 Unit Test
+      </button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE -->
+  <main class="workspace">
+
+    <!-- LEFT CONTROL DOCK (.dock, 310px) -->
+    <aside class="dock">
+
+      <!-- TAB 1 DOCK: KHÁI NIỆM LỰC (ĐẨY & KÉO TRONG ĐỜI SỐNG) -->
+      <div id="dock-1" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Chọn 4 tình huống thực tế (H.35.1–35.2)</span>
+            <span class="pill" id="pill-t1-type">Lực đẩy</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-sc-cart" onclick="selectScenario1('cart')">🛒 Đẩy xe hàng<br><small>Siêu thị · Lực đẩy</small></button>
+            <button class="opt-btn cyan" id="btn-sc-block" onclick="selectScenario1('block')">🪵 Kéo khối gỗ<br><small>Mặt bàn · Lực kéo</small></button>
+            <button class="opt-btn amber" id="btn-sc-bow" onclick="selectScenario1('bow')">🏹 Kéo dây cung<br><small>Biến dạng đàn hồi</small></button>
+            <button class="opt-btn cyan" id="btn-sc-tug" onclick="selectScenario1('tug')">🪢 Kéo co hai đội<br><small>Hai lực ngược chiều</small></button>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>2. Điều chỉnh lực F (0–50 N) &amp; Hướng</span>
+            <span class="pill cyan" id="pill-t1-force">25 N</span>
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-head">
+              <span>Độ lớn lực tác dụng F (Newton)</span>
+              <span id="lbl-t1-f">25 N</span>
+            </div>
+            <input type="range" id="slider-t1-f" min="0" max="50" step="5" value="25" oninput="setForce1(Number(this.value))">
+          </div>
+          <div class="grid-4">
+            <button class="opt-btn" id="btn-d1-left" onclick="setDir1('left')">⬅️ Trái</button>
+            <button class="opt-btn active" id="btn-d1-right" onclick="setDir1('right')">➡️ Phải</button>
+            <button class="opt-btn cyan" id="btn-d1-up" onclick="setDir1('up')">⬆️ Lên</button>
+            <button class="opt-btn cyan" id="btn-d1-down" onclick="setDir1('down')">⬇️ Xuống</button>
+          </div>
+          <div class="toggle-row" onclick="toggleFriction1()">
+            <span>🧱 Ma sát mặt tiếp xúc (Gỗ / Sàn)</span>
+            <span class="switch-tag on" id="tag-fric-1">CÓ MA SÁT</span>
+          </div>
+          <div class="grid-2">
+            <button class="btn-primary" onclick="triggerPulse1()">▶ Tác dụng lực</button>
+            <button class="btn-secondary" onclick="resetTab1()">↺ Đặt lại</button>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-header"><span>Phân tích điểm đặt &amp; tác dụng</span></div>
+          <div class="note-box" id="box-t1-detail">
+            <strong>Điểm đặt lực:</strong> Tay cầm xe đẩy siêu thị.<br>
+            <strong>Vật tác dụng → Vật chịu lực:</strong> Người mua hàng đẩy xe hàng làm xe chuyển động theo hướng lực.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2 DOCK: BIỂU DIỄN LỰC BẰNG MŨI TÊN (3 YẾU TỐ) -->
+      <div id="dock-2" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Chế độ Bàn vẽ Kỹ thuật Milimét</span>
+            <span class="pill cyan" id="pill-t2-mode">Tự do</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-v2-free" onclick="setVectorMode2('free')">📐 Vẽ vectơ tự do<br><small>(Kéo trực tiếp mũi tên)</small></button>
+            <button class="opt-btn amber" id="btn-v2-quiz" onclick="setVectorMode2('quiz')">📝 Thử thách SGK<br><small>(4 bài tập chuẩn)</small></button>
+          </div>
+          <div id="box-quiz-selector" style="display:none; flex-direction:column; gap:5px;">
+            <div class="grid-4">
+              <button class="opt-btn amber active" id="btn-qz-0" onclick="selectQuizEx(0)">Bài 1</button>
+              <button class="opt-btn amber" id="btn-qz-1" onclick="selectQuizEx(1)">Bài 2</button>
+              <button class="opt-btn amber" id="btn-qz-2" onclick="selectQuizEx(2)">Bài 3</button>
+              <button class="opt-btn amber" id="btn-qz-3" onclick="selectQuizEx(3)">Bài 4</button>
+            </div>
+            <div class="note-box" id="box-qz-prompt" style="font-weight:600; color:var(--text-main);">
+              Bài 1: Biểu diễn lực kéo F = 30 N đặt tại điểm A, phương nằm ngang, chiều từ trái sang phải (0°), tỉ xích 1 cm = 10 N.
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>2. Thiết lập 3 yếu tố của Lực</span>
+            <span class="pill" id="pill-t2-vec">30 N · 0°</span>
+          </div>
+          <div class="grid-3">
+            <button class="opt-btn active" id="btn-org-A" onclick="setVecOrigin('A')">Điểm đặt A<br><small>(Mép trái)</small></button>
+            <button class="opt-btn" id="btn-org-O" onclick="setVecOrigin('O')">Điểm đặt O<br><small>(Tâm vật)</small></button>
+            <button class="opt-btn" id="btn-org-B" onclick="setVecOrigin('B')">Điểm đặt B<br><small>(Đỉnh trên)</small></button>
+          </div>
+          <div class="grid-3">
+            <button class="opt-btn cyan active" id="btn-ang-0" onclick="setVecAngle(0)">➡️ 0°<br><small>Ngang phải</small></button>
+            <button class="opt-btn cyan" id="btn-ang-180" onclick="setVecAngle(180)">⬅️ 180°<br><small>Ngang trái</small></button>
+            <button class="opt-btn cyan" id="btn-ang-90" onclick="setVecAngle(90)">⬆️ 90°<br><small>Đứng lên</small></button>
+            <button class="opt-btn cyan" id="btn-ang-270" onclick="setVecAngle(270)">⬇️ 270°<br><small>Đứng xuống</small></button>
+            <button class="opt-btn amber" id="btn-ang-30" onclick="setVecAngle(30)">↗️ Xiên 30°<br><small>Chếch lên</small></button>
+            <button class="opt-btn amber" id="btn-ang-45" onclick="setVecAngle(45)">↗️ Xiên 45°<br><small>Chếch lên</small></button>
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-head">
+              <span>Độ lớn lực F (10 N – 100 N)</span>
+              <span id="lbl-v2-f">30 N</span>
+            </div>
+            <input type="range" id="slider-v2-f" min="10" max="100" step="5" value="30" oninput="setVecForce(Number(this.value))">
+          </div>
+          <div class="grid-3">
+            <button class="opt-btn" id="btn-sc-5" onclick="setVecScale(5)">1 cm = 5 N</button>
+            <button class="opt-btn active" id="btn-sc-10" onclick="setVecScale(10)">1 cm = 10 N</button>
+            <button class="opt-btn" id="btn-sc-20" onclick="setVecScale(20)">1 cm = 20 N</button>
+          </div>
+          <div id="box-quiz-actions" style="display:none;" class="grid-2">
+            <button class="btn-primary" onclick="gradeQuizVector()">✔ Kiểm tra đáp án</button>
+            <button class="btn-cyan" onclick="autoFillQuizVector()">⚡ Vẽ mẫu chuẩn</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3 DOCK: TÁC DỤNG CỦA LỰC & HỢP LỰC CƠ BẢN -->
+      <div id="dock-3" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Chọn thí nghiệm Bàn Vật lí</span>
+            <span class="pill" id="pill-t3-mode">Biến dạng</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-m3-deform" onclick="setTab3Mode('deform')">🌀 Mode A: Biến dạng<br><small>Lò xo &amp; Bóng cao su</small></button>
+            <button class="opt-btn cyan" id="btn-m3-motion" onclick="setTab3Mode('motion')">🛷 Mode B: Chuyển động<br><small>Xe lăn ray đệm khí</small></button>
+          </div>
+        </div>
+
+        <!-- Mode A: Hooke's Law Spring & Rubber Ball -->
+        <div class="ctrl-card" id="card-m3-deform">
+          <div class="ctrl-header">
+            <span>2. Thí nghiệm Định luật Hooke (0–40 N)</span>
+            <span class="pill amber" id="pill-t3-dl">Δl = 4,0 cm</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-df-spring" onclick="setDeformObject('spring')">🌀 Lò xo xoắn<br><small>(Kéo / Nén)</small></button>
+            <button class="opt-btn amber" id="btn-df-ball" onclick="setDeformObject('ball')">🏀 Bóng cao su<br><small>(Nén đàn hồi)</small></button>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-sp-pull" onclick="setSpringAction('pull')">↔️ Kéo dãn (+F)</button>
+            <button class="opt-btn cyan" id="btn-sp-comp" onclick="setSpringAction('compress')">⇥ Nén lại (-F)</button>
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-head">
+              <span>Độ lớn lực tác dụng F (0 – 40 N)</span>
+              <span id="lbl-t3-f">20 N</span>
+            </div>
+            <input type="range" id="slider-t3-f" min="0" max="40" step="2" value="20" oninput="setDeformForce(Number(this.value))">
+          </div>
+          <button class="btn-secondary" onclick="setDeformForce(0)">↺ Thả tay (Trở về hình dạng ban đầu)</button>
+        </div>
+
+        <!-- Mode B: Air-Track Cart Velocity & Direction -->
+        <div class="ctrl-card" id="card-m3-motion" style="display:none;">
+          <div class="ctrl-header">
+            <span>2. Tác dụng lực lên xe lăn đang chạy</span>
+            <span class="pill cyan" id="pill-t3-vel">v = 2,0 m/s</span>
+          </div>
+          <div class="note-box" style="padding:5px 8px;">
+            Xe lăn đang chuyển động sang phải trên ray đệm khí (ma sát không đáng kể). Hãy tác dụng xung lực:
+          </div>
+          <button class="btn-primary" onclick="applyCartImpulse('same')">➡️ Lực cùng chiều chuyển động (Tăng tốc)</button>
+          <button class="btn-cyan" onclick="applyCartImpulse('opp')">⬅️ Lực ngược chiều chuyển động (Giảm tốc / Đổi chiều)</button>
+          <button class="opt-btn amber" onclick="applyCartImpulse('perp')" style="padding:7px;">⬆️ Lực vuông góc phương chuyển động (Đổi hướng)</button>
+          <button class="btn-secondary" onclick="resetCartTrack()">↺ Khởi động lại xe trên ray đệm khí</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT HiDPI STAGE -->
+    <section class="main-stage">
+      <!-- TOP-LEFT HUD BAR -->
+      <div class="top-hud" id="topHud">
+        <div class="hud-metrics" id="hudMetrics"></div>
+        <div class="hud-desc" id="hudDesc"></div>
+      </div>
+
+      <!-- MAIN HiDPI CANVAS -->
+      <canvas id="labCanvas"></canvas>
+
+      <!-- BOTTOM-RIGHT FLOATING .micro-lens (270x195px) -->
+      <div class="micro-lens">
+        <div class="micro-head">
+          <span id="lens-title">🔍 Phóng đại Điểm đặt lực</span>
+          <span id="lens-sub" style="color:var(--primary);">Lực đẩy</span>
+        </div>
+        <div class="micro-canvas-box">
+          <canvas id="microCanvas"></canvas>
+        </div>
+        <div class="micro-foot" id="lens-foot">
+          Tác dụng đẩy hoặc kéo của vật này lên vật khác gọi là lực (Đơn vị: N)
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 1) UNIT TEST MODAL -->
+  <div id="unitTestModal" class="modal-backdrop" onclick="if(event.target===this) closeUnitTestModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🧪 Kiểm thử tự động · KHTN6.C8.35 · Bài 35: Lực và biểu diễn lực</h3>
+        <button class="modal-close" onclick="closeUnitTestModal()">Đóng ✕</button>
+      </div>
+      <div class="test-list" id="unitTestResults"></div>
+    </div>
+  </div>
+
+  <!-- 2) SIM-CORE -->
+  <script id="sim-core">
+    const HPEDU_META = {
+      platform: 'HPEduVerse',
+      lab: 'ScienceLab',
+      grade: 6,
+      subject: 'KHTN',
+      book: 'Kết nối tri thức với cuộc sống',
+      lessonCode: 'khtn6_bai35',
+      lessonTitle: 'Bài 35: Lực và biểu diễn lực',
+      ctgdpt2018: ['KHTN6.C8.35'],
+      version: 'V5.1'
+    };
+
+    const SCENARIOS_T1 = {
+      cart: {
+        id: 'cart', name: 'Đẩy xe hàng siêu thị', typeLabel: 'Lực đẩy',
+        actor: 'Người mua hàng', target: 'Xe đẩy siêu thị', contactLabel: 'Tay cầm xe đẩy',
+        desc: 'Người mua hàng tác dụng lực đẩy vào tay cầm làm xe đẩy siêu thị bắt đầu chuyển động và tăng tốc.'
+      },
+      block: {
+        id: 'block', name: 'Kéo khối gỗ trên mặt bàn', typeLabel: 'Lực kéo',
+        actor: 'Sợi dây & Tay kéo', target: 'Khối gỗ sồi trên mặt bàn', contactLabel: 'Móc khoen đồng trên khối gỗ',
+        desc: 'Lực kéo tác dụng qua móc khoen đồng làm khối gỗ trượt trên mặt bàn thí nghiệm (chịu cản trở của lực ma sát).'
+      },
+      bow: {
+        id: 'bow', name: 'Kéo dây cung đàn hồi', typeLabel: 'Lực kéo',
+        actor: 'Tay cung thủ', target: 'Cánh cung & Dây cung', contactLabel: 'Điểm đặt ngón tay trên dây cung',
+        desc: 'Lực kéo làm dây cung căng ra và cánh cung gỗ uốn cong đàn hồi (lực gây biến dạng vật).'
+      },
+      tug: {
+        id: 'tug', name: 'Kéo co hai đội', typeLabel: 'Lực kéo',
+        actor: 'Đội Xanh & Đội Đỏ', target: 'Dải băng đỏ giữa dây thừng', contactLabel: 'Nút thắt trung tâm sợi dây',
+        desc: 'Hai đội tác dụng hai lực kéo ngược chiều nhau; khi hai lực có độ lớn khác nhau, dải băng di chuyển về phía đội kéo mạnh hơn.'
+      }
+    };
+
+    const QUIZ_EXERCISES = [
+      {
+        id: 0, title: 'Bài 1 (SGK Tr.124): Lực kéo nằm ngang sang phải',
+        prompt: 'Bài 1: Biểu diễn lực kéo F = 30 N đặt tại điểm A (mép trái), phương nằm ngang, chiều từ trái sang phải (0°), tỉ xích 1 cm = 10 N.',
+        origin: 'A', angleDeg: 0, forceN: 30, scaleUnit: 10
+      },
+      {
+        id: 1, title: 'Bài 2 (SGK Tr.124): Trọng lực thẳng đứng hướng xuống',
+        prompt: 'Bài 2: Biểu diễn trọng lực P = 20 N đặt tại tâm O của vật, phương thẳng đứng, chiều từ trên xuống dưới (270°), tỉ xích 1 cm = 5 N.',
+        origin: 'O', angleDeg: 270, forceN: 20, scaleUnit: 5
+      },
+      {
+        id: 2, title: 'Bài 3 (SGK Tr.125): Lực nâng thẳng đứng hướng lên',
+        prompt: 'Bài 3: Biểu diễn lực nâng F = 40 N đặt tại đỉnh B của vật, phương thẳng đứng, chiều hướng lên trên (90°), tỉ xích 1 cm = 20 N.',
+        origin: 'B', angleDeg: 90, forceN: 40, scaleUnit: 20
+      },
+      {
+        id: 3, title: 'Bài 4 (SGK Tr.125): Lực kéo xiên góc 30°',
+        prompt: 'Bài 4: Biểu diễn lực kéo F = 15 N đặt tại điểm A, phương hợp với phương ngang một góc 30° hướng lên trên, tỉ xích 1 cm = 5 N.',
+        origin: 'A', angleDeg: 30, forceN: 15, scaleUnit: 5
+      }
+    ];
+
+    function calcSpringDeformation(forceN, actionType) {
+      const f = Math.max(0, Math.min(40, Number(forceN) || 0));
+      // Hooke's Law: k = 5 N/cm => Δl = F / 5 (cm), max 8.0 cm at 40 N
+      const deltaCm = Number((f / 5).toFixed(1));
+      const signedDeltaCm = actionType === 'compress' ? -deltaCm : deltaCm;
+      return { forceN: f, deltaCm, signedDeltaCm };
+    }
+
+    function calcVectorSegments(forceN, scaleUnit) {
+      const f = Math.max(5, Number(forceN) || 10);
+      const s = Math.max(1, Number(scaleUnit) || 10);
+      return Number((f / s).toFixed(2));
+    }
+
+    function verifyVectorQuiz(userState, targetEx) {
+      const originOk = userState.origin === targetEx.origin;
+      const angleOk = ((userState.angleDeg % 360) + 360) % 360 === ((targetEx.angleDeg % 360) + 360) % 360;
+      const forceOk = Number(userState.forceN) === Number(targetEx.forceN);
+      const scaleOk = Number(userState.scaleUnit) === Number(targetEx.scaleUnit);
+      return {
+        allOk: originOk && angleOk && forceOk && scaleOk,
+        originOk,
+        angleOk,
+        forceOk,
+        scaleOk
+      };
+    }
+
+    const SimState = {
+      tab: 1,
+      soundOn: true,
+
+      // Tab 1: Push & Pull
+      sc1: 'cart',
+      force1N: 25,
+      dir1: 'right',          // 'left' | 'right' | 'up' | 'down'
+      friction1: true,
+      objOffsetX: 0,
+      objOffsetY: 0,
+      objVelX: 0,
+      objVelY: 0,
+
+      // Tab 2: Vector Drafting Table
+      vecMode2: 'free',       // 'free' | 'quiz'
+      quizIdx: 0,
+      vecOrigin: 'A',         // 'A' | 'O' | 'B'
+      vecAngleDeg: 0,
+      vecForceN: 30,
+      vecScaleUnit: 10,
+      quizGrade: null,
+      draggingTip: false,
+
+      // Tab 3: Effects of Force (Deformation & Motion)
+      tab3Mode: 'deform',     // 'deform' | 'motion'
+      deformObj: 'spring',    // 'spring' | 'ball'
+      springAction: 'pull',   // 'pull' | 'compress'
+      deformForceN: 20,
+
+      cartX: 0,               // relative offset on air track (-210..210)
+      cartVx: 85,             // px/s (positive = moving right)
+      cartVy: 0,
+      cartY: 0,
+      lastImpulseLabel: 'Chuyển động đều sang phải',
+      velHistory: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0],
+
+      hitRegions: []
+    };
+
+    // Pure Physical Foley Web Audio Engine (Zero Synthetic UI Beeps/Clicks)
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!SimState.soundOn) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    ['pointerdown', 'keydown'].forEach(ev => {
+      window.addEventListener(ev, () => { if (SimState.soundOn) getAudioCtx(); }, { once: true });
+    });
+
+    function playWoodBlockSlideSound() {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const dur = 0.28;
+      const buf = ctxA.createBuffer(1, Math.floor(ctxA.sampleRate * dur), ctxA.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / d.length) * Math.PI);
+      const src = ctxA.createBufferSource(); src.buffer = buf;
+      const flt = ctxA.createBiquadFilter(); flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(280, now);
+      flt.frequency.linearRampToValueAtTime(180, now + dur);
+      flt.Q.value = 1.6;
+      const g = ctxA.createGain();
+      g.gain.setValueAtTime(0.075, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(flt); flt.connect(g); g.connect(ctxA.destination);
+      src.start(now);
+    }
+
+    function playCartRollingRumble() {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const dur = 0.34;
+      const buf = ctxA.createBuffer(1, Math.floor(ctxA.sampleRate * dur), ctxA.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / d.length) * Math.PI);
+      const src = ctxA.createBufferSource(); src.buffer = buf;
+      const flt = ctxA.createBiquadFilter(); flt.type = 'lowpass';
+      flt.frequency.setValueAtTime(220, now);
+      const g = ctxA.createGain();
+      g.gain.setValueAtTime(0.085, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(flt); flt.connect(g); g.connect(ctxA.destination);
+      src.start(now);
+    }
+
+    function playSpringMetalCreak(forceN) {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const osc = ctxA.createOscillator(), g = ctxA.createGain();
+      osc.type = 'sawtooth';
+      const f0 = 150 + (forceN / 40) * 190;
+      osc.frequency.setValueAtTime(f0 * 0.9, now);
+      osc.frequency.exponentialRampToValueAtTime(f0 * 1.15, now + 0.08);
+      const flt = ctxA.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = f0 * 2.2; flt.Q.value = 3.0;
+      g.gain.setValueAtTime(0.045, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.connect(flt); flt.connect(g); g.connect(ctxA.destination);
+      osc.start(now); osc.stop(now + 0.095);
+    }
+
+    function playRubberElasticStretch() {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const osc = ctxA.createOscillator(), g = ctxA.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.11);
+      g.gain.setValueAtTime(0.065, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.connect(g); g.connect(ctxA.destination);
+      osc.start(now); osc.stop(now + 0.125);
+    }
+
+    // --- HiDPI CANVAS 2D ENGINE ---
+    const canvas = document.getElementById('labCanvas');
+    const ctx = canvas.getContext('2d');
+    const microCanvas = document.getElementById('microCanvas');
+    const mctx = microCanvas.getContext('2d');
+    let W = 820, H = 480, mW = 248, mH = 132;
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.lineTo(x + w - rad, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + rad);
+      c.lineTo(x + w, y + h - rad);
+      c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      c.lineTo(x + rad, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - rad);
+      c.lineTo(x, y + rad);
+      c.quadraticCurveTo(x, y, x + rad, y);
+      c.closePath();
+    }
+
+    function drawVectorArrow(c, x1, y1, x2, y2, color, label, segments, showHandle) {
+      c.save();
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 6) { c.restore(); return; }
+      const ang = Math.atan2(dy, dx);
+
+      // Origin Point Dot
+      c.fillStyle = color;
+      c.beginPath(); c.arc(x1, y1, 4.8, 0, Math.PI * 2); c.fill();
+
+      // Main Shaft
+      c.strokeStyle = color; c.lineWidth = 3.6; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - Math.cos(ang) * 12, y2 - Math.sin(ang) * 12); c.stroke();
+
+      // Scale Segment Tick Marks
+      if (segments && segments > 1) {
+        const wholeSegs = Math.floor(segments);
+        c.strokeStyle = '#0F172A'; c.lineWidth = 1.8;
+        for (let s = 1; s <= wholeSegs; s++) {
+          if (Math.abs(s - segments) < 0.05) continue;
+          const sx = x1 + (dx * s) / segments;
+          const sy = y1 + (dy * s) / segments;
+          const nx = -Math.sin(ang) * 5.5, ny = Math.cos(ang) * 5.5;
+          c.beginPath(); c.moveTo(sx - nx, sy - ny); c.lineTo(sx + nx, sy + ny); c.stroke();
+        }
+      }
+
+      // Crisp Arrowhead
+      c.fillStyle = color;
+      c.beginPath();
+      c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(ang - 0.36) * 15, y2 - Math.sin(ang - 0.36) * 15);
+      c.lineTo(x2 - Math.cos(ang + 0.36) * 15, y2 - Math.sin(ang + 0.36) * 15);
+      c.closePath(); c.fill();
+
+      if (showHandle) {
+        c.strokeStyle = 'rgba(220, 38, 38, 0.35)'; c.lineWidth = 2;
+        c.beginPath(); c.arc(x2, y2, 12, 0, Math.PI * 2); c.stroke();
+      }
+
+      if (label) {
+        const mx = (x1 + x2) / 2 - Math.sin(ang) * 18;
+        const my = (y1 + y2) / 2 + Math.cos(ang) * 18;
+        c.font = '800 10.6px Inter, sans-serif';
+        const tw = c.measureText(label).width + 12;
+        c.fillStyle = 'rgba(255,255,255,0.95)';
+        drawRoundRect(c, mx - tw / 2, my - 10, tw, 20, 5); c.fill();
+        c.strokeStyle = color; c.lineWidth = 1.2; c.stroke();
+        c.fillStyle = color; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(label, mx, my);
+      }
+      c.restore();
+    }
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r1 = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : null;
+      W = (r1 && r1.width > 120) ? r1.width : 820;
+      H = (r1 && r1.height > 120) ? r1.height : 480;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const r2 = microCanvas.parentElement ? microCanvas.parentElement.getBoundingClientRect() : null;
+      mW = (r2 && r2.width > 60) ? r2.width : 248;
+      mH = (r2 && r2.height > 40) ? r2.height : 132;
+      microCanvas.width = Math.round(mW * dpr);
+      microCanvas.height = Math.round(mH * dpr);
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    // Pointer Drag & Click Support on Canvas (for Tab 2 Direct Arrow Dragging & Tab 1/2 Hotspots)
+    function getCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (W / rect.width),
+        y: (e.clientY - rect.top) * (H / rect.height)
+      };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const pt = getCanvasCoords(e);
+      if (SimState.tab === 2 && SimState.tipCoords) {
+        if (Math.hypot(pt.x - SimState.tipCoords.x, pt.y - SimState.tipCoords.y) <= 22) {
+          SimState.draggingTip = true;
+          canvas.setPointerCapture(e.pointerId);
+          return;
+        }
+      }
+      for (let i = SimState.hitRegions.length - 1; i >= 0; i--) {
+        const r = SimState.hitRegions[i];
+        if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) {
+          r.onClick();
+          return;
+        }
+      }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const pt = getCanvasCoords(e);
+      if (SimState.draggingTip && SimState.tab === 2 && SimState.originCoords) {
+        const dx = pt.x - SimState.originCoords.x;
+        const dy = SimState.originCoords.y - pt.y; // y-up
+        const distPx = Math.hypot(dx, dy);
+        let deg = Math.round((Math.atan2(dy, dx) * 180) / Math.PI / 15) * 15;
+        if (deg < 0) deg += 360;
+        const pxPerCm = 36;
+        const cm = Math.max(0.5, Math.min(10, distPx / pxPerCm));
+        const rawForce = Math.round((cm * SimState.vecScaleUnit) / 5) * 5;
+        SimState.vecAngleDeg = deg % 360;
+        SimState.vecForceN = Math.max(10, Math.min(100, rawForce));
+        SimState.quizGrade = null;
+        syncUI();
+        return;
+      }
+      const nearTip = SimState.tab === 2 && SimState.tipCoords && Math.hypot(pt.x - SimState.tipCoords.x, pt.y - SimState.tipCoords.y) <= 22;
+      const hit = SimState.hitRegions.some(r => pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h);
+      canvas.style.cursor = nearTip ? 'grab' : (hit ? 'pointer' : 'default');
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (SimState.draggingTip) {
+        SimState.draggingTip = false;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+    });
+
+    // TAB 1 RENDERER: PUSH & PULL SCENARIOS WITH REALISTIC LAB APPARATUS
+    function renderTab1(dt) {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const areaW = W - 296;
+      const cx = 18 + areaW * 0.5, groundY = H * 0.68;
+
+      // Physics update for object motion under applied force & friction
+      const fMag = SimState.force1N;
+      const fricThreshold = SimState.friction1 ? 10 : 0;
+      const netF = Math.max(0, fMag - fricThreshold);
+      const maxSpan = 110;
+
+      if (SimState.sc1 === 'cart' || SimState.sc1 === 'block') {
+        if (netF > 0) {
+          const dirX = SimState.dir1 === 'left' ? -1 : (SimState.dir1 === 'right' ? 1 : 0);
+          const dirY = SimState.dir1 === 'up' ? -1 : (SimState.dir1 === 'down' ? 1 : 0);
+          SimState.objVelX = dirX * (netF * 2.2);
+          SimState.objVelY = dirY * (netF * 1.1);
+          SimState.objOffsetX = Math.max(-maxSpan, Math.min(maxSpan, SimState.objOffsetX + SimState.objVelX * dt));
+          SimState.objOffsetY = Math.max(-45, Math.min(0, SimState.objOffsetY + SimState.objVelY * dt));
+        } else {
+          SimState.objVelX = 0; SimState.objVelY = 0;
+        }
+      }
+
+      // Brushed aluminum / oak lab bench surface
+      const benchG = ctx.createLinearGradient(0, groundY, 0, groundY + 22);
+      benchG.addColorStop(0, '#CBD5E1'); benchG.addColorStop(1, '#94A3B8');
+      ctx.fillStyle = benchG; ctx.fillRect(22, groundY, areaW, 20);
+      ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(22, groundY); ctx.lineTo(22 + areaW, groundY); ctx.stroke();
+
+      const fLen = fMag === 0 ? 0 : 32 + (fMag / 50) * 76;
+      const angMap = { right: 0, left: Math.PI, up: -Math.PI / 2, down: Math.PI / 2 };
+      const rad = angMap[SimState.dir1];
+
+      if (SimState.sc1 === 'cart') {
+        const cartX = cx + SimState.objOffsetX;
+        const cartY = groundY + SimState.objOffsetY;
+        // Brushed steel shopping cart
+        ctx.fillStyle = '#E0F2FE'; ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 2.4;
+        drawRoundRect(ctx, cartX - 38, cartY - 56, 76, 40, 6); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(cartX - 38, cartY - 56); ctx.lineTo(cartX - 48, cartY - 68); ctx.stroke();
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(cartX - 22, cartY - 8, 8, 0, Math.PI * 2); ctx.arc(cartX + 22, cartY - 8, 8, 0, Math.PI * 2); ctx.fill();
+
+        const px = cartX - 46, py = cartY - 64;
+        if (fLen > 0) drawVectorArrow(ctx, px, py, px + Math.cos(rad) * fLen, py + Math.sin(rad) * fLen, '#059669', `F đẩy = ${fMag} N`, 0, false);
+        if (SimState.friction1 && fMag > 0 && SimState.dir1 === 'right') {
+          drawVectorArrow(ctx, cartX, cartY - 2, cartX - Math.min(48, fLen * 0.45), cartY - 2, '#D97706', 'F ma sát', 0, false);
+        }
+      } else if (SimState.sc1 === 'block') {
+        // Oak wood block with brass eyelet
+        const bx = cx + SimState.objOffsetX;
+        const by = groundY - 46 + SimState.objOffsetY;
+        const oakG = ctx.createLinearGradient(bx - 42, by, bx + 42, by + 46);
+        oakG.addColorStop(0, '#FDE68A'); oakG.addColorStop(1, '#D97706');
+        ctx.fillStyle = oakG; ctx.strokeStyle = '#92400E'; ctx.lineWidth = 2.2;
+        drawRoundRect(ctx, bx - 42, by, 84, 46, 5); ctx.fill(); ctx.stroke();
+        // Brass hook ring
+        const hx = SimState.dir1 === 'left' ? bx - 46 : bx + 46;
+        const hy = by + 23;
+        ctx.strokeStyle = '#B45309'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.stroke();
+
+        if (fLen > 0) drawVectorArrow(ctx, hx, hy, hx + Math.cos(rad) * fLen, hy + Math.sin(rad) * fLen, '#0284C7', `F kéo = ${fMag} N`, 0, false);
+        if (SimState.friction1 && fMag > 0) {
+          const fOpp = SimState.dir1 === 'left' ? 1 : -1;
+          drawVectorArrow(ctx, bx, by + 44, bx + fOpp * Math.min(52, fLen * 0.5), by + 44, '#DC2626', 'F ma sát', 0, false);
+        }
+      } else if (SimState.sc1 === 'bow') {
+        // Wooden recurve bow deformed elastically by pull force F
+        const bend = (fMag / 50) * 44;
+        const bx = cx - 40;
+        ctx.strokeStyle = '#92400E'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(bx + bend * 0.4, groundY - 165);
+        ctx.quadraticCurveTo(bx - 28, groundY - 95, bx + bend * 0.4, groundY - 25);
+        ctx.stroke();
+
+        // Elastic bowstring pulled right
+        const pullX = bx + bend * 0.4 + bend * 1.4;
+        const pullY = groundY - 95;
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(bx + bend * 0.4, groundY - 165);
+        ctx.lineTo(pullX, pullY);
+        ctx.lineTo(bx + bend * 0.4, groundY - 25);
+        ctx.stroke();
+
+        if (fLen > 0) drawVectorArrow(ctx, pullX, pullY, pullX + fLen, pullY, '#D97706', `F kéo dây = ${fMag} N`, 0, false);
+      } else {
+        // Tug of war: Team Blue (25 N left) vs Team Red (F N right)
+        const netShift = ((fMag - 25) / 25) * 65;
+        const knotX = cx + netShift;
+        const ropeY = groundY - 46;
+        ctx.strokeStyle = '#B45309'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(knotX - 135, ropeY); ctx.lineTo(knotX + 135, ropeY); ctx.stroke();
+        ctx.fillStyle = '#DC2626'; ctx.fillRect(knotX - 4, ropeY - 8, 8, 22);
+
+        drawVectorArrow(ctx, knotX - 8, ropeY - 14, knotX - 8 - 58, ropeY - 14, '#0284C7', 'Đội Xanh: 25 N', 0, false);
+        if (fLen > 0) drawVectorArrow(ctx, knotX + 8, ropeY - 14, knotX + 8 + fLen, ropeY - 14, '#DC2626', `Đội Đỏ: ${fMag} N`, 0, false);
+      }
+    }
+
+    // TAB 2 RENDERER: CALIBRATED MILLIMETER VECTOR DRAFTING TABLE (HÌNH 35.3 - 35.4)
+    function renderTab2() {
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+      const areaW = W - 296;
+      const pxPerCm = 36;
+
+      // Millimeter Graph Paper Grid (5mm minor, 10mm = 1cm major)
+      ctx.strokeStyle = 'rgba(2, 132, 199, 0.08)'; ctx.lineWidth = 0.8;
+      for (let x = 22; x < 22 + areaW; x += pxPerCm / 2) { ctx.beginPath(); ctx.moveTo(x, 94); ctx.lineTo(x, H - 14); ctx.stroke(); }
+      for (let y = 94; y < H - 14; y += pxPerCm / 2) { ctx.beginPath(); ctx.moveTo(22, y); ctx.lineTo(22 + areaW, y); ctx.stroke(); }
+
+      ctx.strokeStyle = 'rgba(2, 132, 199, 0.18)'; ctx.lineWidth = 1.2;
+      for (let x = 22; x < 22 + areaW; x += pxPerCm) { ctx.beginPath(); ctx.moveTo(x, 94); ctx.lineTo(x, H - 14); ctx.stroke(); }
+      for (let y = 94; y < H - 14; y += pxPerCm) { ctx.beginPath(); ctx.moveTo(22, y); ctx.lineTo(22 + areaW, y); ctx.stroke(); }
+
+      // Graduated Acrylic Ruler at bottom-left showing exact 1 cm = scaleUnit N
+      const rx = 30, ry = H - 36;
+      ctx.fillStyle = 'rgba(240, 249, 255, 0.92)'; ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 1.5;
+      drawRoundRect(ctx, rx, ry, pxPerCm * 4, 22, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0369A1'; ctx.font = '800 9.5px Inter, sans-serif'; ctx.textAlign = 'center';
+      for (let i = 0; i <= 4; i++) {
+        const tx = rx + i * pxPerCm;
+        ctx.beginPath(); ctx.moveTo(tx, ry); ctx.lineTo(tx, ry + 8); ctx.stroke();
+        if (i < 4) ctx.fillText(`${(i + 1) * SimState.vecScaleUnit}N`, tx + pxPerCm / 2, ry + 15);
+      }
+
+      // Target Object Block at Center of Drafting Table
+      const cx = 18 + areaW * 0.42, cy = H * 0.56;
+      const bw = 96, bh = 68;
+      const oakG = ctx.createLinearGradient(cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2);
+      oakG.addColorStop(0, '#FEF3C7'); oakG.addColorStop(1, '#FDE68A');
+      ctx.fillStyle = oakG; ctx.strokeStyle = '#B45309'; ctx.lineWidth = 2.4;
+      drawRoundRect(ctx, cx - bw / 2, cy - bh / 2, bw, bh, 7); ctx.fill(); ctx.stroke();
+
+      // 3 Clickable Points of Application: A (Left Edge), O (Center), B (Top Edge)
+      const points = {
+        A: { x: cx - bw / 2, y: cy, label: 'A' },
+        O: { x: cx, y: cy, label: 'O' },
+        B: { x: cx, y: cy - bh / 2, label: 'B' }
+      };
+
+      Object.entries(points).forEach(([key, pt]) => {
+        const active = SimState.vecOrigin === key;
+        ctx.fillStyle = active ? '#DC2626' : '#0284C7';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, active ? 6.5 : 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0F172A'; ctx.font = '800 10.5px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(pt.label, pt.x - 10, pt.y - 10);
+
+        SimState.hitRegions.push({
+          x: pt.x - 15, y: pt.y - 15, w: 30, h: 30,
+          onClick: () => setVecOrigin(key)
+        });
+      });
+
+      // Draw User's Segmented Force Vector Arrow
+      const org = points[SimState.vecOrigin];
+      const segs = calcVectorSegments(SimState.vecForceN, SimState.vecScaleUnit);
+      const lenPx = segs * pxPerCm;
+      const rad = (SimState.vecAngleDeg * Math.PI) / 180;
+      const tipX = org.x + Math.cos(rad) * lenPx;
+      const tipY = org.y - Math.sin(rad) * lenPx;
+
+      SimState.originCoords = { x: org.x, y: org.y };
+      SimState.tipCoords = { x: tipX, y: tipY };
+
+      // Reference horizontal dashed line & angle arc when inclined (30°, 45°, etc.)
+      if (SimState.vecAngleDeg > 0 && SimState.vecAngleDeg < 360) {
+        ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(org.x, org.y); ctx.lineTo(org.x + 70, org.y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#D97706'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(org.x, org.y, 26, -rad, 0); ctx.stroke();
+        ctx.fillStyle = '#B45309'; ctx.font = '700 9.5px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(`${SimState.vecAngleDeg}°`, org.x + 30, org.y - 8);
+      }
+
+      drawVectorArrow(ctx, org.x, org.y, tipX, tipY, '#DC2626', `F⃗ = ${SimState.vecForceN} N`, segs, true);
+    }
+
+    // TAB 3 RENDERER: HOOKE'S LAW SPRING/RUBBER DEFORMATION & AIR-TRACK CART MOTION
+    function renderTab3(dt) {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const areaW = W - 296;
+      const cx = 18 + areaW * 0.46;
+
+      if (SimState.tab3Mode === 'deform') {
+        const def = calcSpringDeformation(SimState.deformForceN, SimState.springAction);
+        const topY = 98;
+
+        // Aluminum lab support frame
+        ctx.fillStyle = '#334155'; ctx.fillRect(cx - 110, topY, 220, 10);
+        ctx.fillRect(cx - 100, topY, 10, H - topY - 22);
+        ctx.fillRect(cx - 125, H - 28, 120, 10);
+
+        // Graduated Millimeter Ruler on Right of Apparatus
+        const rulerX = cx + 78;
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 1.6;
+        drawRoundRect(ctx, rulerX, topY + 20, 42, 230, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0F172A'; ctx.font = '700 8.8px Inter, sans-serif'; ctx.textAlign = 'left';
+        for (let cm = 0; cm <= 16; cm += 2) {
+          const ry = topY + 34 + cm * 12.5;
+          ctx.beginPath(); ctx.moveTo(rulerX, ry); ctx.lineTo(rulerX + 10, ry); ctx.stroke();
+          ctx.fillText(`${cm} cm`, rulerX + 13, ry + 3);
+        }
+
+        const natLenPx = 100; // 8.0 cm natural length
+        const curLenPx = Math.max(45, natLenPx + def.signedDeltaCm * 12.5);
+        const startY = topY + 34;
+        const endY = startY + curLenPx;
+
+        if (SimState.deformObj === 'spring') {
+          // Metallic helical spring coils
+          ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          const turns = 12;
+          for (let i = 0; i <= turns; i++) {
+            const sy = startY + (curLenPx * i) / turns;
+            const sx = cx + (i === 0 || i === turns ? 0 : (i % 2 === 0 ? -18 : 18));
+            if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+          }
+          ctx.stroke();
+        } else {
+          // Elastic rubber ball squashed or stretched
+          const rx = 38 - def.signedDeltaCm * 1.8;
+          const ry = 38 + def.signedDeltaCm * 2.2;
+          const bG = ctx.createRadialGradient(cx - 10, startY + 36, 6, cx, startY + 42, 46);
+          bG.addColorStop(0, '#FDBA74'); bG.addColorStop(1, '#EA580C');
+          ctx.fillStyle = bG; ctx.strokeStyle = '#9A3412'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(cx, startY + 46, Math.max(22, rx), Math.max(20, ry), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+
+        // Pointer marker to millimeter ruler
+        ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(cx, endY); ctx.lineTo(rulerX, endY); ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (def.forceN > 0) {
+          const arrowDir = SimState.springAction === 'pull' ? 1 : -1;
+          drawVectorArrow(ctx, cx, endY, cx, endY + arrowDir * (28 + def.forceN * 0.9), '#DC2626', `F = ${def.forceN} N`, 0, false);
+        }
+      } else {
+        // Air-track Cart Motion Simulation
+        const trackY = H * 0.68;
+        SimState.cartX += SimState.cartVx * dt;
+        SimState.cartY += SimState.cartVy * dt;
+
+        // Keep cart inside track bounds smoothly
+        const maxTrack = areaW * 0.42;
+        if (SimState.cartX > maxTrack) { SimState.cartX = -maxTrack; SimState.cartY = 0; SimState.cartVy = 0; }
+        if (SimState.cartX < -maxTrack) { SimState.cartX = maxTrack; SimState.cartY = 0; SimState.cartVy = 0; }
+        SimState.cartY = Math.max(-75, Math.min(0, SimState.cartY));
+
+        // Brushed aluminum air track
+        ctx.fillStyle = '#CBD5E1'; ctx.strokeStyle = '#64748B'; ctx.lineWidth = 2;
+        drawRoundRect(ctx, 22, trackY, areaW, 18, 5); ctx.fill(); ctx.stroke();
+
+        const kx = cx + SimState.cartX;
+        const ky = trackY - 38 + SimState.cartY;
+        ctx.fillStyle = '#DBEAFE'; ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 2.4;
+        drawRoundRect(ctx, kx - 38, ky, 76, 36, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(kx - 22, ky + 36, 7, 0, Math.PI * 2); ctx.arc(kx + 22, ky + 36, 7, 0, Math.PI * 2); ctx.fill();
+
+        // Velocity Vector Arrow
+        const vLen = Math.min(95, Math.hypot(SimState.cartVx, SimState.cartVy) * 0.55);
+        const vAng = Math.atan2(SimState.cartVy, SimState.cartVx);
+        if (vLen > 8) {
+          drawVectorArrow(ctx, kx, ky - 14, kx + Math.cos(vAng) * vLen, ky - 14 + Math.sin(vAng) * vLen, '#059669', `v⃗ = ${(Math.hypot(SimState.cartVx, SimState.cartVy) / 42.5).toFixed(1)} m/s`, 0, false);
+        }
+      }
+    }
+
+    // BOTTOM-RIGHT FLOATING .micro-lens (270x195px)
+    function updateMicroLens() {
+      mctx.clearRect(0, 0, mW, mH);
+      mctx.fillStyle = '#FFFFFF';
+      mctx.fillRect(0, 0, mW, mH);
+
+      if (SimState.tab === 1) {
+        const sc = SCENARIOS_T1[SimState.sc1];
+        mctx.fillStyle = '#ECFDF5'; drawRoundRect(mctx, 10, 10, mW - 20, mH - 20, 8); mctx.fill();
+        mctx.strokeStyle = '#059669'; mctx.lineWidth = 1.6; mctx.stroke();
+        mctx.fillStyle = '#065F46'; mctx.font = '800 10px Inter, sans-serif'; mctx.textAlign = 'center';
+        mctx.fillText(`${sc.typeLabel} · Độ lớn: ${SimState.force1N} N`, mW / 2, 34);
+        mctx.fillStyle = '#0F172A'; mctx.font = '700 8.8px Inter, sans-serif';
+        mctx.fillText(`Điểm đặt: ${sc.contactLabel}`, mW / 2, 58);
+        mctx.fillStyle = '#0284C7';
+        mctx.fillText(`Đơn vị đo lực: Newton (N)`, mW / 2, 82);
+      } else if (SimState.tab === 2) {
+        const segs = calcVectorSegments(SimState.vecForceN, SimState.vecScaleUnit);
+        mctx.fillStyle = '#F0F9FF'; drawRoundRect(mctx, 10, 8, mW - 20, mH - 16, 8); mctx.fill();
+        mctx.strokeStyle = '#0284C7'; mctx.lineWidth = 1.6; mctx.stroke();
+        mctx.fillStyle = '#0369A1'; mctx.font = '800 9.6px Inter, sans-serif'; mctx.textAlign = 'left';
+        mctx.fillText(`1. Điểm đặt: Điểm ${SimState.vecOrigin}`, 18, 26);
+        mctx.fillText(`2. Phương & Chiều: Góc ${SimState.vecAngleDeg}°`, 18, 46);
+        mctx.fillText(`3. Độ lớn: F = ${SimState.vecForceN} N`, 18, 66);
+        mctx.fillStyle = '#059669';
+        mctx.fillText(`→ Chiều dài mũi tên: ${segs} cm (${segs} đoạn)`, 18, 88);
+      } else if (SimState.tab3Mode === 'deform') {
+        // Mini Hooke's Law Force vs Extension Graph
+        const def = calcSpringDeformation(SimState.deformForceN, SimState.springAction);
+        mctx.strokeStyle = '#94A3B8'; mctx.lineWidth = 1.2;
+        mctx.beginPath(); mctx.moveTo(32, mH - 22); mctx.lineTo(mW - 16, mH - 22); mctx.moveTo(32, 16); mctx.lineTo(32, mH - 22); mctx.stroke();
+        mctx.strokeStyle = '#059669'; mctx.lineWidth = 2.2;
+        mctx.beginPath(); mctx.moveTo(32, mH - 22); mctx.lineTo(mW - 24, 24); mctx.stroke();
+        const px = 32 + (def.forceN / 40) * (mW - 56);
+        const py = (mH - 22) - (def.deltaCm / 8) * (mH - 46);
+        mctx.fillStyle = '#DC2626'; mctx.beginPath(); mctx.arc(px, py, 4.5, 0, Math.PI * 2); mctx.fill();
+        mctx.fillStyle = '#0F172A'; mctx.font = '700 8.8px Inter, sans-serif'; mctx.textAlign = 'left';
+        mctx.fillText(`Đồ thị F - Δl: F=${def.forceN}N → Δl=${def.deltaCm}cm`, 38, 22);
+      } else {
+        // Mini Velocity-Time Graph
+        mctx.strokeStyle = '#94A3B8'; mctx.lineWidth = 1.2;
+        mctx.beginPath(); mctx.moveTo(26, mH - 22); mctx.lineTo(mW - 16, mH - 22); mctx.moveTo(26, 16); mctx.lineTo(26, mH - 22); mctx.stroke();
+        mctx.strokeStyle = '#0284C7'; mctx.lineWidth = 2.2;
+        mctx.beginPath();
+        SimState.velHistory.forEach((v, idx) => {
+          const gx = 26 + (idx / (SimState.velHistory.length - 1)) * (mW - 46);
+          const gy = (mH - 22) - Math.min(1, v / 4.5) * (mH - 46);
+          if (idx === 0) mctx.moveTo(gx, gy); else mctx.lineTo(gx, gy);
+        });
+        mctx.stroke();
+        mctx.fillStyle = '#0F172A'; mctx.font = '700 8.8px Inter, sans-serif'; mctx.textAlign = 'left';
+        mctx.fillText(`Đồ thị tốc độ v(t): ${(Math.hypot(SimState.cartVx, SimState.cartVy) / 42.5).toFixed(1)} m/s`, 32, 22);
+      }
+    }
+
+    let lastTs = performance.now();
+    function animLoop(now) {
+      const dt = Math.min((now - lastTs) / 1000, 0.05);
+      lastTs = now;
+      SimState.hitRegions = [];
+
+      if (SimState.tab === 1) renderTab1(dt);
+      else if (SimState.tab === 2) renderTab2();
+      else renderTab3(dt);
+
+      updateMicroLens();
+      requestAnimationFrame(animLoop);
+    }
+
+    window.HPEduSimAPI = {
+      getInfo: () => ({
+        ...HPEDU_META,
+        tab: SimState.tab,
+        sc1: SimState.sc1,
+        force1N: SimState.force1N,
+        vecOrigin: SimState.vecOrigin,
+        vecAngleDeg: SimState.vecAngleDeg,
+        vecForceN: SimState.vecForceN,
+        vecScaleUnit: SimState.vecScaleUnit,
+        deformForceN: SimState.deformForceN
+      }),
+      setTab: (id) => { if ([1, 2, 3].includes(Number(id))) switchTab(Number(id)); },
+      runTests: () => runSimUnitTests(),
+      reset: () => { resetTab1(); resetCartTrack(); setDeformForce(20); }
+    };
+  </script>
+
+  <!-- 3) SIM-UI -->
+  <script id="sim-ui">
+    function toggleSound() {
+      SimState.soundOn = !SimState.soundOn;
+      document.getElementById('btn-sound').classList.toggle('active', SimState.soundOn);
+      document.getElementById('sound-icon').textContent = SimState.soundOn ? '🔊' : '🔇';
+      document.getElementById('sound-text').textContent = SimState.soundOn ? 'Âm thanh' : 'Tắt tiếng';
+      if (SimState.soundOn) getAudioCtx();
+    }
+
+    function switchTab(id) {
+      SimState.tab = id;
+      [1, 2, 3].forEach(t => {
+        document.getElementById(`tab-btn-${t}`).classList.toggle('active', t === id);
+        document.getElementById(`dock-${t}`).style.display = t === id ? 'flex' : 'none';
+      });
+      syncUI();
+    }
+
+    // Tab 1
+    function selectScenario1(id) {
+      SimState.sc1 = id;
+      SimState.objOffsetX = 0; SimState.objOffsetY = 0;
+      if (id === 'block') playWoodBlockSlideSound();
+      else if (id === 'cart') playCartRollingRumble();
+      else playRubberElasticStretch();
+      ['cart', 'block', 'bow', 'tug'].forEach(k => document.getElementById(`btn-sc-${k}`).classList.toggle('active', k === id));
+      syncUI();
+    }
+
+    function setForce1(v) {
+      SimState.force1N = v;
+      syncUI();
+    }
+
+    function setDir1(d) {
+      SimState.dir1 = d;
+      ['left', 'right', 'up', 'down'].forEach(k => document.getElementById(`btn-d1-${k}`).classList.toggle('active', k === d));
+      syncUI();
+    }
+
+    function toggleFriction1() {
+      SimState.friction1 = !SimState.friction1;
+      const t = document.getElementById('tag-fric-1');
+      t.textContent = SimState.friction1 ? 'CÓ MA SÁT' : 'KHÔNG MA SÁT';
+      t.classList.toggle('on', SimState.friction1);
+      syncUI();
+    }
+
+    function triggerPulse1() {
+      if (SimState.sc1 === 'block') playWoodBlockSlideSound();
+      else if (SimState.sc1 === 'cart') playCartRollingRumble();
+      else playRubberElasticStretch();
+      SimState.objOffsetX = 0;
+      syncUI();
+    }
+
+    function resetTab1() {
+      SimState.objOffsetX = 0; SimState.objOffsetY = 0; SimState.force1N = 25;
+      setDir1('right');
+      syncUI();
+    }
+
+    // Tab 2
+    function setVectorMode2(m) {
+      SimState.vecMode2 = m;
+      SimState.quizGrade = null;
+      document.getElementById('btn-v2-free').classList.toggle('active', m === 'free');
+      document.getElementById('btn-v2-quiz').classList.toggle('active', m === 'quiz');
+      document.getElementById('box-quiz-selector').style.display = m === 'quiz' ? 'flex' : 'none';
+      document.getElementById('box-quiz-actions').style.display = m === 'quiz' ? 'grid' : 'none';
+      syncUI();
+    }
+
+    function selectQuizEx(idx) {
+      SimState.quizIdx = idx;
+      SimState.quizGrade = null;
+      [0, 1, 2, 3].forEach(i => document.getElementById(`btn-qz-${i}`).classList.toggle('active', i === idx));
+      syncUI();
+    }
+
+    function setVecOrigin(pt) {
+      SimState.vecOrigin = pt;
+      SimState.quizGrade = null;
+      ['A', 'O', 'B'].forEach(k => document.getElementById(`btn-org-${k}`).classList.toggle('active', k === pt));
+      syncUI();
+    }
+
+    function setVecAngle(deg) {
+      SimState.vecAngleDeg = deg;
+      SimState.quizGrade = null;
+      [0, 180, 90, 270, 30, 45].forEach(a => {
+        const b = document.getElementById(`btn-ang-${a}`);
+        if (b) b.classList.toggle('active', a === deg);
+      });
+      syncUI();
+    }
+
+    function setVecForce(f) {
+      SimState.vecForceN = f;
+      SimState.quizGrade = null;
+      syncUI();
+    }
+
+    function setVecScale(s) {
+      SimState.vecScaleUnit = s;
+      SimState.quizGrade = null;
+      [5, 10, 20].forEach(u => document.getElementById(`btn-sc-${u}`).classList.toggle('active', u === s));
+      syncUI();
+    }
+
+    function gradeQuizVector() {
+      const target = QUIZ_EXERCISES[SimState.quizIdx];
+      SimState.quizGrade = verifyVectorQuiz({
+        origin: SimState.vecOrigin,
+        angleDeg: SimState.vecAngleDeg,
+        forceN: SimState.vecForceN,
+        scaleUnit: SimState.vecScaleUnit
+      }, target);
+      syncUI();
+    }
+
+    function autoFillQuizVector() {
+      const target = QUIZ_EXERCISES[SimState.quizIdx];
+      setVecOrigin(target.origin);
+      setVecAngle(target.angleDeg);
+      setVecScale(target.scaleUnit);
+      setVecForce(target.forceN);
+      gradeQuizVector();
+    }
+
+    // Tab 3
+    function setTab3Mode(m) {
+      SimState.tab3Mode = m;
+      document.getElementById('btn-m3-deform').classList.toggle('active', m === 'deform');
+      document.getElementById('btn-m3-motion').classList.toggle('active', m === 'motion');
+      document.getElementById('card-m3-deform').style.display = m === 'deform' ? 'flex' : 'none';
+      document.getElementById('card-m3-motion').style.display = m === 'motion' ? 'flex' : 'none';
+      syncUI();
+    }
+
+    function setDeformObject(obj) {
+      SimState.deformObj = obj;
+      document.getElementById('btn-df-spring').classList.toggle('active', obj === 'spring');
+      document.getElementById('btn-df-ball').classList.toggle('active', obj === 'ball');
+      syncUI();
+    }
+
+    function setSpringAction(act) {
+      SimState.springAction = act;
+      document.getElementById('btn-sp-pull').classList.toggle('active', act === 'pull');
+      document.getElementById('btn-sp-comp').classList.toggle('active', act === 'compress');
+      if (SimState.deformObj === 'spring') playSpringMetalCreak(SimState.deformForceN);
+      else playRubberElasticStretch();
+      syncUI();
+    }
+
+    function setDeformForce(f) {
+      SimState.deformForceN = f;
+      if (f > 0) {
+        if (SimState.deformObj === 'spring') playSpringMetalCreak(f);
+        else playRubberElasticStretch();
+      }
+      syncUI();
+    }
+
+    function applyCartImpulse(kind) {
+      playCartRollingRumble();
+      if (kind === 'same') {
+        SimState.cartVx = Math.min(180, SimState.cartVx + 45);
+        SimState.lastImpulseLabel = 'Tác dụng lực cùng chiều → Xe tăng tốc nhanh hơn!';
+      } else if (kind === 'opp') {
+        SimState.cartVx -= 65;
+        SimState.lastImpulseLabel = SimState.cartVx < 0
+          ? 'Tác dụng lực ngược chiều mạnh → Xe dừng lại và đổi chiều!'
+          : 'Tác dụng lực ngược chiều → Xe giảm tốc độ!';
+      } else {
+        SimState.cartVy = -45;
+        SimState.lastImpulseLabel = 'Tác dụng lực vuông góc → Xe đổi hướng chuyển động!';
+      }
+      const speedVal = Number((Math.hypot(SimState.cartVx, SimState.cartVy) / 42.5).toFixed(1));
+      SimState.velHistory.push(speedVal);
+      if (SimState.velHistory.length > 10) SimState.velHistory.shift();
+      syncUI();
+    }
+
+    function resetCartTrack() {
+      SimState.cartX = 0; SimState.cartY = 0; SimState.cartVx = 85; SimState.cartVy = 0;
+      SimState.lastImpulseLabel = 'Xe đang chuyển động đều sang phải trên ray đệm khí';
+      SimState.velHistory = [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0];
+      syncUI();
+    }
+
+    function syncUI() {
+      const hud = document.getElementById('topHud');
+      const hudMetrics = document.getElementById('hudMetrics');
+      const hudDesc = document.getElementById('hudDesc');
+      hud.className = 'top-hud';
+
+      if (SimState.tab === 1) {
+        const sc = SCENARIOS_T1[SimState.sc1];
+        document.getElementById('pill-t1-type').textContent = sc.typeLabel;
+        document.getElementById('pill-t1-force').textContent = `${SimState.force1N} N`;
+        document.getElementById('lbl-t1-f').textContent = `${SimState.force1N} N`;
+        document.getElementById('slider-t1-f').value = SimState.force1N;
+        document.getElementById('box-t1-detail').innerHTML = `
+          <strong>Điểm đặt lực:</strong> ${sc.contactLabel}.<br>
+          <strong>Vật tác dụng → Vật chịu lực:</strong> ${sc.actor} → ${sc.target}.
+        `;
+
+        document.getElementById('lens-title').textContent = '🔍 Phóng đại Điểm đặt lực';
+        document.getElementById('lens-sub').textContent = sc.typeLabel;
+        document.getElementById('lens-foot').textContent = 'Tác dụng đẩy hoặc kéo của vật này lên vật khác gọi là lực (Đơn vị: N)';
+
+        hudMetrics.innerHTML = `
+          <span class="hud-tag">Hình 35.1–35.2 · ${sc.typeLabel}</span>
+          <span class="metric-chip">${sc.name}</span>
+          <span class="metric-chip">Độ lớn: ${SimState.force1N} N</span>
+        `;
+        hudDesc.innerHTML = `<strong>Khái niệm Lực:</strong> Tác dụng đẩy hoặc kéo của vật này lên vật khác gọi là lực. ${sc.desc}`;
+      } else if (SimState.tab === 2) {
+        const segs = calcVectorSegments(SimState.vecForceN, SimState.vecScaleUnit);
+        document.getElementById('pill-t2-mode').textContent = SimState.vecMode2 === 'free' ? 'Tự do' : `Bài ${SimState.quizIdx + 1}/4`;
+        document.getElementById('pill-t2-vec').textContent = `${SimState.vecForceN} N · ${SimState.vecAngleDeg}°`;
+        document.getElementById('lbl-v2-f').textContent = `${SimState.vecForceN} N`;
+        document.getElementById('slider-v2-f').value = SimState.vecForceN;
+
+        ['A', 'O', 'B'].forEach(k => document.getElementById(`btn-org-${k}`).classList.toggle('active', SimState.vecOrigin === k));
+        [0, 180, 90, 270, 30, 45].forEach(a => {
+          const b = document.getElementById(`btn-ang-${a}`);
+          if (b) b.classList.toggle('active', SimState.vecAngleDeg === a);
+        });
+        [5, 10, 20].forEach(u => document.getElementById(`btn-sc-${u}`).classList.toggle('active', SimState.vecScaleUnit === u));
+
+        const qEx = QUIZ_EXERCISES[SimState.quizIdx];
+        document.getElementById('box-qz-prompt').textContent = qEx.prompt;
+
+        document.getElementById('lens-title').textContent = '📐 Phân tích 3 yếu tố Lực';
+        document.getElementById('lens-sub').textContent = `${segs} cm`;
+        document.getElementById('lens-foot').textContent = 'Kéo trực tiếp đầu mũi tên đỏ trên giấy kẻ ô hoặc dùng bảng điều khiển';
+
+        if (SimState.vecMode2 === 'quiz' && SimState.quizGrade) {
+          if (!SimState.quizGrade.allOk) hud.classList.add('crimson');
+          hudMetrics.innerHTML = `
+            <span class="hud-tag">${SimState.quizGrade.allOk ? '✔ Vẽ chính xác!' : '✘ Chưa khớp đề'}</span>
+            <span class="metric-chip">Điểm đặt: ${SimState.quizGrade.originOk ? '✔' : '✘'}</span>
+            <span class="metric-chip">Phương/chiều: ${SimState.quizGrade.angleOk ? '✔' : '✘'}</span>
+            <span class="metric-chip">Độ lớn &amp; Tỉ xích: ${(SimState.quizGrade.forceOk && SimState.quizGrade.scaleOk) ? '✔' : '✘'}</span>
+          `;
+          hudDesc.innerHTML = SimState.quizGrade.allOk
+            ? `<strong>Hoàn hảo!</strong> Bạn đã biểu diễn chính xác <strong>${qEx.title}</strong> theo đúng 3 quy ước vectơ lực!`
+            : `<strong>Gợi ý kiểm tra lại:</strong> ${qEx.prompt}`;
+        } else {
+          hudMetrics.innerHTML = `
+            <span class="hud-tag">Hình 35.3–35.4 · Biểu diễn lực</span>
+            <span class="metric-chip">Gốc: Điểm ${SimState.vecOrigin}</span>
+            <span class="metric-chip">Góc: ${SimState.vecAngleDeg}°</span>
+            <span class="metric-chip">F = ${SimState.vecForceN} N (${segs} cm)</span>
+          `;
+          hudDesc.innerHTML = SimState.vecMode2 === 'quiz'
+            ? `<strong>Đề bài thử thách:</strong> ${qEx.prompt}`
+            : '<strong>Quy ước biểu diễn lực:</strong> Lực được biểu diễn bằng một mũi tên có: <strong>gốc</strong> là điểm đặt của lực; <strong>phương, chiều</strong> trùng với phương, chiều của lực; <strong>độ dài</strong> biểu diễn độ lớn theo tỉ xích cho trước.';
+        }
+      } else {
+        document.getElementById('pill-t3-mode').textContent = SimState.tab3Mode === 'deform' ? 'Biến dạng' : 'Chuyển động';
+        if (SimState.tab3Mode === 'deform') {
+          const def = calcSpringDeformation(SimState.deformForceN, SimState.springAction);
+          document.getElementById('pill-t3-dl').textContent = `Δl = ${def.deltaCm.toFixed(1).replace('.', ',')} cm`;
+          document.getElementById('lbl-t3-f').textContent = `${def.forceN} N`;
+          document.getElementById('slider-t3-f').value = def.forceN;
+
+          document.getElementById('lens-title').textContent = '📈 Đồ thị Lực - Biến dạng';
+          document.getElementById('lens-sub').textContent = `Δl = ${def.deltaCm} cm`;
+          document.getElementById('lens-foot').textContent = 'Lực tác dụng càng lớn thì độ biến dạng của lò xo / bóng cao su càng lớn';
+
+          hudMetrics.innerHTML = `
+            <span class="hud-tag">Tác dụng làm biến dạng vật</span>
+            <span class="metric-chip">Lực F = ${def.forceN} N</span>
+            <span class="metric-chip">Biến dạng: ${def.deltaCm.toFixed(1).replace('.', ',')} cm</span>
+          `;
+          hudDesc.innerHTML = '<strong>Lực làm biến dạng vật:</strong> Khi kéo dãn hoặc nén lò xo (hay bóp bóng cao su), lực làm thay đổi hình dạng và kích thước của vật; khi ngừng tác dụng lực, vật đàn hồi trở lại hình dạng ban đầu.';
+        } else {
+          const spd = (Math.hypot(SimState.cartVx, SimState.cartVy) / 42.5).toFixed(1);
+          document.getElementById('pill-t3-vel').textContent = `v = ${spd.replace('.', ',')} m/s`;
+          document.getElementById('lens-title').textContent = '📈 Đồ thị Tốc độ v(t)';
+          document.getElementById('lens-sub').textContent = `${spd} m/s`;
+          document.getElementById('lens-foot').textContent = 'Lực làm vật tăng tốc, giảm tốc, dừng lại hoặc đổi hướng chuyển động';
+
+          hudMetrics.innerHTML = `
+            <span class="hud-tag">Biến đổi chuyển động</span>
+            <span class="metric-chip">Tốc độ: ${spd.replace('.', ',')} m/s</span>
+          `;
+          hudDesc.innerHTML = `<strong>Lực làm biến đổi chuyển động:</strong> ${SimState.lastImpulseLabel}`;
+        }
+      }
+    }
+
+    syncUI();
+    requestAnimationFrame(animLoop);
+  </script>
+
+  <!-- 4) SIM-TESTS -->
+  <script id="sim-tests">
+    function runSimUnitTests() {
+      const results = [];
+      const assert = (name, cond, detail) => results.push({ name, pass: Boolean(cond), detail });
+
+      assert(
+        'TC01: Đủ 4 tình huống Khái niệm Lực (Đẩy xe hàng, Kéo khối gỗ, Kéo dây cung, Kéo co hai đội)',
+        Object.keys(SCENARIOS_T1).length === 4 &&
+        SCENARIOS_T1.cart.typeLabel === 'Lực đẩy' &&
+        SCENARIOS_T1.block.typeLabel === 'Lực kéo',
+        '4 real-life & lab scenarios verified'
+      );
+
+      assert(
+        'TC02: Tính toán chính xác số đoạn tỉ xích vectơ lực (F=30 N, 1 cm=10 N → 3 cm; F=15 N, 1 cm=5 N → 3 cm)',
+        calcVectorSegments(30, 10) === 3 &&
+        calcVectorSegments(15, 5) === 3 &&
+        calcVectorSegments(40, 20) === 2,
+        '30N/10=3cm, 15N/5=3cm, 40N/20=2cm'
+      );
+
+      const q1 = QUIZ_EXERCISES[0];
+      const okCheck = verifyVectorQuiz({ origin: 'A', angleDeg: 0, forceN: 30, scaleUnit: 10 }, q1);
+      const badCheck = verifyVectorQuiz({ origin: 'O', angleDeg: 90, forceN: 20, scaleUnit: 10 }, q1);
+      assert(
+        'TC03: Bộ chấm điểm Thử thách Vẽ lực SGK kiểm tra đúng đủ 4 yếu tố (Điểm đặt, Góc, Độ lớn, Tỉ xích)',
+        okCheck.allOk === true && badCheck.allOk === false && !badCheck.originOk && !badCheck.angleOk,
+        `okCheck=${okCheck.allOk}, badCheck=${badCheck.allOk}`
+      );
+
+      const dPull = calcSpringDeformation(20, 'pull');
+      const dComp = calcSpringDeformation(30, 'compress');
+      assert(
+        'TC04: Định luật Hooke độ dãn/nén lò xo tỉ lệ thuận với lực tác dụng (20 N → 4,0 cm; 30 N → -6,0 cm)',
+        dPull.deltaCm === 4.0 && dPull.signedDeltaCm === 4.0 && dComp.signedDeltaCm === -6.0,
+        `20N→+${dPull.signedDeltaCm}cm, 30N→${dComp.signedDeltaCm}cm`
+      );
+
+      switchTab(2);
+      const t2Ok = SimState.tab === 2;
+      switchTab(3);
+      const t3Ok = SimState.tab === 3;
+      switchTab(1);
+      assert(
+        'TC05: Chuyển đổi 3 Tab & API điều khiển trạng thái hoạt động ổn định',
+        t2Ok && t3Ok && SimState.tab === 1 && typeof window.HPEduSimAPI.getInfo === 'function',
+        'Tab 1 ↔ Tab 2 ↔ Tab 3 verified'
+      );
+
+      assert(
+        'TC06: HiDPI Canvas 2D & Khung phụ (.micro-lens) khởi tạo đúng kích thước',
+        canvas.width > 0 && canvas.height > 0 && microCanvas.width > 0 && microCanvas.height > 0,
+        `Main=${canvas.width}x${canvas.height}, Lens=${microCanvas.width}x${microCanvas.height}`
+      );
+
+      return results;
+    }
+
+    function openUnitTestModal() {
+      const modal = document.getElementById('unitTestModal');
+      const list = document.getElementById('unitTestResults');
+      const tests = runSimUnitTests();
+      list.innerHTML = tests.map(t => `
+        <div class="test-item ${t.pass ? 'pass' : 'fail'}">
+          <strong>${t.pass ? '✔ PASS' : '✘ FAIL'}</strong> · ${t.name}
+          <div style="font-size:11px; opacity:0.85; margin-top:2px;">${t.detail}</div>
+        </div>
+      `).join('');
+      modal.classList.add('open');
+    }
+
+    function closeUnitTestModal() {
+      document.getElementById('unitTestModal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

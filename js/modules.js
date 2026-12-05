@@ -1,0 +1,54 @@
+/* =========================================================
+   CẤU HÌNH MODULE HPEduVerse  (tệp duy nhất cần sửa khi thêm/đổi module)
+   ---------------------------------------------------------
+   nhom      : 'learn' | 'explore'
+   trangThai : 'hoan-thanh' (thẻ sáng, nút Mở hoạt động)
+               'sap-ra-mat' (thẻ mờ, nút khóa, không có liên kết)
+   duongDan  : đường dẫn tương đối tính từ index.html
+   anh       : ảnh xem trước WebP 640×400 trong assets/thumbs/
+   khoiLop   : nhãn khối lớp; loai: 'Mô phỏng' | '3D'
+   ========================================================= */
+window.HP_SITE = {
+  ten: 'HPEduVerse',
+  tenMien: 'hpeduverse.io.vn',
+  namHoc: '2026–2027',
+  // Điền khi có; để trống thì dòng tương ứng tự ẩn ở chân trang.
+  lienHe: { email: '', facebook: '' }
+};
+
+window.HP_MODULES = [
+  // ---------- HPEdu Learn ----------
+  { id: 'mathlab', nhom: 'learn', ten: 'MathLab', loai: 'Mô phỏng', khoiLop: 'Lớp 6–9', mon: 'Toán',
+    moTa: 'Mô phỏng tương tác cho các bài Toán theo SGK Kết nối tri thức: kéo, đo, kiểm tra ngay.',
+    anh: 'assets/thumbs/mathlab.webp', duongDan: 'learn/mathlab.html', trangThai: 'hoan-thanh' },
+  { id: 'sciencelab', nhom: 'learn', ten: 'ScienceLab', loai: 'Mô phỏng', khoiLop: 'Lớp 6–9', mon: 'Khoa học tự nhiên',
+    moTa: 'Phòng thí nghiệm ảo cho KHTN: chỉnh thông số, quan sát hiện tượng, ghi bảng số liệu.',
+    anh: 'assets/thumbs/sciencelab.webp', duongDan: 'learn/sciencelab.html', trangThai: 'hoan-thanh' },
+  { id: 'geolab', nhom: 'learn', ten: 'GeoLab', loai: 'Mô phỏng', khoiLop: 'Lớp 6–9', mon: 'Lịch sử và Địa lí',
+    moTa: 'Bản đồ ngày đêm, biểu đồ khí hậu và dòng thời gian cho môn Lịch sử và Địa lí.',
+    anh: 'assets/thumbs/geolab.webp', duongDan: '', trangThai: 'sap-ra-mat' },
+  { id: 'datalab', nhom: 'learn', ten: 'DataLab', loai: 'Dữ liệu', khoiLop: 'Giáo viên',
+    mon: 'Đánh giá', moTa: 'So sánh điểm trước và sau khi học bằng mô phỏng để đo mức tiến bộ của lớp.',
+    anh: 'assets/thumbs/datalab.webp', duongDan: '', trangThai: 'sap-ra-mat' },
+
+  // ---------- HPEdu Explore ----------
+  { id: 'bao-tang-hcm', nhom: 'explore', ten: 'Bảo tàng Hồ Chí Minh 3D', loai: '3D', khoiLop: 'Lớp 6–9', mon: 'Lịch sử',
+    moTa: 'Chín phòng trưng bày, hiện vật, tư liệu và thuyết minh về cuộc đời Chủ tịch Hồ Chí Minh.',
+    anh: 'assets/thumbs/bao-tang-hcm.webp', duongDan: 'modules/bao-tang-hcm/index.html', trangThai: 'hoan-thanh' },
+  { id: 'he-mat-troi', nhom: 'explore', ten: 'Hệ Mặt Trời 3D', loai: '3D', khoiLop: 'Lớp 6', mon: 'KHTN · Trái Đất và bầu trời',
+    moTa: 'Quỹ đạo tính theo lịch thiên văn, hướng dẫn viên lồng tiếng và hành trình 9 viên ngọc.',
+    anh: 'assets/thumbs/he-mat-troi.webp', duongDan: 'modules/he-mat-troi/index.html', trangThai: 'hoan-thanh' },
+  { id: 'tien-su', nhom: 'explore', ten: 'Bảo tàng Tiền sử 3D', loai: '3D', khoiLop: 'Lớp 6–9', mon: 'Sinh học · Lịch sử',
+    moTa: 'Sảnh mái vòm với bộ xương Brachiosaurus kích thước thật và 11 phòng theo các kỷ địa chất.',
+    // Module ở repo riêng (GitHub Pages), cùng tên miền nên dùng đường dẫn từ gốc.
+    anh: 'assets/thumbs/tien-su.webp', duongDan: '/hpeduverse-rotunda-of-life/', trangThai: 'hoan-thanh' },
+  { id: 'van-kieu', nhom: 'explore', ten: 'Văn hóa Vân Kiều', loai: '3D', khoiLop: 'THCS · THPT', mon: 'Văn hóa địa phương',
+    moTa: 'Nhà sàn, nhạc cụ, trang phục, thổ cẩm và từ điển Vân Kiều, ưu tiên địa bàn Quảng Trị.',
+    anh: 'assets/thumbs/van-kieu.webp', duongDan: 'modules/van-kieu/index.html', trangThai: 'hoan-thanh' },
+  { id: 'vinh-moc', nhom: 'explore', ten: 'Địa đạo Vịnh Mốc và Thành cổ Quảng Trị 3D', loai: '3D', khoiLop: 'Lớp 8–9', mon: 'Lịch sử',
+    moTa: 'Ba tầng địa đạo theo độ sâu thật, mặt bằng Thành cổ và dòng thời gian 81 ngày đêm.',
+    anh: 'assets/thumbs/vinh-moc.webp', duongDan: '', trangThai: 'sap-ra-mat' },
+  { id: 'trai-dat', nhom: 'explore', ten: 'Cấu tạo Trái Đất và Thiên tai 3D', loai: '3D', khoiLop: 'Lớp 6', mon: 'Địa lí · KHTN',
+    moTa: 'Mặt cắt các lớp Trái Đất đúng tỉ lệ, năng lượng động đất và cấp gió bão.',
+    anh: 'assets/thumbs/trai-dat.webp', duongDan: '', trangThai: 'sap-ra-mat' }
+];

@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toán 7 KNTT - Bài 27: Phép nhân đa thức một biến | HPEduVerse MathLab</title>
+  <style>
+    :root {
+      --brand-navy: #0B2B4D;
+      --brand-coral: #FF6036;
+      --brand-white: #FFFFFF;
+      --bg-workspace: #F3F6FA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --border-line: #CBD5E1;
+      --border-strong: #94A3B8;
+      --math-cobalt: #1D4ED8;
+      --math-cobalt-soft: #EFF6FF;
+      --math-amber: #D97706;
+      --math-amber-soft: #FFFBEB;
+      --math-teal: #059669;
+      --math-teal-soft: #ECFDF5;
+      --math-rose: #E11D48;
+      --math-rose-soft: #FFF1F2;
+      --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Consolas", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-workspace);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: 60px 1fr;
+      overflow: hidden;
+    }
+
+    /* TOP NAVIGATION BAR - FLAT GEOMETRIC MINIMALIST */
+    .top-nav {
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 3px solid var(--brand-coral);
+      height: 60px;
+      overflow: hidden;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-safe-badge {
+      background-color: var(--brand-white);
+      width: 42px;
+      height: 42px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--brand-navy);
+      flex-shrink: 0;
+    }
+
+    .logo-safe-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-coral);
+    }
+
+    .brand-lesson {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+    }
+
+    .tab-btn {
+      background-color: transparent;
+      color: #E2E8F0;
+      border: 1px solid #1E4976;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      background-color: #153E6B;
+      color: var(--brand-white);
+    }
+
+    .tab-btn.active {
+      background-color: var(--brand-coral);
+      color: var(--brand-white);
+      border-color: var(--brand-coral);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+    }
+
+    .tab-btn.active .tab-num {
+      background-color: var(--brand-white);
+      color: var(--brand-navy);
+    }
+
+    /* WORKSPACE LAYOUT */
+    .workspace {
+      width: 100%;
+      height: calc(100dvh - 60px);
+      overflow: hidden;
+      padding: 12px 16px;
+      display: none;
+    }
+
+    .workspace.active {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-line);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1px solid currentColor;
+      text-transform: uppercase;
+    }
+
+    .badge-cobalt {
+      color: var(--math-cobalt);
+      background-color: var(--math-cobalt-soft);
+    }
+
+    .badge-amber {
+      color: var(--math-amber);
+      background-color: var(--math-amber-soft);
+    }
+
+    .badge-teal {
+      color: var(--math-teal);
+      background-color: var(--math-teal-soft);
+    }
+
+    .badge-rose {
+      color: var(--math-rose);
+      background-color: var(--math-rose-soft);
+    }
+
+    .panel-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .canvas-stage {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-line);
+      flex: 1;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canvas-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .control-section {
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-subtle);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .preset-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 7px 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--math-cobalt);
+      background-color: var(--math-cobalt-soft);
+    }
+
+    .preset-btn.active {
+      background-color: var(--math-cobalt);
+      color: var(--brand-white);
+      border-color: var(--math-cobalt);
+    }
+
+    .preset-btn.trap-btn.active {
+      background-color: var(--math-rose);
+      border-color: var(--math-rose);
+      color: var(--brand-white);
+    }
+
+    .preset-sub {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 72px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--math-cobalt);
+      cursor: pointer;
+    }
+
+    .val-pill {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      padding: 3px 6px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--math-cobalt);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border-line);
+      border-left: 4px solid var(--math-cobalt);
+      background-color: var(--bg-card);
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .step-card.step-amber {
+      border-left-color: var(--math-amber);
+      background-color: var(--math-amber-soft);
+    }
+
+    .step-card.step-teal {
+      border-left-color: var(--math-teal);
+      background-color: var(--math-teal-soft);
+    }
+
+    .step-card.step-rose {
+      border-left-color: var(--math-rose);
+      background-color: var(--math-rose-soft);
+    }
+
+    .step-head {
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .formula-bar {
+      background-color: var(--bg-card);
+      border: 2px solid var(--brand-navy);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace.active {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR WITH LOCKED HP_Symbol_Navy_Coral LOGO -->
+    <header class="top-nav">
+      <div class="brand-group">
+        <div class="logo-safe-badge" title="HPEduVerse Brand Identity v1.3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 516" width="430" height="516" role="img" aria-label="HPEduVerse">
+            <path fill="#0B2B4D" fill-rule="evenodd" d="M116,150 L75,174 L76,357 L116,381 L116,319 L117,318 L166,318 L168,320 L168,414 L208,438 L208,252 L207,251 L207,247 L208,246 L207,243 L208,241 L192,231 L180,225 L175,221 L167,218 L167,275 L166,276 L117,276 L116,275 Z M290,137 L214,177 L214,221 L259,196 L261,194 L270,190 L279,184 L288,180 L290,178 Z M7,139 L7,382 L22,392 L40,402 L45,406 L78,425 L83,429 L101,439 L106,443 L129,456 L134,460 L214,508 L224,503 L229,499 L252,486 L304,453 L422,382 L422,139 L375,111 L368,106 L362,107 L360,109 L332,123 L358,140 L379,152 L387,158 L387,363 L314,409 L298,418 L293,422 L216,468 L212,467 L187,452 L182,448 L149,429 L144,425 L126,415 L121,411 L108,404 L103,400 L90,393 L85,389 L72,382 L42,363 L42,158 L47,154 L103,121 L103,120 L68,102 Z M80,86 L83,89 L212,156 L215,156 L226,149 L241,142 L243,140 L312,104 L313,105 L313,142 L309,147 L307,176 L331,176 L328,147 L325,143 L325,100 L328,97 L330,97 L349,87 L349,86 L327,74 L315,66 L298,57 L276,43 L271,41 L259,33 L254,31 L214,7 Z"/>
+            <path fill="#FF6036" fill-rule="evenodd" d="M318,184 L291,198 L275,208 L261,215 L254,220 L231,232 L224,237 L224,244 L225,245 L225,248 L224,249 L224,257 L225,258 L225,438 L267,414 L267,355 L266,354 L266,345 L268,338 L329,338 L359,315 L359,209 Z M318,229 L319,230 L319,296 L318,297 L267,297 L266,296 L266,255 L268,253 L300,237 L302,237 L312,231 Z M139,137 L139,179 L141,181 L148,184 L164,194 L171,197 L173,199 L213,221 L213,177 L204,173 L202,171 L186,163 L179,158 L168,153 L150,142 Z"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-kicker">HPEduVerse MathLab · Toán 7 Tập 2 – Kết nối tri thức (Chương VII · Trang 36–38)</span>
+          <h1 class="brand-lesson">Bài 27: Phép nhân đa thức một biến</h1>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng bài học">
+        <button type="button" class="tab-btn active" data-tab="tab1">
+          <span class="tab-num">1</span>
+          <span>Nhân đơn thức với đa thức (Tr.36, 38)</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab2">
+          <span class="tab-num">2</span>
+          <span>Nhân đa thức với đa thức (Tr.37–38)</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab3">
+          <span class="tab-num">3</span>
+          <span>Vận dụng Hình học &amp; Thực tế (Bài 7.27, 7.29)</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==========================================
+         TAB 1: NHÂN ĐƠN THỨC VỚI ĐA THỨC (MỤC 1 TRANG 36 & BÀI 7.23, 7.24)
+         ========================================== -->
+    <section id="tab1" class="workspace active">
+      <!-- LEFT: DISTRIBUTIVE ARCS VISUALIZER SVG -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Sơ đồ Phân phối Nhân đơn thức với từng hạng tử (Mục 1 – Trang 36)</div>
+          <span id="t1-badge" class="badge badge-cobalt">Luyện tập 1 · Trang 36</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t1-svg" viewBox="0 0 680 390" aria-label="Sơ đồ nhân đơn thức với đa thức">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Header -->
+              <rect x="16" y="10" width="648" height="30" fill="#0B2B4D"/>
+              <text id="t1-svg-title" x="340" y="29" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">LUYỆN TẬP 1 (TRANG 36): TÍNH (-2x²) · (3x³ + 4x − 5)</text>
+
+              <!-- Distributive Diagram -->
+              <rect x="16" y="46" width="648" height="252" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <g id="t1-dist-group"></g>
+
+              <!-- Bottom Answer Strip -->
+              <rect x="16" y="306" width="648" height="72" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t1-ans-head" x="28" y="328" fill="#0B2B4D" font-size="12" font-weight="800">KẾT QUẢ NHÂN ĐƠN THỨC VỚI ĐA THỨC:</text>
+              <text id="t1-ans-line1" x="28" y="348" fill="#1D4ED8" font-size="12.5" font-weight="700"></text>
+              <text id="t1-ans-line2" x="28" y="367" fill="#059669" font-size="12.5" font-weight="800"></text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t1-formula-left">Quy tắc (Tr.36): A · (B + C − D) = A · B + A · C − A · D</span>
+            <span id="t1-formula-right" style="color: var(--math-teal);">Nhân hệ số với hệ số, cộng các số mũ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SGK PRESETS (LT1, BÀI 7.23a, 7.23b, 7.24a, 7.24b) & TERM INSPECTOR -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Bài toán SGK (LT1, Bài 7.23, 7.24 – Trang 36, 38)</div>
+          <span class="badge badge-teal">Trang 36–38</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn bài tập nhân đơn thức với đa thức trong SGK</div>
+            <div class="preset-grid-3">
+              <button type="button" class="preset-btn active" data-t1-preset="lt1">
+                <span>Luyện tập 1 (Trang 36)</span>
+                <span class="preset-sub">(-2x²) · (3x³ + 4x − 5)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="b723a">
+                <span>Bài 7.23a (Trang 38)</span>
+                <span class="preset-sub">6x² · (2x³ − 3x² + 5x − 4)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="b723b">
+                <span>Bài 7.23b (Trang 38)</span>
+                <span class="preset-sub">(-1,2x²)·(2,5x⁴−2x³+x²−1,5)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="b724a">
+                <span>Bài 7.24a (Trang 38)</span>
+                <span class="preset-sub">Rút gọn tổng 3 tích đơn-đa</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="b724b">
+                <span>Bài 7.24b (Trang 38)</span>
+                <span class="preset-sub">(3/2)x(x²−2/3 x+2) − ...</span>
+              </button>
+              <button type="button" class="preset-btn trap-btn" data-t1-preset="trap_neg">
+                <span>Bẫy: Sai dấu âm × âm</span>
+                <span class="preset-sub">(-2x²)·(-5) = +10x² (Không phải -10x²)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Chọn từng hạng tử để kiểm tra phép nhân phân phối</div>
+            <div class="slider-row">
+              <span>Hạng tử đang nhân:</span>
+              <input type="range" id="t1-term-slider" min="0" max="2" step="1" value="0">
+              <span id="t1-term-val" class="val-pill">Hạng tử #1</span>
+            </div>
+          </div>
+
+          <div class="step-list" id="t1-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 2: NHÂN ĐA THỨC VỚI ĐA THỨC (MỤC 2 TRANG 37-38 & BÀI 7.25, 7.26, 7.28)
+         ========================================== -->
+    <section id="tab2" class="workspace">
+      <!-- LEFT: PARTIAL PRODUCTS MATRIX & VERTICAL MULTIPLICATION SVG -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Nhân đa thức với đa thức: Lưới tích riêng &amp; Thu gọn (Trang 37–38)</div>
+          <span id="t2-badge" class="badge badge-cobalt">HĐ2 · Trang 37</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t2-svg" viewBox="0 0 680 390" aria-label="Sơ đồ nhân hai đa thức một biến">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Header -->
+              <rect x="16" y="10" width="648" height="30" fill="#0B2B4D"/>
+              <text id="t2-svg-title" x="340" y="29" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">HĐ2 (TRANG 37): TÍNH (2x − 3) · (x² − 5x + 1)</text>
+
+              <!-- Partial Products Breakdown -->
+              <rect x="16" y="46" width="648" height="252" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="1.5"/>
+              <g id="t2-matrix-group"></g>
+
+              <!-- Bottom Answer Strip -->
+              <rect x="16" y="306" width="648" height="72" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t2-ans-head" x="28" y="328" fill="#0B2B4D" font-size="12" font-weight="800">ĐA THỨC TÍCH SAU KHI THU GỌN CÁC HẠNG TỬ CÙNG BẬC:</text>
+              <text id="t2-ans-line1" x="28" y="348" fill="#1D4ED8" font-size="12.5" font-weight="700"></text>
+              <text id="t2-ans-line2" x="28" y="367" fill="#059669" font-size="12.5" font-weight="800"></text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t2-formula-left">Quy tắc (Tr.37): Nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia</span>
+            <span id="t2-formula-right" style="color: var(--math-teal);">Cộng các tích riêng rồi thu gọn</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SGK EXERCISES (HĐ2, LT2, BÀI 7.25, 7.26, 7.28) -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Bài tập Nhân hai đa thức SGK (Trang 37–38)</div>
+          <span class="badge badge-amber">Trang 37–38</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn bài toán nhân đa thức với đa thức trong SGK</div>
+            <div class="preset-grid-2">
+              <button type="button" class="preset-btn active" data-t2-preset="hd2">
+                <span>HĐ2 (Trang 37): (2x − 3)(x² − 5x + 1)</span>
+                <span class="preset-sub">Kết quả: 2x³ − 13x² + 17x − 3</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="lt2">
+                <span>Luyện tập 2 (Trang 38): (x − 2)(6x² − 5x + 1)</span>
+                <span class="preset-sub">Kết quả: 6x³ − 17x² + 11x − 2</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="b725a">
+                <span>Bài 7.25a (Trang 38): (x² − x)(2x² − x − 10)</span>
+                <span class="preset-sub">Kết quả: 2x⁴ − 3x³ − 9x² + 10x</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="b725b">
+                <span>Bài 7.25b (Trang 38): (0,2x²−3x)·5(x²−7x+3)</span>
+                <span class="preset-sub">Kết quả: x⁴ − 22x³ + 108x² − 45x</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="b726">
+                <span>Bài 7.26a, b (Trang 38): Nhân với (x−2) &amp; (2−x)</span>
+                <span class="preset-sub">Đổi dấu toàn bộ tích khi nhân với (2 − x)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="b728a">
+                <span>Bài 7.28a (Trang 38): Nhân hai đa thức bậc 3</span>
+                <span class="preset-sub">(5x³−2x²+4x−4)(x³+3x²−5) (Bậc 6)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="step-list" id="t2-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: VẬN DỤNG HÌNH HỌC & THỰC TẾ (BÀI 7.27 & BÀI 7.29 TRANG 38)
+         ========================================== -->
+    <section id="tab3" class="workspace">
+      <!-- LEFT: 3D CUBOID (BÀI 7.27) & FENCE POSTS GARDEN (BÀI 7.29) SVG -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Ứng dụng Nhân đa thức (Bài 7.27 &amp; 7.29 – SGK Trang 38)</div>
+          <span id="t3-badge" class="badge badge-teal">Bài 7.27 · Thể tích V(x) = x³ − x</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t3-svg" viewBox="0 0 680 390" aria-label="Mô hình bài toán thực tế Bài 7.27 và 7.29">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Header -->
+              <rect x="16" y="10" width="648" height="30" fill="#0B2B4D"/>
+              <text id="t3-svg-title" x="340" y="29" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">BÀI 7.27 (TRANG 38): THỂ TÍCH HÌNH HỘP CHỮ NHẬT CÓ BA KÍCH THƯỚC x ; x + 1 ; x − 1 (CM)</text>
+
+              <!-- Visual Stage -->
+              <rect x="16" y="46" width="648" height="252" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <g id="t3-vis-group"></g>
+
+              <!-- Bottom Answer Strip -->
+              <rect x="16" y="306" width="648" height="72" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t3-ans-head" x="28" y="328" fill="#0B2B4D" font-size="12" font-weight="800">ĐA THỨC KẾT QUẢ &amp; GIÁ TRỊ TẠI x:</text>
+              <text id="t3-ans-line1" x="28" y="348" fill="#1D4ED8" font-size="12.5" font-weight="700"></text>
+              <text id="t3-ans-line2" x="28" y="367" fill="#059669" font-size="12.5" font-weight="800"></text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t3-formula-left">Bài 7.27: V(x) = x(x + 1)(x − 1) = x³ − x (cm³)</span>
+            <span id="t3-formula-right" style="color: var(--math-teal);">Bài 7.29: S(x) = 0,01x² + 0,18x − 0,19 (m²)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: BÀI 7.27 & BÀI 7.29 CONTROLS & STEPS -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Giải Bài tập 7.27 &amp; 7.29 (SGK Trang 38)</div>
+          <span class="badge badge-cobalt">Vận dụng SGK</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn bài toán vận dụng trong SGK Toán 7 Tập 2 (Trang 38)</div>
+            <div class="preset-grid-3">
+              <button type="button" class="preset-btn active" data-t3-preset="b727">
+                <span>Bài 7.27 (Trang 38)</span>
+                <span class="preset-sub">Hình hộp chữ nhật x; x+1; x−1</span>
+              </button>
+              <button type="button" class="preset-btn" data-t3-preset="b729">
+                <span>Bài 7.29 (Trang 38)</span>
+                <span class="preset-sub">Cắm cọc rào vườn cách 0,1 m</span>
+              </button>
+              <button type="button" class="preset-btn trap-btn" data-t3-preset="trap_fence">
+                <span>Bẫy Bài 7.29: Số khoảng</span>
+                <span class="preset-sub">x chiếc cọc chỉ có (x − 1) khoảng!</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Thay đổi giá trị biến x để kiểm tra kích thước &amp; diện tích / thể tích</div>
+            <div class="slider-row">
+              <span id="t3-sl-label">Kích thước x (cm, x &gt; 1):</span>
+              <input type="range" id="t3-x-slider" min="2" max="15" step="1" value="5">
+              <span id="t3-x-val" class="val-pill">x = 5</span>
+            </div>
+          </div>
+
+          <div class="step-list" id="t3-steps"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function fmtVN(num) {
+        const n = Number(num);
+        if (Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
+        return n.toFixed(2).replace(/\.?0+$/, "").replace(".", ",");
+      }
+
+      /* =====================================================
+         TAB NAVIGATION
+         ===================================================== */
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const workspaces = document.querySelectorAll(".workspace");
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-tab");
+          tabButtons.forEach(function (b) { b.classList.remove("active"); });
+          workspaces.forEach(function (w) { w.classList.remove("active"); });
+          btn.classList.add("active");
+          const pane = document.getElementById(target);
+          if (pane) pane.classList.add("active");
+        });
+      });
+
+      /* =====================================================
+         TAB 1: NHÂN ĐƠN THỨC VỚI ĐA THỨC (TRANG 36, 38)
+         ===================================================== */
+      const t1Presets = {
+        lt1: {
+          badge: "Luyện tập 1 (Trang 36)",
+          title: "LUYỆN TẬP 1 (TRANG 36): TÍNH (-2x²) · (3x³ + 4x − 5)",
+          mono: "-2x²",
+          terms: ["3x³", "+4x", "-5"],
+          prods: ["-6x⁵", "-8x³", "+10x²"],
+          details: [
+            "(-2x²) · (3x³) = ((-2)·3) · (x²·x³) = -6x⁵",
+            "(-2x²) · (4x) = ((-2)·4) · (x²·x¹) = -8x³",
+            "(-2x²) · (-5) = ((-2)·(-5)) · x² = +10x²"
+          ],
+          finalExpr: "-6x⁵ − 8x³ + 10x²",
+          s1: "Luyện tập 1 (Trang 36): Nhân đơn thức (-2x²) với từng hạng tử của đa thức (3x³ + 4x − 5).",
+          s2: "Ta có: (-2x²)·(3x³) + (-2x²)·(4x) + (-2x²)·(-5).",
+          s3: "Kết quả: <strong>-6x⁵ − 8x³ + 10x²</strong>."
+        },
+        b723a: {
+          badge: "Bài 7.23a (Trang 38)",
+          title: "BÀI 7.23a (TRANG 38): TÍNH 6x² · (2x³ − 3x² + 5x − 4)",
+          mono: "6x²",
+          terms: ["2x³", "-3x²", "+5x", "-4"],
+          prods: ["12x⁵", "-18x⁴", "+30x³", "-24x²"],
+          details: [
+            "6x² · (2x³) = (6·2) · x^(2+3) = 12x⁵",
+            "6x² · (-3x²) = (6·(-3)) · x^(2+2) = -18x⁴",
+            "6x² · (5x) = (6·5) · x^(2+1) = +30x³",
+            "6x² · (-4) = (6·(-4)) · x² = -24x²"
+          ],
+          finalExpr: "12x⁵ − 18x⁴ + 30x³ − 24x²",
+          s1: "Bài 7.23a (Trang 38): Nhân đơn thức 6x² lần lượt với 4 hạng tử 2x³; -3x²; 5x; -4.",
+          s2: "Tích các hạng tử: 6x²·2x³ + 6x²·(-3x²) + 6x²·5x + 6x²·(-4).",
+          s3: "Kết quả: <strong>12x⁵ − 18x⁴ + 30x³ − 24x²</strong>."
+        },
+        b723b: {
+          badge: "Bài 7.23b (Trang 38)",
+          title: "BÀI 7.23b (TRANG 38): TÍNH (-1,2x²) · (2,5x⁴ − 2x³ + x² − 1,5)",
+          mono: "-1,2x²",
+          terms: ["2,5x⁴", "-2x³", "+x²", "-1,5"],
+          prods: ["-3x⁶", "+2,4x⁵", "-1,2x⁴", "+1,8x²"],
+          details: [
+            "(-1,2x²) · (2,5x⁴) = -3x⁶",
+            "(-1,2x²) · (-2x³) = +2,4x⁵",
+            "(-1,2x²) · (x²) = -1,2x⁴",
+            "(-1,2x²) · (-1,5) = +1,8x²"
+          ],
+          finalExpr: "-3x⁶ + 2,4x⁵ − 1,2x⁴ + 1,8x²",
+          s1: "Bài 7.23b (Trang 38): Nhân (-1,2x²) với từng hạng tử trong ngoặc (chú ý quy tắc nhân hai số âm bằng số dương).",
+          s2: "Ta được: (-1,2x²)·(2,5x⁴) + (-1,2x²)·(-2x³) + (-1,2x²)·x² + (-1,2x²)·(-1,5).",
+          s3: "Kết quả: <strong>-3x⁶ + 2,4x⁵ − 1,2x⁴ + 1,8x²</strong>."
+        },
+        b724a: {
+          badge: "Bài 7.24a (Trang 38)",
+          title: "BÀI 7.24a (TRANG 38): RÚT GỌN 4x²(5x² + 3) − 6x(3x³ − 2x + 1) − 5x³(2x − 1)",
+          mono: "3 cụm",
+          terms: ["4x²(5x²+3)", "-6x(3x³−2x+1)", "-5x³(2x−1)"],
+          prods: ["20x⁴ + 12x²", "-18x⁴ + 12x² − 6x", "-10x⁴ + 5x³"],
+          details: [
+            "Cụm 1: 4x²(5x² + 3) = 20x⁴ + 12x²",
+            "Cụm 2: -6x(3x³ − 2x + 1) = -18x⁴ + 12x² − 6x",
+            "Cụm 3: -5x³(2x − 1) = -10x⁴ + 5x³"
+          ],
+          finalExpr: "-8x⁴ + 5x³ + 24x² − 6x",
+          s1: "Bài 7.24a (Trang 38): Thực hiện nhân đơn thức với đa thức ở cả 3 cụm: (20x⁴ + 12x²) − (18x⁴ − 12x² + 6x) − (10x⁴ − 5x³).",
+          s2: "Bỏ ngoặc đổi dấu và nhóm hạng tử cùng bậc: (20x⁴ − 18x⁴ − 10x⁴) + 5x³ + (12x² + 12x²) − 6x.",
+          s3: "Kết quả rút gọn: <strong>-8x⁴ + 5x³ + 24x² − 6x</strong>."
+        },
+        b724b: {
+          badge: "Bài 7.24b (Trang 38)",
+          title: "BÀI 7.24b (TRANG 38): RÚT GỌN (3/2)x(x² − 2/3 x + 2) − (5/3)x²(x + 6/5)",
+          mono: "2 cụm",
+          terms: ["(3/2)x(x² − 2/3 x + 2)", "-(5/3)x²(x + 6/5)"],
+          prods: ["(3/2)x³ − x² + 3x", "-(5/3)x³ − 2x²"],
+          details: [
+            "Cụm 1: (3/2)x · (x² − 2/3 x + 2) = (3/2)x³ − x² + 3x",
+            "Cụm 2: -(5/3)x² · (x + 6/5) = -(5/3)x³ − 2x²"
+          ],
+          finalExpr: "-(1/6)x³ − 3x² + 3x",
+          s1: "Bài 7.24b (Trang 38): Nhân phân phối hai cụm được ((3/2)x³ − x² + 3x) − ((5/3)x³ + 2x²).",
+          s2: "Nhóm các hạng tử cùng bậc: (3/2 − 5/3)x³ + (-x² − 2x²) + 3x = (9/6 − 10/6)x³ − 3x² + 3x.",
+          s3: "Kết quả rút gọn: <strong>-(1/6)x³ − 3x² + 3x</strong>."
+        },
+        trap_neg: {
+          badge: "BẪY SAI LẦM · Nhân hai dấu âm",
+          title: "CẢNH BÁO BẪY: QUÊN ĐỔI DẤU KHI NHÂN ĐƠN THỨC ÂM (-2x²) VỚI HẠNG TỬ ÂM (-5)",
+          mono: "-2x²",
+          terms: ["3x³", "+4x", "-5"],
+          prods: ["-6x⁵", "-8x³", "+10x² (Đúng)"],
+          details: [
+            "(-2x²) · (3x³) = -6x⁵",
+            "(-2x²) · (+4x) = -8x³",
+            "BẪY: (-2x²) · (-5) = +10x² (Âm nhân âm ra DƯƠNG, không phải -10x²!)"
+          ],
+          finalExpr: "-6x⁵ − 8x³ + 10x²",
+          isTrap: true,
+          s1: "Bẫy rất phổ biến: Khi nhân (-2x²) với (3x³ + 4x − 5), nhiều học sinh giữ nguyên dấu trừ trước số 5 và viết kết quả là -6x⁵ − 8x³ − 10x².",
+          s2: "Cách khắc phục: Luôn kèm theo dấu của mỗi hạng tử khi nhân: (-2) · (-5) = +10.",
+          s3: "Kết quả đúng là <strong>-6x⁵ − 8x³ + 10x²</strong>."
+        }
+      };
+
+      let currentT1Key = "lt1";
+      const t1TermSlider = document.getElementById("t1-term-slider");
+
+      function renderTab1() {
+        const cfg = t1Presets[currentT1Key];
+        const n = cfg.terms.length;
+        t1TermSlider.max = String(n - 1);
+        let selIdx = parseInt(t1TermSlider.value, 10);
+        if (selIdx >= n) {
+          selIdx = 0;
+          t1TermSlider.value = "0";
+        }
+
+        document.getElementById("t1-badge").textContent = cfg.badge;
+        document.getElementById("t1-badge").className = "badge " + (cfg.isTrap ? "badge-rose" : "badge-cobalt");
+        document.getElementById("t1-svg-title").textContent = cfg.title;
+        document.getElementById("t1-term-val").textContent = "Hạng tử #" + (selIdx + 1);
+
+        const distGroup = document.getElementById("t1-dist-group");
+        const boxW = Math.floor(470 / n) - 10;
+
+        let svgHtml =
+          // Left Monomial Box
+          "<rect x='28' y='92' width='120' height='54' fill='#0B2B4D' stroke='#0B2B4D' stroke-width='2'/>" +
+          "<text x='88' y='114' text-anchor='middle' fill='#FF6036' font-size='10.5' font-weight='800'>ĐƠN THỨC NHÂN</text>" +
+          "<text x='88' y='135' text-anchor='middle' fill='#FFFFFF' font-size='16' font-weight='800'>" + cfg.mono + "</text>";
+
+        cfg.terms.forEach(function (termStr, idx) {
+          const tx = 180 + idx * (boxW + 10);
+          const isSel = idx === selIdx;
+
+          // Connector line from Monomial to Term
+          svgHtml +=
+            "<path d='M 88 92 L 88 64 L " + (tx + boxW / 2) + " 64 L " + (tx + boxW / 2) + " 92' fill='none' stroke='" + (isSel ? "#D97706" : "#94A3B8") + "' stroke-width='" + (isSel ? "3" : "1.5") + "'/>" +
+            "<rect x='" + tx + "' y='92' width='" + boxW + "' height='54' fill='" + (isSel ? "#FFFBEB" : "#F8FAFC") + "' stroke='" + (isSel ? "#D97706" : "#CBD5E1") + "' stroke-width='" + (isSel ? "2.5" : "1.5") + "'/>" +
+            "<text x='" + (tx + boxW / 2) + "' y='112' text-anchor='middle' fill='#64748B' font-size='10' font-weight='800'>HẠNG TỬ #" + (idx + 1) + "</text>" +
+            "<text x='" + (tx + boxW / 2) + "' y='134' text-anchor='middle' fill='#0F172A' font-size='13.5' font-weight='800'>" + termStr + "</text>" +
+
+            // Arrow down to Product card
+            "<line x1='" + (tx + boxW / 2) + "' y1='146' x2='" + (tx + boxW / 2) + "' y2='176' stroke='" + (isSel ? "#059669" : "#94A3B8") + "' stroke-width='2'/>" +
+            "<rect x='" + tx + "' y='176' width='" + boxW + "' height='50' fill='" + (isSel ? "#ECFDF5" : "#EFF6FF") + "' stroke='" + (isSel ? "#059669" : "#1D4ED8") + "' stroke-width='2'/>" +
+            "<text x='" + (tx + boxW / 2) + "' y='196' text-anchor='middle' fill='#64748B' font-size='10' font-weight='800'>TÍCH #" + (idx + 1) + "</text>" +
+            "<text x='" + (tx + boxW / 2) + "' y='216' text-anchor='middle' fill='" + (isSel ? "#059669" : "#1D4ED8") + "' font-size='13.5' font-weight='800'>" + cfg.prods[idx] + "</text>";
+        });
+
+        svgHtml +=
+          "<rect x='28' y='242' width='624' height='44' fill='" + (cfg.isTrap ? "#FFF1F2" : "#FFFBEB") + "' stroke='" + (cfg.isTrap ? "#E11D48" : "#D97706") + "' stroke-width='1.5'/>" +
+          "<text x='340' y='269' text-anchor='middle' fill='#0F172A' font-size='13.5' font-weight='800'>Đang kiểm tra bước nhân #" + (selIdx + 1) + ":   " + cfg.details[selIdx] + "</text>";
+
+        distGroup.innerHTML = svgHtml;
+
+        document.getElementById("t1-ans-line1").textContent =
+          "Chi tiết bước #" + (selIdx + 1) + ": " + cfg.details[selIdx] + ".";
+        const ans2 = document.getElementById("t1-ans-line2");
+        ans2.textContent = "Đa thức tích hoàn chỉnh: " + cfg.finalExpr + ".";
+        ans2.setAttribute("fill", cfg.isTrap ? "#E11D48" : "#059669");
+
+        // Steps
+        document.getElementById("t1-steps").innerHTML =
+          "<div class='step-card'>" +
+            "<div class='step-head'><span>Bước 1 · Phân phối đơn thức vào từng hạng tử</span><span>SGK Tr.36</span></div>" +
+            "<div>" + cfg.s1 + "</div>" +
+          "</div>" +
+          "<div class='step-card " + (cfg.isTrap ? "step-rose" : "step-amber") + "'>" +
+            "<div class='step-head'><span>Bước 2 · Nhân hệ số và cộng số mũ của biến</span><span>Tính tích</span></div>" +
+            "<div>" + cfg.s2 + "</div>" +
+          "</div>" +
+          "<div class='step-card step-teal'>" +
+            "<div class='step-head'><span>Bước 3 · Thu gọn đa thức kết quả</span><span>Hoàn tất</span></div>" +
+            "<div>" + cfg.s3 + "</div>" +
+          "</div>";
+      }
+
+      document.querySelectorAll("[data-t1-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t1-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT1Key = btn.getAttribute("data-t1-preset");
+          t1TermSlider.value = "0";
+          renderTab1();
+        });
+      });
+
+      t1TermSlider.addEventListener("input", renderTab1);
+
+      /* =====================================================
+         TAB 2: NHÂN ĐA THỨC VỚI ĐA THỨC (TRANG 37-38)
+         ===================================================== */
+      const t2Presets = {
+        hd2: {
+          badge: "HĐ2 (Trang 37) · (2x − 3)(x² − 5x + 1)",
+          title: "HĐ2 (TRANG 37): TÍNH (2x − 3) · (x² − 5x + 1) THEO 3 BƯỚC",
+          p1Str: "2x − 3",
+          p2Str: "x² − 5x + 1",
+          row1Head: "Tích riêng 1:  2x · (x² − 5x + 1)",
+          row1Val: "= 2x³ − 10x² + 2x",
+          row2Head: "Tích riêng 2:  (-3) · (x² − 5x + 1)",
+          row2Val: "=        − 3x² + 15x − 3",
+          groupStr: "2x³ + (-10x² − 3x²) + (2x + 15x) − 3",
+          finalStr: "2x³ − 13x² + 17x − 3",
+          s1: "Bước 1 (HĐ2 Tr.37): Nhân 2x với đa thức (x² − 5x + 1) được: <strong>2x³ − 10x² + 2x</strong>.",
+          s2: "Bước 2 (HĐ2 Tr.37): Nhân (-3) với đa thức (x² − 5x + 1) được: <strong>-3x² + 15x − 3</strong>.",
+          s3: "Bước 3: Cộng hai đa thức tích riêng và thu gọn: <strong>2x³ − 13x² + 17x − 3</strong>."
+        },
+        lt2: {
+          badge: "Luyện tập 2 (Trang 38) · (x − 2)(6x² − 5x + 1)",
+          title: "LUYỆN TẬP 2 (TRANG 38): TÍNH (x − 2) · (6x² − 5x + 1)",
+          p1Str: "x − 2",
+          p2Str: "6x² − 5x + 1",
+          row1Head: "Tích riêng 1:  x · (6x² − 5x + 1)",
+          row1Val: "= 6x³ − 5x² + x",
+          row2Head: "Tích riêng 2:  (-2) · (6x² − 5x + 1)",
+          row2Val: "=        − 12x² + 10x − 2",
+          groupStr: "6x³ + (-5x² − 12x²) + (x + 10x) − 2",
+          finalStr: "6x³ − 17x² + 11x − 2",
+          s1: "Luyện tập 2 (Trang 38): Tách thành x(6x² − 5x + 1) − 2(6x² − 5x + 1).",
+          s2: "Nhân từng cụm: (6x³ − 5x² + x) + (-12x² + 10x − 2).",
+          s3: "Thu gọn các hạng tử cùng bậc: <strong>6x³ − 17x² + 11x − 2</strong>."
+        },
+        b725a: {
+          badge: "Bài 7.25a (Trang 38) · (x² − x)(2x² − x − 10)",
+          title: "BÀI 7.25a (TRANG 38): TÍNH (x² − x) · (2x² − x − 10)",
+          p1Str: "x² − x",
+          p2Str: "2x² − x − 10",
+          row1Head: "Tích riêng 1:  x² · (2x² − x − 10)",
+          row1Val: "= 2x⁴ − x³ − 10x²",
+          row2Head: "Tích riêng 2:  (-x) · (2x² − x − 10)",
+          row2Val: "=        − 2x³ + x² + 10x",
+          groupStr: "2x⁴ + (-x³ − 2x³) + (-10x² + x²) + 10x",
+          finalStr: "2x⁴ − 3x³ − 9x² + 10x",
+          s1: "Bài 7.25a (Trang 38): Lấy x² và (-x) nhân lần lượt với (2x² − x − 10).",
+          s2: "Hai tích riêng: (2x⁴ − x³ − 10x²) và (-2x³ + x² + 10x).",
+          s3: "Cộng theo cột cùng bậc được: <strong>2x⁴ − 3x³ − 9x² + 10x</strong>."
+        },
+        b725b: {
+          badge: "Bài 7.25b (Trang 38) · (0,2x² − 3x)·5(x² − 7x + 3)",
+          title: "BÀI 7.25b (TRANG 38): TÍNH (0,2x² − 3x) · 5(x² − 7x + 3)",
+          p1Str: "x² − 15x",
+          p2Str: "x² − 7x + 3",
+          row1Head: "Tích riêng 1:  x² · (x² − 7x + 3)",
+          row1Val: "= x⁴ − 7x³ + 3x²",
+          row2Head: "Tích riêng 2:  (-15x) · (x² − 7x + 3)",
+          row2Val: "=      − 15x³ + 105x² − 45x",
+          groupStr: "x⁴ + (-7x³ − 15x³) + (3x² + 105x²) − 45x",
+          finalStr: "x⁴ − 22x³ + 108x² − 45x",
+          s1: "Bài 7.25b (Trang 38): Nhân số 5 vào ngoặc đầu tiên trước để mất số thập phân: (0,2x² − 3x)·5 = (x² − 15x).",
+          s2: "Thực hiện nhân (x² − 15x)(x² − 7x + 3) = x⁴ − 7x³ + 3x² − 15x³ + 105x² − 45x.",
+          s3: "Thu gọn: <strong>x⁴ − 22x³ + 108x² − 45x</strong>."
+        },
+        b726: {
+          badge: "Bài 7.26a, b (Trang 38) · Nhân với (x − 2) và (2 − x)",
+          title: "BÀI 7.26 (TRANG 38): TÍNH (x² − 2x + 5)(x − 2) VÀ SUY RA (x² − 2x + 5)(2 − x)",
+          p1Str: "x − 2",
+          p2Str: "x² − 2x + 5",
+          row1Head: "Câu a: (x² − 2x + 5)(x − 2)",
+          row1Val: "= x³ − 4x² + 9x − 10",
+          row2Head: "Câu b: Vì (2 − x) = -(x − 2) nên đổi dấu toàn bộ câu a:",
+          row2Val: "= -(x³ − 4x² + 9x − 10) = -x³ + 4x² − 9x + 10",
+          groupStr: "Đa thức đối của (x³ − 4x² + 9x − 10)",
+          finalStr: "Câu a: x³ − 4x² + 9x − 10  |  Câu b: -x³ + 4x² − 9x + 10",
+          s1: "Bài 7.26a (Trang 38): (x² − 2x + 5)(x − 2) = x³ − 2x² − 2x² + 4x + 5x − 10 = <strong>x³ − 4x² + 9x − 10</strong>.",
+          s2: "Bài 7.26b (Trang 38): Nhận xét 2 − x = -(x − 2), do đó (x² − 2x + 5)(2 − x) = -(x² − 2x + 5)(x − 2).",
+          s3: "Đổi dấu kết quả câu a được ngay: <strong>-x³ + 4x² − 9x + 10</strong>."
+        },
+        b728a: {
+          badge: "Bài 7.28a (Trang 38) · Nhân hai đa thức bậc 3",
+          title: "BÀI 7.28a (TRANG 38): TÍNH (5x³ − 2x² + 4x − 4) · (x³ + 3x² − 5)",
+          p1Str: "5x³ − 2x² + 4x − 4",
+          p2Str: "x³ + 3x² − 5",
+          row1Head: "Nhân 5x³ và (-2x²) với (x³ + 3x² − 5):",
+          row1Val: "(5x⁶ + 15x⁵ − 25x³) + (-2x⁵ − 6x⁴ + 10x²)",
+          row2Head: "Nhân 4x và (-4) với (x³ + 3x² − 5):",
+          row2Val: "+(4x⁴ + 12x³ − 20x) + (-4x³ − 12x² + 20)",
+          groupStr: "5x⁶ + (15−2)x⁵ + (-6+4)x⁴ + (-25+12−4)x³ + (10−12)x² − 20x + 20",
+          finalStr: "5x⁶ + 13x⁵ − 2x⁴ − 17x³ − 2x² − 20x + 20",
+          s1: "Bài 7.28a (Trang 38): Nhân từng hạng tử của đa thức thứ nhất với đa thức thứ hai (x³ + 3x² − 5).",
+          s2: "Nhóm các hạng tử cùng bậc từ bậc 6 xuống bậc 0.",
+          s3: "Kết quả: <strong>5x⁶ + 13x⁵ − 2x⁴ − 17x³ − 2x² − 20x + 20</strong>."
+        }
+      };
+
+      let currentT2Key = "hd2";
+
+      function renderTab2() {
+        const cfg = t2Presets[currentT2Key];
+        document.getElementById("t2-badge").textContent = cfg.badge;
+        document.getElementById("t2-svg-title").textContent = cfg.title;
+
+        const matrixGroup = document.getElementById("t2-matrix-group");
+        matrixGroup.innerHTML =
+          // Top Multiplicands Header
+          "<rect x='28' y='58' width='624' height='42' fill='#F8FAFC' stroke='#CBD5E1' stroke-width='1.5'/>" +
+          "<text x='340' y='84' text-anchor='middle' fill='#0F172A' font-size='14.5' font-weight='800'>" +
+            "Phép nhân:   (<tspan fill='#1D4ED8'>" + cfg.p1Str + "</tspan>)  ·  (<tspan fill='#D97706'>" + cfg.p2Str + "</tspan>)" +
+          "</text>" +
+
+          // Partial Product Row 1
+          "<rect x='28' y='110' width='624' height='54' fill='#EFF6FF' stroke='#1D4ED8' stroke-width='1.5'/>" +
+          "<text x='40' y='130' fill='#1D4ED8' font-size='11.5' font-weight='800'>" + cfg.row1Head + "</text>" +
+          "<text x='40' y='152' fill='#0F172A' font-size='13.5' font-weight='800'>" + cfg.row1Val + "</text>" +
+
+          // Partial Product Row 2
+          "<rect x='28' y='172' width='624' height='54' fill='#FFFBEB' stroke='#D97706' stroke-width='1.5'/>" +
+          "<text x='40' y='192' fill='#D97706' font-size='11.5' font-weight='800'>" + cfg.row2Head + "</text>" +
+          "<text x='40' y='214' fill='#0F172A' font-size='13.5' font-weight='800'>" + cfg.row2Val + "</text>" +
+
+          // Combined & Reduced Row
+          "<rect x='28' y='234' width='624' height='54' fill='#ECFDF5' stroke='#059669' stroke-width='2'/>" +
+          "<text x='40' y='254' fill='#059669' font-size='11.5' font-weight='800'>Cộng các tích riêng &amp; nhóm hạng tử cùng bậc:  " + cfg.groupStr + "</text>" +
+          "<text x='40' y='278' fill='#059669' font-size='14.5' font-weight='800'>⇒  " + cfg.finalStr + "</text>";
+
+        document.getElementById("t2-ans-line1").textContent =
+          "Nhóm các hạng tử cùng bậc: " + cfg.groupStr + ".";
+        document.getElementById("t2-ans-line2").textContent =
+          "Kết quả đa thức tích: " + cfg.finalStr + ".";
+
+        // Steps
+        document.getElementById("t2-steps").innerHTML =
+          "<div class='step-card'>" +
+            "<div class='step-head'><span>Bước 1 · Tính các tích riêng</span><span>SGK Tr.37</span></div>" +
+            "<div>" + cfg.s1 + "</div>" +
+          "</div>" +
+          "<div class='step-card step-amber'>" +
+            "<div class='step-head'><span>Bước 2 · Cộng các tích riêng</span><span>Ghép tích</span></div>" +
+            "<div>" + cfg.s2 + "</div>" +
+          "</div>" +
+          "<div class='step-card step-teal'>" +
+            "<div class='step-head'><span>Bước 3 · Thu gọn các hạng tử cùng bậc</span><span>Hoàn tất</span></div>" +
+            "<div>" + cfg.s3 + "</div>" +
+          "</div>";
+      }
+
+      document.querySelectorAll("[data-t2-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t2-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT2Key = btn.getAttribute("data-t2-preset");
+          renderTab2();
+        });
+      });
+
+      /* =====================================================
+         TAB 3: VẬN DỤNG HÌNH HỌC & THỰC TẾ (BÀI 7.27 & BÀI 7.29 TRANG 38)
+         ===================================================== */
+      let currentT3Key = "b727";
+      const t3XSlider = document.getElementById("t3-x-slider");
+
+      function renderTab3() {
+        const x = parseInt(t3XSlider.value, 10);
+        const visGroup = document.getElementById("t3-vis-group");
+        const badge = document.getElementById("t3-badge");
+        const ans1 = document.getElementById("t3-ans-line1");
+        const ans2 = document.getElementById("t3-ans-line2");
+        const stepsEl = document.getElementById("t3-steps");
+
+        if (currentT3Key === "b727") {
+          badge.textContent = "Bài 7.27 (Trang 38) · V(x) = x³ − x";
+          badge.className = "badge badge-teal";
+          document.getElementById("t3-svg-title").textContent =
+            "BÀI 7.27 (TRANG 38): ĐA THỨC THỂ TÍCH HÌNH HỘP CHỮ NHẬT CÓ BA KÍCH THƯỚC x ; x + 1 ; x − 1 (CM)";
+          document.getElementById("t3-sl-label").textContent = "Kích thước x (cm, x > 1):";
+          document.getElementById("t3-x-val").textContent = "x = " + x + " cm";
+
+          const d1 = x;
+          const d2 = x + 1;
+          const d3 = x - 1;
+          const vol = x * x * x - x;
+
+          visGroup.innerHTML =
+            // 3D Isometric-style Cuboid on Left
+            "<text x='32' y='70' fill='#0B2B4D' font-size='11.5' font-weight='800'>MÔ HÌNH HÌNH HỘP CHỮ NHẬT (3 KÍCH THƯỚC x, x+1, x−1):</text>" +
+            // Front face
+            "<polygon points='60,140 220,140 220,250 60,250' fill='#EFF6FF' stroke='#1D4ED8' stroke-width='2.5'/>" +
+            // Top face
+            "<polygon points='60,140 115,95 275,95 220,140' fill='#ECFDF5' stroke='#059669' stroke-width='2.5'/>" +
+            // Side face
+            "<polygon points='220,140 275,95 275,205 220,250' fill='#FFFBEB' stroke='#D97706' stroke-width='2.5'/>" +
+            // Dimension labels
+            "<text x='140' y='272' text-anchor='middle' fill='#1D4ED8' font-size='13' font-weight='800'>Chiều dài: x + 1 = " + d2 + " cm</text>" +
+            "<text x='48' y='198' text-anchor='end' fill='#059669' font-size='13' font-weight='800'>Cao: x − 1 = " + d3 + " cm</text>" +
+            "<text x='260' y='244' fill='#D97706' font-size='13' font-weight='800'>Rộng: x = " + d1 + " cm</text>" +
+
+            // Right Calculation Steps Box
+            "<rect x='338' y='64' width='310' height='216' fill='#F8FAFC' stroke='#0B2B4D' stroke-width='1.5'/>" +
+            "<text x='352' y='92' fill='#0B2B4D' font-size='12' font-weight='800'>NHÂN BA ĐA THỨC KÍCH THƯỚC:</text>" +
+            "<text x='352' y='122' fill='#0F172A' font-size='13.5' font-weight='700'>V(x) = x · (x + 1) · (x − 1)</text>" +
+            "<text x='352' y='152' fill='#1D4ED8' font-size='13' font-weight='700'>Bước 1: (x + 1)(x − 1) = x² − x + x − 1 = x² − 1</text>" +
+            "<text x='352' y='182' fill='#1D4ED8' font-size='13.5' font-weight='800'>Bước 2: V(x) = x · (x² − 1) = x³ − x (cm³)</text>" +
+            "<line x1='352' y1='200' x2='632' y2='200' stroke='#CBD5E1' stroke-width='1'/>" +
+            "<text x='352' y='228' fill='#059669' font-size='13' font-weight='800'>Kiểm tra với x = " + x + " cm:</text>" +
+            "<text x='352' y='254' fill='#059669' font-size='14' font-weight='800'>V(" + x + ") = " + x + "³ − " + x + " = " + (x * x * x) + " − " + x + " = " + vol + " cm³</text>";
+
+          ans1.textContent = "Đa thức biểu thị thể tích hình hộp chữ nhật: V(x) = x(x + 1)(x − 1) = x(x² − 1) = x³ − x (cm³).";
+          ans2.textContent = "Tại x = " + x + " cm: Ba kích thước là " + d3 + " cm; " + d1 + " cm; " + d2 + " cm ⇒ Thể tích V = " + vol + " cm³.";
+
+          stepsEl.innerHTML =
+            "<div class='step-card'>" +
+              "<div class='step-head'><span>Bước 1 · Nhân hai kích thước (x + 1) và (x − 1)</span><span>Bài 7.27 Tr.38</span></div>" +
+              "<div>Ta có: (x + 1)(x − 1) = x(x − 1) + 1(x − 1) = x² − x + x − 1 = <strong>x² − 1</strong>.</div>" +
+            "</div>" +
+            "<div class='step-card step-teal'>" +
+              "<div class='step-head'><span>Bước 2 · Nhân tiếp với kích thước x</span><span>Thể tích V(x)</span></div>" +
+              "<div>Thể tích hình hộp chữ nhật là: V = x · (x² − 1) = <strong>x³ − x (cm³)</strong>.</div>" +
+            "</div>";
+        } else {
+          // Bài 7.29 hoặc trap_fence
+          const isTrap = currentT3Key === "trap_fence";
+          badge.textContent = isTrap ? "BẪY BÀI 7.29 · Số khoảng = Số cọc − 1" : "Bài 7.29 (Trang 38) · S = 0,01x² + 0,18x − 0,19";
+          badge.className = "badge " + (isTrap ? "badge-rose" : "badge-teal");
+          document.getElementById("t3-svg-title").textContent =
+            "BÀI 7.29 (TRANG 38): CẮM CỌC RÀO MẢNH VƯỜN HÌNH CHỮ NHẬT (2 CỌC LIÊN TIẾP CÁCH NHAU 0,1 M)";
+          document.getElementById("t3-sl-label").textContent = "Số cọc chiều rộng x (cọc):";
+          document.getElementById("t3-x-val").textContent = "x = " + x + " cọc";
+
+          const wIntervals = x - 1;
+          const lPosts = x + 20;
+          const lIntervals = x + 19;
+          const widthM = 0.1 * wIntervals;
+          const lengthM = 0.1 * lIntervals;
+          const areaM2 = 0.01 * x * x + 0.18 * x - 0.19;
+
+          // Draw Fence Posts visual along width
+          let postsSvg = "";
+          const showPosts = Math.min(8, x);
+          for (let i = 0; i < showPosts; i++) {
+            const px = 48 + i * 36;
+            postsSvg +=
+              "<rect x='" + (px - 4) + "' y='118' width='8' height='26' fill='#0B2B4D'/>";
+            if (i < showPosts - 1) {
+              postsSvg +=
+                "<line x1='" + (px + 4) + "' y1='131' x2='" + (px + 32) + "' y2='131' stroke='#FF6036' stroke-width='3'/>" +
+                "<text x='" + (px + 18) + "' y='112' text-anchor='middle' fill='#D97706' font-size='9.5' font-weight='800'>0,1m</text>";
+            }
+          }
+
+          visGroup.innerHTML =
+            "<text x='32' y='70' fill='#0B2B4D' font-size='11.5' font-weight='800'>QUY TẮC TRỒNG CỌC HAI ĐẦU: SỐ KHOẢNG CÁCH = SỐ CỌC − 1</text>" +
+            "<rect x='32' y='84' width='290' height='196' fill='#F8FAFC' stroke='#CBD5E1' stroke-width='1.5'/>" +
+            postsSvg +
+            "<text x='177' y='172' text-anchor='middle' fill='#1D4ED8' font-size='12' font-weight='800'>• Chiều rộng có x cọc ⇒ (x − 1) khoảng 0,1 m</text>" +
+            "<text x='177' y='194' text-anchor='middle' fill='#1D4ED8' font-size='12.5' font-weight='800'>⇒ Rộng = 0,1(x − 1) (m)</text>" +
+            "<text x='177' y='224' text-anchor='middle' fill='#059669' font-size='12' font-weight='800'>• Chiều dài có (x + 20) cọc ⇒ (x + 19) khoảng</text>" +
+            "<text x='177' y='246' text-anchor='middle' fill='#059669' font-size='12.5' font-weight='800'>⇒ Dài = 0,1(x + 19) (m)</text>" +
+
+            // Right Calculation Box
+            "<rect x='336' y='84' width='312' height='196' fill='" + (isTrap ? "#FFF1F2" : "#ECFDF5") + "' stroke='" + (isTrap ? "#E11D48" : "#059669") + "' stroke-width='2'/>" +
+            "<text x='350' y='110' fill='#0B2B4D' font-size='12' font-weight='800'>ĐA THỨC DIỆN TÍCH MẢNH VƯỜN S(x):</text>" +
+            "<text x='350' y='138' fill='#0F172A' font-size='13' font-weight='700'>S(x) = 0,1(x + 19) · 0,1(x − 1)</text>" +
+            "<text x='350' y='166' fill='#1D4ED8' font-size='13' font-weight='700'>= 0,01 · (x² − x + 19x − 19) = 0,01(x² + 18x − 19)</text>" +
+            "<text x='350' y='196' fill='#059669' font-size='14.5' font-weight='800'>= 0,01x² + 0,18x − 0,19 (m²)</text>" +
+            "<line x1='350' y1='212' x2='634' y2='212' stroke='#CBD5E1' stroke-width='1'/>" +
+            "<text x='350' y='238' fill='" + (isTrap ? "#E11D48" : "#0F172A") + "' font-size='12' font-weight='800'>" +
+              (isTrap
+                ? "BẪY: Nếu lấy số khoảng = số cọc (0,1x và 0,1(x+20)) là SAI!"
+                : "Tại x = " + x + " cọc: Rộng = " + fmtVN(widthM) + " m, Dài = " + fmtVN(lengthM) + " m") +
+            "</text>" +
+            "<text x='350' y='262' fill='#059669' font-size='13' font-weight='800'>⇒ Diện tích vườn S(" + x + ") = " + fmtVN(areaM2) + " m²</text>";
+
+          ans1.textContent = "Chiều rộng: 0,1(x − 1) (m)  |  Chiều dài: 0,1(x + 20 − 1) = 0,1(x + 19) (m).";
+          ans2.textContent = "Đa thức diện tích mảnh vườn: S(x) = 0,1(x + 19) · 0,1(x − 1) = 0,01x² + 0,18x − 0,19 (m²).";
+
+          stepsEl.innerHTML =
+            "<div class='step-card " + (isTrap ? "step-rose" : "") + "'>" +
+              "<div class='step-head'><span>Bước 1 · Biểu diễn chiều rộng và chiều dài theo số cọc x</span><span>Bài 7.29 Tr.38</span></div>" +
+              "<div>• Chiều rộng có <em>x</em> chiếc cọc (mỗi góc đều có cọc) nên có <strong>x − 1</strong> khoảng cách 0,1 m ⇒ Chiều rộng = <strong>0,1(x − 1) (m)</strong>.<br>• Chiều dài có <em>x + 20</em> chiếc cọc nên có <strong>x + 19</strong> khoảng cách ⇒ Chiều dài = <strong>0,1(x + 19) (m)</strong>.</div>" +
+            "</div>" +
+            "<div class='step-card step-teal'>" +
+              "<div class='step-head'><span>Bước 2 · Nhân hai đa thức chiều dài và chiều rộng</span><span>Diện tích S(x)</span></div>" +
+              "<div>S(x) = 0,1(x + 19) · 0,1(x − 1) = 0,01(x² − x + 19x − 19)<br>= 0,01(x² + 18x − 19) = <strong>0,01x² + 0,18x − 0,19 (m²)</strong>.</div>" +
+            "</div>";
+        }
+      }
+
+      document.querySelectorAll("[data-t3-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t3-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT3Key = btn.getAttribute("data-t3-preset");
+          renderTab3();
+        });
+      });
+
+      t3XSlider.addEventListener("input", renderTab3);
+
+      // Initialize all 3 tabs
+      renderTab1();
+      renderTab2();
+      renderTab3();
+    })();
+  </script>
+</body>
+</html>

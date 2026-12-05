@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HPEduVerse • ScienceLab | KHTN 8 - Bài 1: Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm</title>
+<style>
+  :root {
+    /* Bộ nhận diện thương hiệu HPEduVerse v1.2 (Flat Palette) */
+    --primary-navy: #0B2B4D;
+    --secondary-coral: #FF6036;
+    --coral-hover: #E54D24;
+    --coral-soft: #FFF1ED;
+    --neutral-white: #FFFFFF;
+
+    /* Tách biệt hoàn toàn giao diện điều khiển với vùng mô phỏng phòng lab */
+    --ui-bg: #F1F5F9;
+    --ui-card: #FFFFFF;
+    --ui-border: #CBD5E1;
+    --text-dark: #0B2B4D;
+    --text-body: #334155;
+    --text-muted: #64748B;
+
+    /* Màu trạng thái */
+    --lab-emerald: #10B981;
+    --lab-amber: #F59E0B;
+    --lab-rose: #E11D48;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: #061526;
+    color: var(--text-dark);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Khung chuẩn 16:9 */
+  #app-stage {
+    width: 100vw;
+    height: 56.25vw;
+    max-height: 100vh;
+    max-width: 177.78vh;
+    background-color: var(--ui-bg);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--primary-navy);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+  }
+
+  /* Header chuẩn nhận diện HPEduVerse */
+  header {
+    height: 9.5%;
+    min-height: 52px;
+    padding: 0 16px;
+    background-color: var(--primary-navy);
+    border-bottom: 3px solid var(--secondary-coral);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+  }
+
+  .brand-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-identity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 10px;
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .brand-icon-svg {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .brand-text-group {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-name {
+    font-weight: 800;
+    font-size: clamp(13px, 1.1vw, 15.5px);
+    letter-spacing: 0.3px;
+    color: var(--secondary-coral);
+  }
+
+  .brand-name span {
+    color: var(--neutral-white);
+  }
+
+  .brand-slogan {
+    font-size: clamp(9px, 0.72vw, 10.5px);
+    color: #CBD5E1;
+    font-weight: 500;
+  }
+
+  .badge-lab {
+    background-color: var(--secondary-coral);
+    color: var(--neutral-white);
+    font-weight: 700;
+    font-size: clamp(10.5px, 0.85vw, 12px);
+    padding: 4px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .lesson-title {
+    font-size: clamp(11.5px, 1vw, 14.5px);
+    font-weight: 600;
+    color: var(--neutral-white);
+  }
+
+  .lesson-title span {
+    color: #FBBF24;
+    font-weight: 700;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .score-pill {
+    background-color: var(--neutral-white);
+    border: 1.5px solid var(--secondary-coral);
+    color: var(--primary-navy);
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: clamp(10.5px, 0.85vw, 12.5px);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .btn-icon {
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: var(--neutral-white);
+    padding: 5px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: clamp(10.5px, 0.82vw, 12px);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .btn-icon:hover {
+    background-color: var(--secondary-coral);
+    border-color: var(--secondary-coral);
+  }
+
+  /* Workspace */
+  .workspace {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 64% 36%;
+    height: 90.5%;
+    position: relative;
+  }
+
+  /* Khu vực mô phỏng phòng thí nghiệm tối chuyên sâu tách biệt hoàn toàn với UI */
+  .sim-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #0E1726;
+    border-right: 3px solid var(--primary-navy);
+    overflow: hidden;
+  }
+
+  canvas#labCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Overlay HUD trên vùng mô phỏng */
+  .hud-top-left {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    z-index: 5;
+  }
+
+  .mode-chip {
+    background-color: var(--neutral-white);
+    border: 1.5px solid var(--primary-navy);
+    color: var(--primary-navy);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: clamp(11px, 0.9vw, 12.5px);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mode-chip:hover {
+    border-color: var(--secondary-coral);
+    color: var(--secondary-coral);
+  }
+
+  .mode-chip.active {
+    background-color: var(--secondary-coral);
+    border-color: var(--neutral-white);
+    color: var(--neutral-white);
+  }
+
+  .hud-status-banner {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    right: 14px;
+    background-color: var(--neutral-white);
+    border: 2px solid var(--primary-navy);
+    border-radius: 10px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .status-text {
+    font-size: clamp(11.5px, 0.92vw, 13px);
+    font-weight: 600;
+    color: var(--primary-navy);
+    flex: 1;
+  }
+
+  .status-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: clamp(10.5px, 0.85vw, 12px);
+    font-weight: 800;
+    background-color: var(--primary-navy);
+    color: var(--neutral-white);
+    white-space: nowrap;
+  }
+
+  .status-badge.warn {
+    background-color: var(--lab-rose);
+  }
+
+  .status-badge.ok {
+    background-color: var(--lab-emerald);
+  }
+
+  /* Bảng điều khiển bên phải (Nền sáng thanh lịch) */
+  .side-panel {
+    background-color: var(--ui-bg);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .tabs-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 2px solid var(--ui-border);
+    background-color: var(--neutral-white);
+  }
+
+  .tab-btn {
+    padding: 11px 6px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: clamp(11px, 0.92vw, 13px);
+    font-weight: 700;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover {
+    color: var(--primary-navy);
+    background-color: #F8FAFC;
+  }
+
+  .tab-btn.active {
+    color: var(--secondary-coral);
+    border-bottom-color: var(--secondary-coral);
+    background-color: var(--coral-soft);
+  }
+
+  .tab-content {
+    flex: 1;
+    padding: 12px 14px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .tab-content.active {
+    display: flex;
+  }
+
+  .info-card {
+    background-color: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    margin-bottom: 9px;
+    box-shadow: 0 2px 6px rgba(11, 43, 77, 0.05);
+  }
+
+  .info-card h3 {
+    font-size: clamp(12px, 0.98vw, 13.8px);
+    color: var(--primary-navy);
+    border-left: 3.5px solid var(--secondary-coral);
+    padding-left: 8px;
+    margin-bottom: 6px;
+  }
+
+  .info-card p, .info-card li {
+    font-size: clamp(11px, 0.88vw, 12.5px);
+    line-height: 1.42;
+    color: var(--text-body);
+  }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 6px;
+  }
+
+  .btn-lab {
+    background-color: #F8FAFC;
+    border: 1.5px solid var(--ui-border);
+    border-radius: 7px;
+    padding: 7px 9px;
+    text-align: left;
+    cursor: pointer;
+    font-size: clamp(11px, 0.88vw, 12.2px);
+    font-weight: 700;
+    color: var(--primary-navy);
+    transition: all 0.2s;
+  }
+
+  .btn-lab:hover {
+    border-color: var(--secondary-coral);
+    background-color: var(--coral-soft);
+    color: var(--secondary-coral);
+  }
+
+  .btn-lab.active {
+    background-color: var(--primary-navy);
+    border-color: var(--primary-navy);
+    color: var(--neutral-white);
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .slider-row label {
+    font-size: clamp(11px, 0.88vw, 12px);
+    font-weight: 700;
+    color: var(--primary-navy);
+    min-width: 78px;
+  }
+
+  .slider-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--secondary-coral);
+    cursor: pointer;
+  }
+
+  .slider-val {
+    font-size: clamp(11px, 0.88vw, 12px);
+    font-weight: 800;
+    color: var(--secondary-coral);
+    min-width: 44px;
+    text-align: right;
+  }
+
+  /* Mission List */
+  .mission-item {
+    background-color: var(--ui-card);
+    border: 1.5px solid var(--ui-border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .mission-item.done {
+    border-color: var(--lab-emerald);
+    background-color: #ECFDF5;
+  }
+
+  .mission-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--text-muted);
+    color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .mission-item.done .mission-check {
+    background-color: var(--lab-emerald);
+    border-color: var(--lab-emerald);
+    color: var(--neutral-white);
+  }
+
+  .mission-text {
+    font-size: clamp(11px, 0.88vw, 12.4px);
+    line-height: 1.38;
+    color: var(--text-body);
+  }
+
+  .mission-text strong {
+    color: var(--primary-navy);
+  }
+
+  /* Quiz Section */
+  .quiz-box {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .quiz-question {
+    font-size: clamp(11.5px, 0.95vw, 13.2px);
+    font-weight: 700;
+    color: var(--primary-navy);
+    line-height: 1.38;
+    background-color: var(--ui-card);
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--ui-border);
+    border-left: 4px solid var(--secondary-coral);
+  }
+
+  .quiz-option {
+    background-color: var(--ui-card);
+    border: 1.5px solid var(--ui-border);
+    color: var(--text-dark);
+    padding: 7px 10px;
+    border-radius: 7px;
+    text-align: left;
+    font-size: clamp(11px, 0.88vw, 12.4px);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    border-color: var(--secondary-coral);
+    background-color: var(--coral-soft);
+  }
+
+  .quiz-option.correct {
+    background-color: #D1FAE5;
+    border-color: var(--lab-emerald);
+    color: #065F46;
+    font-weight: 700;
+  }
+
+  .quiz-option.wrong {
+    background-color: #FFE4E6;
+    border-color: var(--lab-rose);
+    color: #9F1239;
+    font-weight: 600;
+  }
+
+  .quiz-feedback {
+    font-size: clamp(11px, 0.86vw, 12px);
+    padding: 7px 10px;
+    border-radius: 7px;
+    background-color: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    color: var(--text-body);
+    min-height: 42px;
+    line-height: 1.38;
+  }
+
+  .btn-next-q {
+    background-color: var(--secondary-coral);
+    color: var(--neutral-white);
+    border: none;
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: clamp(11px, 0.88vw, 12.5px);
+    cursor: pointer;
+    align-self: flex-end;
+  }
+
+  .btn-next-q:hover {
+    background-color: var(--coral-hover);
+  }
+
+  /* Modal Unit Test */
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(6, 21, 38, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background-color: var(--neutral-white);
+    border: 2px solid var(--primary-navy);
+    border-top: 5px solid var(--secondary-coral);
+    border-radius: 10px;
+    width: 480px;
+    max-width: 90%;
+    padding: 18px;
+    color: var(--text-dark);
+  }
+
+  .modal-card h3 {
+    color: var(--primary-navy);
+    margin-bottom: 10px;
+    font-size: 16px;
+  }
+
+  .test-log {
+    background-color: #0B2B4D;
+    color: #E2E8F0;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    padding: 10px;
+    border-radius: 6px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div id="app-stage">
+  <header>
+    <div class="brand-box">
+      <div class="brand-identity" title="HPEduVerse — Khám phá tri thức – Kiến tạo tương lai">
+        <svg class="brand-icon-svg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-label="Logo HPEduVerse">
+          <rect width="512" height="512" rx="92" fill="#0B2B4D"/>
+          <polygon points="256,52 384,124 256,196 128,124" fill="#FFFFFF"/>
+          <polygon points="186,166 256,205 256,248 186,209" fill="#FF6036"/>
+          <polygon points="326,166 256,205 256,248 326,209" fill="#FFFFFF"/>
+          <rect x="348" y="142" width="12" height="54" fill="#FFFFFF"/>
+          <polygon points="344,194 364,194 368,224 340,224" fill="#FFFFFF"/>
+          <polyline points="148,154 96,184 96,356 256,448 416,356 416,184 364,154" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="square" stroke-linejoin="miter"/>
+          <polygon points="154,212 188,231 188,292 222,311 222,250 250,266 250,404 222,388 222,337 188,318 188,369 154,350" fill="#FFFFFF"/>
+          <path d="M262,266 L342,221 L386,246 L386,318 L342,343 L296,317 L296,385 L262,404 Z M296,282 L296,306 L338,329 L354,320 L354,264 L338,255 Z" fill="#FF6036" fill-rule="evenodd"/>
+        </svg>
+        <div class="brand-text-group">
+          <div class="brand-name">HPEdu<span>Verse</span></div>
+          <div class="brand-slogan">Khám phá tri thức – Kiến tạo tương lai</div>
+        </div>
+      </div>
+
+      <span class="badge-lab">ScienceLab • Khoa học tự nhiên 8</span>
+      <div class="lesson-title">Bài 1: <span>Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm</span></div>
+    </div>
+
+    <div class="header-controls">
+      <div class="score-pill" id="scoreDisplay">Điểm: 0 / 100</div>
+      <button class="btn-icon" id="btnUnitTest" title="Chạy kiểm thử kỹ thuật">🧪 Unit Test</button>
+      <button class="btn-icon" id="btnExportMd" title="Tải phiếu thực hành KHKT (.md)">📄 Xuất .md</button>
+      <button class="btn-icon" id="btnSound" title="Bật/Tắt âm thanh">🔊 Âm thanh</button>
+      <button class="btn-icon" id="btnReset" title="Đặt lại bàn thí nghiệm">↺ Đặt lại</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Khu vực mô phỏng phòng thí nghiệm chân thực -->
+    <div class="sim-viewport">
+      <canvas id="labCanvas"></canvas>
+
+      <div class="hud-top-left">
+        <button class="mode-chip active" data-station="chemicals">🧪 Trạm 1: Hoá chất & An toàn GHS</button>
+        <button class="mode-chip" data-station="electric">⚡ Trạm 2: Thiết bị điện & Biến áp</button>
+        <button class="mode-chip" data-station="glassware">🔥 Trạm 3: Dụng cụ thuỷ tinh & Đèn cồn</button>
+      </div>
+
+      <div class="hud-status-banner">
+        <div class="status-text" id="statusMsg">Chọn dụng cụ hoặc thao tác ở bảng bên phải để thực hành quy tắc an toàn phòng thí nghiệm.</div>
+        <div class="status-badge" id="statusBadge">SẴN SÀNG</div>
+      </div>
+    </div>
+
+    <!-- Bảng điều khiển bên phải -->
+    <aside class="side-panel">
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="explore">🔬 Thực hành</button>
+        <button class="tab-btn" data-tab="missions">🎯 Nhiệm vụ</button>
+        <button class="tab-btn" data-tab="quiz">📝 Trắc nghiệm</button>
+      </div>
+
+      <!-- TAB 1: THỰC HÀNH TƯƠNG TÁC -->
+      <div class="tab-content active" id="tab-explore">
+        <!-- Điều khiển Trạm 1: Hóa chất -->
+        <div id="ctrl-chemicals">
+          <div class="info-card">
+            <h3>⚠️ Phân loại nhãn cảnh báo hoá chất (GHS)</h3>
+            <p>Nhấn chọn từng lọ hoá chất trên kệ để kiểm tra biển cảnh báo nguy hiểm và quy tắc bảo quản:</p>
+            <div class="action-grid">
+              <button class="btn-lab active" data-chem="hcl">🧪 HCl đặc (Ăn mòn)</button>
+              <button class="btn-lab" data-chem="ethanol">🔥 Cồn 90° (Dễ cháy)</button>
+              <button class="btn-lab" data-chem="cuso4">☠️ CuSO₄ (Độc hại)</button>
+              <button class="btn-lab" data-chem="na">💥 Kim loại Na (Nổ/Kị nước)</button>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>🥄 Thao tác lấy hoá chất đúng chuẩn</h3>
+            <p id="chemRuleText"><strong>Acid HCl:</strong> Đeo kính bảo hộ, găng tay; khi rót hướng nhãn lọ về phía lòng bàn tay để tránh hoá chất chảy làm hỏng nhãn.</p>
+            <div class="action-grid">
+              <button class="btn-lab" id="btnWearPPE">🥽 Đeo kính & Găng tay</button>
+              <button class="btn-lab" id="btnTakeChem">💧 Thực hiện lấy hoá chất</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Điều khiển Trạm 2: Thiết bị điện -->
+        <div id="ctrl-electric" style="display:none;">
+          <div class="info-card">
+            <h3>🔌 Biến thế nguồn & Đồng hồ đo điện</h3>
+            <p>Điều chỉnh núm xoay điện áp đầu ra (AC/DC) và kiểm tra cách mắc <strong>Ampe kế</strong> (nối tiếp), <strong>Vôn kế</strong> (song song):</p>
+            <div class="slider-row">
+              <label for="voltSlider">Điện áp nguồn:</label>
+              <input type="range" id="voltSlider" min="0" max="12" step="1.5" value="3">
+              <span class="slider-val" id="voltVal">3.0 V</span>
+            </div>
+            <div class="action-grid" style="margin-top:8px;">
+              <button class="btn-lab active" id="btnModeDC">🔋 Nguồn một chiều (DC)</button>
+              <button class="btn-lab" id="btnModeAC">〰️ Nguồn xoay chiều (AC)</button>
+              <button class="btn-lab" id="btnSwitchK">🔘 Đóng / Ngắt khoá K</button>
+              <button class="btn-lab" id="btnCheckMeter">📏 Kiểm tra chốt (+) (-)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Điều khiển Trạm 3: Dụng cụ thủy tinh & Đèn cồn -->
+        <div id="ctrl-glassware" style="display:none;">
+          <div class="info-card">
+            <h3>🔥 Đun nóng chất lỏng trong ống nghiệm</h3>
+            <p>Thực hiện đúng trình tự an toàn khi đun hoá chất trên ngọn lửa đèn cồn:</p>
+            <div class="action-grid">
+              <button class="btn-lab" id="btnLightLamp">🔥 Châm lửa đèn cồn</button>
+              <button class="btn-lab" id="btnClampTube">🥢 Kẹp ống nghiệm (1/3 miệng)</button>
+              <button class="btn-lab" id="btnHeatTube">🌡️ Hơ đều & Đun đáy ống</button>
+              <button class="btn-lab" id="btnCapLamp">🧯 Đậy nắp tắt đèn cồn</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card" style="margin-bottom:0;">
+          <h3>📌 Nhật ký thao tác phòng thí nghiệm</h3>
+          <p id="labLogBox">Đã khởi tạo bàn thí nghiệm KHTN 8. Hãy đeo đồ bảo hộ trước khi tiếp xúc hoá chất.</p>
+        </div>
+      </div>
+
+      <!-- TAB 2: NHIỆM VỤ THỰC HÀNH -->
+      <div class="tab-content" id="tab-missions">
+        <div>
+          <div class="info-card">
+            <h3>📋 Nhiệm vụ thực hành an toàn (+15đ / nhiệm vụ)</h3>
+            <p>Hoàn thành 4 thao tác chuẩn trên cả 3 trạm thiết bị để đạt chứng nhận an toàn phòng lab:</p>
+          </div>
+
+          <div class="mission-item" id="m-1">
+            <div class="mission-check">✓</div>
+            <div class="mission-text"><strong>1. Trang bị bảo hộ & lấy hoá chất:</strong> Đeo kính, găng tay bảo hộ và thực hiện lấy hoá chất đúng quy tắc tại Trạm 1.</div>
+          </div>
+
+          <div class="mission-item" id="m-2">
+            <div class="mission-check">✓</div>
+            <div class="mission-text"><strong>2. Nhận diện đủ 4 nhóm cảnh báo GHS:</strong> Kiểm tra lần lượt cả 4 lọ hoá chất (Ăn mòn, Dễ cháy, Độc hại, Kị nước).</div>
+          </div>
+
+          <div class="mission-item" id="m-3">
+            <div class="mission-check">✓</div>
+            <div class="mission-text"><strong>3. Vận hành biến thế nguồn an toàn:</strong> Chuyển sang Trạm 2, kiểm tra chốt (+) (-) và đóng khoá K ở mức điện áp an toàn (≤ 6V).</div>
+          </div>
+
+          <div class="mission-item" id="m-4">
+            <div class="mission-check">✓</div>
+            <div class="mission-text"><strong>4. Đun nóng & tắt đèn cồn đúng cách:</strong> Châm đèn cồn, kẹp ống nghiệm, đun nóng và dùng nắp đậy tắt lửa (không thổi).</div>
+          </div>
+        </div>
+
+        <div class="info-card" style="margin-bottom:0; text-align:center; background-color: var(--primary-navy);">
+          <p id="missionSummary" style="color: #FBBF24; font-weight:700;">Đã hoàn thành: 0 / 4 nhiệm vụ thực hành</p>
+        </div>
+      </div>
+
+      <!-- TAB 3: TRẮC NGHIỆM CỦNG CỐ -->
+      <div class="tab-content" id="tab-quiz">
+        <div class="quiz-box">
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); font-weight:700;">
+            <span id="qCounter">Câu hỏi 1 / 4</span>
+            <span style="color:var(--secondary-coral);">+10 điểm / câu đúng</span>
+          </div>
+          <div class="quiz-question" id="qText">Đang tải câu hỏi...</div>
+          <div id="qOptions" style="display:flex; flex-direction:column; gap:7px;"></div>
+          <div class="quiz-feedback" id="qFeedback">Chọn một đáp án đúng nhất dựa trên quy tắc phòng thí nghiệm KHTN 8.</div>
+          <button class="btn-next-q" id="btnNextQ" style="display:none;">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal kết quả Unit Test -->
+  <div class="modal-backdrop" id="testModal">
+    <div class="modal-card">
+      <h3>🧪 Kết quả kiểm thử hệ thống (sim-tests)</h3>
+      <div class="test-log" id="testOutput">Đang chạy kiểm thử...</div>
+      <div style="text-align:right;">
+        <button class="btn-next-q" id="btnCloseModal">Đóng cửa sổ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPT 1: hpedu-core-bridge -->
+<script id="hpedu-core-bridge">
+(function() {
+  window.HPEduBridge = {
+    meta: {
+      brand: 'HPEduVerse',
+      version: '1.2',
+      lab: 'ScienceLab',
+      subject: 'Khoa học tự nhiên 8 (Kết nối tri thức với cuộc sống)',
+      lessonId: 'khtn8_bai01',
+      lessonTitle: 'Bài 1: Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm'
+    },
+    emitProgress(stateObj) {
+      const payload = {
+        type: 'HPEDU_SIM_PROGRESS',
+        ...this.meta,
+        score: stateObj.score,
+        maxScore: 100,
+        missionsCompleted: stateObj.missionsCompleted,
+        totalMissions: 4,
+        timestamp: Date.now()
+      };
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(payload, '*');
+      }
+      return payload;
+    },
+    exportMarkdownSheet(stateObj) {
+      const lines = [
+        `# PHIẾU THỰC HÀNH KHOA HỌC KĨ THUẬT (KHKT) - HPEDUVERSE`,
+        `- **Phân hệ:** ScienceLab • Khoa học tự nhiên 8 (Kết nối tri thức với cuộc sống)`,
+        `- **Bài học:** Bài 1: Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm`,
+        `- **Thời gian xuất phiếu:** ${new Date().toLocaleString('vi-VN')}`,
+        `- **Điểm đánh giá:** ${stateObj.score} / 100 điểm`,
+        ``,
+        `## 1. Kết quả thực hành 4 nhiệm vụ an toàn`,
+        `- [${stateObj.missions.m1 ? 'x' : ' '}] **Nhiệm vụ 1:** Trang bị bảo hộ (kính, găng tay) và thao tác lấy hoá chất đúng quy tắc.`,
+        `- [${stateObj.missions.m2 ? 'x' : ' '}] **Nhiệm vụ 2:** Nhận diện đầy đủ 4 nhóm biển cảnh báo nguy hiểm GHS (Ăn mòn, Dễ cháy, Độc hại, Kị nước).`,
+        `- [${stateObj.missions.m3 ? 'x' : ' '}] **Nhiệm vụ 3:** Kiểm tra chốt (+) (-) đồng hồ đo và vận hành biến thế nguồn ở điện áp an toàn.`,
+        `- [${stateObj.missions.m4 ? 'x' : ' '}] **Nhiệm vụ 4:** Kẹp ống nghiệm đúng vị trí, đun nóng đều trên đèn cồn và dùng nắp đậy tắt lửa.`,
+        ``,
+        `## 2. Kết luận quy tắc an toàn phòng thí nghiệm`,
+        `1. Không dùng tay trực tiếp cầm hoá chất; luôn hướng nhãn lọ về phía lòng bàn tay khi rót chất lỏng.`,
+        `2. Không dùng miệng thổi tắt đèn cồn mà phải dùng nắp đèn cồn đậy lại.`,
+        `3. Kiểm tra đúng thang đo và chốt âm/dương trước khi đóng khoá K cấp điện cho mạch thí nghiệm.`
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Phieu_Thuc_Hanh_KHTN8_Bai01.md';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  };
+})();
+</script>
+
+<!-- SCRIPT 2: sim-engine -->
+<script id="sim-engine">
+(function() {
+  class SoundEngine {
+    constructor() { this.enabled = true; this.ctx = null; }
+    init() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) this.ctx = new AudioCtx();
+      }
+    }
+    play(freq, type, dur, vol = 0.12) {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+      gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + dur);
+    }
+    click() { this.play(640, 'sine', 0.08, 0.1); }
+    pour() { this.play(320, 'triangle', 0.25, 0.12); }
+    spark() { this.play(480, 'sawtooth', 0.15, 0.09); }
+    success() {
+      this.play(523.25, 'sine', 0.12, 0.14);
+      setTimeout(() => this.play(659.25, 'sine', 0.12, 0.14), 90);
+      setTimeout(() => this.play(783.99, 'sine', 0.24, 0.16), 180);
+    }
+    error() { this.play(190, 'sawtooth', 0.22, 0.13); }
+  }
+
+  window.LabEngine = {
+    sfx: new SoundEngine(),
+    chemicals: {
+      hcl: {
+        name: 'Acid HCl đặc',
+        formula: 'HCl',
+        hazard: 'Chất ăn mòn (Corrosive)',
+        color: 'rgba(234, 179, 8, 0.45)',
+        rule: 'Acid HCl đặc gây bỏng nặng: Bắt buộc đeo kính, găng tay; khi rót hướng nhãn lọ về phía lòng bàn tay.'
+      },
+      ethanol: {
+        name: 'Cồn Ethanol 90°',
+        formula: 'C₂H₅OH',
+        hazard: 'Chất dễ cháy (Flammable)',
+        color: 'rgba(56, 189, 248, 0.35)',
+        rule: 'Cồn rất dễ bắt lửa: Để xa ngọn lửa đèn cồn đang cháy, đậy kín nút lọ ngay sau khi lấy.'
+      },
+      cuso4: {
+        name: 'Đồng(II) sulfate',
+        formula: 'CuSO₄',
+        hazard: 'Chất độc hại môi trường',
+        color: 'rgba(2, 132, 199, 0.72)',
+        rule: 'Muối đồng độc hại với sinh vật thuỷ sinh: Dùng thìa thuỷ tinh/nhựa sạch lấy hoá chất rắn, không đổ bừa bãi xuống cống.'
+      },
+      na: {
+        name: 'Kim loại Sodium (Natri)',
+        formula: 'Na',
+        hazard: 'Phản ứng mãnh liệt với nước',
+        color: 'rgba(217, 119, 6, 0.55)',
+        rule: 'Natri bốc cháy nổ khi gặp nước: Bảo quản ngập trong dầu hoả, dùng kẹp gắp một mẩu nhỏ bằng hạt đậu xanh.'
+      }
+    },
+    state: {
+      station: 'chemicals', // 'chemicals' | 'electric' | 'glassware'
+      selectedChem: 'hcl',
+      inspectedChems: new Set(['hcl']),
+      hasPPE: false,
+      chemTakenAnim: 0,
+      voltage: 3.0,
+      isAC: false,
+      switchClosed: false,
+      meterChecked: false,
+      lampLit: false,
+      tubeClamped: false,
+      tubeHeated: false,
+      waterTemp: 25,
+      missions: { m1: false, m2: false, m3: false, m4: false },
+      quizIndex: 0,
+      quizAnswered: false,
+      quizScore: 0
+    },
+    getScore() {
+      const mCount = Object.values(this.state.missions).filter(Boolean).length;
+      return mCount * 15 + this.state.quizScore;
+    },
+    reset() {
+      this.state.station = 'chemicals';
+      this.state.selectedChem = 'hcl';
+      this.state.inspectedChems = new Set(['hcl']);
+      this.state.hasPPE = false;
+      this.state.chemTakenAnim = 0;
+      this.state.voltage = 3.0;
+      this.state.isAC = false;
+      this.state.switchClosed = false;
+      this.state.meterChecked = false;
+      this.state.lampLit = false;
+      this.state.tubeClamped = false;
+      this.state.tubeHeated = false;
+      this.state.waterTemp = 25;
+    }
+  };
+})();
+</script>
+
+<!-- SCRIPT 3: sim-tests -->
+<script id="sim-tests">
+(function() {
+  window.runSimUnitTests = function() {
+    const results = [];
+    function assert(name, cond) {
+      results.push(`${cond ? '✔ PASS' : '✘ FAIL'} | ${name}`);
+    }
+    assert('HPEduBridge metadata tồn tại và đúng môn KHTN 8', window.HPEduBridge && window.HPEduBridge.meta.lessonId === 'khtn8_bai01');
+    assert('LabEngine khởi tạo đầy đủ 4 nhóm hoá chất GHS', Object.keys(window.LabEngine.chemicals).length === 4);
+    assert('Điểm khởi tạo nằm trong khoảng hợp lệ [0..100]', window.LabEngine.getScore() >= 0 && window.LabEngine.getScore() <= 100);
+    assert('Canvas phòng thí nghiệm sẵn sàng kết xuất', !!document.getElementById('labCanvas').getContext('2d'));
+    assert('HPEduSimAPI công khai hoạt động ổn định', typeof window.HPEduSimAPI.getState === 'function');
+    return results.join('\n');
+  };
+})();
+</script>
+
+<!-- SCRIPT 4: sim-ui -->
+<script id="sim-ui">
+(function() {
+  const { sfx, chemicals, state } = window.LabEngine;
+  const canvas = document.getElementById('labCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const QUIZ_DATA = [
+    {
+      q: "Khi rót hoá chất lỏng từ lọ vào ống nghiệm, ta phải cầm lọ hoá chất như thế nào?",
+      opts: [
+        "Hướng nhãn lọ ra phía ngoài để dễ đọc tên",
+        "Hướng nhãn lọ vào phía lòng bàn tay",
+        "Dốc thẳng đứng miệng lọ vào ống nghiệm",
+        "Dùng tay bịt bớt miệng lọ để chảy chậm"
+      ],
+      ans: 1,
+      exp: "Chính xác! Hướng nhãn lọ về phía lòng bàn tay giúp tránh giọt hoá chất chảy tràn làm hỏng hoặc mờ nhãn."
+    },
+    {
+      q: "Cách tắt ngọn lửa đèn cồn nào sau đây là đúng quy tắc an toàn?",
+      opts: [
+        "Dùng miệng thổi mạnh cho tắt lửa",
+        "Rót nước trực tiếp lên bấc đèn",
+        "Dùng nắp đèn cồn đậy chụp lên ngọn lửa",
+        "Vẩy mạnh đèn cồn sang hai bên"
+      ],
+      ans: 2,
+      exp: "Đúng rồi! Dùng nắp đèn cồn đậy lại sẽ ngăn khí oxygen tiếp xúc với bấc đèn, giúp dập tắt lửa an toàn."
+    },
+    {
+      q: "Biển cảnh báo hình ngọn lửa trên nền đỏ (chuẩn GHS) cho biết hoá chất có đặc tính gì?",
+      opts: [
+        "Chất ăn mòn kim loại và da",
+        "Chất dễ cháy, cần tránh xa nguồn nhiệt",
+        "Chất độc hại với môi trường nước",
+        "Chất phóng xạ nguy hiểm"
+      ],
+      ans: 1,
+      exp: "Chuẩn xác! Biểu tượng ngọn lửa cảnh báo chất dễ cháy (như cồn ethanol, xăng, ether...)."
+    },
+    {
+      q: "Trước khi đóng khoá K cấp điện cho mạch thí nghiệm dùng Ampe kế và Vôn kế, cần kiểm tra điều gì?",
+      opts: [
+        "Mắc đúng chốt (+), (-) và chọn thang đo phù hợp",
+        "Vặn biến thế nguồn lên mức tối đa 12V",
+        "Mắc song song Ampe kế với nguồn điện",
+        "Tháo bỏ dây nối đất của biến thế nguồn"
+      ],
+      ans: 0,
+      exp: "Tuyệt vời! Phải kiểm tra chốt (+), (-), thang đo phù hợp và đặt điện áp nhỏ trước khi đóng khoá K."
+    }
+  ];
+
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function setStatus(msg, badgeText, badgeType = '') {
+    document.getElementById('statusMsg').textContent = msg;
+    document.getElementById('labLogBox').textContent = msg;
+    const badge = document.getElementById('statusBadge');
+    badge.textContent = badgeText;
+    badge.className = 'status-badge' + (badgeType ? ' ' + badgeType : '');
+  }
+
+  function syncTelemetry() {
+    const score = window.LabEngine.getScore();
+    const mCount = Object.values(state.missions).filter(Boolean).length;
+    document.getElementById('scoreDisplay').textContent = `Điểm: ${score} / 100`;
+    document.getElementById('missionSummary').textContent = `Đã hoàn thành: ${mCount} / 4 nhiệm vụ thực hành`;
+    window.HPEduBridge.emitProgress({
+      score,
+      missionsCompleted: mCount,
+      missions: state.missions
+    });
+  }
+
+  function completeMission(key) {
+    if (!state.missions[key]) {
+      state.missions[key] = true;
+      const el = document.getElementById(`m-${key.replace('m', '')}`);
+      if (el) el.classList.add('done');
+      sfx.success();
+      syncTelemetry();
+    }
+  }
+
+  window.HPEduSimAPI = {
+    getState: () => ({
+      ...window.HPEduBridge.meta,
+      score: window.LabEngine.getScore(),
+      maxScore: 100,
+      station: state.station,
+      missions: { ...state.missions }
+    }),
+    reset: () => resetAll()
+  };
+
+  // ==========================================
+  // VẼ BÀN THÍ NGHIỆM CHÂN THỰC THEO TỪNG TRẠM
+  // ==========================================
+  function drawLabRoomBackground(w, h) {
+    // Tường phòng thí nghiệm ốp gạch men kỹ thuật
+    ctx.fillStyle = '#0F172A';
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 48) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h * 0.72); ctx.stroke();
+    }
+    for (let y = 0; y < h * 0.72; y += 36) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+
+    // Mặt bàn thí nghiệm kháng hoá chất màu đá xám đen phối cảnh 3D
+    const benchY = h * 0.68;
+    const benchGrad = ctx.createLinearGradient(0, benchY, 0, h);
+    benchGrad.addColorStop(0, '#334155');
+    benchGrad.addColorStop(0.15, '#1E293B');
+    benchGrad.addColorStop(1, '#090D16');
+    ctx.fillStyle = benchGrad;
+    ctx.fillRect(0, benchY, w, h - benchY);
+
+    // Gờ trước mặt bàn
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(0, benchY, w, 6);
+  }
+
+  function drawGHSDiamond(cx, cy, size, type) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(-size / 2, -size / 2, size, size);
+    ctx.strokeStyle = '#DC2626';
+    ctx.lineWidth = 2.6;
+    ctx.strokeRect(-size / 2, -size / 2, size, size);
+    ctx.rotate(-Math.PI / 4);
+
+    ctx.fillStyle = '#0F172A';
+    ctx.font = 'bold 12px Segoe UI';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const iconMap = { hcl: '🧪', ethanol: '🔥', cuso4: '☠', na: '💥' };
+    ctx.fillText(iconMap[type] || '!', 0, 1);
+    ctx.restore();
+  }
+
+  function drawChemicalStation(w, h) {
+    const benchY = h * 0.68;
+
+    // Kệ kính chứa 4 lọ hoá chất phía sau
+    const shelfY = h * 0.38;
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.fillRect(w * 0.08, shelfY, w * 0.84, 8);
+
+    const keys = ['hcl', 'ethanol', 'cuso4', 'na'];
+    keys.forEach((k, idx) => {
+      const chem = chemicals[k];
+      const bx = w * (0.18 + idx * 0.21);
+      const by = shelfY - 82;
+      const isSelected = state.selectedChem === k;
+
+      // Vòng sáng chọn lọ
+      if (isSelected) {
+        ctx.strokeStyle = '#FF6036';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(bx - 32, by - 22, 64, 102);
+      }
+
+      // Thân lọ thuỷ tinh
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.22)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(bx - 24, by, 48, 80, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Dung dịch / hoá chất bên trong
+      ctx.fillStyle = chem.color;
+      ctx.fillRect(bx - 21, by + 32, 42, 45);
+
+      // Cổ lọ & nút nhám
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillRect(bx - 12, by - 14, 24, 14);
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(bx - 14, by - 20, 28, 7);
+
+      // Nhãn hoá chất & biển GHS
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(bx - 20, by + 12, 40, 22);
+      ctx.fillStyle = '#0B2B4D';
+      ctx.font = 'bold 10px Segoe UI';
+      ctx.textAlign = 'center';
+      ctx.fillText(chem.formula, bx, by + 26);
+
+      drawGHSDiamond(bx, by + 54, 20, k);
+    });
+
+    // Khu vực thao tác trung tâm trên mặt bàn: Giá ống nghiệm & Kính/Găng tay bảo hộ
+    const rackX = w * 0.34;
+    const rackY = benchY - 75;
+
+    // Ống nghiệm thuỷ tinh
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.roundRect(rackX - 12, rackY - 25, 24, 95, [0, 0, 12, 12]);
+    ctx.fill();
+    ctx.stroke();
+
+    // Chất lỏng được lấy vào ống nghiệm
+    if (state.chemTakenAnim > 0) {
+      const fillH = Math.min(48, state.chemTakenAnim * 48);
+      ctx.fillStyle = chemicals[state.selectedChem].color;
+      ctx.beginPath();
+      ctx.roundRect(rackX - 10, rackY + 68 - fillH, 20, fillH, [0, 0, 10, 10]);
+      ctx.fill();
+    }
+
+    // Giá gỗ đỡ ống nghiệm
+    ctx.fillStyle = '#92400E';
+    ctx.fillRect(rackX - 45, rackY + 65, 90, 10);
+    ctx.fillRect(rackX - 45, rackY + 10, 90, 7);
+    ctx.fillRect(rackX - 40, rackY + 10, 7, 65);
+    ctx.fillRect(rackX + 33, rackY + 10, 7, 65);
+
+    // Biểu tượng trạng thái đồ bảo hộ PPE trên bàn
+    const ppeX = w * 0.68;
+    const ppeY = benchY - 40;
+    ctx.fillStyle = state.hasPPE ? 'rgba(16, 185, 129, 0.2)' : 'rgba(244, 63, 94, 0.2)';
+    ctx.strokeStyle = state.hasPPE ? '#10B981' : '#F43F5E';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(ppeX - 85, ppeY - 30, 170, 56, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 12px Segoe UI';
+    ctx.textAlign = 'center';
+    ctx.fillText(state.hasPPE ? '🥽 ĐÃ ĐEO KÍNH & GĂNG TAY' : '⚠️ CHƯA CÓ ĐỒ BẢO HỘ', ppeX, ppeY - 6);
+    ctx.font = '11px Segoe UI';
+    ctx.fillStyle = '#CBD5E1';
+    ctx.fillText(state.hasPPE ? 'An toàn thao tác hoá chất' : 'Bắt buộc trang bị trước khi lấy', ppeX, ppeY + 13);
+  }
+
+  function drawElectricStation(w, h) {
+    const benchY = h * 0.68;
+
+    // 1. Máy biến thế nguồn thực tế
+    const psuX = w * 0.24;
+    const psuY = benchY - 135;
+    ctx.fillStyle = '#1E293B';
+    ctx.strokeStyle = '#64748B';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.roundRect(psuX - 85, psuY, 170, 135, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    // Mặt trước biến thế
+    ctx.fillStyle = '#0B2B4D';
+    ctx.fillRect(psuX - 75, psuY + 12, 150, 26);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 11px Segoe UI';
+    ctx.textAlign = 'center';
+    ctx.fillText('BIẾN THẾ NGUỒN 0–12V', psuX, psuY + 29);
+
+    // Màn hình LED hiển thị điện áp
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(psuX - 65, psuY + 46, 75, 32);
+    ctx.fillStyle = state.switchClosed ? '#FF6036' : '#64748B';
+    ctx.font = 'bold 16px Consolas';
+    ctx.fillText(`${state.voltage.toFixed(1)}V`, psuX - 27, psuY + 67);
+
+    // Núm xoay điều chỉnh điện áp
+    const knobX = psuX + 42;
+    const knobY = psuY + 62;
+    ctx.fillStyle = '#475569';
+    ctx.beginPath(); ctx.arc(knobX, knobY, 18, 0, Math.PI * 2); ctx.fill();
+    const angle = -Math.PI * 0.75 + (state.voltage / 12) * Math.PI * 1.5;
+    ctx.strokeStyle = '#FF6036';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(knobX, knobY);
+    ctx.lineTo(knobX + Math.cos(angle) * 15, knobY + Math.sin(angle) * 15);
+    ctx.stroke();
+
+    // Chốt cắm đỏ (+) và đen (-)
+    ctx.fillStyle = '#EF4444';
+    ctx.beginPath(); ctx.arc(psuX - 45, psuY + 108, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0F172A';
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.arc(psuX + 45, psuY + 108, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 10px Segoe UI';
+    ctx.fillText(state.isAC ? '~ AC' : '+ DC', psuX - 45, psuY + 127);
+    ctx.fillText(state.isAC ? '~ AC' : '- DC', psuX + 45, psuY + 127);
+
+    // 2. Đồng hồ đo Ampe kế & Vôn kế
+    const drawMeter = (mx, my, label, unit, val, maxVal) => {
+      ctx.fillStyle = '#F8FAFC';
+      ctx.strokeStyle = '#0B2B4D';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(mx - 58, my, 116, 115, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cung chia độ
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(mx, my + 62, 38, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+
+      // Kim chỉ thị
+      const ratio = state.switchClosed ? Math.min(1, val / maxVal) : 0;
+      const needleAng = Math.PI * 1.15 + ratio * (Math.PI * 0.7);
+      ctx.strokeStyle = '#E11D48';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(mx, my + 62);
+      ctx.lineTo(mx + Math.cos(needleAng) * 34, my + 62 + Math.sin(needleAng) * 34);
+      ctx.stroke();
+
+      ctx.fillStyle = '#0B2B4D';
+      ctx.font = 'bold 16px Segoe UI';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, mx, my + 24);
+      ctx.font = 'bold 11px Consolas';
+      ctx.fillText(state.switchClosed ? `${val.toFixed(2)} ${unit}` : `0.00 ${unit}`, mx, my + 82);
+
+      // Chốt (+) (-)
+      ctx.fillStyle = '#EF4444';
+      ctx.beginPath(); ctx.arc(mx - 26, my + 100, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath(); ctx.arc(mx + 26, my + 100, 6, 0, Math.PI * 2); ctx.fill();
+    };
+
+    const currentA = state.switchClosed ? (state.voltage / 10) : 0;
+    drawMeter(w * 0.56, benchY - 115, 'A', 'A', currentA, 1.5);
+    drawMeter(w * 0.80, benchY - 115, 'V', 'V', state.voltage, 12);
+
+    // Dây dẫn nối mạch
+    ctx.strokeStyle = '#EF4444';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(psuX - 45, psuY + 108);
+    ctx.quadraticCurveTo(w * 0.38, benchY + 18, w * 0.56 - 26, benchY - 15);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#38BDF8';
+    ctx.beginPath();
+    ctx.moveTo(psuX + 45, psuY + 108);
+    ctx.quadraticCurveTo(w * 0.55, benchY + 26, w * 0.80 + 26, benchY - 15);
+    ctx.stroke();
+  }
+
+  function drawGlasswareStation(w, h) {
+    const benchY = h * 0.68;
+    const lampX = w * 0.48;
+    const lampY = benchY - 68;
+
+    // Đèn cồn thuỷ tinh
+    ctx.fillStyle = 'rgba(226, 232, 240, 0.25)';
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(lampX - 38, benchY);
+    ctx.lineTo(lampX + 38, benchY);
+    ctx.lineTo(lampX + 24, lampY + 12);
+    ctx.lineTo(lampX - 24, lampY + 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Cồn bên trong đèn
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
+    ctx.beginPath();
+    ctx.moveTo(lampX - 33, benchY - 2);
+    ctx.lineTo(lampX + 33, benchY - 2);
+    ctx.lineTo(lampX + 26, lampY + 28);
+    ctx.lineTo(lampX - 26, lampY + 28);
+    ctx.closePath();
+    ctx.fill();
+
+    // Cổ sứ & bấc đèn cồn
+    ctx.fillStyle = '#F8FAFC';
+    ctx.fillRect(lampX - 8, lampY, 16, 12);
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(lampX - 3, lampY - 10, 6, 10);
+
+    // Ngọn lửa đèn cồn chuyển động tự nhiên
+    if (state.lampLit) {
+      const flicker = Math.sin(performance.now() * 0.015) * 3;
+      const flameGrad = ctx.createRadialGradient(lampX, lampY - 24, 2, lampX, lampY - 26, 26);
+      flameGrad.addColorStop(0, '#FFFFFF');
+      flameGrad.addColorStop(0.4, '#FDE047');
+      flameGrad.addColorStop(0.8, '#FF6036');
+      flameGrad.addColorStop(1, 'rgba(255, 96, 54, 0)');
+      ctx.fillStyle = flameGrad;
+      ctx.beginPath();
+      ctx.moveTo(lampX - 11, lampY - 10);
+      ctx.quadraticCurveTo(lampX - 14, lampY - 28, lampX + flicker, lampY - 52);
+      ctx.quadraticCurveTo(lampX + 14, lampY - 28, lampX + 11, lampY - 10);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      // Nắp đậy đèn cồn khi tắt
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.roundRect(lampX - 11, lampY - 22, 22, 22, [8, 8, 0, 0]);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Ống nghiệm và kẹp gỗ khi thực hành đun
+    if (state.tubeClamped) {
+      ctx.save();
+      const tubeX = state.tubeHeated ? lampX + 18 : lampX + 110;
+      const tubeY = state.tubeHeated ? lampY - 68 : lampY - 75;
+      ctx.translate(tubeX, tubeY);
+      ctx.rotate(Math.PI / 5); // Nghiêng 36 độ an toàn
+
+      // Ống nghiệm
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(-12, -55, 24, 110, [0, 0, 12, 12]);
+      ctx.fill();
+      ctx.stroke();
+
+      // Nước bên trong ống nghiệm
+      ctx.fillStyle = state.waterTemp > 75 ? 'rgba(255, 96, 54, 0.55)' : 'rgba(56, 189, 248, 0.65)';
+      ctx.beginPath();
+      ctx.roundRect(-10, 12, 20, 41, [0, 0, 10, 10]);
+      ctx.fill();
+
+      // Bọt khí sôi khi đun nóng
+      if (state.tubeHeated && state.lampLit) {
+        ctx.fillStyle = '#FFFFFF';
+        for (let i = 0; i < 6; i++) {
+          const bx = -5 + (i % 3) * 5;
+          const by = 45 - ((performance.now() * 0.04 + i * 11) % 30);
+          ctx.beginPath(); ctx.arc(bx, by, 2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Kẹp gỗ ở vị trí cách miệng ống 1/3
+      ctx.fillStyle = '#B45309';
+      ctx.fillRect(-16, -24, 115, 9);
+      ctx.restore();
+
+      // Hiển thị nhiệt độ nước trong ống
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 12px Segoe UI';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Nhiệt độ dung dịch: ${Math.round(state.waterTemp)}°C`, lampX + 135, benchY - 145);
+    }
+  }
+
+  function renderLoop() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+
+    if (state.chemTakenAnim > 0 && state.chemTakenAnim < 1) {
+      state.chemTakenAnim = Math.min(1, state.chemTakenAnim + 0.03);
+    }
+    if (state.tubeHeated && state.lampLit && state.waterTemp < 98) {
+      state.waterTemp += 0.15;
+    }
+
+    drawLabRoomBackground(w, h);
+    if (state.station === 'chemicals') drawChemicalStation(w, h);
+    else if (state.station === 'electric') drawElectricStation(w, h);
+    else if (state.station === 'glassware') drawGlasswareStation(w, h);
+
+    requestAnimationFrame(renderLoop);
+  }
+
+  // ==========================================
+  // SỰ KIỆN TƯƠNG TÁC GIAO DIỆN
+  // ==========================================
+  function switchStation(st) {
+    sfx.click();
+    state.station = st;
+    document.querySelectorAll('.mode-chip').forEach(c => c.classList.toggle('active', c.dataset.station === st));
+    document.getElementById('ctrl-chemicals').style.display = st === 'chemicals' ? 'block' : 'none';
+    document.getElementById('ctrl-electric').style.display = st === 'electric' ? 'block' : 'none';
+    document.getElementById('ctrl-glassware').style.display = st === 'glassware' ? 'block' : 'none';
+  }
+
+  document.querySelectorAll('.mode-chip').forEach(c => {
+    c.addEventListener('click', () => switchStation(c.dataset.station));
+  });
+
+  document.querySelectorAll('[data-chem]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sfx.click();
+      const k = btn.dataset.chem;
+      state.selectedChem = k;
+      state.inspectedChems.add(k);
+      state.chemTakenAnim = 0;
+
+      document.querySelectorAll('[data-chem]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const chem = chemicals[k];
+      document.getElementById('chemRuleText').innerHTML = `<strong>${chem.name} (${chem.formula}) — ${chem.hazard}:</strong> ${chem.rule}`;
+      setStatus(`Đã chọn ${chem.name}. Nhãn cảnh báo: ${chem.hazard}.`, 'NHẬN DIỆN GHS', 'ok');
+
+      if (state.inspectedChems.size === 4) {
+        completeMission('m2');
+      }
+    });
+  });
+
+  document.getElementById('btnWearPPE').addEventListener('click', () => {
+    sfx.click();
+    state.hasPPE = true;
+    setStatus('Đã đeo kính bảo hộ và găng tay cao su kháng hoá chất. Sẵn sàng thao tác!', 'AN TOÀN PPE', 'ok');
+  });
+
+  document.getElementById('btnTakeChem').addEventListener('click', () => {
+    if (!state.hasPPE) {
+      sfx.error();
+      setStatus('Cảnh báo an toàn: Bạn phải đeo kính và găng tay bảo hộ trước khi lấy hoá chất!', 'THIẾU BẢO HỘ', 'warn');
+      return;
+    }
+    sfx.pour();
+    state.chemTakenAnim = 0.05;
+    setStatus(`Đã lấy lượng nhỏ ${chemicals[state.selectedChem].name} vào ống nghiệm đúng quy tắc an toàn.`, 'THAO TÁC CHUẨN', 'ok');
+    completeMission('m1');
+  });
+
+  // Trạm 2: Thiết bị điện
+  document.getElementById('voltSlider').addEventListener('input', (e) => {
+    state.voltage = parseFloat(e.target.value);
+    document.getElementById('voltVal').textContent = `${state.voltage.toFixed(1)} V`;
+    if (state.switchClosed && state.voltage > 6) {
+      sfx.error();
+      setStatus('Cảnh báo: Điện áp vượt quá 6V có thể làm cháy bóng đèn thí nghiệm!', 'QUÁ ÁP > 6V', 'warn');
+    }
+  });
+
+  document.getElementById('btnModeDC').addEventListener('click', () => {
+    sfx.click();
+    state.isAC = false;
+    document.getElementById('btnModeDC').classList.add('active');
+    document.getElementById('btnModeAC').classList.remove('active');
+    setStatus('Đã chuyển biến thế nguồn sang chế độ dòng điện một chiều (DC).', 'NGUỒN DC');
+  });
+
+  document.getElementById('btnModeAC').addEventListener('click', () => {
+    sfx.click();
+    state.isAC = true;
+    document.getElementById('btnModeAC').classList.add('active');
+    document.getElementById('btnModeDC').classList.remove('active');
+    setStatus('Đã chuyển biến thế nguồn sang chế độ dòng điện xoay chiều (AC).', 'NGUỒN AC');
+  });
+
+  document.getElementById('btnCheckMeter').addEventListener('click', () => {
+    sfx.click();
+    state.meterChecked = true;
+    setStatus('Đã kiểm tra đúng chốt (+) màu đỏ, chốt (-) màu đen của Ampe kế và Vôn kế.', 'ĐÚNG CỰC TÍNH', 'ok');
+  });
+
+  document.getElementById('btnSwitchK').addEventListener('click', () => {
+    sfx.spark();
+    state.switchClosed = !state.switchClosed;
+    if (state.switchClosed) {
+      if (!state.meterChecked) {
+        sfx.error();
+        setStatus('Lưu ý: Nên nhấn "Kiểm tra chốt (+) (-)" trước khi đóng khoá K!', 'CHƯA KIỂM TRA', 'warn');
+      } else if (state.voltage <= 6) {
+        setStatus(`Đã đóng khoá K ở mức ${state.voltage.toFixed(1)}V an toàn. Đồng hồ đo hoạt động ổn định!`, 'MẠCH KÍN AN TOÀN', 'ok');
+        completeMission('m3');
+      } else {
+        setStatus('Cảnh báo: Hãy hạ điện áp xuống ≤ 6V để đảm bảo an toàn thiết bị!', 'ĐIỆN ÁP CAO', 'warn');
+      }
+    } else {
+      setStatus('Đã ngắt khoá K, ngắt dòng điện khỏi mạch thí nghiệm.', 'MẠCH HỞ');
+    }
+  });
+
+  // Trạm 3: Đèn cồn & Ống nghiệm
+  document.getElementById('btnLightLamp').addEventListener('click', () => {
+    sfx.spark();
+    state.lampLit = true;
+    setStatus('Đã châm lửa đèn cồn bằng que đóm. Tuyệt đối không dùng đèn cồn này châm đèn cồn khác!', 'ĐÈN ĐANG CHÁY');
+  });
+
+  document.getElementById('btnClampTube').addEventListener('click', () => {
+    sfx.click();
+    state.tubeClamped = true;
+    setStatus('Đã kẹp ống nghiệm ở vị trí cách miệng ống khoảng 1/3 và nghiêng 30–45°.', 'KẸP ĐÚNG VỊ TRÍ', 'ok');
+  });
+
+  document.getElementById('btnHeatTube').addEventListener('click', () => {
+    if (!state.lampLit || !state.tubeClamped) {
+      sfx.error();
+      setStatus('Cần châm lửa đèn cồn và kẹp ống nghiệm trước khi tiến hành đun nóng!', 'SAI TRÌNH TỰ', 'warn');
+      return;
+    }
+    sfx.pour();
+    state.tubeHeated = true;
+    setStatus('Đang hơ đều toàn bộ ống nghiệm rồi tập trung đun ở đáy ống, hướng miệng ống về phía không có người.', 'ĐANG ĐUN NÓNG', 'ok');
+  });
+
+  document.getElementById('btnCapLamp').addEventListener('click', () => {
+    sfx.click();
+    if (state.lampLit) {
+      state.lampLit = false;
+      if (state.tubeHeated) {
+        setStatus('Đã dùng nắp đèn cồn đậy tắt ngọn lửa an toàn sau khi đun xong!', 'HOÀN THÀNH ĐUN', 'ok');
+        completeMission('m4');
+      } else {
+        setStatus('Đã dùng nắp đèn cồn đậy tắt lửa đúng quy tắc.', 'ĐÃ TẮT ĐÈN');
+      }
+    }
+  });
+
+  // Chuyển Tab bên phải
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sfx.click();
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+    });
+  });
+
+  // Trắc nghiệm
+  function renderQuiz() {
+    const q = QUIZ_DATA[state.quizIndex];
+    state.quizAnswered = false;
+    document.getElementById('qCounter').textContent = `Câu hỏi ${state.quizIndex + 1} / ${QUIZ_DATA.length}`;
+    document.getElementById('qText').textContent = q.q;
+    document.getElementById('qFeedback').textContent = 'Chọn một đáp án đúng nhất dựa trên quy tắc phòng thí nghiệm KHTN 8.';
+    document.getElementById('btnNextQ').style.display = 'none';
+
+    const optContainer = document.getElementById('qOptions');
+    optContainer.innerHTML = '';
+    q.opts.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.textContent = `${String.fromCharCode(65 + idx)}. ${optText}`;
+      btn.addEventListener('click', () => {
+        if (state.quizAnswered) return;
+        state.quizAnswered = true;
+        const allBtns = document.querySelectorAll('.quiz-option');
+        allBtns.forEach(b => b.disabled = true);
+        if (idx === q.ans) {
+          btn.classList.add('correct');
+          state.quizScore += 10;
+          sfx.success();
+          document.getElementById('qFeedback').innerHTML = `<span style="color:#059669;font-weight:700;">✔ Chính xác!</span> ${q.exp}`;
+          syncTelemetry();
+        } else {
+          btn.classList.add('wrong');
+          allBtns[q.ans].classList.add('correct');
+          sfx.error();
+          document.getElementById('qFeedback').innerHTML = `<span style="color:#E11D48;font-weight:700;">✘ Chưa đúng.</span> ${q.exp}`;
+        }
+        const nextBtn = document.getElementById('btnNextQ');
+        nextBtn.textContent = state.quizIndex < QUIZ_DATA.length - 1 ? 'Câu tiếp theo →' : '↻ Làm lại trắc nghiệm';
+        nextBtn.style.display = 'inline-block';
+      });
+      optContainer.appendChild(btn);
+    });
+  }
+
+  document.getElementById('btnNextQ').addEventListener('click', () => {
+    sfx.click();
+    if (state.quizIndex < QUIZ_DATA.length - 1) state.quizIndex++;
+    else { state.quizIndex = 0; state.quizScore = 0; syncTelemetry(); }
+    renderQuiz();
+  });
+
+  // Header buttons
+  document.getElementById('btnSound').addEventListener('click', (e) => {
+    sfx.enabled = !sfx.enabled;
+    e.target.textContent = sfx.enabled ? '🔊 Âm thanh' : '🔇 Tắt tiếng';
+    if (sfx.enabled) sfx.click();
+  });
+
+  document.getElementById('btnUnitTest').addEventListener('click', () => {
+    sfx.click();
+    document.getElementById('testOutput').textContent = window.runSimUnitTests();
+    document.getElementById('testModal').classList.add('open');
+  });
+
+  document.getElementById('btnCloseModal').addEventListener('click', () => {
+    sfx.click();
+    document.getElementById('testModal').classList.remove('open');
+  });
+
+  document.getElementById('btnExportMd').addEventListener('click', () => {
+    sfx.success();
+    window.HPEduBridge.exportMarkdownSheet({
+      score: window.LabEngine.getScore(),
+      missions: state.missions
+    });
+  });
+
+  function resetAll() {
+    sfx.click();
+    window.LabEngine.reset();
+    switchStation('chemicals');
+    document.getElementById('voltSlider').value = 3;
+    document.getElementById('voltVal').textContent = '3.0 V';
+    setStatus('Đã đặt lại toàn bộ bàn thí nghiệm về trạng thái ban đầu.', 'SẴN SÀNG');
+  }
+  document.getElementById('btnReset').addEventListener('click', resetAll);
+
+  renderQuiz();
+  syncTelemetry();
+  requestAnimationFrame(renderLoop);
+})();
+</script>
+</body>
+</html>

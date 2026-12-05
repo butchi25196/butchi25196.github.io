@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toán 7 KNTT - Bài 29: Làm quen với biến cố | HPEduVerse MathLab</title>
+  <style>
+    :root {
+      --brand-navy: #0B2B4D;
+      --brand-coral: #FF6036;
+      --brand-white: #FFFFFF;
+      --bg-workspace: #F3F6FA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --border-line: #CBD5E1;
+      --border-strong: #94A3B8;
+      --math-cobalt: #1D4ED8;
+      --math-cobalt-soft: #EFF6FF;
+      --math-amber: #D97706;
+      --math-amber-soft: #FFFBEB;
+      --math-teal: #059669;
+      --math-teal-soft: #ECFDF5;
+      --math-rose: #E11D48;
+      --math-rose-soft: #FFF1F2;
+      --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Consolas", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-workspace);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: 60px 1fr;
+      overflow: hidden;
+    }
+
+    /* TOP NAVIGATION BAR - FLAT GEOMETRIC MINIMALIST */
+    .top-nav {
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 3px solid var(--brand-coral);
+      height: 60px;
+      overflow: hidden;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-safe-badge {
+      background-color: var(--brand-white);
+      width: 42px;
+      height: 42px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--brand-navy);
+      flex-shrink: 0;
+    }
+
+    .logo-safe-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-coral);
+    }
+
+    .brand-lesson {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+    }
+
+    .tab-btn {
+      background-color: transparent;
+      color: #E2E8F0;
+      border: 1px solid #1E4976;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      background-color: #153E6B;
+      color: var(--brand-white);
+    }
+
+    .tab-btn.active {
+      background-color: var(--brand-coral);
+      color: var(--brand-white);
+      border-color: var(--brand-coral);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+    }
+
+    .tab-btn.active .tab-num {
+      background-color: var(--brand-white);
+      color: var(--brand-navy);
+    }
+
+    /* WORKSPACE LAYOUT */
+    .workspace {
+      width: 100%;
+      height: calc(100dvh - 60px);
+      overflow: hidden;
+      padding: 12px 16px;
+      display: none;
+    }
+
+    .workspace.active {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-line);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1px solid currentColor;
+      text-transform: uppercase;
+    }
+
+    .badge-cobalt {
+      color: var(--math-cobalt);
+      background-color: var(--math-cobalt-soft);
+    }
+
+    .badge-amber {
+      color: var(--math-amber);
+      background-color: var(--math-amber-soft);
+    }
+
+    .badge-teal {
+      color: var(--math-teal);
+      background-color: var(--math-teal-soft);
+    }
+
+    .badge-rose {
+      color: var(--math-rose);
+      background-color: var(--math-rose-soft);
+    }
+
+    .panel-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .canvas-stage {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-line);
+      flex: 1;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canvas-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .control-section {
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-subtle);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .preset-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 7px 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--math-cobalt);
+      background-color: var(--math-cobalt-soft);
+    }
+
+    .preset-btn.active {
+      background-color: var(--math-cobalt);
+      color: var(--brand-white);
+      border-color: var(--math-cobalt);
+    }
+
+    .preset-btn.trap-btn.active {
+      background-color: var(--math-rose);
+      border-color: var(--math-rose);
+      color: var(--brand-white);
+    }
+
+    .preset-sub {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 78px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--math-cobalt);
+      cursor: pointer;
+    }
+
+    .val-pill {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      padding: 3px 6px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--math-cobalt);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background-color: var(--bg-card);
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-line);
+      padding: 5px 8px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border-line);
+      border-left: 4px solid var(--math-cobalt);
+      background-color: var(--bg-card);
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .step-card.step-amber {
+      border-left-color: var(--math-amber);
+      background-color: var(--math-amber-soft);
+    }
+
+    .step-card.step-teal {
+      border-left-color: var(--math-teal);
+      background-color: var(--math-teal-soft);
+    }
+
+    .step-card.step-rose {
+      border-left-color: var(--math-rose);
+      background-color: var(--math-rose-soft);
+    }
+
+    .step-head {
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .formula-bar {
+      background-color: var(--bg-card);
+      border: 2px solid var(--brand-navy);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace.active {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR WITH LOCKED HP_Symbol_Navy_Coral LOGO -->
+    <header class="top-nav">
+      <div class="brand-group">
+        <div class="logo-safe-badge" title="HPEduVerse Brand Identity v1.3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 516" width="430" height="516" role="img" aria-label="HPEduVerse">
+            <path fill="#0B2B4D" fill-rule="evenodd" d="M116,150 L75,174 L76,357 L116,381 L116,319 L117,318 L166,318 L168,320 L168,414 L208,438 L208,252 L207,251 L207,247 L208,246 L207,243 L208,241 L192,231 L180,225 L175,221 L167,218 L167,275 L166,276 L117,276 L116,275 Z M290,137 L214,177 L214,221 L259,196 L261,194 L270,190 L279,184 L288,180 L290,178 Z M7,139 L7,382 L22,392 L40,402 L45,406 L78,425 L83,429 L101,439 L106,443 L129,456 L134,460 L214,508 L224,503 L229,499 L252,486 L304,453 L422,382 L422,139 L375,111 L368,106 L362,107 L360,109 L332,123 L358,140 L379,152 L387,158 L387,363 L314,409 L298,418 L293,422 L216,468 L212,467 L187,452 L182,448 L149,429 L144,425 L126,415 L121,411 L108,404 L103,400 L90,393 L85,389 L72,382 L42,363 L42,158 L47,154 L103,121 L103,120 L68,102 Z M80,86 L83,89 L212,156 L215,156 L226,149 L241,142 L243,140 L312,104 L313,105 L313,142 L309,147 L307,176 L331,176 L328,147 L325,143 L325,100 L328,97 L330,97 L349,87 L349,86 L327,74 L315,66 L298,57 L276,43 L271,41 L259,33 L254,31 L214,7 Z"/>
+            <path fill="#FF6036" fill-rule="evenodd" d="M318,184 L291,198 L275,208 L261,215 L254,220 L231,232 L224,237 L224,244 L225,245 L225,248 L224,249 L224,257 L225,258 L225,438 L267,414 L267,355 L266,354 L266,345 L268,338 L329,338 L359,315 L359,209 Z M318,229 L319,230 L319,296 L318,297 L267,297 L266,296 L266,255 L268,253 L300,237 L302,237 L312,231 Z M139,137 L139,179 L141,181 L148,184 L164,194 L171,197 L173,199 L213,221 L213,177 L204,173 L202,171 L186,163 L179,158 L168,153 L150,142 Z"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-kicker">HPEduVerse MathLab · Toán 7 Tập 2 – Kết nối tri thức (Chương VIII · Trang 48–50)</span>
+          <h1 class="brand-lesson">Bài 29: Làm quen với biến cố</h1>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng bài học">
+        <button type="button" class="tab-btn active" data-tab="tab1">
+          <span class="tab-num">1</span>
+          <span>Ba loại biến cố (Tr.48–50, Bài 8.1)</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab2">
+          <span class="tab-num">2</span>
+          <span>Hai xúc xắc &amp; Hai hộp thẻ (LT1.1, Bài 8.2)</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab3">
+          <span class="tab-num">3</span>
+          <span>Biến cố trong Tập hợp số (LT1.2, Bài 8.3)</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==========================================
+         TAB 1: BA LOẠI BIẾN CỐ (TRANG 48-50 & BÀI 8.1, LT2)
+         ========================================== -->
+    <section id="tab1" class="workspace active">
+      <!-- LEFT: OUTCOME SET & EVENT CLASSIFIER SVG -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Phân loại: Biến cố Chắc chắn, Không thể, Ngẫu nhiên (Trang 48–50)</div>
+          <span id="t1-badge" class="badge badge-amber">Biến cố ngẫu nhiên (5/10 kết quả)</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t1-svg" viewBox="0 0 680 390" aria-label="Mô hình phân loại ba loại biến cố">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Header -->
+              <rect x="16" y="10" width="648" height="30" fill="#0B2B4D"/>
+              <text id="t1-svg-title" x="340" y="29" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">BÀI 8.1 (TRANG 50): TÚI ĐỰNG 5 VIÊN BI TRẮNG VÀ 5 VIÊN BI ĐEN CÙNG KÍCH THƯỚC</text>
+
+              <!-- Top 3 Event Type Meters -->
+              <g id="t1-type-cards"></g>
+
+              <!-- Middle Outcome Items Container -->
+              <rect x="16" y="142" width="648" height="156" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="1.5"/>
+              <text id="t1-items-title" x="28" y="162" fill="#0B2B4D" font-size="11.5" font-weight="800">TẬP HỢP CÁC KẾT QUẢ CÓ THỂ XẢY RA TRONG PHÉP THỬ (VIỀN ĐẬM LÀ KẾT QUẢ THUẬN LỢI):</text>
+              <g id="t1-items-group"></g>
+
+              <!-- Bottom Verdict Strip -->
+              <rect x="16" y="306" width="648" height="72" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t1-ans-head" x="28" y="328" fill="#0B2B4D" font-size="12" font-weight="800">PHÂN TÍCH BIẾN CỐ ĐANG XÉT:</text>
+              <text id="t1-ans-line1" x="28" y="348" fill="#1D4ED8" font-size="12.5" font-weight="700"></text>
+              <text id="t1-ans-line2" x="28" y="367" fill="#059669" font-size="12.5" font-weight="800"></text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t1-formula-left">Chắc chắn: Luôn xảy ra (100%) · Không thể: Không bao giờ xảy ra (0%)</span>
+            <span id="t1-formula-right" style="color: var(--math-amber);">Ngẫu nhiên: Không biết trước có xảy ra hay không</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SGK PRESETS (BÀI 8.1, LT2 HÌNH 8.1, HĐ1-2 TRANG 48) -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Tình huống SGK (HĐ1–2, Luyện tập 2, Bài 8.1)</div>
+          <span class="badge badge-cobalt">Trang 48–50</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn thí nghiệm trong SGK Toán 7 Tập 2 (Trang 48–50)</div>
+            <div class="preset-grid-3">
+              <button type="button" class="preset-btn active" data-t1-exp="b81">
+                <span>Bài 8.1 (Trang 50)</span>
+                <span class="preset-sub">Túi 5 bi trắng &amp; 5 bi đen</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-exp="lt2">
+                <span>LT2 · Hình 8.1 (Tr.49)</span>
+                <span class="preset-sub">Vòng quay may mắn (100..1000)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-exp="hd12">
+                <span>HĐ1–2 &amp; Câu hỏi (Tr.48)</span>
+                <span class="preset-sub">Gieo 1 con xúc xắc 6 mặt</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Chọn biến cố trong thí nghiệm để kiểm tra loại biến cố</div>
+            <div class="slider-row">
+              <span>Biến cố đang kiểm tra:</span>
+              <input type="range" id="t1-ev-slider" min="0" max="3" step="1" value="0">
+              <span id="t1-ev-val" class="val-pill">Biến cố A</span>
+            </div>
+          </div>
+
+          <table class="data-table" aria-label="Bảng phân loại tất cả các biến cố trong bài toán">
+            <thead>
+              <tr>
+                <th>Ký hiệu &amp; Nội dung biến cố</th>
+                <th>Số kết quả thuận lợi</th>
+                <th>Loại biến cố</th>
+              </tr>
+            </thead>
+            <tbody id="t1-table-body"></tbody>
+          </table>
+
+          <div class="step-list" id="t1-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 2: HAI CON XÚC XẮC & RÚT THẺ TỪ HAI HỘP (LT1.1 TRANG 49 & BÀI 8.2 TRANG 50)
+         ========================================== -->
+    <section id="tab2" class="workspace">
+      <!-- LEFT: 6x6 OUTCOME GRID SVG -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Bảng lưới 6 × 6 = 36 cặp kết quả (a ; b) (LT1.1 &amp; Bài 8.2)</div>
+          <span id="t2-badge" class="badge badge-amber">Biến cố ngẫu nhiên (24/36 cặp)</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t2-svg" viewBox="0 0 680 390" aria-label="Lưới 36 kết quả rút thẻ hoặc gieo 2 xúc xắc">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Header -->
+              <rect x="16" y="10" width="648" height="30" fill="#0B2B4D"/>
+              <text id="t2-svg-title" x="340" y="29" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">BÀI 8.2 (TRANG 50): RÚT NGẪU NHIÊN MỘT TẤM THẺ TỪ MỖI HỘP (GHI SỐ 1 ; 2 ; 3 ; 4 ; 5 ; 6)</text>
+
+              <!-- Left 6x6 Matrix -->
+              <rect x="16" y="46" width="380" height="252" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="1.5"/>
+              <g id="t2-grid-group"></g>
+
+              <!-- Right Summary Panel -->
+              <rect x="406" y="46" width="258" height="252" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="1.5"/>
+              <rect x="406" y="46" width="258" height="26" fill="#0B2B4D"/>
+              <text x="418" y="63" fill="#FFFFFF" font-size="11.5" font-weight="800">THỐNG KÊ TRÊN 36 CẶP (a ; b)</text>
+              <g id="t2-stat-group"></g>
+
+              <!-- Bottom Strip -->
+              <rect x="16" y="306" width="648" height="72" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t2-ans-head" x="28" y="328" fill="#0B2B4D" font-size="12" font-weight="800">KẾT LUẬN LOẠI BIẾN CỐ (BÀI 8.2 &amp; LUYỆN TẬP 1.1):</text>
+              <text id="t2-ans-line1" x="28" y="348" fill="#1D4ED8" font-size="12.5" font-weight="700"></text>
+              <text id="t2-ans-line2" x="28" y="367" fill="#059669" font-size="12.5" font-weight="800"></text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t2-formula-left">Tổng nhỏ nhất: 1 + 1 = 2 · Tổng lớn nhất: 6 + 6 = 12</span>
+            <span id="t2-formula-right" style="color: var(--math-teal);">Chênh lệch |a − b| từ 0 đến 5</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: BÀI 8.2 & LT1.1 SCENARIOS -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Giải Bài 8.2 (Trang 50) &amp; Luyện tập 1.1 (Trang 49)</div>
+          <span class="badge badge-teal">Trang 49–50</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn biến cố trong Bài 8.2 (Trang 50) &amp; Luyện tập 1.1 (Trang 49)</div>
+            <div class="preset-grid-2">
+              <button type="button" class="preset-btn active" data-t2-preset="b82_1">
+                <span>Bài 8.2 · Dòng 1 (Trang 50)</span>
+                <span class="preset-sub">"Chênh lệch giữa hai số bé hơn 3" (|a−b| &lt; 3)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="b82_2">
+                <span>Bài 8.2 · Dòng 2 &amp; LT1.1b</span>
+                <span class="preset-sub">"Tổng các số trên hai thẻ (xúc xắc) bằng 7"</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="b82_3">
+                <span>Bài 8.2 · Dòng 3 &amp; LT1.1a</span>
+                <span class="preset-sub">"Tổng các số trên hai thẻ (xúc xắc) lớn hơn 1"</span>
+              </button>
+              <button type="button" class="preset-btn trap-btn" data-t2-preset="b82_4">
+                <span>Bài 8.2 · Dòng 4 (Không thể!)</span>
+                <span class="preset-sub">"Chênh lệch giữa hai số bằng 6" (Max = 6−1 = 5)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="hd1_66">
+                <span>Câu hỏi (Trang 48): Cả 2 mặt đều là 6</span>
+                <span class="preset-sub">"Số chấm trên cả hai con xúc xắc đều là 6"</span>
+              </button>
+              <button type="button" class="preset-btn trap-btn" data-t2-preset="sum_13">
+                <span>Bẫy mở rộng: Tổng hai số bằng 13</span>
+                <span class="preset-sub">Tổng lớn nhất là 6 + 6 = 12 ⇒ Biến cố không thể</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="step-list" id="t2-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: BIẾN CỐ TRONG TẬP HỢP SỐ (LT1.2 TRANG 49 & BÀI 8.3 TRANG 50)
+         ========================================== -->
+    <section id="tab3" class="workspace">
+      <!-- LEFT: NUMBER SET FILTER & CLASSIFICATION SVG -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Kiểm tra Biến cố trên Tập hợp số (LT1.2 &amp; Bài 8.3 – Trang 49–50)</div>
+          <span id="t3-badge" class="badge badge-amber">Bài 8.3A · Biến cố ngẫu nhiên</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t3-svg" viewBox="0 0 680 390" aria-label="Mô hình biến cố trên tập hợp số">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Header -->
+              <rect x="16" y="10" width="648" height="30" fill="#0B2B4D"/>
+              <text id="t3-svg-title" x="340" y="29" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">BÀI 8.3 (TRANG 50): CHỌN NGẪU NHIÊN MỘT SỐ TRONG TẬP HỢP S = {2 ; 3 ; 5 ; 6 ; 7 ; 8 ; 10}</text>
+
+              <!-- 7 Number Cards -->
+              <rect x="16" y="46" width="648" height="150" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="1.5"/>
+              <text id="t3-set-label" x="28" y="68" fill="#0B2B4D" font-size="11.5" font-weight="800">7 PHẦN TỬ TRONG TẬP HỢP (THẺ MÀU XANH / CAM LÀ PHẦN TỬ THỎA MÃN BIẾN CỐ):</text>
+              <g id="t3-nums-group"></g>
+
+              <!-- Classification Meter Box -->
+              <rect x="16" y="204" width="648" height="94" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <g id="t3-meter-group"></g>
+
+              <!-- Bottom Answer Strip -->
+              <rect x="16" y="306" width="648" height="72" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t3-ans-head" x="28" y="328" fill="#0B2B4D" font-size="12" font-weight="800">ĐÁP SỐ PHÂN LOẠI BIẾN CỐ:</text>
+              <text id="t3-ans-line1" x="28" y="348" fill="#1D4ED8" font-size="12.5" font-weight="700"></text>
+              <text id="t3-ans-line2" x="28" y="367" fill="#059669" font-size="12.5" font-weight="800"></text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t3-formula-left">Số nguyên tố trong {2; 3; 5; 6; 7; 8; 10}: {2; 3; 5; 7}</span>
+            <span id="t3-formula-right" style="color: var(--math-rose);">Số chính phương trong tập: Không có (∅)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: BÀI 8.3 (A, B, C, D, E) & LT1.2 -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Giải Bài 8.3 (Trang 50) &amp; Luyện tập 1.2 (Trang 49)</div>
+          <span class="badge badge-cobalt">Thực hành SGK</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn biến cố trong Bài 8.3 (Trang 50) &amp; Luyện tập 1.2 (Trang 49)</div>
+            <div class="preset-grid-2">
+              <button type="button" class="preset-btn active" data-t3-preset="b83_a">
+                <span>Bài 8.3 · Biến cố A (Trang 50)</span>
+                <span class="preset-sub">"Số được chọn là số nguyên tố" ({2; 3; 5; 7})</span>
+              </button>
+              <button type="button" class="preset-btn" data-t3-preset="b83_b">
+                <span>Bài 8.3 · Biến cố B (Trang 50)</span>
+                <span class="preset-sub">"Số được chọn là số bé hơn 11" (Cả 7/7 số)</span>
+              </button>
+              <button type="button" class="preset-btn trap-btn" data-t3-preset="b83_c">
+                <span>Bài 8.3 · Biến cố C (Không thể!)</span>
+                <span class="preset-sub">"Số được chọn là số chính phương" (0/7 số)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t3-preset="b83_d">
+                <span>Bài 8.3 · Biến cố D (Trang 50)</span>
+                <span class="preset-sub">"Số được chọn là số chẵn" ({2; 6; 8; 10})</span>
+              </button>
+              <button type="button" class="preset-btn" data-t3-preset="b83_e">
+                <span>Bài 8.3 · Biến cố E (Trang 50)</span>
+                <span class="preset-sub">"Số được chọn là số lớn hơn 1" (Cả 7/7 số)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t3-preset="lt12">
+                <span>Luyện tập 1.2 (Trang 49): Túi 7 quả cầu</span>
+                <span class="preset-sub">{3; 6; 9; 12; 15; 18; 24}: Chia hết cho 3 vs cho 7</span>
+              </button>
+            </div>
+          </div>
+
+          <table class="data-table" aria-label="Bảng tổng hợp kết quả phân loại Bài 8.3">
+            <thead>
+              <tr>
+                <th>Biến cố</th>
+                <th>Các số thỏa mãn</th>
+                <th>Kết luận</th>
+              </tr>
+            </thead>
+            <tbody id="t3-table-body"></tbody>
+          </table>
+
+          <div class="step-list" id="t3-steps"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================
+         TAB NAVIGATION
+         ===================================================== */
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const workspaces = document.querySelectorAll(".workspace");
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-tab");
+          tabButtons.forEach(function (b) { b.classList.remove("active"); });
+          workspaces.forEach(function (w) { w.classList.remove("active"); });
+          btn.classList.add("active");
+          const pane = document.getElementById(target);
+          if (pane) pane.classList.add("active");
+        });
+      });
+
+      /* =====================================================
+         TAB 1: BA LOẠI BIẾN CỐ (BÀI 8.1, LT2, HĐ1-2)
+         ===================================================== */
+      const t1Experiments = {
+        b81: {
+          title: "BÀI 8.1 (TRANG 50): MINH LẤY NGẪU NHIÊN 1 VIÊN BI TRONG TÚI (5 BI TRẮNG VÀ 5 BI ĐEN)",
+          items: [
+            { label: "Trắng 1", type: "white" },
+            { label: "Trắng 2", type: "white" },
+            { label: "Trắng 3", type: "white" },
+            { label: "Trắng 4", type: "white" },
+            { label: "Trắng 5", type: "white" },
+            { label: "Đen 1", type: "black" },
+            { label: "Đen 2", type: "black" },
+            { label: "Đen 3", type: "black" },
+            { label: "Đen 4", type: "black" },
+            { label: "Đen 5", type: "black" }
+          ],
+          events: [
+            {
+              code: "Biến cố A",
+              desc: "A: “Minh lấy được viên bi màu trắng”",
+              kind: "random",
+              kindText: "Biến cố ngẫu nhiên",
+              matchFn: function (it) { return it.type === "white"; },
+              reason: "Trong túi có cả bi trắng (5 viên) và bi đen (5 viên) nên có thể lấy được bi trắng cũng có thể không."
+            },
+            {
+              code: "Biến cố B",
+              desc: "B: “Minh lấy được viên bi màu đen”",
+              kind: "random",
+              kindText: "Biến cố ngẫu nhiên",
+              matchFn: function (it) { return it.type === "black"; },
+              reason: "Ta không biết trước Minh sẽ lấy được bi đen hay bi trắng nên B là biến cố ngẫu nhiên."
+            },
+            {
+              code: "Biến cố C",
+              desc: "C: “Minh lấy được viên bi màu trắng hoặc màu đen”",
+              kind: "certain",
+              kindText: "Biến cố chắc chắn",
+              matchFn: function () { return true; },
+              reason: "Trong túi chỉ có bi trắng và bi đen nên lấy viên nào cũng chắc chắn là màu trắng hoặc màu đen (10/10 viên)."
+            },
+            {
+              code: "Biến cố D",
+              desc: "D: “Minh lấy được viên bi màu đỏ”",
+              kind: "impossible",
+              kindText: "Biến cố không thể",
+              matchFn: function () { return false; },
+              reason: "Trong túi hoàn toàn không có viên bi màu đỏ nào (0/10 viên) nên biến cố D không bao giờ xảy ra."
+            }
+          ]
+        },
+        lt2: {
+          title: "LUYỆN TẬP 2 (HÌNH 8.1 - TRANG 49): LAN QUAY VÒNG QUAY MAY MẮN (CÁC Ô ĐIỂM TRÒN TRĂM)",
+          items: [
+            { label: "100 đ", val: 100 },
+            { label: "200 đ", val: 200 },
+            { label: "300 đ", val: 300 },
+            { label: "400 đ", val: 400 },
+            { label: "500 đ", val: 500 },
+            { label: "600 đ", val: 600 },
+            { label: "800 đ", val: 800 },
+            { label: "1000 đ", val: 1000 }
+          ],
+          events: [
+            {
+              code: "Biến cố A",
+              desc: "A: “Lan quay vào ô có số điểm lớn hơn 500 điểm”",
+              kind: "random",
+              kindText: "Biến cố ngẫu nhiên",
+              matchFn: function (it) { return it.val > 500; },
+              reason: "Trên vòng quay có các ô > 500 điểm (600; 800; 1000) và cả các ô ≤ 500 điểm nên A là biến cố ngẫu nhiên."
+            },
+            {
+              code: "Biến cố B",
+              desc: "B: “Lan quay vào ô có số điểm nhỏ hơn 100 điểm”",
+              kind: "impossible",
+              kindText: "Biến cố không thể",
+              matchFn: function (it) { return it.val < 100; },
+              reason: "Tất cả các ô trên vòng quay đều từ 100 điểm trở lên, không có ô nào < 100 điểm nên B là biến cố không thể."
+            },
+            {
+              code: "Biến cố C",
+              desc: "C: “Lan quay vào ô có số điểm là số tròn trăm”",
+              kind: "certain",
+              kindText: "Biến cố chắc chắn",
+              matchFn: function (it) { return it.val % 100 === 0; },
+              reason: "Mọi ô điểm trên vòng quay (100, 200, ..., 1000) đều là số tròn trăm nên C luôn luôn xảy ra."
+            }
+          ]
+        },
+        hd12: {
+          title: "HĐ1, HĐ2 & CÂU HỎI (TRANG 48): GIEO MỘT CON XÚC XẮC CÂN ĐỐI (6 MẶT TỪ 1 ĐẾN 6 CHẤM)",
+          items: [
+            { label: "1 chấm", val: 1 },
+            { label: "2 chấm", val: 2 },
+            { label: "3 chấm", val: 3 },
+            { label: "4 chấm", val: 4 },
+            { label: "5 chấm", val: 5 },
+            { label: "6 chấm", val: 6 }
+          ],
+          events: [
+            {
+              code: "Câu hỏi a",
+              desc: "“Số chấm xuất hiện trên con xúc xắc bé hơn 7”",
+              kind: "certain",
+              kindText: "Biến cố chắc chắn",
+              matchFn: function (it) { return it.val < 7; },
+              reason: "Mọi mặt của xúc xắc (1, 2, 3, 4, 5, 6 chấm) đều bé hơn 7 nên biến cố này chắc chắn xảy ra (6/6 mặt)."
+            },
+            {
+              code: "Câu hỏi b",
+              desc: "“Số chấm xuất hiện trên con xúc xắc bằng 6”",
+              kind: "random",
+              kindText: "Biến cố ngẫu nhiên",
+              matchFn: function (it) { return it.val === 6; },
+              reason: "Trước khi gieo không thể biết chắc có ra mặt 6 chấm hay không (chỉ 1/6 mặt thỏa mãn)."
+            },
+            {
+              code: "Câu hỏi c",
+              desc: "“Số chấm xuất hiện trên con xúc xắc bằng 7” (hoặc Mặt Trời mọc ở phía tây)",
+              kind: "impossible",
+              kindText: "Biến cố không thể",
+              matchFn: function (it) { return it.val === 7; },
+              reason: "Xúc xắc chỉ có từ 1 đến 6 chấm, không có mặt 7 chấm (0/6 mặt) nên không bao giờ xảy ra."
+            }
+          ]
+        }
+      };
+
+      let currentT1ExpKey = "b81";
+      const t1EvSlider = document.getElementById("t1-ev-slider");
+
+      function renderTab1() {
+        const exp = t1Experiments[currentT1ExpKey];
+        const evs = exp.events;
+        t1EvSlider.max = String(evs.length - 1);
+        let evIdx = parseInt(t1EvSlider.value, 10);
+        if (evIdx >= evs.length) {
+          evIdx = 0;
+          t1EvSlider.value = "0";
+        }
+
+        const activeEv = evs[evIdx];
+        const items = exp.items;
+        const matchedCount = items.filter(activeEv.matchFn).length;
+
+        document.getElementById("t1-svg-title").textContent = exp.title;
+        document.getElementById("t1-ev-val").textContent = activeEv.code;
+
+        const badge = document.getElementById("t1-badge");
+        badge.textContent = activeEv.kindText + " (" + matchedCount + "/" + items.length + " kết quả)";
+        badge.className = "badge " + (activeEv.kind === "certain" ? "badge-teal" : (activeEv.kind === "impossible" ? "badge-rose" : "badge-amber"));
+
+        // Top 3 Classification Cards
+        const typeCards = document.getElementById("t1-type-cards");
+        const typesList = [
+          { key: "certain", title: "1. BIẾN CỐ CHẮC CHẮN", sub: "Biết trước LUÔN XẢY RA (100%)", col: "#059669", bg: "#ECFDF5" },
+          { key: "random", title: "2. BIẾN CỐ NGẪU NHIÊN", sub: "Không biết trước có xảy ra không", col: "#D97706", bg: "#FFFBEB" },
+          { key: "impossible", title: "3. BIẾN CỐ KHÔNG THỂ", sub: "Biết trước KHÔNG BAO GIỜ xảy ra (0%)", col: "#E11D48", bg: "#FFF1F2" }
+        ];
+
+        typeCards.innerHTML = typesList.map(function (tp, i) {
+          const x = 16 + i * 220;
+          const isAct = activeEv.kind === tp.key;
+          return (
+            "<rect x='" + x + "' y='48' width='208' height='84' fill='" + (isAct ? tp.bg : "#FFFFFF") + "' stroke='" + (isAct ? tp.col : "#CBD5E1") + "' stroke-width='" + (isAct ? "3" : "1.5") + "'/>" +
+            "<text x='" + (x + 104) + "' y='72' text-anchor='middle' fill='" + tp.col + "' font-size='12' font-weight='800'>" + tp.title + "</text>" +
+            "<text x='" + (x + 104) + "' y='94' text-anchor='middle' fill='#334155' font-size='11' font-weight='700'>" + tp.sub + "</text>" +
+            "<text x='" + (x + 104) + "' y='118' text-anchor='middle' fill='" + (isAct ? tp.col : "#94A3B8") + "' font-size='11.5' font-weight='800'>" +
+              (isAct ? "★ ĐANG KHỚP BIẾN CỐ NÀY" : "—") +
+            "</text>"
+          );
+        }).join("");
+
+        // Draw Outcome Items
+        const itemsGroup = document.getElementById("t1-items-group");
+        const n = items.length;
+        const boxW = Math.floor(612 / n) - 6;
+
+        itemsGroup.innerHTML = items.map(function (it, idx) {
+          const isMatch = activeEv.matchFn(it);
+          const x = 26 + idx * (boxW + 6);
+          const stroke = isMatch
+            ? (activeEv.kind === "certain" ? "#059669" : "#D97706")
+            : "#CBD5E1";
+          const fill = isMatch
+            ? (activeEv.kind === "certain" ? "#ECFDF5" : "#FFFBEB")
+            : "#F8FAFC";
+
+          return (
+            "<rect x='" + x + "' y='178' width='" + boxW + "' height='76' fill='" + fill + "' stroke='" + stroke + "' stroke-width='" + (isMatch ? "2.5" : "1.5") + "'/>" +
+            "<circle cx='" + (x + boxW / 2) + "' cy='204' r='12' fill='" + (it.type === "black" ? "#0F172A" : (it.type === "white" ? "#FFFFFF" : "#1D4ED8")) + "' stroke='#0B2B4D' stroke-width='1.5'/>" +
+            "<text x='" + (x + boxW / 2) + "' y='236' text-anchor='middle' fill='#0F172A' font-size='10.5' font-weight='800'>" + it.label + "</text>" +
+            "<text x='" + (x + boxW / 2) + "' y='249' text-anchor='middle' fill='" + (isMatch ? stroke : "#94A3B8") + "' font-size='9.5' font-weight='800'>" + (isMatch ? "Thuận lợi" : "Loại") + "</text>"
+          );
+        }).join("") +
+        "<text x='28' y='282' fill='#0F172A' font-size='12' font-weight='800'>Đang xét " + activeEv.desc + "  →  Có " + matchedCount + "/" + n + " kết quả thuận lợi.</text>";
+
+        // Bottom Verdict
+        document.getElementById("t1-ans-line1").textContent = activeEv.desc + " — " + activeEv.reason;
+        const ans2 = document.getElementById("t1-ans-line2");
+        ans2.textContent = "Kết luận: Đây là " + activeEv.kindText.toUpperCase() + ".";
+        ans2.setAttribute("fill", activeEv.kind === "certain" ? "#059669" : (activeEv.kind === "impossible" ? "#E11D48" : "#D97706"));
+
+        // Table
+        const tbody = document.getElementById("t1-table-body");
+        tbody.innerHTML = evs.map(function (ev, idx) {
+          const cnt = items.filter(ev.matchFn).length;
+          const isSel = idx === evIdx;
+          const bCls = ev.kind === "certain" ? "badge-teal" : (ev.kind === "impossible" ? "badge-rose" : "badge-amber");
+          return (
+            "<tr style='" + (isSel ? "background-color:#EFF6FF;font-weight:800;" : "") + "'>" +
+              "<td>" + ev.desc + "</td>" +
+              "<td>" + cnt + "/" + items.length + "</td>" +
+              "<td><span class='badge " + bCls + "'>" + ev.kindText + "</span></td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        // Steps
+        document.getElementById("t1-steps").innerHTML =
+          "<div class='step-card'>" +
+            "<div class='step-head'><span>Bước 1 · Xác định tất cả các kết quả có thể xảy ra</span><span>SGK Tr.48</span></div>" +
+            "<div>Trong phép thử này có tất cả <strong>" + items.length + "</strong> kết quả đồng khả năng.</div>" +
+          "</div>" +
+          "<div class='step-card " + (activeEv.kind === "certain" ? "step-teal" : (activeEv.kind === "impossible" ? "step-rose" : "step-amber")) + "'>" +
+            "<div class='step-head'><span>Bước 2 · Đếm số kết quả làm biến cố xảy ra &amp; Phân loại</span><span>" + activeEv.kindText + "</span></div>" +
+            "<div>" + activeEv.reason + " ⇒ Kết luận: <strong>" + activeEv.kindText + "</strong>.</div>" +
+          "</div>";
+      }
+
+      document.querySelectorAll("[data-t1-exp]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t1-exp]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT1ExpKey = btn.getAttribute("data-t1-exp");
+          t1EvSlider.value = "0";
+          renderTab1();
+        });
+      });
+
+      t1EvSlider.addEventListener("input", renderTab1);
+
+      /* =====================================================
+         TAB 2: HAI CON XÚC XẮC & RÚT THẺ TỪ HAI HỘP (LT1.1 & BÀI 8.2)
+         ===================================================== */
+      const t2Presets = {
+        b82_1: {
+          title: "BÀI 8.2 · DÒNG 1 (TRANG 50): “CHÊNH LỆCH GIỮA HAI SỐ GHI TRÊN HAI TẤM THẺ BÉ HƠN 3” (|a − b| < 3)",
+          mode: "diff",
+          kind: "random",
+          kindText: "Biến cố ngẫu nhiên",
+          condFn: function (a, b) { return Math.abs(a - b) < 3; },
+          explain1: "Có những cặp thẻ có chênh lệch bé hơn 3 (ví dụ thẻ 2 và thẻ 3 có |2 − 3| = 1 < 3), nhưng cũng có những cặp thẻ có chênh lệch ≥ 3 (ví dụ thẻ 1 và thẻ 6 có |1 − 6| = 5 ≥ 3).",
+          explain2: "Có 24/36 cặp thỏa mãn và 12/36 cặp không thỏa mãn ⇒ Điền từ: NGẪU NHIÊN."
+        },
+        b82_2: {
+          title: "BÀI 8.2 · DÒNG 2 & LT1.1b (TRANG 49–50): “TỔNG CÁC SỐ TRÊN HAI THẺ (XÚC XẮC) BẰNG 7” (a + b = 7)",
+          mode: "sum",
+          kind: "random",
+          kindText: "Biến cố ngẫu nhiên",
+          condFn: function (a, b) { return a + b === 7; },
+          explain1: "Tổng bằng 7 có thể xảy ra ở 6 cặp trên đường chéo phụ: (1;6), (2;5), (3;4), (4;3), (5;2), (6;1), nhưng không xảy ra ở 30 cặp còn lại.",
+          explain2: "Vì không biết trước có rút/gieo được tổng bằng 7 hay không ⇒ Điền từ: NGẪU NHIÊN."
+        },
+        b82_3: {
+          title: "BÀI 8.2 · DÒNG 3 & LT1.1a (TRANG 49–50): “TỔNG CÁC SỐ TRÊN HAI THẺ (XÚC XẮC) LỚN HƠN 1” (a + b > 1)",
+          mode: "sum",
+          kind: "certain",
+          kindText: "Biến cố chắc chắn",
+          condFn: function (a, b) { return a + b > 1; },
+          explain1: "Số nhỏ nhất ở mỗi hộp (hoặc mỗi xúc xắc) là 1. Do đó tổng nhỏ nhất của hai số là 1 + 1 = 2 > 1.",
+          explain2: "Cả 36/36 cặp kết quả đều có tổng từ 2 đến 12 (> 1) ⇒ Điền từ: CHẮC CHẮN."
+        },
+        b82_4: {
+          title: "BÀI 8.2 · DÒNG 4 (TRANG 50): “CHÊNH LỆCH GIỮA HAI SỐ GHI TRÊN HAI TẤM THẺ BẰNG 6” (|a − b| = 6)",
+          mode: "diff",
+          kind: "impossible",
+          kindText: "Biến cố không thể",
+          condFn: function (a, b) { return Math.abs(a - b) === 6; },
+          explain1: "Số lớn nhất là 6 và số nhỏ nhất là 1 nên chênh lệch lớn nhất chỉ có thể là 6 − 1 = 5 < 6.",
+          explain2: "Không có cặp nào trong 36 cặp có hiệu bằng 6 (0/36 cặp) ⇒ Điền từ: KHÔNG THỂ."
+        },
+        hd1_66: {
+          title: "CÂU HỎI (TRANG 48): “KHI GIEO HAI CON XÚC XẮC THÌ SỐ CHẤM TRÊN CẢ HAI CON ĐỀU LÀ 6”",
+          mode: "pair",
+          kind: "random",
+          kindText: "Biến cố ngẫu nhiên",
+          condFn: function (a, b) { return a === 6 && b === 6; },
+          explain1: "Cặp (6; 6) có thể xuất hiện (1/36 trường hợp) hoặc không xuất hiện (35/36 trường hợp).",
+          explain2: "Ta không thể biết trước chắc chắn kết quả trước khi gieo ⇒ Biến cố NGẪU NHIÊN."
+        },
+        sum_13: {
+          title: "BẪY MỞ RỘNG: “TỔNG SỐ CHẤM XUẤT HIỆN TRÊN HAI CON XÚC XẮC BẰNG 13”",
+          mode: "sum",
+          kind: "impossible",
+          kindText: "Biến cố không thể",
+          condFn: function (a, b) { return a + b === 13; },
+          explain1: "Số chấm lớn nhất trên mỗi con xúc xắc là 6 nên tổng lớn nhất là 6 + 6 = 12 < 13.",
+          explain2: "Không bao giờ có tổng bằng 13 (0/36 cặp) ⇒ Biến cố KHÔNG THỂ."
+        }
+      };
+
+      let currentT2Key = "b82_1";
+
+      function renderTab2() {
+        const cfg = t2Presets[currentT2Key];
+        document.getElementById("t2-svg-title").textContent = cfg.title;
+
+        const gridGroup = document.getElementById("t2-grid-group");
+        let gridSvg =
+          "<text x='215' y='64' text-anchor='middle' fill='#0B2B4D' font-size='11' font-weight='800'>Hộp 2 / Xúc xắc 2 (b = 1..6)</text>";
+
+        let matchCount = 0;
+        for (let a = 1; a <= 6; a++) {
+          const ry = 76 + (a - 1) * 35;
+          gridSvg +=
+            "<text x='36' y='" + (ry + 21) + "' text-anchor='middle' fill='#0B2B4D' font-size='11' font-weight='800'>a=" + a + "</text>";
+
+          for (let b = 1; b <= 6; b++) {
+            const cx = 56 + (b - 1) * 54;
+            const isOk = cfg.condFn(a, b);
+            if (isOk) matchCount++;
+
+            const cellVal = cfg.mode === "diff"
+              ? "|" + a + "−" + b + "|=" + Math.abs(a - b)
+              : (cfg.mode === "sum" ? (a + "+" + b + "=" + (a + b)) : ("(" + a + ";" + b + ")"));
+
+            const fill = isOk
+              ? (cfg.kind === "certain" ? "#ECFDF5" : "#FFFBEB")
+              : "#F8FAFC";
+            const stroke = isOk
+              ? (cfg.kind === "certain" ? "#059669" : "#D97706")
+              : "#E2E8F0";
+
+            gridSvg +=
+              "<rect x='" + cx + "' y='" + ry + "' width='50' height='31' fill='" + fill + "' stroke='" + stroke + "' stroke-width='" + (isOk ? "2" : "1") + "'/>" +
+              "<text x='" + (cx + 25) + "' y='" + (ry + 20) + "' text-anchor='middle' fill='" + (isOk ? "#0F172A" : "#94A3B8") + "' font-size='10' font-weight='800'>" + cellVal + "</text>";
+          }
+        }
+
+        gridGroup.innerHTML = gridSvg;
+
+        const badge = document.getElementById("t2-badge");
+        badge.textContent = cfg.kindText + " (" + matchCount + "/36 cặp)";
+        badge.className = "badge " + (cfg.kind === "certain" ? "badge-teal" : (cfg.kind === "impossible" ? "badge-rose" : "badge-amber"));
+
+        // Right Stat Panel
+        const statGroup = document.getElementById("t2-stat-group");
+        const colMain = cfg.kind === "certain" ? "#059669" : (cfg.kind === "impossible" ? "#E11D48" : "#D97706");
+        const bgMain = cfg.kind === "certain" ? "#ECFDF5" : (cfg.kind === "impossible" ? "#FFF1F2" : "#FFFBEB");
+
+        statGroup.innerHTML =
+          "<rect x='418' y='84' width='234' height='58' fill='#EFF6FF' stroke='#1D4ED8' stroke-width='1.5'/>" +
+          "<text x='535' y='104' text-anchor='middle' fill='#1D4ED8' font-size='11' font-weight='800'>TỔNG SỐ CẶP KẾT QUẢ (a ; b):</text>" +
+          "<text x='535' y='128' text-anchor='middle' fill='#0F172A' font-size='16' font-weight='800'>6 × 6 = 36 cặp</text>" +
+
+          "<rect x='418' y='152' width='234' height='60' fill='" + bgMain + "' stroke='" + colMain + "' stroke-width='2'/>" +
+          "<text x='535' y='172' text-anchor='middle' fill='" + colMain + "' font-size='11' font-weight='800'>SỐ CẶP THỎA MÃN BIẾN CỐ:</text>" +
+          "<text x='535' y='198' text-anchor='middle' fill='" + colMain + "' font-size='18' font-weight='800'>" + matchCount + " / 36 cặp</text>" +
+
+          "<rect x='418' y='222' width='234' height='62' fill='#FFFFFF' stroke='" + colMain + "' stroke-width='2'/>" +
+          "<text x='535' y='244' text-anchor='middle' fill='#64748B' font-size='10.5' font-weight='800'>PHÂN LOẠI CHUẨN SGK:</text>" +
+          "<text x='535' y='268' text-anchor='middle' fill='" + colMain + "' font-size='15' font-weight='800'>" + cfg.kindText.toUpperCase() + "</text>";
+
+        document.getElementById("t2-ans-line1").textContent = cfg.explain1;
+        const ans2 = document.getElementById("t2-ans-line2");
+        ans2.textContent = cfg.explain2;
+        ans2.setAttribute("fill", colMain);
+
+        document.getElementById("t2-steps").innerHTML =
+          "<div class='step-card'>" +
+            "<div class='step-head'><span>Bước 1 · Xét giá trị nhỏ nhất và lớn nhất có thể đạt được</span><span>SGK Tr.49–50</span></div>" +
+            "<div>" + cfg.explain1 + "</div>" +
+          "</div>" +
+          "<div class='step-card " + (cfg.kind === "certain" ? "step-teal" : (cfg.kind === "impossible" ? "step-rose" : "step-amber")) + "'>" +
+            "<div class='step-head'><span>Bước 2 · Kết luận loại biến cố</span><span>" + cfg.kindText + "</span></div>" +
+            "<div>" + cfg.explain2 + "</div>" +
+          "</div>";
+      }
+
+      document.querySelectorAll("[data-t2-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t2-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT2Key = btn.getAttribute("data-t2-preset");
+          renderTab2();
+        });
+      });
+
+      /* =====================================================
+         TAB 3: BIẾN CỐ TRONG TẬP HỢP SỐ (BÀI 8.3 & LT1.2)
+         ===================================================== */
+      function isPrime(n) {
+        if (n < 2) return false;
+        for (let i = 2; i * i <= n; i++) {
+          if (n % i === 0) return false;
+        }
+        return true;
+      }
+
+      function isSquare(n) {
+        const r = Math.round(Math.sqrt(n));
+        return r * r === n;
+      }
+
+      const t3Presets = {
+        b83_a: {
+          title: "BÀI 8.3 · BIẾN CỐ A (TRANG 50): “SỐ ĐƯỢC CHỌN LÀ SỐ NGUYÊN TỐ” TRONG {2; 3; 5; 6; 7; 8; 10}",
+          setNums: [2, 3, 5, 6, 7, 8, 10],
+          kind: "random",
+          kindText: "Biến cố ngẫu nhiên",
+          condFn: isPrime,
+          propNote: "Số nguyên tố",
+          s1: "Trong tập hợp S = {2; 3; 5; 6; 7; 8; 10}, các số nguyên tố là: <strong>2; 3; 5; 7</strong> (4 số). Các hợp số là: 6; 8; 10 (3 số).",
+          s2: "Vì có thể chọn được số nguyên tố nhưng cũng có thể chọn phải hợp số nên A là <strong>biến cố ngẫu nhiên</strong>."
+        },
+        b83_b: {
+          title: "BÀI 8.3 · BIẾN CỐ B (TRANG 50): “SỐ ĐƯỢC CHỌN LÀ SỐ BÉ HƠN 11” TRONG {2; 3; 5; 6; 7; 8; 10}",
+          setNums: [2, 3, 5, 6, 7, 8, 10],
+          kind: "certain",
+          kindText: "Biến cố chắc chắn",
+          condFn: function (n) { return n < 11; },
+          propNote: "Bé hơn 11",
+          s1: "Mọi phần tử trong tập hợp {2; 3; 5; 6; 7; 8; 10} đều nhỏ hơn 11 (lớn nhất là 10 < 11).",
+          s2: "Do đó chọn bất kì số nào trong tập hợp cũng đều bé hơn 11 (7/7 số) ⇒ B là <strong>biến cố chắc chắn</strong>."
+        },
+        b83_c: {
+          title: "BÀI 8.3 · BIẾN CỐ C (TRANG 50): “SỐ ĐƯỢC CHỌN LÀ SỐ CHÍNH PHƯƠNG” TRONG {2; 3; 5; 6; 7; 8; 10}",
+          setNums: [2, 3, 5, 6, 7, 8, 10],
+          kind: "impossible",
+          kindText: "Biến cố không thể",
+          condFn: isSquare,
+          propNote: "Chính phương",
+          s1: "Số chính phương là bình phương của một số tự nhiên (0, 1, 4, 9, 16...). Trong tập {2; 3; 5; 6; 7; 8; 10} không có số nào là số chính phương.",
+          s2: "Vì có 0/7 số thỏa mãn nên C không bao giờ xảy ra ⇒ C là <strong>biến cố không thể</strong>."
+        },
+        b83_d: {
+          title: "BÀI 8.3 · BIẾN CỐ D (TRANG 50): “SỐ ĐƯỢC CHỌN LÀ SỐ CHẴN” TRONG {2; 3; 5; 6; 7; 8; 10}",
+          setNums: [2, 3, 5, 6, 7, 8, 10],
+          kind: "random",
+          kindText: "Biến cố ngẫu nhiên",
+          condFn: function (n) { return n % 2 === 0; },
+          propNote: "Số chẵn",
+          s1: "Trong tập hợp có 4 số chẵn là <strong>{2; 6; 8; 10}</strong> và 3 số lẻ là {3; 5; 7}.",
+          s2: "Vì có cả số chẵn và số lẻ nên việc chọn được số chẵn có thể xảy ra hoặc không ⇒ D là <strong>biến cố ngẫu nhiên</strong>."
+        },
+        b83_e: {
+          title: "BÀI 8.3 · BIẾN CỐ E (TRANG 50): “SỐ ĐƯỢC CHỌN LÀ SỐ LỚN HƠN 1” TRONG {2; 3; 5; 6; 7; 8; 10}",
+          setNums: [2, 3, 5, 6, 7, 8, 10],
+          kind: "certain",
+          kindText: "Biến cố chắc chắn",
+          condFn: function (n) { return n > 1; },
+          propNote: "Lớn hơn 1",
+          s1: "Số nhỏ nhất trong tập hợp là 2 > 1 nên tất cả 7/7 số trong tập hợp đều lớn hơn 1.",
+          s2: "Do đó biến cố E luôn luôn xảy ra ⇒ E là <strong>biến cố chắc chắn</strong>."
+        },
+        lt12: {
+          title: "LUYỆN TẬP 1.2 (TRANG 49): TÚI ĐỰNG 7 QUẢ CẦU GHI SỐ {3 ; 6 ; 9 ; 12 ; 15 ; 18 ; 24}",
+          setNums: [3, 6, 9, 12, 15, 18, 24],
+          kind: "certain",
+          kindText: "Chia hết cho 3: Chắc chắn | Chia hết cho 7: Không thể",
+          condFn: function (n) { return n % 3 === 0; },
+          propNote: "Chia hết cho 3",
+          s1: "Luyện tập 1.2a (Trang 49): Tất cả 7 số {3; 6; 9; 12; 15; 18; 24} đều là bội của 3 ⇒ Biến cố 'Lấy được quả cầu ghi số chia hết cho 3' là <strong>biến cố chắc chắn</strong>.",
+          s2: "Luyện tập 1.2b (Trang 49): Trong 7 số trên không có số nào chia hết cho 7 (0/7 số) ⇒ Biến cố 'Lấy được quả cầu ghi số chia hết cho 7' là <strong>biến cố không thể</strong>."
+        }
+      };
+
+      let currentT3Key = "b83_a";
+
+      function renderTab3() {
+        const cfg = t3Presets[currentT3Key];
+        const nums = cfg.setNums;
+        const matched = nums.filter(cfg.condFn);
+
+        document.getElementById("t3-svg-title").textContent = cfg.title;
+
+        const badge = document.getElementById("t3-badge");
+        badge.textContent = cfg.kindText + " (" + matched.length + "/" + nums.length + " số)";
+        badge.className = "badge " + (cfg.kind === "certain" ? "badge-teal" : (cfg.kind === "impossible" ? "badge-rose" : "badge-amber"));
+
+        // Draw 7 Number Cards
+        const numsGroup = document.getElementById("t3-nums-group");
+        numsGroup.innerHTML = nums.map(function (num, idx) {
+          const ok = cfg.condFn(num);
+          const x = 28 + idx * 89;
+          const col = ok ? (cfg.kind === "certain" ? "#059669" : "#1D4ED8") : "#94A3B8";
+          const bg = ok ? (cfg.kind === "certain" ? "#ECFDF5" : "#EFF6FF") : "#F8FAFC";
+          return (
+            "<rect x='" + x + "' y='84' width='80' height='96' fill='" + bg + "' stroke='" + col + "' stroke-width='" + (ok ? "2.5" : "1.5") + "'/>" +
+            "<text x='" + (x + 40) + "' y='130' text-anchor='middle' fill='#0F172A' font-size='22' font-weight='800'>" + num + "</text>" +
+            "<text x='" + (x + 40) + "' y='162' text-anchor='middle' fill='" + col + "' font-size='10' font-weight='800'>" + (ok ? cfg.propNote : "Không thỏa") + "</text>"
+          );
+        }).join("");
+
+        // Meter Group
+        const meterGroup = document.getElementById("t3-meter-group");
+        const barCol = cfg.kind === "certain" ? "#059669" : (cfg.kind === "impossible" ? "#E11D48" : "#D97706");
+        const barW = Math.round((matched.length / nums.length) * 600);
+
+        meterGroup.innerHTML =
+          "<text x='32' y='230' fill='#0B2B4D' font-size='12' font-weight='800'>" +
+            "TẬP CON THUẬN LỢI:  " + (matched.length > 0 ? "{ " + matched.join(" ; ") + " }" : "∅ (Tập rỗng - Không có phần tử nào)") +
+            "   (" + matched.length + "/" + nums.length + " phần tử)" +
+          "</text>" +
+          "<rect x='32' y='244' width='600' height='22' fill='#F1F5F9' stroke='#CBD5E1' stroke-width='1.5'/>" +
+          "<rect x='32' y='244' width='" + barW + "' height='22' fill='" + barCol + "'/>" +
+          "<text x='32' y='286' fill='" + barCol + "' font-size='12' font-weight='800'>" +
+            (matched.length === nums.length
+              ? "100% phần tử trong tập đều thỏa mãn ⇒ BIẾN CỐ CHẮC CHẮN"
+              : (matched.length === 0
+                ? "0% phần tử trong tập thỏa mãn ⇒ BIẾN CỐ KHÔNG THỂ"
+                : "Có một số phần tử thỏa mãn và một số không thỏa mãn ⇒ BIẾN CỐ NGẪU NHIÊN")) +
+          "</text>";
+
+        document.getElementById("t3-ans-line1").textContent =
+          "Các phần tử thỏa mãn biến cố: " + (matched.length > 0 ? "{" + matched.join("; ") + "} (" + matched.length + "/" + nums.length + " số)" : "Không có số nào (0/" + nums.length + " số)") + ".";
+        const ans2 = document.getElementById("t3-ans-line2");
+        ans2.textContent = "Kết luận: " + cfg.kindText + ".";
+        ans2.setAttribute("fill", barCol);
+
+        // Table of all 5 events in Bài 8.3
+        const tbody = document.getElementById("t3-table-body");
+        tbody.innerHTML =
+          "<tr><td><strong>A: Là số nguyên tố</strong></td><td>{2; 3; 5; 7} (4/7)</td><td><span class='badge badge-amber'>Ngẫu nhiên</span></td></tr>" +
+          "<tr><td><strong>B: Là số bé hơn 11</strong></td><td>{2; 3; 5; 6; 7; 8; 10} (7/7)</td><td><span class='badge badge-teal'>Chắc chắn</span></td></tr>" +
+          "<tr><td><strong>C: Là số chính phương</strong></td><td>Không có (0/7)</td><td><span class='badge badge-rose'>Không thể</span></td></tr>" +
+          "<tr><td><strong>D: Là số chẵn</strong></td><td>{2; 6; 8; 10} (4/7)</td><td><span class='badge badge-amber'>Ngẫu nhiên</span></td></tr>" +
+          "<tr><td><strong>E: Là số lớn hơn 1</strong></td><td>{2; 3; 5; 6; 7; 8; 10} (7/7)</td><td><span class='badge badge-teal'>Chắc chắn</span></td></tr>";
+
+        // Steps
+        document.getElementById("t3-steps").innerHTML =
+          "<div class='step-card'>" +
+            "<div class='step-head'><span>Bước 1 · Kiểm tra từng phần tử trong tập hợp</span><span>SGK Tr.49–50</span></div>" +
+            "<div>" + cfg.s1 + "</div>" +
+          "</div>" +
+          "<div class='step-card " + (cfg.kind === "certain" ? "step-teal" : (cfg.kind === "impossible" ? "step-rose" : "step-amber")) + "'>" +
+            "<div class='step-head'><span>Bước 2 · Phân loại biến cố</span><span>Kết luận</span></div>" +
+            "<div>" + cfg.s2 + "</div>" +
+          "</div>";
+      }
+
+      document.querySelectorAll("[data-t3-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t3-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT3Key = btn.getAttribute("data-t3-preset");
+          renderTab3();
+        });
+      });
+
+      // Initialize all 3 tabs
+      renderTab1();
+      renderTab2();
+      renderTab3();
+    })();
+  </script>
+</body>
+</html>

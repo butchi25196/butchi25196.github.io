@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toán 7 KNTT - Bài 18: Biểu đồ hình quạt tròn | HPEduVerse MathLab</title>
+  <style>
+    :root {
+      --brand-navy: #0B2B4D;
+      --brand-coral: #FF6036;
+      --brand-white: #FFFFFF;
+      --bg-workspace: #F3F6FA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --border-line: #CBD5E1;
+      --border-strong: #94A3B8;
+      --math-cobalt: #1D4ED8;
+      --math-cobalt-soft: #EFF6FF;
+      --math-amber: #D97706;
+      --math-amber-soft: #FFFBEB;
+      --math-teal: #059669;
+      --math-teal-soft: #ECFDF5;
+      --math-rose: #E11D48;
+      --math-rose-soft: #FFF1F2;
+      --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Consolas", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-workspace);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: 60px 1fr;
+      overflow: hidden;
+    }
+
+    /* TOP NAVIGATION BAR - FLAT GEOMETRIC MINIMALIST */
+    .top-nav {
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 3px solid var(--brand-coral);
+      height: 60px;
+      overflow: hidden;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-safe-badge {
+      background-color: var(--brand-white);
+      width: 42px;
+      height: 42px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--brand-navy);
+      flex-shrink: 0;
+    }
+
+    .logo-safe-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-coral);
+    }
+
+    .brand-lesson {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+    }
+
+    .tab-btn {
+      background-color: transparent;
+      color: #E2E8F0;
+      border: 1px solid #1E4976;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      background-color: #153E6B;
+      color: var(--brand-white);
+    }
+
+    .tab-btn.active {
+      background-color: var(--brand-coral);
+      color: var(--brand-white);
+      border-color: var(--brand-coral);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+    }
+
+    .tab-btn.active .tab-num {
+      background-color: var(--brand-white);
+      color: var(--brand-navy);
+    }
+
+    /* WORKSPACE LAYOUT */
+    .workspace {
+      width: 100%;
+      height: calc(100dvh - 60px);
+      overflow: hidden;
+      padding: 12px 16px;
+      display: none;
+    }
+
+    .workspace.active {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-line);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1px solid currentColor;
+      text-transform: uppercase;
+    }
+
+    .badge-cobalt {
+      color: var(--math-cobalt);
+      background-color: var(--math-cobalt-soft);
+    }
+
+    .badge-amber {
+      color: var(--math-amber);
+      background-color: var(--math-amber-soft);
+    }
+
+    .badge-teal {
+      color: var(--math-teal);
+      background-color: var(--math-teal-soft);
+    }
+
+    .badge-rose {
+      color: var(--math-rose);
+      background-color: var(--math-rose-soft);
+    }
+
+    .panel-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .canvas-stage {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-line);
+      flex: 1;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canvas-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .control-section {
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-subtle);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .preset-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 7px 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--math-cobalt);
+      background-color: var(--math-cobalt-soft);
+    }
+
+    .preset-btn.active {
+      background-color: var(--math-cobalt);
+      color: var(--brand-white);
+      border-color: var(--math-cobalt);
+    }
+
+    .preset-btn.trap-btn.active {
+      background-color: var(--math-rose);
+      border-color: var(--math-rose);
+      color: var(--brand-white);
+    }
+
+    .preset-sub {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 72px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--math-cobalt);
+      cursor: pointer;
+    }
+
+    .val-pill {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      padding: 3px 6px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--math-cobalt);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background-color: var(--bg-card);
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-line);
+      padding: 5px 8px;
+      text-align: center;
+    }
+
+    .data-table th {
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .data-table td:first-child, .data-table th:first-child {
+      text-align: left;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border-line);
+      border-left: 4px solid var(--math-cobalt);
+      background-color: var(--bg-card);
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .step-card.step-amber {
+      border-left-color: var(--math-amber);
+      background-color: var(--math-amber-soft);
+    }
+
+    .step-card.step-teal {
+      border-left-color: var(--math-teal);
+      background-color: var(--math-teal-soft);
+    }
+
+    .step-card.step-rose {
+      border-left-color: var(--math-rose);
+      background-color: var(--math-rose-soft);
+    }
+
+    .step-head {
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .formula-bar {
+      background-color: var(--bg-card);
+      border: 2px solid var(--brand-navy);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .color-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 6px;
+      border: 1px solid #0F172A;
+      vertical-align: middle;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace.active {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR WITH LOCKED HP_Symbol_Navy_Coral LOGO -->
+    <header class="top-nav">
+      <div class="brand-group">
+        <div class="logo-safe-badge" title="HPEduVerse Brand Identity v1.3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 516" width="430" height="516" role="img" aria-label="HPEduVerse">
+            <path fill="#0B2B4D" fill-rule="evenodd" d="M116,150 L75,174 L76,357 L116,381 L116,319 L117,318 L166,318 L168,320 L168,414 L208,438 L208,252 L207,251 L207,247 L208,246 L207,243 L208,241 L192,231 L180,225 L175,221 L167,218 L167,275 L166,276 L117,276 L116,275 Z M290,137 L214,177 L214,221 L259,196 L261,194 L270,190 L279,184 L288,180 L290,178 Z M7,139 L7,382 L22,392 L40,402 L45,406 L78,425 L83,429 L101,439 L106,443 L129,456 L134,460 L214,508 L224,503 L229,499 L252,486 L304,453 L422,382 L422,139 L375,111 L368,106 L362,107 L360,109 L332,123 L358,140 L379,152 L387,158 L387,363 L314,409 L298,418 L293,422 L216,468 L212,467 L187,452 L182,448 L149,429 L144,425 L126,415 L121,411 L108,404 L103,400 L90,393 L85,389 L72,382 L42,363 L42,158 L47,154 L103,121 L103,120 L68,102 Z M80,86 L83,89 L212,156 L215,156 L226,149 L241,142 L243,140 L312,104 L313,105 L313,142 L309,147 L307,176 L331,176 L328,147 L325,143 L325,100 L328,97 L330,97 L349,87 L349,86 L327,74 L315,66 L298,57 L276,43 L271,41 L259,33 L254,31 L214,7 Z"/>
+            <path fill="#FF6036" fill-rule="evenodd" d="M318,184 L291,198 L275,208 L261,215 L254,220 L231,232 L224,237 L224,244 L225,245 L225,248 L224,249 L224,257 L225,258 L225,438 L267,414 L267,355 L266,354 L266,345 L268,338 L329,338 L359,315 L359,209 Z M318,229 L319,230 L319,296 L318,297 L267,297 L266,296 L266,255 L268,253 L300,237 L302,237 L312,231 Z M139,137 L139,179 L141,181 L148,184 L164,194 L171,197 L173,199 L213,221 L213,177 L204,173 L202,171 L186,163 L179,158 L168,153 L150,142 Z"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-kicker">HPEduVerse MathLab · Toán 7 Tập 1 – Kết nối tri thức (Chương V · Trang 93–99)</span>
+          <h1 class="brand-lesson">Bài 18: Biểu đồ hình quạt tròn</h1>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng bài học">
+        <button type="button" class="tab-btn active" data-tab="tab1">
+          <span class="tab-num">1</span>
+          <span>Đọc &amp; Mô tả biểu đồ (Tr.93–94)</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab2">
+          <span class="tab-num">2</span>
+          <span>Biểu diễn dữ liệu vào biểu đồ (Tr.95–96)</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab3">
+          <span class="tab-num">3</span>
+          <span>Phân tích &amp; Tính số lượng (Tr.97–99)</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==========================================
+         TAB 1: ĐỌC VÀ MÔ TẢ BIỂU ĐỒ HÌNH QUẠT TRÒN (TRANG 93-94, BÀI 5.6)
+         ========================================== -->
+    <section id="tab1" class="workspace active">
+      <!-- LEFT: INTERACTIVE PIE CHART SVG -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Cấu tạo Biểu đồ hình quạt tròn (Mục 1 – SGK Trang 93–94)</div>
+          <span id="t1-badge" class="badge badge-cobalt">HĐ1 · Hình 5.6 (Trang 94)</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t1-svg" viewBox="0 0 680 390" aria-label="Biểu đồ hình quạt tròn tương tác">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Title Banner -->
+              <rect x="16" y="12" width="648" height="32" fill="#0B2B4D"/>
+              <text id="t1-chart-title" x="340" y="33" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">TỈ LỆ THÍ SINH ĐƯỢC TRAO HUY CHƯƠNG TRONG MỘT CUỘC THI</text>
+
+              <!-- Pie Chart Container Box -->
+              <rect x="16" y="52" width="380" height="324" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <g id="t1-sectors-group"></g>
+
+              <!-- Right Box: Legend & Active Sector Inspector -->
+              <rect x="406" y="52" width="258" height="176" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="1.5"/>
+              <rect x="406" y="52" width="258" height="26" fill="#0B2B4D"/>
+              <text x="418" y="69" fill="#FFFFFF" font-size="11.5" font-weight="800">CHÚ GIẢI (BẤM HOẶC KÉO CHỌN QUẠT)</text>
+              <g id="t1-legend-group"></g>
+
+              <!-- Active Sector Detail Box -->
+              <rect x="406" y="238" width="258" height="138" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+              <text id="t1-insp-head" x="418" y="260" fill="#1D4ED8" font-size="12" font-weight="800">ĐANG XÉT HÌNH QUẠT #1:</text>
+              <text id="t1-insp-name" x="418" y="282" fill="#0F172A" font-size="13" font-weight="800">Không có huy chương (50%)</text>
+              <text id="t1-insp-angle" x="418" y="304" fill="#334155" font-size="12" font-weight="700">Góc ở tâm: α = 50% × 360° = 180,0°</text>
+              <text id="t1-insp-frac" x="418" y="325" fill="#059669" font-size="12" font-weight="700">Phần hình tròn: 1/2 hình tròn (Nửa hình tròn)</text>
+              <text id="t1-insp-rank" x="418" y="346" fill="#D97706" font-size="11.5" font-weight="700">So sánh: Chiếm tỉ lệ lớn nhất trên biểu đồ</text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t1-formula-left">Cả hình tròn = 100% (ứng với 360°)</span>
+            <span id="t1-formula-right" style="color: var(--math-cobalt);">Góc quạt α = (p : 100) × 360°</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SGK PRESETS, TABLE & EXPLANATION -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Lập bảng thống kê &amp; Trả lời câu hỏi SGK</div>
+          <span class="badge badge-teal">Trang 93–99</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn biểu đồ trong SGK Toán 7 Tập 1 (Trang 94, 99)</div>
+            <div class="preset-grid-3">
+              <button type="button" class="preset-btn active" data-t1-preset="hd1">
+                <span>HĐ1 · Hình 5.6 (Tr.94)</span>
+                <span class="preset-sub">Tỉ lệ trao huy chương cuộc thi</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="lt1">
+                <span>Luyện tập 1 · Hình 5.7</span>
+                <span class="preset-sub">Tỉ lệ các loại kem bán được</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="b56">
+                <span>Bài 5.6 · Hình 5.18 (Tr.99)</span>
+                <span class="preset-sub">Tỉ lệ số dân 5 châu lục 2020</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Chọn hình quạt trên biểu đồ để kiểm tra góc ở tâm &amp; tỉ lệ</div>
+            <div class="slider-row">
+              <span>Hình quạt đang chọn:</span>
+              <input type="range" id="t1-sector-slider" min="0" max="3" step="1" value="0">
+              <span id="t1-sector-val" class="val-pill">Quạt #1</span>
+            </div>
+          </div>
+
+          <table class="data-table" aria-label="Bảng thống kê đọc từ biểu đồ hình quạt tròn">
+            <thead>
+              <tr>
+                <th>Đối tượng / Thành phần</th>
+                <th>Tỉ lệ (%)</th>
+                <th>Góc ở tâm (°)</th>
+                <th>Nhận xét phần hình quạt</th>
+              </tr>
+            </thead>
+            <tbody id="t1-table-body"></tbody>
+          </table>
+
+          <div class="step-list" id="t1-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 2: BIỂU DIỄN DỮ LIỆU VÀO BIỂU ĐỒ HÌNH QUẠT TRÒN (TRANG 95-96, BÀI 5.7)
+         ========================================== -->
+    <section id="tab2" class="workspace">
+      <!-- LEFT: DYNAMIC PIE CONSTRUCTION WITH PROTRACTOR RING -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Dựng Biểu đồ hình quạt tròn từ Bảng thống kê (Trang 95–96)</div>
+          <span id="t2-badge" class="badge badge-teal">Tổng tỉ lệ = 100% (Hợp lệ)</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t2-svg" viewBox="0 0 680 390" aria-label="Dựng biểu đồ hình quạt tròn">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Title -->
+              <rect x="16" y="12" width="648" height="32" fill="#0B2B4D"/>
+              <text id="t2-chart-title" x="340" y="33" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">BÀI 5.7 (TRANG 99): TỈ LỆ THÚ NUÔI ĐƯỢC YÊU THÍCH CỦA 40 HỌC SINH</text>
+
+              <!-- Left Circle with 360 degree tick ring -->
+              <rect x="16" y="52" width="380" height="324" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <g id="t2-degree-ring"></g>
+              <g id="t2-sectors-group"></g>
+
+              <!-- Right Conversion Panel -->
+              <rect x="406" y="52" width="258" height="324" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="1.5"/>
+              <rect x="406" y="52" width="258" height="26" fill="#0B2B4D"/>
+              <text x="418" y="69" fill="#FFFFFF" font-size="11.5" font-weight="800">QUY ĐỔI SỐ LIỆU → % → GÓC Ở TÂM</text>
+              <g id="t2-conv-group"></g>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t2-formula-left">Công thức: p_i% = (n_i : N) × 100%</span>
+            <span id="t2-formula-right" style="color: var(--math-teal);">Tổng: 100,0% ↔ 360,0°</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SGK PRESETS, SLIDERS & TRAP -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Xưởng hoàn thiện biểu đồ (LT2, LT3, Bài 5.7)</div>
+          <span class="badge badge-cobalt">Trang 95–99</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn bài tập vẽ/hoàn thiện biểu đồ trong SGK</div>
+            <div class="preset-grid-2">
+              <button type="button" class="preset-btn active" data-t2-preset="b57">
+                <span>Bài 5.7 · Hình 5.19 (Trang 99)</span>
+                <span class="preset-sub">Thú nuôi yêu thích: Mèo 20, Chó 10, Chim 7, Cá 3</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="lt2">
+                <span>Luyện tập 2 (Trang 95): Dự đoán vô địch</span>
+                <span class="preset-sub">Đội A: 40%, Đội B: 30%, Đội C: 20%, Đội D: 10%</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="lt3">
+                <span>Luyện tập 3 (Trang 96): Cỡ áo đồng phục 7A</span>
+                <span class="preset-sub">Size S: 15%, Size M: 50%, Size L: 25%, Size XL: 10%</span>
+              </button>
+              <button type="button" class="preset-btn trap-btn" data-t2-preset="trap_sum">
+                <span>Bẫy sai lầm: Tổng các quạt ≠ 100%</span>
+                <span class="preset-sub">Ghi nhầm số lượng hoặc cộng sai phần trăm (85%)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Điều chỉnh số liệu / tỉ lệ 4 nhóm đối tượng</div>
+            <div class="slider-row">
+              <span id="t2-lbl-0">Nhóm 1 (Mèo):</span>
+              <input type="range" id="t2-sl-0" min="1" max="60" step="1" value="20">
+              <span id="t2-val-0" class="val-pill">20</span>
+            </div>
+            <div class="slider-row">
+              <span id="t2-lbl-1">Nhóm 2 (Chó):</span>
+              <input type="range" id="t2-sl-1" min="1" max="60" step="1" value="10">
+              <span id="t2-val-1" class="val-pill">10</span>
+            </div>
+            <div class="slider-row">
+              <span id="t2-lbl-2">Nhóm 3 (Chim):</span>
+              <input type="range" id="t2-sl-2" min="1" max="60" step="1" value="7">
+              <span id="t2-val-2" class="val-pill">7</span>
+            </div>
+            <div class="slider-row">
+              <span id="t2-lbl-3">Nhóm 4 (Cá):</span>
+              <input type="range" id="t2-sl-3" min="1" max="60" step="1" value="3">
+              <span id="t2-val-3" class="val-pill">3</span>
+            </div>
+          </div>
+
+          <div class="step-list" id="t2-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: PHÂN TÍCH DỮ LIỆU & TÍNH SỐ LƯỢNG TỪ BIỂU ĐỒ (TRANG 97-99)
+         ========================================== -->
+    <section id="tab3" class="workspace">
+      <!-- LEFT: PIE CHART -> QUANTITY BAR BREAKDOWN -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Từ Tỉ lệ phần trăm (%) sang Số lượng thực tế (Trang 97–99)</div>
+          <span id="t3-badge" class="badge badge-cobalt">Bài 5.8 · Đội hiến máu (200 người)</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t3-svg" viewBox="0 0 680 390" aria-label="Phân tích số lượng từ biểu đồ hình quạt tròn">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Header -->
+              <rect x="16" y="12" width="648" height="32" fill="#0B2B4D"/>
+              <text id="t3-svg-title" x="340" y="33" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">BÀI 5.8 (HÌNH 5.20 - TRANG 99): TỈ LỆ NHÓM MÁU CỦA 200 TÌNH NGUYỆN VIÊN</text>
+
+              <!-- Left Mini Pie -->
+              <rect x="16" y="52" width="250" height="248" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <g id="t3-pie-group"></g>
+
+              <!-- Right Calculated Quantity Bars -->
+              <rect x="276" y="52" width="388" height="248" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="1.5"/>
+              <rect x="276" y="52" width="388" height="26" fill="#0B2B4D"/>
+              <text id="t3-bars-head" x="288" y="69" fill="#FFFFFF" font-size="11.5" font-weight="800">SỐ LƯỢNG THỰC TẾ: n_i = N × p_i%</text>
+              <g id="t3-bars-group"></g>
+
+              <!-- Bottom Answer Strip -->
+              <rect x="16" y="308" width="648" height="68" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t3-ans-title" x="28" y="329" fill="#0B2B4D" font-size="12" font-weight="800">ĐÁP SỐ BÀI TOÁN SGK:</text>
+              <text id="t3-ans-line1" x="28" y="349" fill="#1D4ED8" font-size="12" font-weight="700"></text>
+              <text id="t3-ans-line2" x="28" y="367" fill="#059669" font-size="12" font-weight="800"></text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t3-formula-left">Công thức: Số lượng thành phần = Tổng số N × (p : 100)</span>
+            <span id="t3-formula-right" style="color: var(--math-teal);">Tổng các thành phần = N</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SGK EXERCISES 5.8, 5.9, 5.6d & TOTAL SLIDER -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Giải bài toán thực tế SGK (Bài 5.6d, 5.8, 5.9 – Trang 99)</div>
+          <span class="badge badge-amber">Vận dụng SGK</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn bài tập vận dụng trong SGK Toán 7 Tập 1 (Trang 99)</div>
+            <div class="preset-grid-3">
+              <button type="button" class="preset-btn active" data-t3-preset="b58">
+                <span>Bài 5.8 · Hình 5.20</span>
+                <span class="preset-sub">200 người hiến máu (O, B, A, AB)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t3-preset="b59">
+                <span>Bài 5.9 · Hình 5.12</span>
+                <span class="preset-sub">800 HS tiểu học (Kĩ năng bơi)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t3-preset="b56d">
+                <span>Bài 5.6d · Hình 5.18</span>
+                <span class="preset-sub">7 773 triệu dân của 5 châu lục</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Thay đổi Tổng số lượng N để quan sát sự thay đổi đồng bộ</div>
+            <div class="slider-row">
+              <span id="t3-n-label">Tổng số lượng (N):</span>
+              <input type="range" id="t3-n-slider" min="50" max="1000" step="10" value="200">
+              <span id="t3-n-val" class="val-pill">200</span>
+            </div>
+          </div>
+
+          <table class="data-table" aria-label="Bảng tính số lượng từng thành phần">
+            <thead>
+              <tr>
+                <th>Thành phần</th>
+                <th>Tỉ lệ (%)</th>
+                <th>Phép tính (N × p%)</th>
+                <th>Số lượng</th>
+              </tr>
+            </thead>
+            <tbody id="t3-table-body"></tbody>
+          </table>
+
+          <div class="step-list" id="t3-steps"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PALETTE = ["#1D4ED8", "#D97706", "#059669", "#E11D48", "#0B2B4D"];
+
+      function fmtVN(num, decimals) {
+        return Number(num).toFixed(decimals).replace(".", ",");
+      }
+
+      function describeArcSector(cx, cy, r, startDeg, endDeg) {
+        const span = endDeg - startDeg;
+        if (span >= 359.99) {
+          return [
+            "M", cx, cy - r,
+            "A", r, r, 0, 1, 1, cx, cy + r,
+            "A", r, r, 0, 1, 1, cx, cy - r,
+            "Z"
+          ].join(" ");
+        }
+        const startRad = (startDeg - 90) * Math.PI / 180;
+        const endRad = (endDeg - 90) * Math.PI / 180;
+        const x1 = cx + r * Math.cos(startRad);
+        const y1 = cy + r * Math.sin(startRad);
+        const x2 = cx + r * Math.cos(endRad);
+        const y2 = cy + r * Math.sin(endRad);
+        const largeArc = span > 180 ? 1 : 0;
+        return [
+          "M", cx, cy,
+          "L", x1.toFixed(2), y1.toFixed(2),
+          "A", r, r, 0, largeArc, 1, x2.toFixed(2), y2.toFixed(2),
+          "Z"
+        ].join(" ");
+      }
+
+      function fractionHint(pct) {
+        if (Math.abs(pct - 50) < 0.2) return "1/2 hình tròn (Nửa hình tròn)";
+        if (Math.abs(pct - 25) < 0.2) return "1/4 hình tròn (Góc vuông 90°)";
+        if (Math.abs(pct - 20) < 0.2) return "1/5 hình tròn (Góc 72°)";
+        if (Math.abs(pct - 10) < 0.2) return "1/10 hình tròn (Góc 36°)";
+        if (Math.abs(pct - 40) < 0.2) return "2/5 hình tròn (Góc 144°)";
+        if (Math.abs(pct - 30) < 0.2) return "3/10 hình tròn (Góc 108°)";
+        if (pct > 50) return "Lớn hơn nửa hình tròn (> 180°)";
+        return "Quạt góc " + fmtVN(pct * 3.6, 1) + "°";
+      }
+
+      /* =====================================================
+         TAB NAVIGATION
+         ===================================================== */
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const workspaces = document.querySelectorAll(".workspace");
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-tab");
+          tabButtons.forEach(function (b) { b.classList.remove("active"); });
+          workspaces.forEach(function (w) { w.classList.remove("active"); });
+          btn.classList.add("active");
+          const pane = document.getElementById(target);
+          if (pane) pane.classList.add("active");
+        });
+      });
+
+      /* =====================================================
+         TAB 1: ĐỌC & MÔ TẢ BIỂU ĐỒ HÌNH QUẠT TRÒN
+         ===================================================== */
+      const t1Data = {
+        hd1: {
+          badge: "HĐ1 · Hình 5.6 (Trang 94)",
+          title: "HÌNH 5.6 (TRANG 94): TỈ LỆ THÍ SINH ĐƯỢC TRAO HUY CHƯƠNG TRONG MỘT CUỘC THI",
+          items: [
+            { name: "Không có huy chương", pct: 50 },
+            { name: "Huy chương Đồng", pct: 20 },
+            { name: "Huy chương Bạc", pct: 20 },
+            { name: "Huy chương Vàng", pct: 10 }
+          ],
+          s1: "HĐ1a (Trang 94): Quan sát Hình 5.6, hai phần hình quạt biểu diễn Huy chương Bạc (20%) và Huy chương Đồng (20%) có diện tích bằng nhau (cùng ứng với góc ở tâm 72°).",
+          s2: "HĐ1b (Trang 94): Số thí sinh không có huy chương chiếm 50%. Phần hình quạt biểu diễn tỉ lệ này chiếm đúng một nửa hình tròn (góc 180°).",
+          s3: "Kiến thức trọng tâm: Tổng các tỉ lệ phần trăm của tất cả các phần hình quạt luôn bằng 50% + 20% + 20% + 10% = 100%."
+        },
+        lt1: {
+          badge: "Luyện tập 1 · Hình 5.7 (Trang 94)",
+          title: "HÌNH 5.7 (TRANG 94): TỈ LỆ CÁC LOẠI KEM BÁN ĐƯỢC TRONG MỘT NGÀY",
+          items: [
+            { name: "Kem Socola", pct: 35 },
+            { name: "Kem Vani", pct: 25 },
+            { name: "Kem Dâu", pct: 20 },
+            { name: "Kem Đậu xanh", pct: 15 },
+            { name: "Loại kem khác", pct: 5 }
+          ],
+          s1: "Luyện tập 1 (Trang 94): Đọc các thành phần trên biểu đồ Hình 5.7 gồm 5 nhóm vị kem: Socola (35%), Vani (25%), Dâu (20%), Đậu xanh (15%) và Khác (5%).",
+          s2: "Nhận xét hình quạt: Kem Socola bán chạy nhất (35% ↔ 126°); Kem Vani chiếm đúng 1/4 hình tròn (25% ↔ 90°).",
+          s3: "Kiểm tra tổng thể: 35% + 25% + 20% + 15% + 5% = 100% (cả hình tròn)."
+        },
+        b56: {
+          badge: "Bài 5.6a,b,c · Hình 5.18 (Trang 99)",
+          title: "HÌNH 5.18 (TRANG 99): TỈ LỆ SỐ DÂN CÁC CHÂU LỤC TRÊN THẾ GIỚI NĂM 2020",
+          items: [
+            { name: "Châu Á", pct: 59.52 },
+            { name: "Châu Phi", pct: 17.21 },
+            { name: "Châu Mĩ", pct: 13.11 },
+            { name: "Châu Âu", pct: 9.61 },
+            { name: "Châu Úc", pct: 0.55 }
+          ],
+          s1: "Bài 5.6a, b (Trang 99): Hình tròn được chia thành 5 hình quạt, mỗi hình quạt biểu diễn tỉ lệ phần trăm số dân của một châu lục (Châu Á, Châu Phi, Châu Mĩ, Châu Âu, Châu Úc) năm 2020.",
+          s2: "Bài 5.6c (Trang 99): Châu lục có số dân đông nhất là Châu Á (chiếm 59,52% > nửa hình tròn); châu lục có số dân ít nhất là Châu Úc (0,55%).",
+          s3: "Kiểm tra tỉ lệ Châu Úc: 100% − (59,52% + 17,21% + 13,11% + 9,61%) = 0,55%."
+        }
+      };
+
+      let currentT1Key = "hd1";
+      let activeSectorIdx = 0;
+      const t1Slider = document.getElementById("t1-sector-slider");
+
+      function renderTab1() {
+        const cfg = t1Data[currentT1Key];
+        const items = cfg.items;
+        t1Slider.max = String(items.length - 1);
+        if (activeSectorIdx >= items.length) activeSectorIdx = 0;
+        t1Slider.value = String(activeSectorIdx);
+
+        document.getElementById("t1-badge").textContent = cfg.badge;
+        document.getElementById("t1-chart-title").textContent = cfg.title;
+        document.getElementById("t1-sector-val").textContent = "Quạt #" + (activeSectorIdx + 1);
+
+        const sectorsGroup = document.getElementById("t1-sectors-group");
+        const legendGroup = document.getElementById("t1-legend-group");
+        sectorsGroup.innerHTML = "";
+        legendGroup.innerHTML = "";
+
+        const cx = 206;
+        const cy = 214;
+        const r = 126;
+        let curDeg = 0;
+
+        let maxPct = -1;
+        let minPct = 999;
+        items.forEach(function (it) {
+          if (it.pct > maxPct) maxPct = it.pct;
+          if (it.pct < minPct) minPct = it.pct;
+        });
+
+        items.forEach(function (it, idx) {
+          const spanDeg = (it.pct / 100) * 360;
+          const startDeg = curDeg;
+          const endDeg = curDeg + spanDeg;
+          const midDeg = startDeg + spanDeg / 2;
+          const midRad = (midDeg - 90) * Math.PI / 180;
+          curDeg = endDeg;
+
+          const isSelected = idx === activeSectorIdx;
+          const offset = isSelected ? 10 : 0;
+          const scx = cx + offset * Math.cos(midRad);
+          const scy = cy + offset * Math.sin(midRad);
+
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", describeArcSector(scx, scy, r, startDeg, endDeg));
+          path.setAttribute("fill", PALETTE[idx % PALETTE.length]);
+          path.setAttribute("stroke", isSelected ? "#0F172A" : "#FFFFFF");
+          path.setAttribute("stroke-width", isSelected ? "3" : "2");
+          path.style.cursor = "pointer";
+          path.addEventListener("click", function () {
+            activeSectorIdx = idx;
+            renderTab1();
+          });
+          sectorsGroup.appendChild(path);
+
+          if (it.pct >= 6) {
+            const lblR = r * 0.64;
+            const lx = scx + lblR * Math.cos(midRad);
+            const ly = scy + lblR * Math.sin(midRad);
+            const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            lbl.setAttribute("x", lx.toFixed(1));
+            lbl.setAttribute("y", (ly + 4).toFixed(1));
+            lbl.setAttribute("text-anchor", "middle");
+            lbl.setAttribute("fill", "#FFFFFF");
+            lbl.setAttribute("font-size", "11.5");
+            lbl.setAttribute("font-weight", "800");
+            lbl.textContent = fmtVN(it.pct, it.pct % 1 === 0 ? 0 : 2) + "%";
+            sectorsGroup.appendChild(lbl);
+          }
+
+          // Legend Row
+          const ly = 86 + idx * 27;
+          const lg = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          lg.style.cursor = "pointer";
+          lg.addEventListener("click", function () {
+            activeSectorIdx = idx;
+            renderTab1();
+          });
+
+          if (isSelected) {
+            const hi = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            hi.setAttribute("x", "412");
+            hi.setAttribute("y", String(ly - 13));
+            hi.setAttribute("width", "246");
+            hi.setAttribute("height", "23");
+            hi.setAttribute("fill", "#EFF6FF");
+            hi.setAttribute("stroke", "#1D4ED8");
+            hi.setAttribute("stroke-width", "1.5");
+            lg.appendChild(hi);
+          }
+
+          const swatch = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          swatch.setAttribute("x", "418");
+          swatch.setAttribute("y", String(ly - 8));
+          swatch.setAttribute("width", "13");
+          swatch.setAttribute("height", "13");
+          swatch.setAttribute("fill", PALETTE[idx % PALETTE.length]);
+          swatch.setAttribute("stroke", "#0F172A");
+          swatch.setAttribute("stroke-width", "1");
+          lg.appendChild(swatch);
+
+          const ltxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          ltxt.setAttribute("x", "438");
+          ltxt.setAttribute("y", String(ly + 3));
+          ltxt.setAttribute("fill", "#0F172A");
+          ltxt.setAttribute("font-size", "11.5");
+          ltxt.setAttribute("font-weight", isSelected ? "800" : "600");
+          ltxt.textContent = it.name + " (" + fmtVN(it.pct, it.pct % 1 === 0 ? 0 : 2) + "%)";
+          lg.appendChild(ltxt);
+
+          legendGroup.appendChild(lg);
+        });
+
+        // Inspector Update
+        const sel = items[activeSectorIdx];
+        const selDeg = sel.pct * 3.6;
+        const pctDigits = sel.pct % 1 === 0 ? 0 : 2;
+        document.getElementById("t1-insp-head").textContent =
+          "ĐANG XÉT HÌNH QUẠT #" + (activeSectorIdx + 1) + "/" + items.length + ":";
+        document.getElementById("t1-insp-name").textContent =
+          sel.name + " (" + fmtVN(sel.pct, pctDigits) + "%)";
+        document.getElementById("t1-insp-angle").textContent =
+          "Góc ở tâm: α = " + fmtVN(sel.pct, pctDigits) + "% × 360° = " + fmtVN(selDeg, 1) + "°";
+        document.getElementById("t1-insp-frac").textContent =
+          "Phần hình tròn: " + fractionHint(sel.pct);
+
+        let rankText = "Thành phần trung gian trên biểu đồ";
+        if (sel.pct === maxPct) rankText = "So sánh: Chiếm tỉ lệ LỚN NHẤT trên biểu đồ";
+        else if (sel.pct === minPct) rankText = "So sánh: Chiếm tỉ lệ NHỎ NHẤT trên biểu đồ";
+        document.getElementById("t1-insp-rank").textContent = rankText;
+
+        document.getElementById("t1-formula-right").textContent =
+          sel.name + ": α = (" + fmtVN(sel.pct, pctDigits) + " : 100) × 360° = " + fmtVN(selDeg, 1) + "°";
+
+        // Table Update
+        const tbody = document.getElementById("t1-table-body");
+        let rowsHtml = "";
+        items.forEach(function (it, idx) {
+          const isSel = idx === activeSectorIdx;
+          const rowStyle = isSel ? "background-color:#EFF6FF;font-weight:700;" : "";
+          const pStr = fmtVN(it.pct, it.pct % 1 === 0 ? 0 : 2) + "%";
+          const dStr = fmtVN(it.pct * 3.6, 1) + "°";
+          rowsHtml += "<tr style='" + rowStyle + "'>" +
+            "<td><span class='color-dot' style='background-color:" + PALETTE[idx % PALETTE.length] + ";'></span>" + it.name + "</td>" +
+            "<td>" + pStr + "</td>" +
+            "<td>" + dStr + "</td>" +
+            "<td>" + fractionHint(it.pct) + "</td>" +
+            "</tr>";
+        });
+        tbody.innerHTML = rowsHtml;
+
+        // Steps Update
+        document.getElementById("t1-steps").innerHTML =
+          "<div class='step-card'>" +
+            "<div class='step-head'><span>Bước 1 · Nhận diện các thành phần &amp; Hình quạt</span><span>SGK Tr.93–94</span></div>" +
+            "<div>" + cfg.s1 + "</div>" +
+          "</div>" +
+          "<div class='step-card step-amber'>" +
+            "<div class='step-head'><span>Bước 2 · So sánh diện tích hình quạt &amp; Tỉ lệ %</span><span>Trực quan</span></div>" +
+            "<div>" + cfg.s2 + "</div>" +
+          "</div>" +
+          "<div class='step-card step-teal'>" +
+            "<div class='step-head'><span>Bước 3 · Kiểm chứng tổng tỉ lệ toàn hình tròn</span><span>100% ↔ 360°</span></div>" +
+            "<div>" + cfg.s3 + "</div>" +
+          "</div>";
+      }
+
+      document.querySelectorAll("[data-t1-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t1-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT1Key = btn.getAttribute("data-t1-preset");
+          activeSectorIdx = 0;
+          renderTab1();
+        });
+      });
+
+      t1Slider.addEventListener("input", function () {
+        activeSectorIdx = parseInt(t1Slider.value, 10);
+        renderTab1();
+      });
+
+      /* =====================================================
+         TAB 2: BIỂU DIỄN DỮ LIỆU VÀO BIỂU ĐỒ HÌNH QUẠT TRÒN
+         ===================================================== */
+      const t2Presets = {
+        b57: {
+          title: "BÀI 5.7 (HÌNH 5.19 - TRANG 99): THÚ NUÔI YÊU THÍCH CỦA 40 BẠN TRONG LỚP",
+          mode: "counts",
+          unit: " bạn",
+          names: ["Mèo", "Chó", "Chim", "Cá"],
+          vals: [20, 10, 7, 3]
+        },
+        lt2: {
+          title: "LUYỆN TẬP 2 (TRANG 95): TỈ LỆ DỰ ĐOÁN ĐỘI VÔ ĐỊCH BÓNG ĐÁ KHỐI 7",
+          mode: "pct",
+          unit: "%",
+          names: ["Đội A", "Đội B", "Đội C", "Đội D"],
+          vals: [40, 30, 20, 10]
+        },
+        lt3: {
+          title: "LUYỆN TẬP 3 (TRANG 96): TỈ LỆ ÁO ĐỒNG PHỤC THEO KÍCH CỠ LỚP 7A",
+          mode: "pct",
+          unit: "%",
+          names: ["Size S", "Size M", "Size L", "Size XL"],
+          vals: [15, 50, 25, 10]
+        },
+        trap_sum: {
+          title: "BẪY SAI LẦM: TỔNG TỈ LỆ CÁC HÌNH QUẠT KHÔNG BẰNG 100%",
+          mode: "pct_raw",
+          unit: "%",
+          names: ["Nhóm 1", "Nhóm 2", "Nhóm 3", "Nhóm 4"],
+          vals: [35, 25, 15, 10]
+        }
+      };
+
+      let currentT2Key = "b57";
+      const t2Sliders = [
+        document.getElementById("t2-sl-0"),
+        document.getElementById("t2-sl-1"),
+        document.getElementById("t2-sl-2"),
+        document.getElementById("t2-sl-3")
+      ];
+
+      function drawProtractorRing() {
+        const ring = document.getElementById("t2-degree-ring");
+        ring.innerHTML = "";
+        const cx = 206;
+        const cy = 214;
+        const rOuter = 136;
+
+        const baseCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        baseCircle.setAttribute("cx", String(cx));
+        baseCircle.setAttribute("cy", String(cy));
+        baseCircle.setAttribute("r", String(rOuter));
+        baseCircle.setAttribute("fill", "none");
+        baseCircle.setAttribute("stroke", "#CBD5E1");
+        baseCircle.setAttribute("stroke-width", "1.5");
+        ring.appendChild(baseCircle);
+
+        for (let deg = 0; deg < 360; deg += 30) {
+          const rad = (deg - 90) * Math.PI / 180;
+          const x1 = cx + 124 * Math.cos(rad);
+          const y1 = cy + 124 * Math.sin(rad);
+          const x2 = cx + 136 * Math.cos(rad);
+          const y2 = cy + 136 * Math.sin(rad);
+
+          const tick = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          tick.setAttribute("x1", x1.toFixed(1));
+          tick.setAttribute("y1", y1.toFixed(1));
+          tick.setAttribute("x2", x2.toFixed(1));
+          tick.setAttribute("y2", y2.toFixed(1));
+          tick.setAttribute("stroke", "#64748B");
+          tick.setAttribute("stroke-width", "1.5");
+          ring.appendChild(tick);
+
+          const tx = cx + 148 * Math.cos(rad);
+          const ty = cy + 148 * Math.sin(rad);
+          const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          t.setAttribute("x", tx.toFixed(1));
+          t.setAttribute("y", (ty + 3.5).toFixed(1));
+          t.setAttribute("text-anchor", "middle");
+          t.setAttribute("fill", "#64748B");
+          t.setAttribute("font-size", "9.5");
+          t.setAttribute("font-weight", "700");
+          t.textContent = deg + "°";
+          ring.appendChild(t);
+        }
+      }
+
+      function renderTab2() {
+        const cfg = t2Presets[currentT2Key];
+        document.getElementById("t2-chart-title").textContent = cfg.title;
+
+        const rawVals = t2Sliders.map(function (sl) { return parseInt(sl.value, 10); });
+        const sumRaw = rawVals.reduce(function (a, b) { return a + b; }, 0);
+
+        cfg.names.forEach(function (nm, idx) {
+          document.getElementById("t2-lbl-" + idx).textContent = "Nhóm " + (idx + 1) + " (" + nm + "):";
+          document.getElementById("t2-val-" + idx).textContent = rawVals[idx] + cfg.unit;
+        });
+
+        const isRawPctMode = cfg.mode !== "counts";
+        const isValid100 = !isRawPctMode || sumRaw === 100;
+
+        let pcts = [];
+        if (cfg.mode === "counts") {
+          pcts = rawVals.map(function (v) { return (v / sumRaw) * 100; });
+        } else {
+          pcts = rawVals.slice();
+        }
+
+        const badge = document.getElementById("t2-badge");
+        if (isValid100) {
+          badge.textContent = cfg.mode === "counts"
+            ? "Tổng N = " + sumRaw + " bạn → 100% (Hợp lệ)"
+            : "Tổng tỉ lệ = 100% (Hợp lệ)";
+          badge.className = "badge badge-teal";
+        } else {
+          badge.textContent = "LỖI: Tổng = " + sumRaw + "% ≠ 100%";
+          badge.className = "badge badge-rose";
+        }
+
+        // Draw sectors
+        const sectorsGroup = document.getElementById("t2-sectors-group");
+        const convGroup = document.getElementById("t2-conv-group");
+        sectorsGroup.innerHTML = "";
+        convGroup.innerHTML = "";
+
+        const cx = 206;
+        const cy = 214;
+        const r = 122;
+        let curDeg = 0;
+
+        pcts.forEach(function (p, idx) {
+          const clampedP = Math.max(0, Math.min(100 - curDeg / 3.6, p));
+          const spanDeg = (clampedP / 100) * 360;
+          const startDeg = curDeg;
+          const endDeg = curDeg + spanDeg;
+          const midDeg = startDeg + spanDeg / 2;
+          const midRad = (midDeg - 90) * Math.PI / 180;
+          curDeg = endDeg;
+
+          if (spanDeg > 0.1) {
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", describeArcSector(cx, cy, r, startDeg, endDeg));
+            path.setAttribute("fill", PALETTE[idx % PALETTE.length]);
+            path.setAttribute("stroke", "#FFFFFF");
+            path.setAttribute("stroke-width", "2");
+            sectorsGroup.appendChild(path);
+
+            if (clampedP >= 6) {
+              const lx = cx + 76 * Math.cos(midRad);
+              const ly = cy + 76 * Math.sin(midRad);
+              const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+              lbl.setAttribute("x", lx.toFixed(1));
+              lbl.setAttribute("y", (ly + 4).toFixed(1));
+              lbl.setAttribute("text-anchor", "middle");
+              lbl.setAttribute("fill", "#FFFFFF");
+              lbl.setAttribute("font-size", "11");
+              lbl.setAttribute("font-weight", "800");
+              lbl.textContent = fmtVN(p, p % 1 === 0 ? 0 : 1) + "%";
+              sectorsGroup.appendChild(lbl);
+            }
+          }
+
+          // Conversion card on right side
+          const cardY = 86 + idx * 60;
+          const cg = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+          const box = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          box.setAttribute("x", "416");
+          box.setAttribute("y", String(cardY));
+          box.setAttribute("width", "238");
+          box.setAttribute("height", "52");
+          box.setAttribute("fill", "#F8FAFC");
+          box.setAttribute("stroke", PALETTE[idx % PALETTE.length]);
+          box.setAttribute("stroke-width", "1.5");
+          cg.appendChild(box);
+
+          const bar = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          bar.setAttribute("x", "416");
+          bar.setAttribute("y", String(cardY));
+          bar.setAttribute("width", "6");
+          bar.setAttribute("height", "52");
+          bar.setAttribute("fill", PALETTE[idx % PALETTE.length]);
+          cg.appendChild(bar);
+
+          const t1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          t1.setAttribute("x", "430");
+          t1.setAttribute("y", String(cardY + 19));
+          t1.setAttribute("fill", "#0F172A");
+          t1.setAttribute("font-size", "12");
+          t1.setAttribute("font-weight", "800");
+          t1.textContent = cfg.names[idx] + ": " + (cfg.mode === "counts" ? (rawVals[idx] + "/" + sumRaw + " bạn = ") : "") + fmtVN(p, p % 1 === 0 ? 0 : 1) + "%";
+          cg.appendChild(t1);
+
+          const t2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          t2.setAttribute("x", "430");
+          t2.setAttribute("y", String(cardY + 39));
+          t2.setAttribute("fill", "#334155");
+          t2.setAttribute("font-size", "11");
+          t2.setAttribute("font-weight", "700");
+          t2.textContent = "Góc quạt: " + fmtVN(p, 1) + "% × 360° = " + fmtVN(p * 3.6, 1) + "°";
+          cg.appendChild(t2);
+
+          convGroup.appendChild(cg);
+        });
+
+        // If sum < 100 in raw pct mode, highlight missing gap in Rose
+        if (!isValid100 && curDeg < 360) {
+          const gapPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          gapPath.setAttribute("d", describeArcSector(cx, cy, r, curDeg, 360));
+          gapPath.setAttribute("fill", "#FFF1F2");
+          gapPath.setAttribute("stroke", "#E11D48");
+          gapPath.setAttribute("stroke-width", "2.5");
+          gapPath.setAttribute("stroke-dasharray", "5 3");
+          sectorsGroup.appendChild(gapPath);
+        }
+
+        // Bottom summary box in conversion panel
+        const sumBox = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        sumBox.setAttribute("x", "416");
+        sumBox.setAttribute("y", "330");
+        sumBox.setAttribute("width", "238");
+        sumBox.setAttribute("height", "36");
+        sumBox.setAttribute("fill", isValid100 ? "#ECFDF5" : "#FFF1F2");
+        sumBox.setAttribute("stroke", isValid100 ? "#059669" : "#E11D48");
+        sumBox.setAttribute("stroke-width", "1.5");
+        convGroup.appendChild(sumBox);
+
+        const sumTxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        sumTxt.setAttribute("x", "535");
+        sumTxt.setAttribute("y", "352");
+        sumTxt.setAttribute("text-anchor", "middle");
+        sumTxt.setAttribute("fill", isValid100 ? "#059669" : "#E11D48");
+        sumTxt.setAttribute("font-size", "11.5");
+        sumTxt.setAttribute("font-weight", "800");
+        const totalPctDisp = cfg.mode === "counts" ? 100 : sumRaw;
+        sumTxt.textContent = isValid100
+          ? "TỔNG: 100% ↔ 360° (Kín hình tròn)"
+          : "SAI LỆCH: Tổng = " + totalPctDisp + "% (Lệch " + (totalPctDisp - 100) + "%)";
+        convGroup.appendChild(sumTxt);
+
+        // Formula bar
+        const fRight = document.getElementById("t2-formula-right");
+        if (isValid100) {
+          fRight.textContent = "Tổng tỉ lệ = 100,0% ↔ Tổng góc ở tâm = 360,0°";
+          fRight.style.color = "var(--math-teal)";
+        } else {
+          fRight.textContent = "CẢNH BÁO: Tổng tỉ lệ = " + totalPctDisp + "% ≠ 100% (Biểu đồ chưa hợp lệ)";
+          fRight.style.color = "var(--math-rose)";
+        }
+
+        // Steps
+        const stepsEl = document.getElementById("t2-steps");
+        if (cfg.mode === "counts") {
+          stepsEl.innerHTML =
+            "<div class='step-card'>" +
+              "<div class='step-head'><span>Bước 1 · Tính tổng số lượng và tỉ lệ phần trăm (Bài 5.7 Tr.99)</span><span>Tính %</span></div>" +
+              "<div>Tổng số bạn khảo sát: N = " + rawVals.join(" + ") + " = <strong>" + sumRaw + " (bạn)</strong>. Tỉ lệ mỗi loại: " +
+              cfg.names.map(function (nm, i) { return nm + " = " + fmtVN(pcts[i], 1) + "%"; }).join("; ") + ".</div>" +
+            "</div>" +
+            "<div class='step-card step-amber'>" +
+              "<div class='step-head'><span>Bước 2 · Xác định phần hình quạt tương ứng</span><span>Chia hình tròn</span></div>" +
+              "<div>Góc ở tâm mỗi quạt: " +
+              cfg.names.map(function (nm, i) { return nm + " (" + fmtVN(pcts[i] * 3.6, 1) + "°)"; }).join(", ") + ".</div>" +
+            "</div>" +
+            "<div class='step-card step-teal'>" +
+              "<div class='step-head'><span>Bước 3 · Hoàn thiện biểu đồ &amp; Chú giải</span><span>Hoàn tất</span></div>" +
+              "<div>Ghi tỉ lệ phần trăm vào từng hình quạt, lập bảng chú giải màu sắc và đặt tên biểu đồ.</div>" +
+            "</div>";
+        } else {
+          stepsEl.innerHTML =
+            "<div class='step-card'>" +
+              "<div class='step-head'><span>Bước 1 · Kiểm tra tổng các tỉ lệ phần trăm</span><span>" + (isValid100 ? "Đạt 100%" : "Lỗi tổng %") + "</span></div>" +
+              "<div>Tổng các tỉ lệ: " + rawVals.join("% + ") + "% = <strong>" + sumRaw + "%</strong> " +
+              (isValid100 ? "(Đúng bằng 100% của cả hình tròn)." : "(Khác 100% → Không thể ghép vừa khít một hình tròn 360°!).") + "</div>" +
+            "</div>" +
+            "<div class='step-card " + (isValid100 ? "step-amber" : "step-rose") + "'>" +
+              "<div class='step-head'><span>Bước 2 · Quy đổi tỉ lệ % sang góc ở tâm</span><span>α = p% × 360°</span></div>" +
+              "<div>" + cfg.names.map(function (nm, i) { return nm + ": " + rawVals[i] + "% ↔ " + fmtVN(rawVals[i] * 3.6, 1) + "°"; }).join(" · ") + ".</div>" +
+            "</div>" +
+            "<div class='step-card " + (isValid100 ? "step-teal" : "step-rose") + "'>" +
+              "<div class='step-head'><span>Bước 3 · Kết luận quy tắc biểu diễn</span><span>SGK Tr.95–96</span></div>" +
+              "<div>" + (isValid100
+                ? "Các hình quạt ghép kín đúng 360°. Ghi rõ tên, tỉ lệ % và chú giải cho từng phần."
+                : "Lưu ý: Khi vẽ biểu đồ hình quạt tròn, số ghi trên mỗi quạt phải là TỈ LỆ PHẦN TRĂM và tổng tất cả các quạt bắt buộc bằng 100%.") + "</div>" +
+            "</div>";
+        }
+      }
+
+      document.querySelectorAll("[data-t2-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t2-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT2Key = btn.getAttribute("data-t2-preset");
+          const cfg = t2Presets[currentT2Key];
+          cfg.vals.forEach(function (v, i) {
+            t2Sliders[i].value = String(v);
+          });
+          renderTab2();
+        });
+      });
+
+      t2Sliders.forEach(function (sl) {
+        sl.addEventListener("input", renderTab2);
+      });
+
+      /* =====================================================
+         TAB 3: PHÂN TÍCH DỮ LIỆU & TÍNH SỐ LƯỢNG TỪ BIỂU ĐỒ
+         ===================================================== */
+      const t3Presets = {
+        b58: {
+          badge: "Bài 5.8 · Hình 5.20 (Trang 99)",
+          title: "BÀI 5.8 (HÌNH 5.20 - TRANG 99): TỈ LỆ NHÓM MÁU CỦA ĐỘI HIẾN MÁU TÌNH NGUYỆN",
+          nLabel: "Tổng số tình nguyện viên (N):",
+          nMin: 50,
+          nMax: 500,
+          nStep: 10,
+          nDefault: 200,
+          unit: " người",
+          decimals: 0,
+          items: [
+            { name: "Nhóm máu O", pct: 40 },
+            { name: "Nhóm máu B", pct: 30 },
+            { name: "Nhóm máu A", pct: 20 },
+            { name: "Nhóm máu AB", pct: 10 }
+          ]
+        },
+        b59: {
+          badge: "Bài 5.9 · Hình 5.12 (Trang 99)",
+          title: "BÀI 5.9 (HÌNH 5.12 - TRANG 99): KĨ NĂNG BƠI CỦA HỌC SINH TIỂU HỌC TRONG XÃ",
+          nLabel: "Tổng số HS tiểu học của xã (N):",
+          nMin: 100,
+          nMax: 1600,
+          nStep: 20,
+          nDefault: 800,
+          unit: " học sinh",
+          decimals: 0,
+          items: [
+            { name: "Bơi thành thạo", pct: 50 },
+            { name: "Biết bơi (chưa thành thạo)", pct: 35 },
+            { name: "Chưa biết bơi", pct: 15 }
+          ]
+        },
+        b56d: {
+          badge: "Bài 5.6d · Hình 5.18 (Trang 99)",
+          title: "BÀI 5.6d (HÌNH 5.18 - TRANG 99): SỐ DÂN CÁC CHÂU LỤC TRÊN THẾ GIỚI NĂM 2020",
+          nLabel: "Tổng dân số thế giới (triệu người):",
+          nMin: 5000,
+          nMax: 9000,
+          nStep: 1,
+          nDefault: 7773,
+          unit: " triệu người",
+          decimals: 0,
+          items: [
+            { name: "Châu Á", pct: 59.52 },
+            { name: "Châu Phi", pct: 17.21 },
+            { name: "Châu Mĩ", pct: 13.11 },
+            { name: "Châu Âu", pct: 9.61 },
+            { name: "Châu Úc", pct: 0.55 }
+          ]
+        }
+      };
+
+      let currentT3Key = "b58";
+      const t3NSlider = document.getElementById("t3-n-slider");
+
+      function renderTab3() {
+        const cfg = t3Presets[currentT3Key];
+        const totalN = parseInt(t3NSlider.value, 10);
+
+        document.getElementById("t3-badge").textContent = cfg.badge;
+        document.getElementById("t3-svg-title").textContent = cfg.title + " (N = " + totalN + cfg.unit + ")";
+        document.getElementById("t3-n-label").textContent = cfg.nLabel;
+        document.getElementById("t3-n-val").textContent = String(totalN);
+
+        // Compute quantities
+        const counts = cfg.items.map(function (it) {
+          return Math.round((totalN * it.pct) / 100);
+        });
+
+        // Adjust last item slightly if rounding causes 1-unit discrepancy
+        const sumFirst = counts.slice(0, counts.length - 1).reduce(function (a, b) { return a + b; }, 0);
+        counts[counts.length - 1] = totalN - sumFirst;
+
+        // Draw Mini Pie
+        const pieGroup = document.getElementById("t3-pie-group");
+        pieGroup.innerHTML = "";
+        const cx = 141;
+        const cy = 176;
+        const r = 98;
+        let curDeg = 0;
+
+        cfg.items.forEach(function (it, idx) {
+          const spanDeg = (it.pct / 100) * 360;
+          const startDeg = curDeg;
+          const endDeg = curDeg + spanDeg;
+          const midDeg = startDeg + spanDeg / 2;
+          const midRad = (midDeg - 90) * Math.PI / 180;
+          curDeg = endDeg;
+
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", describeArcSector(cx, cy, r, startDeg, endDeg));
+          path.setAttribute("fill", PALETTE[idx % PALETTE.length]);
+          path.setAttribute("stroke", "#FFFFFF");
+          path.setAttribute("stroke-width", "2");
+          pieGroup.appendChild(path);
+
+          if (it.pct >= 8) {
+            const lx = cx + 60 * Math.cos(midRad);
+            const ly = cy + 60 * Math.sin(midRad);
+            const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            lbl.setAttribute("x", lx.toFixed(1));
+            lbl.setAttribute("y", (ly + 4).toFixed(1));
+            lbl.setAttribute("text-anchor", "middle");
+            lbl.setAttribute("fill", "#FFFFFF");
+            lbl.setAttribute("font-size", "10.5");
+            lbl.setAttribute("font-weight", "800");
+            lbl.textContent = fmtVN(it.pct, it.pct % 1 === 0 ? 0 : 1) + "%";
+            pieGroup.appendChild(lbl);
+          }
+        });
+
+        // Draw Right Quantity Bars
+        const barsGroup = document.getElementById("t3-bars-group");
+        barsGroup.innerHTML = "";
+        const rowH = Math.floor(205 / cfg.items.length);
+
+        cfg.items.forEach(function (it, idx) {
+          const y = 88 + idx * rowH;
+          const barMaxW = 220;
+          const bw = Math.max(6, Math.round((it.pct / 100) * barMaxW));
+
+          const nameTxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          nameTxt.setAttribute("x", "290");
+          nameTxt.setAttribute("y", String(y + 12));
+          nameTxt.setAttribute("fill", "#0F172A");
+          nameTxt.setAttribute("font-size", "11.5");
+          nameTxt.setAttribute("font-weight", "800");
+          nameTxt.textContent = it.name + " (" + fmtVN(it.pct, it.pct % 1 === 0 ? 0 : 2) + "%):";
+          barsGroup.appendChild(nameTxt);
+
+          const barRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          barRect.setAttribute("x", "290");
+          barRect.setAttribute("y", String(y + 17));
+          barRect.setAttribute("width", String(bw));
+          barRect.setAttribute("height", "15");
+          barRect.setAttribute("fill", PALETTE[idx % PALETTE.length]);
+          barsGroup.appendChild(barRect);
+
+          const valTxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          valTxt.setAttribute("x", String(298 + bw));
+          valTxt.setAttribute("y", String(y + 29));
+          valTxt.setAttribute("fill", PALETTE[idx % PALETTE.length]);
+          valTxt.setAttribute("font-size", "11.5");
+          valTxt.setAttribute("font-weight", "800");
+          valTxt.textContent = counts[idx] + cfg.unit;
+          barsGroup.appendChild(valTxt);
+        });
+
+        // Populate Table
+        const tbody = document.getElementById("t3-table-body");
+        let rowsHtml = "";
+        cfg.items.forEach(function (it, idx) {
+          const pDisp = fmtVN(it.pct, it.pct % 1 === 0 ? 0 : 2);
+          rowsHtml += "<tr>" +
+            "<td><span class='color-dot' style='background-color:" + PALETTE[idx % PALETTE.length] + ";'></span><strong>" + it.name + "</strong></td>" +
+            "<td>" + pDisp + "%</td>" +
+            "<td>" + totalN + " × " + pDisp + " : 100</td>" +
+            "<td><strong>" + counts[idx] + cfg.unit + "</strong></td>" +
+            "</tr>";
+        });
+        tbody.innerHTML = rowsHtml;
+
+        // Bottom answer banner & steps
+        const ans1 = document.getElementById("t3-ans-line1");
+        const ans2 = document.getElementById("t3-ans-line2");
+        const stepsEl = document.getElementById("t3-steps");
+
+        if (currentT3Key === "b58") {
+          const countO = counts[0];
+          const countB = counts[1];
+          const countA = counts[2];
+          ans1.textContent = "a) Số người mang nhóm máu A: " + totalN + " × 20% = " + countA + " người | Nhóm máu B: " + totalN + " × 30% = " + countB + " người.";
+          ans2.textContent = "b) Số người mang nhóm máu A hoặc O: " + countA + " + " + countO + " = " + (countA + countO) + " người (chiếm 20% + 40% = 60%).";
+
+          stepsEl.innerHTML =
+            "<div class='step-card'>" +
+              "<div class='step-head'><span>Câu a · Tính số người mang nhóm máu A và nhóm máu B</span><span>Bài 5.8a Tr.99</span></div>" +
+              "<div>Số người nhóm máu A là: " + totalN + " × 20% = <strong>" + countA + " (người)</strong>.<br>Số người nhóm máu B là: " + totalN + " × 30% = <strong>" + countB + " (người)</strong>.</div>" +
+            "</div>" +
+            "<div class='step-card step-amber'>" +
+              "<div class='step-head'><span>Câu b · Tính số người mang nhóm máu A hoặc O</span><span>Bài 5.8b Tr.99</span></div>" +
+              "<div>Số người nhóm máu O là: " + totalN + " × 40% = <strong>" + countO + " (người)</strong>.<br>Tổng số người mang nhóm máu A hoặc O là: " + countA + " + " + countO + " = <strong>" + (countA + countO) + " (người)</strong>.</div>" +
+            "</div>";
+        } else if (currentT3Key === "b59") {
+          const master = counts[0];
+          const none = counts[2];
+          ans1.textContent = "Ước lượng trong " + totalN + " HS tiểu học: Số HS bơi thành thạo (50%) = " + totalN + " × 50% = " + master + " học sinh.";
+          ans2.textContent = "Số HS chưa biết bơi (15%) = " + totalN + " × 15% = " + none + " học sinh.";
+
+          stepsEl.innerHTML =
+            "<div class='step-card'>" +
+              "<div class='step-head'><span>Bước 1 · Ước lượng số học sinh bơi thành thạo</span><span>Bài 5.9 Tr.99</span></div>" +
+              "<div>Tỉ lệ học sinh bơi thành thạo là 50% → Số học sinh bơi thành thạo trong " + totalN + " học sinh là: " + totalN + " × 50% = <strong>" + master + " (học sinh)</strong>.</div>" +
+            "</div>" +
+            "<div class='step-card step-teal'>" +
+              "<div class='step-head'><span>Bước 2 · Ước lượng số học sinh chưa biết bơi</span><span>Kết luận</span></div>" +
+              "<div>Tỉ lệ học sinh chưa biết bơi là 15% → Số học sinh chưa biết bơi là: " + totalN + " × 15% = <strong>" + none + " (học sinh)</strong>.</div>" +
+            "</div>";
+        } else {
+          ans1.textContent = "Châu Á: " + counts[0] + " triệu | Châu Phi: " + counts[1] + " triệu | Châu Mĩ: " + counts[2] + " triệu.";
+          ans2.textContent = "Châu Âu: " + counts[3] + " triệu | Châu Úc: " + counts[4] + " triệu (Tổng = " + totalN + " triệu người).";
+
+          stepsEl.innerHTML =
+            "<div class='step-card'>" +
+              "<div class='step-head'><span>Bước 1 · Áp dụng công thức tính dân số từng châu lục</span><span>Bài 5.6d Tr.99</span></div>" +
+              "<div>Lấy tổng số dân N = " + totalN + " triệu người nhân với tỉ lệ phần trăm của từng châu lục rồi làm tròn đến hàng triệu.</div>" +
+            "</div>" +
+            "<div class='step-card step-teal'>" +
+              "<div class='step-head'><span>Bước 2 · Kết quả dân số 5 châu lục</span><span>Hoàn tất</span></div>" +
+              "<div>Châu Á ≈ <strong>" + counts[0] + "</strong> triệu; Châu Phi ≈ <strong>" + counts[1] + "</strong> triệu; Châu Mĩ ≈ <strong>" + counts[2] + "</strong> triệu; Châu Âu ≈ <strong>" + counts[3] + "</strong> triệu; Châu Úc ≈ <strong>" + counts[4] + "</strong> triệu.</div>" +
+            "</div>";
+        }
+
+        document.getElementById("t3-formula-right").textContent =
+          "Tổng kiểm tra: " + counts.join(" + ") + " = " + totalN + cfg.unit;
+      }
+
+      document.querySelectorAll("[data-t3-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t3-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT3Key = btn.getAttribute("data-t3-preset");
+          const cfg = t3Presets[currentT3Key];
+          t3NSlider.min = String(cfg.nMin);
+          t3NSlider.max = String(cfg.nMax);
+          t3NSlider.step = String(cfg.nStep);
+          t3NSlider.value = String(cfg.nDefault);
+          renderTab3();
+        });
+      });
+
+      t3NSlider.addEventListener("input", renderTab3);
+
+      // Initialize all tabs
+      drawProtractorRing();
+      renderTab1();
+      renderTab2();
+      renderTab3();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse MathLab – Toán 9 KNTT Bài 3: Giải bài toán bằng cách lập hệ phương trình</title>
+  <style>
+    :root {
+      --navy-900: #0B2B4D;
+      --navy-800: #133B66;
+      --coral-500: #FF6036;
+      --coral-600: #E54D25;
+      --bg-app: #F3F6FA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-soft: #DCE4EF;
+      --border-strong: #B8C7DC;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --cobalt: #1D4ED8;
+      --cobalt-bg: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --teal: #059669;
+      --teal-bg: #ECFDF5;
+      --teal-border: #A7F3D0;
+      --rose: #E11D48;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FECDD3;
+      --font-sans: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* TOP HEADER */
+    .top-header {
+      height: 64px;
+      min-height: 64px;
+      background-color: var(--navy-900);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 3px solid var(--coral-500);
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-safezone {
+      width: 44px;
+      height: 44px;
+      background-color: #FFFFFF;
+      border-radius: 6px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-safezone svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-org {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--coral-500);
+    }
+
+    .brand-lesson {
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      background-color: var(--navy-800);
+      color: #E2E8F0;
+      border: 1px solid #234E7A;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      background-color: #194A7A;
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active {
+      background-color: var(--coral-500);
+      color: #FFFFFF;
+      border-color: var(--coral-500);
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background-color: rgba(255, 255, 255, 0.22);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* MAIN WORKSPACE */
+    .workspace {
+      flex: 1;
+      overflow: hidden;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-panel {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      gap: 14px;
+    }
+
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: 450px 1fr;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* CARDS */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 10px 16px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .card-body::-webkit-scrollbar-thumb {
+      background-color: var(--border-strong);
+      border-radius: 3px;
+    }
+
+    .svg-card-body {
+      padding: 10px 12px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .svg-card-body svg {
+      width: 100%;
+      height: 100%;
+      max-height: 270px;
+      display: block;
+    }
+
+    /* BADGES & PILLS */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .pill-cobalt { background-color: var(--cobalt-bg); color: var(--cobalt); border-color: var(--cobalt-border); }
+    .pill-amber  { background-color: var(--amber-bg);  color: var(--amber);  border-color: var(--amber-border); }
+    .pill-teal   { background-color: var(--teal-bg);   color: var(--teal);   border-color: var(--teal-border); }
+    .pill-rose   { background-color: var(--rose-bg);   color: var(--rose);   border-color: var(--rose-border); }
+    .pill-navy   { background-color: #E2E8F0;          color: var(--navy-900); border-color: var(--border-strong); }
+
+    /* BUTTONS */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .preset-btn {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text-main);
+      transition: background-color 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .preset-btn:hover {
+      background-color: var(--cobalt-bg);
+      border-color: var(--cobalt-border);
+    }
+
+    .preset-btn.active {
+      background-color: var(--cobalt-bg);
+      border: 2px solid var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .preset-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .preset-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .preset-btn.active .preset-sub {
+      color: var(--cobalt);
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      border: 1px solid var(--border-strong);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 6px;
+      padding: 8px 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .ctrl-btn.primary {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .ctrl-btn.primary:hover {
+      background-color: #1E40AF;
+    }
+
+    .ctrl-btn.amber-active {
+      background-color: var(--amber-bg);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .ctrl-btn.rose-active {
+      background-color: var(--rose-bg);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    /* PROBLEM STATEMENT BOX */
+    .problem-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--cobalt);
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-size: 15px;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .problem-box strong {
+      color: var(--navy-900);
+    }
+
+    /* SLIDERS */
+    .slider-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--cobalt);
+      background-color: var(--cobalt-bg);
+      border: 1px solid var(--cobalt-border);
+      padding: 1px 8px;
+      border-radius: 4px;
+    }
+
+    .slider-val.amber {
+      color: var(--amber);
+      background-color: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .slider-val.teal {
+      color: var(--teal);
+      background-color: var(--teal-bg);
+      border-color: var(--teal-border);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+    }
+
+    input[type="range"].amber-range {
+      accent-color: var(--amber);
+    }
+
+    input[type="range"].teal-range {
+      accent-color: var(--teal);
+    }
+
+    /* STEP NAVIGATOR & CARDS */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .step-tab {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .step-tab.active {
+      background-color: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #FFFFFF;
+    }
+
+    .step-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--cobalt);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 15.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-box.step-2 { border-left-color: var(--amber); }
+    .step-box.step-3 { border-left-color: var(--teal); }
+
+    .step-heading {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* MATH & EQUATIONS */
+    .math-eq {
+      font-family: var(--font-mono);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 9px 12px;
+      line-height: 1.65;
+    }
+
+    .sys-brace {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sys-brace-bar {
+      width: 4px;
+      align-self: stretch;
+      background-color: var(--navy-900);
+      border-radius: 2px;
+    }
+
+    .sys-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .c-cobalt { color: var(--cobalt); font-weight: 700; }
+    .c-amber  { color: var(--amber);  font-weight: 700; }
+    .c-teal   { color: var(--teal);   font-weight: 700; }
+    .c-rose   { color: var(--rose);   font-weight: 700; }
+
+    /* DATA TABLE */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-soft);
+      padding: 7px 10px;
+      text-align: center;
+    }
+
+    .data-table th {
+      background-color: var(--bg-subtle);
+      color: var(--navy-900);
+      font-weight: 700;
+    }
+
+    .data-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    /* TRAP ALERT */
+    .trap-box {
+      display: none;
+      background-color: var(--rose-bg);
+      border: 1px solid var(--rose-border);
+      border-left: 4px solid var(--rose);
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-size: 14.5px;
+      color: #881337;
+      line-height: 1.5;
+    }
+
+    .trap-box.show {
+      display: block;
+    }
+
+    .trap-title {
+      font-weight: 700;
+      color: var(--rose);
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .kpi-card.cobalt { background-color: var(--cobalt-bg); border-color: var(--cobalt-border); }
+    .kpi-card.cobalt .kpi-value { color: var(--cobalt); }
+    .kpi-card.amber { background-color: var(--amber-bg); border-color: var(--amber-border); }
+    .kpi-card.amber .kpi-value { color: var(--amber); }
+    .kpi-card.teal { background-color: var(--teal-bg); border-color: var(--teal-border); }
+    .kpi-card.teal .kpi-value { color: var(--teal); }
+    .kpi-card.rose { background-color: var(--rose-bg); border-color: var(--rose-border); }
+    .kpi-card.rose .kpi-value { color: var(--rose); }
+
+    .viz-card {
+      flex: 0 0 296px;
+    }
+
+    .steps-card {
+      flex: 1;
+      min-height: 0;
+    }
+
+    @media (max-width: 1100px) {
+      .tab-panel.active {
+        grid-template-columns: 390px 1fr;
+      }
+      .brand-lesson {
+        font-size: 15px;
+      }
+      .tab-btn {
+        font-size: 14px;
+        padding: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP NAVIGATION BAR -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="logo-safezone" aria-label="HPEduVerse Logo">
+          <svg viewBox="0 0 430 516" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HPEduVerse">
+            <path fill="#0B2B4D" fill-rule="evenodd" d="M116,150 L75,174 L76,357 L116,381 L116,319 L117,318 L166,318 L168,320 L168,414 L208,438 L208,252 L207,251 L207,247 L208,246 L207,243 L208,241 L192,231 L180,225 L175,221 L167,218 L167,275 L166,276 L117,276 L116,275 Z M290,137 L214,177 L214,221 L259,196 L261,194 L270,190 L279,184 L288,180 L290,178 Z M7,139 L7,382 L22,392 L40,402 L45,406 L78,425 L83,429 L101,439 L106,443 L129,456 L134,460 L214,508 L224,503 L229,499 L252,486 L304,453 L422,382 L422,139 L375,111 L368,106 L362,107 L360,109 L332,123 L358,140 L379,152 L387,158 L387,363 L314,409 L298,418 L293,422 L216,468 L212,467 L187,452 L182,448 L149,429 L144,425 L126,415 L121,411 L108,404 L103,400 L90,393 L85,389 L72,382 L42,363 L42,158 L47,154 L103,121 L103,120 L68,102 Z M80,86 L83,89 L212,156 L215,156 L226,149 L241,142 L243,140 L312,104 L313,105 L313,142 L309,147 L307,176 L331,176 L328,147 L325,143 L325,100 L328,97 L330,97 L349,87 L349,86 L327,74 L315,66 L298,57 L276,43 L271,41 L259,33 L254,31 L214,7 Z"/>
+            <path fill="#FF6036" fill-rule="evenodd" d="M318,184 L291,198 L275,208 L261,215 L254,220 L231,232 L224,237 L224,244 L225,245 L225,248 L224,249 L224,257 L225,258 L225,438 L267,414 L267,355 L266,354 L266,345 L268,338 L329,338 L359,315 L359,209 Z M318,229 L319,230 L319,296 L318,297 L267,297 L266,296 L266,255 L268,253 L300,237 L302,237 L312,231 Z M139,137 L139,179 L141,181 L148,184 L164,194 L171,197 L173,199 L213,221 L213,177 L204,173 L202,171 L186,163 L179,158 L168,153 L150,142 Z"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-org">HPEduVerse MathLab · Toán 9 KNTT · Tập 1</span>
+          <span class="brand-lesson">Chương I · Bài 3: Giải bài toán bằng cách lập hệ phương trình</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Các dạng bài toán lập hệ">
+        <button class="tab-btn active" id="nav-tab-1" onclick="switchTab(1)">
+          <span class="tab-badge">1</span> Chuyển động
+        </button>
+        <button class="tab-btn" id="nav-tab-2" onclick="switchTab(2)">
+          <span class="tab-badge">2</span> Làm chung · Vòi nước
+        </button>
+        <button class="tab-btn" id="nav-tab-3" onclick="switchTab(3)">
+          <span class="tab-badge">3</span> Năng suất % &amp; Số học
+        </button>
+      </nav>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+
+      <!-- ================= TAB 1: CHUYỂN ĐỘNG NGƯỢC CHIỀU ================= -->
+      <section class="tab-panel active" id="panel-1">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Luyện tập 1 (tr. 22) · Chuyển động ngược chiều</span>
+            <span class="pill pill-cobalt">s = v · t</span>
+          </div>
+          <div class="card-body">
+            <div class="problem-box" id="t1-problem-text"></div>
+
+            <div class="preset-grid">
+              <button class="preset-btn active" id="t1-pre-0" onclick="applyT1Preset(0)">
+                <span class="preset-title">SGK Luyện tập 1</span>
+                <span class="preset-sub">170 km · trước 1h40p · gặp 40p</span>
+              </button>
+              <button class="preset-btn" id="t1-pre-1" onclick="applyT1Preset(1)">
+                <span class="preset-title">Xuất phát cùng lúc</span>
+                <span class="preset-sub">180 km · t₀ = 0 · gặp 2 giờ</span>
+              </button>
+              <button class="preset-btn" id="t1-pre-2" onclick="applyT1Preset(2)">
+                <span class="preset-title">Tuyến 240 km</span>
+                <span class="preset-sub">240 km · trước 1h · gặp 2h</span>
+              </button>
+              <button class="preset-btn" id="t1-pre-3" onclick="applyT1Preset(3)">
+                <span class="preset-title">Tuyến ngắn 135 km</span>
+                <span class="preset-sub">135 km · trước 30p · gặp 1h</span>
+              </button>
+            </div>
+
+            <div class="slider-list">
+              <div class="slider-item">
+                <div class="slider-head">
+                  <span>Quãng đường TP.HCM – Cần Thơ (S)</span>
+                  <span class="slider-val" id="t1-lbl-S">170 km</span>
+                </div>
+                <input type="range" id="t1-S" min="100" max="300" step="5" value="170" oninput="onT1ParamChange()" />
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-head">
+                  <span>Xe khách nhanh hơn xe tải (Δv = x − y)</span>
+                  <span class="slider-val amber" id="t1-lbl-dv">15 km/h</span>
+                </div>
+                <input type="range" class="amber-range" id="t1-dv" min="0" max="30" step="1" value="15" oninput="onT1ParamChange()" />
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-head">
+                  <span>Xe khách xuất phát trước (t₀)</span>
+                  <span class="slider-val" id="t1-lbl-t0">1 giờ 40 phút</span>
+                </div>
+                <input type="range" id="t1-t0" min="0" max="120" step="10" value="100" oninput="onT1ParamChange()" />
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-head">
+                  <span>Thời gian xe tải đi đến lúc gặp (t_gặp)</span>
+                  <span class="slider-val teal" id="t1-lbl-tg">40 phút</span>
+                </div>
+                <input type="range" class="teal-range" id="t1-tg" min="20" max="150" step="10" value="40" oninput="onT1ParamChange()" />
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-soft); padding-top: 10px; display:flex; flex-direction:column; gap:8px;">
+              <div class="slider-head">
+                <span>Tiến trình chuyển động (t)</span>
+                <span class="slider-val" id="t1-lbl-time">2 giờ 20 phút (Gặp nhau)</span>
+              </div>
+              <input type="range" id="t1-time" min="0" max="140" step="1" value="140" oninput="onT1TimeScrub()" />
+              <div class="btn-row">
+                <button class="ctrl-btn primary" id="t1-btn-play" onclick="toggleT1Play()">▶ Chạy lại từ t = 0</button>
+                <button class="ctrl-btn" onclick="resetT1Time()">↺ Về lúc gặp</button>
+                <button class="ctrl-btn" id="t1-btn-trap" onclick="toggleT1Trap()">⚠ Bẫy đổi đơn vị</button>
+              </div>
+            </div>
+
+            <div class="trap-box" id="t1-trap-box"></div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="card viz-card">
+            <div class="card-header">
+              <span class="card-title">Sơ đồ tuyến đường TP.HCM ↔ Cần Thơ</span>
+              <span class="pill pill-teal" id="t1-status-pill">Đã gặp nhau</span>
+            </div>
+            <div class="svg-card-body">
+              <svg id="t1-svg" viewBox="0 0 760 245" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+          </div>
+
+          <div class="card steps-card">
+            <div class="card-header">
+              <span class="card-title">Quy trình 3 bước giải chuẩn SGK KNTT</span>
+              <div class="step-nav" style="width: 340px;">
+                <button class="step-tab active" id="t1-st-1" onclick="setT1Step(1)">Bước 1: Lập hệ</button>
+                <button class="step-tab" id="t1-st-2" onclick="setT1Step(2)">Bước 2: Giải hệ</button>
+                <button class="step-tab" id="t1-st-3" onclick="setT1Step(3)">Bước 3: Trả lời</button>
+              </div>
+            </div>
+            <div class="card-body" id="t1-steps-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: LÀM CHUNG – LÀM RIÊNG & VÒI NƯỚC ================= -->
+      <section class="tab-panel" id="panel-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Dạng Năng suất · Làm chung &amp; Vòi nước</span>
+            <span class="pill pill-amber">u = 1/x, v = 1/y</span>
+          </div>
+          <div class="card-body">
+            <div class="preset-grid">
+              <button class="preset-btn active" id="t2-pre-0" onclick="selectT2Case(0)">
+                <span class="preset-title">Luyện tập 2 (tr. 23)</span>
+                <span class="preset-sub">Hai vòi nước · 1h20p</span>
+              </button>
+              <button class="preset-btn" id="t2-pre-1" onclick="selectT2Case(1)">
+                <span class="preset-title">Bài 1.18 (tr. 23)</span>
+                <span class="preset-sub">Hai người thợ · 16 giờ</span>
+              </button>
+              <button class="preset-btn" id="t2-pre-2" onclick="selectT2Case(2)">
+                <span class="preset-title">Ví dụ 2 (tr. 22)</span>
+                <span class="preset-sub">Hai đội đường · gấp rưỡi</span>
+              </button>
+              <button class="preset-btn" id="t2-pre-3" onclick="selectT2Case(3)">
+                <span class="preset-title">Tự thiết kế (x, y)</span>
+                <span class="preset-sub">Kéo x, y xem 1/x + 1/y</span>
+              </button>
+            </div>
+
+            <div class="problem-box" id="t2-problem-text"></div>
+
+            <div id="t2-custom-controls" style="display:none; border:1px solid var(--border-soft); border-radius:6px; padding:10px 12px; background-color:var(--bg-subtle);">
+              <div class="slider-list">
+                <div class="slider-item">
+                  <div class="slider-head">
+                    <span>Thời gian làm riêng của Đối tượng 1 (x)</span>
+                    <span class="slider-val" id="t2-lbl-cx">30 giờ</span>
+                  </div>
+                  <input type="range" id="t2-cx" min="10" max="120" step="2" value="30" oninput="renderTab2()" />
+                </div>
+                <div class="slider-item">
+                  <div class="slider-head">
+                    <span>Thời gian làm riêng của Đối tượng 2 (y)</span>
+                    <span class="slider-val amber" id="t2-lbl-cy">60 giờ</span>
+                  </div>
+                  <input type="range" class="amber-range" id="t2-cy" min="10" max="120" step="2" value="60" oninput="renderTab2()" />
+                </div>
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-soft); padding-top: 10px; display:flex; flex-direction:column; gap:8px;">
+              <div class="slider-head">
+                <span>Tiến độ mô phỏng trực quan</span>
+                <span class="slider-val teal" id="t2-lbl-prog">100%</span>
+              </div>
+              <input type="range" class="teal-range" id="t2-prog" min="0" max="100" step="1" value="100" oninput="onT2ProgScrub()" />
+              <div class="btn-row">
+                <button class="ctrl-btn primary" id="t2-btn-play" onclick="toggleT2Play()">▶ Chạy tiến độ</button>
+                <button class="ctrl-btn" onclick="resetT2Prog()">↺ Đầy 100%</button>
+                <button class="ctrl-btn" id="t2-btn-trap" onclick="toggleT2Trap()">⚠ Bẫy cộng thời gian</button>
+              </div>
+            </div>
+
+            <div class="kpi-grid" id="t2-kpis"></div>
+
+            <div class="trap-box" id="t2-trap-box"></div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="card viz-card">
+            <div class="card-header">
+              <span class="card-title" id="t2-viz-title">Mô phỏng bể nước &amp; năng suất 1 đơn vị thời gian</span>
+              <span class="pill pill-cobalt" id="t2-viz-pill">Quy về 1 đơn vị</span>
+            </div>
+            <div class="svg-card-body">
+              <svg id="t2-svg" viewBox="0 0 760 245" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+          </div>
+
+          <div class="card steps-card">
+            <div class="card-header">
+              <span class="card-title">Đặt ẩn phụ &amp; 3 bước giải chuẩn SGK</span>
+              <div class="step-nav" style="width: 340px;">
+                <button class="step-tab active" id="t2-st-1" onclick="setT2Step(1)">Bước 1: Lập hệ</button>
+                <button class="step-tab" id="t2-st-2" onclick="setT2Step(2)">Bước 2: Giải (u, v)</button>
+                <button class="step-tab" id="t2-st-3" onclick="setT2Step(3)">Bước 3: Trả lời</button>
+              </div>
+            </div>
+            <div class="card-body" id="t2-steps-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: NĂNG SUẤT % & SỐ HỌC ================= -->
+      <section class="tab-panel" id="panel-3">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Bài tập SGK · Năng suất %, Số học &amp; Thống kê</span>
+            <span class="pill pill-teal">Bài 1.15 – 1.17 · VD1</span>
+          </div>
+          <div class="card-body">
+            <div class="preset-grid">
+              <button class="preset-btn active" id="t3-pre-0" onclick="selectT3Case(0)">
+                <span class="preset-title">Bài 1.17 (tr. 23)</span>
+                <span class="preset-sub">Thu hoạch thóc (+15%, +12%)</span>
+              </button>
+              <button class="preset-btn" id="t3-pre-1" onclick="selectT3Case(1)">
+                <span class="preset-title">Bài 1.15 (tr. 23)</span>
+                <span class="preset-sub">Số có 2 chữ số đảo ngược</span>
+              </button>
+              <button class="preset-btn" id="t3-pre-2" onclick="selectT3Case(2)">
+                <span class="preset-title">Bài 1.16 (tr. 23)</span>
+                <span class="preset-sub">Bảng điểm bắn súng 8,69</span>
+              </button>
+              <button class="preset-btn" id="t3-pre-3" onclick="selectT3Case(3)">
+                <span class="preset-title">Ví dụ 1 (tr. 21)</span>
+                <span class="preset-sub">Tổng 1 006 · Chia dư 124</span>
+              </button>
+            </div>
+
+            <div class="problem-box" id="t3-problem-text"></div>
+
+            <div id="t3-controls-area" class="slider-list"></div>
+
+            <div class="btn-row">
+              <button class="ctrl-btn" onclick="resetT3Current()">↺ Khôi phục số liệu SGK</button>
+              <button class="ctrl-btn" id="t3-btn-trap" onclick="toggleT3Trap()">⚠ Bẫy sai thường gặp</button>
+            </div>
+
+            <div class="trap-box" id="t3-trap-box"></div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="card viz-card">
+            <div class="card-header">
+              <span class="card-title" id="t3-viz-title">Biểu đồ trực quan sản lượng Năm ngoái – Năm nay</span>
+              <span class="pill pill-teal" id="t3-viz-pill">Đối chiếu nghiệm</span>
+            </div>
+            <div class="svg-card-body">
+              <svg id="t3-svg" viewBox="0 0 760 245" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+          </div>
+
+          <div class="card steps-card">
+            <div class="card-header">
+              <span class="card-title">Quy trình 3 bước giải chuẩn SGK KNTT</span>
+              <div class="step-nav" style="width: 340px;">
+                <button class="step-tab active" id="t3-st-1" onclick="setT3Step(1)">Bước 1: Lập hệ</button>
+                <button class="step-tab" id="t3-st-2" onclick="setT3Step(2)">Bước 2: Giải hệ</button>
+                <button class="step-tab" id="t3-st-3" onclick="setT3Step(3)">Bước 3: Trả lời</button>
+              </div>
+            </div>
+            <div class="card-body" id="t3-steps-body"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /* ============================================================
+       UTILITIES: VIETNAMESE FORMATTING & EXACT RATIONAL MATH
+       ============================================================ */
+    function gcd(a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      while (b !== 0) {
+        const t = a % b;
+        a = b;
+        b = t;
+      }
+      return a || 1;
+    }
+
+    function makeFrac(num, den) {
+      if (den < 0) { num = -num; den = -den; }
+      const g = gcd(num, den);
+      return { n: num / g, d: den / g };
+    }
+
+    function fmtIntSpace(n) {
+      const sign = n < 0 ? '−' : '';
+      const s = Math.abs(Math.round(n)).toString();
+      return sign + s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function fmtNum(val, maxDec = 2) {
+      if (!isFinite(val)) return '—';
+      if (Math.abs(val) < 1e-9) return '0';
+      const rounded = Math.round(val * Math.pow(10, maxDec)) / Math.pow(10, maxDec);
+      const sign = rounded < 0 ? '−' : '';
+      const absVal = Math.abs(rounded);
+      if (Math.abs(absVal - Math.round(absVal)) < 1e-9) {
+        return sign + fmtIntSpace(Math.round(absVal));
+      }
+      const parts = absVal.toFixed(maxDec).replace(/0+$/, '').split('.');
+      const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return sign + intPart + ',' + parts[1];
+    }
+
+    function fmtFrac(num, den) {
+      const f = makeFrac(num, den);
+      if (f.d === 1) return fmtIntSpace(f.n);
+      const sign = f.n < 0 ? '−' : '';
+      return sign + Math.abs(f.n) + '/' + f.d;
+    }
+
+    function fmtMinutesToHM(mins) {
+      const m = Math.round(mins);
+      if (m === 0) return '0 phút';
+      const h = Math.floor(m / 60);
+      const r = m % 60;
+      if (h === 0) return r + ' phút';
+      if (r === 0) return h + ' giờ';
+      return h + ' giờ ' + r + ' phút';
+    }
+
+    /* ============================================================
+       TAB SWITCHING
+       ============================================================ */
+    let activeTab = 1;
+    function switchTab(idx) {
+      activeTab = idx;
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById('nav-tab-' + i).classList.toggle('active', i === idx);
+        document.getElementById('panel-' + i).classList.toggle('active', i === idx);
+      }
+      stopT1Play();
+      stopT2Play();
+      if (idx === 1) renderTab1();
+      if (idx === 2) renderTab2();
+      if (idx === 3) renderTab3();
+    }
+
+    /* ============================================================
+       TAB 1: CHUYỂN ĐỘNG NGƯỢC CHIỀU (LUYỆN TẬP 1, TR. 22)
+       ============================================================ */
+    const T1_PRESETS = [
+      { S: 170, dv: 15, t0: 100, tg: 40 },
+      { S: 180, dv: 10, t0: 0,   tg: 120 },
+      { S: 240, dv: 10, t0: 60,  tg: 120 },
+      { S: 135, dv: 15, t0: 30,  tg: 60 }
+    ];
+
+    const t1State = {
+      preset: 0,
+      S: 170,
+      dv: 15,
+      t0: 100,
+      tg: 40,
+      curTime: 140,
+      step: 1,
+      showTrap: false,
+      timer: null
+    };
+
+    function applyT1Preset(idx) {
+      stopT1Play();
+      t1State.preset = idx;
+      const p = T1_PRESETS[idx];
+      t1State.S = p.S;
+      t1State.dv = p.dv;
+      t1State.t0 = p.t0;
+      t1State.tg = p.tg;
+      t1State.curTime = p.t0 + p.tg;
+
+      document.getElementById('t1-S').value = p.S;
+      document.getElementById('t1-dv').value = p.dv;
+      document.getElementById('t1-t0').value = p.t0;
+      document.getElementById('t1-tg').value = p.tg;
+
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('t1-pre-' + i).classList.toggle('active', i === idx);
+      }
+      renderTab1();
+    }
+
+    function onT1ParamChange() {
+      stopT1Play();
+      t1State.preset = -1;
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('t1-pre-' + i).classList.remove('active');
+      }
+      t1State.S = Number(document.getElementById('t1-S').value);
+      t1State.dv = Number(document.getElementById('t1-dv').value);
+      t1State.t0 = Number(document.getElementById('t1-t0').value);
+      t1State.tg = Number(document.getElementById('t1-tg').value);
+      t1State.curTime = t1State.t0 + t1State.tg;
+      renderTab1();
+    }
+
+    function onT1TimeScrub() {
+      stopT1Play();
+      t1State.curTime = Number(document.getElementById('t1-time').value);
+      renderTab1VizOnly();
+    }
+
+    function resetT1Time() {
+      stopT1Play();
+      t1State.curTime = t1State.t0 + t1State.tg;
+      renderTab1VizOnly();
+    }
+
+    function toggleT1Play() {
+      if (t1State.timer) {
+        stopT1Play();
+        return;
+      }
+      const total = t1State.t0 + t1State.tg;
+      if (t1State.curTime >= total) t1State.curTime = 0;
+      document.getElementById('t1-btn-play').textContent = '⏸ Tạm dừng';
+      t1State.timer = setInterval(() => {
+        t1State.curTime += Math.max(1, total / 90);
+        if (t1State.curTime >= total) {
+          t1State.curTime = total;
+          renderTab1VizOnly();
+          stopT1Play();
+        } else {
+          renderTab1VizOnly();
+        }
+      }, 45);
+    }
+
+    function stopT1Play() {
+      if (t1State.timer) {
+        clearInterval(t1State.timer);
+        t1State.timer = null;
+      }
+      const btn = document.getElementById('t1-btn-play');
+      if (btn) btn.textContent = '▶ Chạy lại từ t = 0';
+    }
+
+    function setT1Step(s) {
+      t1State.step = s;
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById('t1-st-' + i).classList.toggle('active', i === s);
+      }
+      renderTab1Steps();
+    }
+
+    function toggleT1Trap() {
+      t1State.showTrap = !t1State.showTrap;
+      document.getElementById('t1-btn-trap').classList.toggle('rose-active', t1State.showTrap);
+      renderTab1Trap();
+    }
+
+    function solveT1() {
+      const { S, dv, t0, tg } = t1State;
+      const t1Min = t0 + tg; // xe khách time in minutes
+      const t2Min = tg;      // xe tải time in minutes
+      // (t1Min/60)x + (t2Min/60)y = S  => t1Min*x + t2Min*y = 60*S
+      // x - y = dv => y = x - dv
+      // (t1Min + t2Min)*x = 60*S + t2Min*dv
+      const denom = t1Min + t2Min;
+      const numX = 60 * S + t2Min * dv;
+      const numY = 60 * S - t1Min * dv;
+      const x = numX / denom;
+      const y = numY / denom;
+      const valid = y > 0 && x > dv;
+      return {
+        t1Min, t2Min, denom, numX, numY, x, y, valid,
+        fT0: makeFrac(t0, 60),
+        fTg: makeFrac(tg, 60),
+        fT1: makeFrac(t1Min, 60)
+      };
+    }
+
+    function renderTab1() {
+      const { S, dv, t0, tg } = t1State;
+      const total = t0 + tg;
+      document.getElementById('t1-lbl-S').textContent = fmtIntSpace(S) + ' km';
+      document.getElementById('t1-lbl-dv').textContent = fmtIntSpace(dv) + ' km/h';
+      document.getElementById('t1-lbl-t0').textContent = fmtMinutesToHM(t0);
+      document.getElementById('t1-lbl-tg').textContent = fmtMinutesToHM(tg);
+
+      const timeSlider = document.getElementById('t1-time');
+      timeSlider.max = total;
+      if (t1State.curTime > total) t1State.curTime = total;
+      timeSlider.value = Math.round(t1State.curTime);
+
+      const startPhrase = t0 > 0
+        ? `Sau khi xe khách xuất phát <strong>${fmtMinutesToHM(t0)}</strong>, một xe tải bắt đầu đi từ Cần Thơ về TP.HCM và gặp xe khách sau đó <strong>${fmtMinutesToHM(tg)}</strong>.`
+        : `Cùng lúc đó, một xe tải xuất phát từ Cần Thơ về TP.HCM và hai xe gặp nhau sau <strong>${fmtMinutesToHM(tg)}</strong>.`;
+
+      document.getElementById('t1-problem-text').innerHTML =
+        `<strong>Đề bài:</strong> Một xe khách đi từ TP.HCM đến Cần Thơ dài <strong>${fmtIntSpace(S)} km</strong>. ${startPhrase} Tính vận tốc mỗi xe, biết mỗi giờ xe khách đi nhanh hơn xe tải <strong>${fmtIntSpace(dv)} km</strong>.`;
+
+      renderTab1VizOnly();
+      renderTab1Steps();
+      renderTab1Trap();
+    }
+
+    function renderTab1Trap() {
+      const box = document.getElementById('t1-trap-box');
+      box.classList.toggle('show', t1State.showTrap);
+      if (!t1State.showTrap) return;
+      const sol = solveT1();
+      const wrongT0 = 1.4; // classic mistake for 1h40p
+      const wrongTg = 0.4;
+      const wrongX = (t1State.S + wrongTg * t1State.dv) / ((wrongT0 + wrongTg) + wrongTg);
+      box.innerHTML =
+        `<div class="trap-title">⚠ Bẫy đổi đơn vị thời gian: 1 giờ 40 phút ≠ 1,4 giờ!</div>` +
+        `Nhiều học sinh viết nhầm <strong>1 giờ 40 phút = 1,4 giờ</strong> và <strong>40 phút = 0,4 giờ</strong> ` +
+        `(làm tròn hệ 10 thay vì chia 60). Nếu dùng số sai này với bài SGK, nghiệm lệch thành ` +
+        `<strong>x ≈ ${fmtNum(wrongX, 1)} km/h</strong> (sai!).<br/>` +
+        `<strong>Cách đổi chuẩn:</strong> 40 phút = 40/60 = <span class="c-teal">2/3 giờ</span>; ` +
+        `1 giờ 40 phút = 1 + 2/3 = <span class="c-teal">5/3 giờ</span> ` +
+        `(hiện tại: t₀ = ${fmtFrac(t1State.t0, 60)} giờ, t_gặp = ${fmtFrac(t1State.tg, 60)} giờ → x = <strong>${fmtNum(sol.x, 2)} km/h</strong>).`;
+    }
+
+    function renderTab1VizOnly() {
+      const sol = solveT1();
+      const { S, t0, tg, curTime } = t1State;
+      const total = t0 + tg;
+      document.getElementById('t1-time').value = Math.round(curTime);
+
+      let phaseText = 'Đang đi riêng (chỉ xe khách)';
+      let pillClass = 'pill pill-cobalt';
+      if (curTime >= total - 0.1) {
+        phaseText = 'Đã gặp nhau!';
+        pillClass = 'pill pill-teal';
+      } else if (curTime >= t0) {
+        phaseText = 'Hai xe đi ngược chiều';
+        pillClass = 'pill pill-amber';
+      }
+      if (!sol.valid) {
+        phaseText = 'Dữ kiện vô nghiệm (y ≤ 0)';
+        pillClass = 'pill pill-rose';
+      }
+
+      const pill = document.getElementById('t1-status-pill');
+      pill.className = pillClass;
+      pill.textContent = phaseText;
+      document.getElementById('t1-lbl-time').textContent =
+        fmtMinutesToHM(curTime) + (curTime >= total - 0.1 ? ' (Gặp nhau)' : '');
+
+      const svg = document.getElementById('t1-svg');
+      const roadX1 = 68;
+      const roadX2 = 692;
+      const roadW = roadX2 - roadX1;
+      const roadY = 128;
+
+      if (!sol.valid) {
+        svg.innerHTML =
+          `<rect x="40" y="55" width="680" height="130" rx="8" fill="#FFF1F2" stroke="#FECDD3" stroke-width="2"/>` +
+          `<text x="380" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#E11D48">Không tồn tại nghiệm thực tế (vận tốc xe tải y ≤ 0)</text>` +
+          `<text x="380" y="140" text-anchor="middle" font-size="15" fill="#881337">Hãy tăng quãng đường S hoặc giảm hiệu vận tốc Δv / thời gian xuất phát trước t₀.</text>`;
+        return;
+      }
+
+      const d1Solo = (t0 / 60) * sol.x;
+      const d1Meet = (total / 60) * sol.x;
+      const d2Meet = (tg / 60) * sol.y;
+
+      const d1Cur = (curTime / 60) * sol.x;
+      const d2Cur = curTime > t0 ? ((curTime - t0) / 60) * sol.y : 0;
+
+      const xBus = roadX1 + (d1Cur / S) * roadW;
+      const xTruck = roadX2 - (d2Cur / S) * roadW;
+      const xSoloEnd = roadX1 + (d1Solo / S) * roadW;
+      const xMeet = roadX1 + (d1Meet / S) * roadW;
+
+      let html = '';
+      // Top total distance bracket
+      html += `<line x1="${roadX1}" y1="26" x2="${roadX2}" y2="26" stroke="#0B2B4D" stroke-width="2"/>`;
+      html += `<line x1="${roadX1}" y1="20" x2="${roadX1}" y2="34" stroke="#0B2B4D" stroke-width="2"/>`;
+      html += `<line x1="${roadX2}" y1="20" x2="${roadX2}" y2="34" stroke="#0B2B4D" stroke-width="2"/>`;
+      html += `<rect x="308" y="12" width="144" height="28" rx="4" fill="#FFFFFF" stroke="#DCE4EF" stroke-width="1.5"/>`;
+      html += `<text x="380" y="31" text-anchor="middle" font-size="15" font-weight="700" fill="#0B2B4D">S = ${fmtIntSpace(S)} km</text>`;
+
+      // Road base
+      html += `<rect x="${roadX1}" y="${roadY - 12}" width="${roadW}" height="24" rx="4" fill="#E2E8F0" stroke="#B8C7DC" stroke-width="1.5"/>`;
+      // Dashed lane center
+      html += `<line x1="${roadX1 + 10}" y1="${roadY}" x2="${roadX2 - 10}" y2="${roadY}" stroke="#94A3B8" stroke-width="2" stroke-dasharray="10 8"/>`;
+
+      // Traveled bars (Bus: Cobalt, Truck: Amber)
+      const busW = Math.max(0, xBus - roadX1);
+      const truckW = Math.max(0, roadX2 - xTruck);
+      html += `<rect x="${roadX1}" y="${roadY - 12}" width="${busW}" height="24" rx="3" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.5"/>`;
+      html += `<rect x="${xTruck}" y="${roadY - 12}" width="${truckW}" height="24" rx="3" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>`;
+
+      // Solo milestone tick
+      if (t0 > 0) {
+        html += `<line x1="${xSoloEnd}" y1="${roadY - 22}" x2="${xSoloEnd}" y2="${roadY + 34}" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+        html += `<text x="${(roadX1 + xSoloEnd) / 2}" y="${roadY + 52}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1D4ED8">Đi trước: ${fmtNum(d1Solo, 1)} km</text>`;
+      }
+
+      // Meet point marker
+      html += `<line x1="${xMeet}" y1="${roadY - 30}" x2="${xMeet}" y2="${roadY + 26}" stroke="#059669" stroke-width="2.5"/>`;
+      html += `<circle cx="${xMeet}" cy="${roadY}" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>`;
+      html += `<rect x="${Math.min(Math.max(xMeet - 48, 70), 590)}" y="48" width="96" height="24" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>`;
+      html += `<text x="${Math.min(Math.max(xMeet, 118), 638)}" y="65" text-anchor="middle" font-size="13.5" font-weight="700" fill="#059669">Điểm gặp G</text>`;
+
+      // City markers
+      html += `<rect x="10" y="${roadY - 26}" width="54" height="52" rx="6" fill="#0B2B4D"/>`;
+      html += `<text x="37" y="${roadY - 4}" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">TP.</text>`;
+      html += `<text x="37" y="${roadY + 14}" text-anchor="middle" font-size="13" font-weight="700" fill="#FF6036">HCM</text>`;
+
+      html += `<rect x="696" y="${roadY - 26}" width="54" height="52" rx="6" fill="#0B2B4D"/>`;
+      html += `<text x="723" y="${roadY - 4}" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">CẦN</text>`;
+      html += `<text x="723" y="${roadY + 14}" text-anchor="middle" font-size="13" font-weight="700" fill="#FF6036">THƠ</text>`;
+
+      // Bus icon (flat geometric) moving right
+      const bx = Math.min(Math.max(xBus - 22, roadX1), roadX2 - 44);
+      html += `<g transform="translate(${bx}, ${roadY - 46})">`;
+      html += `<rect x="0" y="0" width="44" height="24" rx="4" fill="#1D4ED8"/>`;
+      html += `<rect x="26" y="4" width="13" height="9" rx="1.5" fill="#EFF6FF"/>`;
+      html += `<rect x="6" y="4" width="16" height="9" rx="1.5" fill="#BFDBFE"/>`;
+      html += `<circle cx="11" cy="25" r="4.5" fill="#0B2B4D" stroke="#FFFFFF" stroke-width="1.5"/>`;
+      html += `<circle cx="33" cy="25" r="4.5" fill="#0B2B4D" stroke="#FFFFFF" stroke-width="1.5"/>`;
+      html += `<text x="22" y="-6" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">Xe khách →</text>`;
+      html += `</g>`;
+
+      // Truck icon (flat geometric) moving left
+      const tx = Math.min(Math.max(xTruck - 22, roadX1), roadX2 - 44);
+      html += `<g transform="translate(${tx}, ${roadY + 16})">`;
+      html += `<rect x="0" y="6" width="14" height="18" rx="3" fill="#D97706"/>`;
+      html += `<rect x="14" y="0" width="30" height="24" rx="3" fill="#F59E0B" stroke="#D97706" stroke-width="1.5"/>`;
+      html += `<rect x="3" y="9" width="8" height="7" rx="1" fill="#FFFBEB"/>`;
+      html += `<circle cx="10" cy="25" r="4.5" fill="#0B2B4D" stroke="#FFFFFF" stroke-width="1.5"/>`;
+      html += `<circle cx="34" cy="25" r="4.5" fill="#0B2B4D" stroke="#FFFFFF" stroke-width="1.5"/>`;
+      html += `<text x="22" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#D97706">← Xe tải</text>`;
+      html += `</g>`;
+
+      // Bottom summary cards inside SVG
+      html += `<rect x="68" y="198" width="295" height="38" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>`;
+      html += `<text x="215" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1D4ED8">Xe khách: s₁ = ${fmtNum(d1Cur, 1)} / ${fmtNum(d1Meet, 1)} km (x = ${fmtNum(sol.x, 1)})</text>`;
+
+      html += `<rect x="397" y="198" width="295" height="38" rx="6" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>`;
+      html += `<text x="545" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#D97706">Xe tải: s₂ = ${fmtNum(d2Cur, 1)} / ${fmtNum(d2Meet, 1)} km (y = ${fmtNum(sol.y, 1)})</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    function renderTab1Steps() {
+      const sol = solveT1();
+      const { S, dv, t0, tg, step } = t1State;
+      const body = document.getElementById('t1-steps-body');
+
+      const fT0 = fmtFrac(t0, 60);
+      const fTg = fmtFrac(tg, 60);
+      const fT1 = fmtFrac(sol.t1Min, 60);
+
+      // Simplified integer equation coefficients: (t1Min/g)x + (tg/g)y = (60*S)/g
+      const gEq = gcd(gcd(sol.t1Min, tg), 60 * S);
+      const c1 = sol.t1Min / gEq;
+      const c2 = tg / gEq;
+      const rhs = (60 * S) / gEq;
+
+      if (step === 1) {
+        body.innerHTML = `
+          <div class="step-box">
+            <div class="step-heading">
+              <span>Bước 1: Đổi đơn vị, chọn ẩn &amp; lập bảng s = v · t</span>
+              <span class="pill pill-cobalt">Điều kiện: x &gt; ${dv}; y &gt; 0</span>
+            </div>
+            <div>
+              • Đổi thời gian sang giờ: ${t0 > 0 ? `<strong>${fmtMinutesToHM(t0)} = ${fT0} giờ</strong>; ` : ''}<strong>${fmtMinutesToHM(tg)} = ${fTg} giờ</strong> → Xe khách đi tổng cộng <strong>${fT1} giờ</strong>.<br/>
+              • Gọi vận tốc xe khách là <span class="c-cobalt">x</span> (km/h) và vận tốc xe tải là <span class="c-amber">y</span> (km/h).
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr><th>Phương tiện</th><th>Vận tốc (km/h)</th><th>Thời gian đến lúc gặp (giờ)</th><th>Quãng đường s = v · t (km)</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="c-cobalt">Xe khách (TP.HCM →)</td>
+                  <td class="c-cobalt">x</td>
+                  <td>${t0 > 0 ? `${fT0} + ${fTg} = ` : ''}<strong>${fT1}</strong></td>
+                  <td class="c-cobalt">(${fT1}) · x</td>
+                </tr>
+                <tr>
+                  <td class="c-amber">Xe tải (← Cần Thơ)</td>
+                  <td class="c-amber">y</td>
+                  <td><strong>${fTg}</strong></td>
+                  <td class="c-amber">(${fTg}) · y</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="math-eq">
+              <div class="sys-brace">
+                <div class="sys-brace-bar"></div>
+                <div class="sys-lines">
+                  <div>x − y = ${dv}  <span style="font-weight:500;color:#64748B;">(xe khách nhanh hơn xe tải ${dv} km/h)</span></div>
+                  <div>(${fT1})x + (${fTg})y = ${S}  ⇔  ${c1}x + ${c2}y = ${fmtIntSpace(rhs)}</div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      } else if (step === 2) {
+        const multEq1Rhs = c2 * dv;
+        const sumCoeff = c1 + c2;
+        const sumRhs = rhs + multEq1Rhs;
+        body.innerHTML = `
+          <div class="step-box step-2">
+            <div class="step-heading">
+              <span>Bước 2: Giải hệ bằng phương pháp cộng đại số</span>
+              <span class="pill pill-amber">Khử ẩn y</span>
+            </div>
+            <div>Nhân cả hai vế của phương trình (1) với <strong>${c2}</strong> để hệ số của y đối nhau:</div>
+            <div class="math-eq">
+              <div class="sys-brace">
+                <div class="sys-brace-bar"></div>
+                <div class="sys-lines">
+                  <div>${c2}x − ${c2}y = ${fmtIntSpace(multEq1Rhs)}</div>
+                  <div>${c1}x + ${c2}y = ${fmtIntSpace(rhs)}</div>
+                </div>
+              </div>
+            </div>
+            <div>Cộng từng vế hai phương trình của hệ mới:</div>
+            <div class="math-eq">
+              (${c2} + ${c1})x = ${fmtIntSpace(multEq1Rhs)} + ${fmtIntSpace(rhs)}  ⇔  ${sumCoeff}x = ${fmtIntSpace(sumRhs)}<br/>
+              ⇒ <span class="c-cobalt">x = ${fmtFrac(sol.numX, sol.denom)} ${sol.numX % sol.denom !== 0 ? `≈ ${fmtNum(sol.x, 2)}` : ''}</span> (km/h)<br/>
+              ⇒ <span class="c-amber">y = x − ${dv} = ${fmtFrac(sol.numY, sol.denom)} ${sol.numY % sol.denom !== 0 ? `≈ ${fmtNum(sol.y, 2)}` : ''}</span> (km/h)
+            </div>
+          </div>`;
+      } else {
+        const s1 = (sol.t1Min / 60) * sol.x;
+        const s2 = (tg / 60) * sol.y;
+        body.innerHTML = `
+          <div class="step-box step-3">
+            <div class="step-heading">
+              <span>Bước 3: Đối chiếu điều kiện &amp; Kết luận</span>
+              <span class="pill ${sol.valid ? 'pill-teal' : 'pill-rose'}">${sol.valid ? 'Thỏa mãn ĐK' : 'Loại nghiệm'}</span>
+            </div>
+            ${sol.valid ? `
+              <div class="kpi-grid">
+                <div class="kpi-card cobalt">
+                  <span class="kpi-label">Vận tốc xe khách (x)</span>
+                  <span class="kpi-value">${fmtNum(sol.x, 2)} km/h</span>
+                </div>
+                <div class="kpi-card amber">
+                  <span class="kpi-label">Vận tốc xe tải (y)</span>
+                  <span class="kpi-value">${fmtNum(sol.y, 2)} km/h</span>
+                </div>
+                <div class="kpi-card teal">
+                  <span class="kpi-label">Thử lại tổng s₁ + s₂</span>
+                  <span class="kpi-value">${fmtNum(s1, 1)} + ${fmtNum(s2, 1)} = ${fmtIntSpace(S)} km</span>
+                </div>
+              </div>
+              <div>
+                • Kiểm tra điều kiện: <span class="c-cobalt">x = ${fmtNum(sol.x, 2)} &gt; ${dv}</span> và <span class="c-amber">y = ${fmtNum(sol.y, 2)} &gt; 0</span> → <strong>Thỏa mãn điều kiện của ẩn</strong>.<br/>
+                • <strong>Kết luận:</strong> Vận tốc của xe khách là <strong>${fmtNum(sol.x, 2)} km/h</strong>, vận tốc của xe tải là <strong>${fmtNum(sol.y, 2)} km/h</strong>.
+              </div>
+            ` : `
+              <div style="color:#E11D48; font-weight:600;">
+                Nghiệm tìm được y = ${fmtNum(sol.y, 2)} ≤ 0 không thỏa mãn điều kiện thực tế (vận tốc phải dương). Hãy điều chỉnh lại bộ thanh trượt!
+              </div>
+            `}
+          </div>`;
+      }
+    }
+
+    /* ============================================================
+       TAB 2: LÀM CHUNG – LÀM RIÊNG & VÒI NƯỚC
+       ============================================================ */
+    const T2_CASES = [
+      {
+        id: 0,
+        badge: 'Luyện tập 2 (tr. 23)',
+        type: 'tank',
+        unit: 'phút',
+        obj1: 'Vòi thứ nhất',
+        obj2: 'Vòi thứ hai',
+        workName: 'bể nước',
+        T: 80,
+        TLabel: '1 giờ 20 phút (= 80 phút)',
+        a: 10, b: 12, pNum: 2, pDen: 15,
+        x: 120, y: 240,
+        mode: 'partial',
+        problem: '<strong>Luyện tập 2 (tr. 23):</strong> Hai vòi nước cùng chảy vào một bể không có nước thì đầy sau <strong>1 giờ 20 phút</strong>. Nếu mở riêng vòi thứ nhất trong <strong>10 phút</strong> và vòi thứ hai trong <strong>12 phút</strong> thì được <strong>2/15 bể</strong>. Hỏi mở riêng từng vòi mất bao nhiêu phút để đầy bể?'
+      },
+      {
+        id: 1,
+        badge: 'Bài 1.18 (tr. 23)',
+        type: 'work',
+        unit: 'giờ',
+        obj1: 'Người thợ 1',
+        obj2: 'Người thợ 2',
+        workName: 'công việc',
+        T: 16,
+        TLabel: '16 giờ',
+        a: 3, b: 6, pNum: 1, pDen: 4,
+        x: 24, y: 48,
+        mode: 'partial',
+        problem: '<strong>Bài 1.18 (tr. 23):</strong> Hai người thợ cùng làm một công việc trong <strong>16 giờ</strong> thì xong. Nếu người thứ nhất làm trong <strong>3 giờ</strong> và người thứ hai làm trong <strong>6 giờ</strong> thì chỉ hoàn thành được <strong>25% (= 1/4)</strong> công việc. Hỏi nếu làm riêng mỗi người hoàn thành trong bao lâu?'
+      },
+      {
+        id: 2,
+        badge: 'Ví dụ 2 (tr. 22)',
+        type: 'road',
+        unit: 'ngày',
+        obj1: 'Đội I',
+        obj2: 'Đội II',
+        workName: 'đoạn đường',
+        T: 24,
+        TLabel: '24 ngày',
+        ratioNum: 3, ratioDen: 2,
+        x: 40, y: 60,
+        mode: 'ratio',
+        problem: '<strong>Ví dụ 2 (tr. 22):</strong> Hai đội công nhân cùng làm một đoạn đường trong <strong>24 ngày</strong> thì xong. Mỗi ngày, phần việc đội I làm được nhiều <strong>gấp rưỡi (3/2 lần)</strong> đội II. Hỏi nếu làm một mình thì mỗi đội làm xong đoạn đường đó trong bao lâu?'
+      },
+      {
+        id: 3,
+        badge: 'Tự thiết kế (x, y)',
+        type: 'work',
+        unit: 'giờ',
+        obj1: 'Đội / Vòi 1',
+        obj2: 'Đội / Vòi 2',
+        workName: 'công việc',
+        mode: 'custom',
+        problem: '<strong>Khám phá đảo chiều:</strong> Hãy kéo thời gian làm riêng <strong>x</strong> và <strong>y</strong> bên dưới để quan sát quy luật cộng năng suất <strong>1/x + 1/y = 1/T</strong> và thấy rõ vì sao thời gian làm chung <strong>T luôn nhỏ hơn cả x lẫn y</strong>.'
+      }
+    ];
+
+    const t2State = {
+      caseIdx: 0,
+      prog: 100,
+      step: 1,
+      showTrap: false,
+      timer: null
+    };
+
+    function selectT2Case(idx) {
+      stopT2Play();
+      t2State.caseIdx = idx;
+      t2State.prog = 100;
+      document.getElementById('t2-prog').value = 100;
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('t2-pre-' + i).classList.toggle('active', i === idx);
+      }
+      document.getElementById('t2-custom-controls').style.display = idx === 3 ? 'block' : 'none';
+      renderTab2();
+    }
+
+    function setT2Step(s) {
+      t2State.step = s;
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById('t2-st-' + i).classList.toggle('active', i === s);
+      }
+      renderTab2Steps();
+    }
+
+    function toggleT2Trap() {
+      t2State.showTrap = !t2State.showTrap;
+      document.getElementById('t2-btn-trap').classList.toggle('rose-active', t2State.showTrap);
+      renderTab2Trap();
+    }
+
+    function onT2ProgScrub() {
+      stopT2Play();
+      t2State.prog = Number(document.getElementById('t2-prog').value);
+      renderTab2Viz();
+    }
+
+    function resetT2Prog() {
+      stopT2Play();
+      t2State.prog = 100;
+      document.getElementById('t2-prog').value = 100;
+      renderTab2Viz();
+    }
+
+    function toggleT2Play() {
+      if (t2State.timer) {
+        stopT2Play();
+        return;
+      }
+      if (t2State.prog >= 100) t2State.prog = 0;
+      document.getElementById('t2-btn-play').textContent = '⏸ Tạm dừng';
+      t2State.timer = setInterval(() => {
+        t2State.prog += 2;
+        if (t2State.prog >= 100) {
+          t2State.prog = 100;
+          document.getElementById('t2-prog').value = 100;
+          renderTab2Viz();
+          stopT2Play();
+        } else {
+          document.getElementById('t2-prog').value = t2State.prog;
+          renderTab2Viz();
+        }
+      }, 40);
+    }
+
+    function stopT2Play() {
+      if (t2State.timer) {
+        clearInterval(t2State.timer);
+        t2State.timer = null;
+      }
+      const btn = document.getElementById('t2-btn-play');
+      if (btn) btn.textContent = '▶ Chạy tiến độ';
+    }
+
+    function getT2Data() {
+      const c = T2_CASES[t2State.caseIdx];
+      if (c.mode !== 'custom') {
+        return {
+          ...c,
+          TNum: c.T, TDen: 1, TVal: c.T
+        };
+      }
+      const x = Number(document.getElementById('t2-cx').value);
+      const y = Number(document.getElementById('t2-cy').value);
+      const fT = makeFrac(x * y, x + y);
+      return {
+        ...c,
+        x, y,
+        TNum: fT.n, TDen: fT.d, TVal: x * y / (x + y),
+        TLabel: fmtFrac(x * y, x + y) + ' giờ'
+      };
+    }
+
+    function renderTab2() {
+      const d = getT2Data();
+      if (d.mode === 'custom') {
+        document.getElementById('t2-lbl-cx').textContent = d.x + ' giờ';
+        document.getElementById('t2-lbl-cy').textContent = d.y + ' giờ';
+      }
+      document.getElementById('t2-problem-text').innerHTML = d.problem;
+
+      const share1 = Math.round((d.TVal / d.x) * 1000) / 10;
+      const share2 = Math.round((d.TVal / d.y) * 1000) / 10;
+
+      document.getElementById('t2-kpis').innerHTML = `
+        <div class="kpi-card cobalt">
+          <span class="kpi-label">${d.obj1} (x)</span>
+          <span class="kpi-value">${d.x} ${d.unit}</span>
+        </div>
+        <div class="kpi-card amber">
+          <span class="kpi-label">${d.obj2} (y)</span>
+          <span class="kpi-value">${d.y} ${d.unit}</span>
+        </div>
+        <div class="kpi-card teal">
+          <span class="kpi-label">Tỉ trọng khi làm chung</span>
+          <span class="kpi-value">${fmtNum(share1, 1)}% · ${fmtNum(share2, 1)}%</span>
+        </div>`;
+
+      renderTab2Viz();
+      renderTab2Steps();
+      renderTab2Trap();
+    }
+
+    function renderTab2Trap() {
+      const box = document.getElementById('t2-trap-box');
+      box.classList.toggle('show', t2State.showTrap);
+      if (!t2State.showTrap) return;
+      const d = getT2Data();
+      box.innerHTML =
+        `<div class="trap-title">⚠ Bẫy cộng thời gian: x + y = ${d.mode === 'custom' ? fmtNum(d.TVal, 1) : d.T} là SAI!</div>` +
+        `Khi hai đối tượng cùng làm, công việc hoàn thành <strong>nhanh hơn</strong> làm một mình, nên điều kiện bắt buộc là ` +
+        `<strong>x &gt; ${d.mode === 'custom' ? fmtNum(d.TVal, 1) : d.T}</strong> và <strong>y &gt; ${d.mode === 'custom' ? fmtNum(d.TVal, 1) : d.T}</strong>.<br/>` +
+        `<strong>Quy tắc vàng:</strong> Không bao giờ cộng thời gian! Hãy quy về <strong>năng suất trong 1 ${d.unit}</strong>: ` +
+        `<span class="c-teal">1/x + 1/y = ${d.mode === 'custom' ? fmtFrac(d.x + d.y, d.x * d.y) : '1/' + d.T}</span>.`;
+    }
+
+    function renderTab2Viz() {
+      const d = getT2Data();
+      const p = t2State.prog / 100;
+      document.getElementById('t2-lbl-prog').textContent = Math.round(t2State.prog) + '%';
+      document.getElementById('t2-viz-title').textContent =
+        d.type === 'tank' ? 'Mô phỏng bể nước & lượng chảy trong 1 phút' : 'Mô phỏng tiến độ công việc & năng suất 1 đơn vị thời gian';
+      document.getElementById('t2-viz-pill').textContent = `1/${d.x} + 1/${d.y} = ${d.mode === 'custom' ? fmtFrac(d.x + d.y, d.x * d.y) : '1/' + d.T}`;
+
+      const svg = document.getElementById('t2-svg');
+      let html = '';
+
+      // LEFT PANEL: Kịch bản 1 - Cùng làm
+      html += `<rect x="14" y="10" width="352" height="226" rx="8" fill="#F8FAFC" stroke="#DCE4EF" stroke-width="1.5"/>`;
+      html += `<text x="190" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#0B2B4D">Kịch bản 1: Cùng làm (${d.TLabel})</text>`;
+
+      const tankX = 68, tankY = 50, tankW = 244, tankH = 128;
+      const frac1Total = d.TVal / d.x;
+      const frac2Total = d.TVal / d.y;
+      const curH1 = tankH * frac1Total * p;
+      const curH2 = tankH * frac2Total * p;
+
+      // Tank / Progress container
+      html += `<rect x="${tankX}" y="${tankY}" width="${tankW}" height="${tankH}" rx="4" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2.5"/>`;
+      // Layer 1 (bottom, Cobalt)
+      html += `<rect x="${tankX + 2}" y="${tankY + tankH - curH1 - 2}" width="${tankW - 4}" height="${Math.max(0, curH1)}" fill="#BFDBFE"/>`;
+      // Layer 2 (above Layer 1, Amber)
+      html += `<rect x="${tankX + 2}" y="${tankY + tankH - curH1 - curH2 - 2}" width="${tankW - 4}" height="${Math.max(0, curH2)}" fill="#FDE68A"/>`;
+
+      if (curH1 > 20) {
+        html += `<text x="${tankX + tankW / 2}" y="${tankY + tankH - curH1 / 2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">${d.obj1}: ${fmtNum(frac1Total * p * 100, 1)}%</text>`;
+      }
+      if (curH2 > 20) {
+        html += `<text x="${tankX + tankW / 2}" y="${tankY + tankH - curH1 - curH2 / 2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#D97706">${d.obj2}: ${fmtNum(frac2Total * p * 100, 1)}%</text>`;
+      }
+
+      // Percentage scale
+      html += `<text x="${tankX - 8}" y="${tankY + 12}" text-anchor="end" font-size="12.5" font-weight="700" fill="#059669">100%</text>`;
+      html += `<text x="${tankX - 8}" y="${tankY + tankH}" text-anchor="end" font-size="12.5" fill="#64748B">0%</text>`;
+
+      const curT = d.TVal * p;
+      html += `<text x="190" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">Thời gian: ${fmtNum(curT, 1)} / ${fmtNum(d.TVal, 1)} ${d.unit} (${fmtNum(p * 100, 0)}%)</text>`;
+      html += `<text x="190" y="222" text-anchor="middle" font-size="13.5" fill="#475569">Trong 1 ${d.unit}: 1/${d.x} + 1/${d.y} = ${d.mode === 'custom' ? fmtFrac(d.x + d.y, d.x * d.y) : '1/' + d.T} ${d.workName}</text>`;
+
+      // RIGHT PANEL: Kịch bản 2 (Partial OR Ratio OR Unit-Rate Comparison)
+      html += `<rect x="384" y="10" width="362" height="226" rx="8" fill="#F8FAFC" stroke="#DCE4EF" stroke-width="1.5"/>`;
+
+      if (d.mode === 'partial') {
+        const part1 = d.a / d.x;
+        const part2 = d.b / d.y;
+        const sumPart = part1 + part2;
+        const barX = 414, barY = 74, barW = 302, barH = 44;
+        const w1 = barW * part1 * p;
+        const w2 = barW * part2 * p;
+
+        html += `<text x="565" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#0B2B4D">Kịch bản 2: Làm từng phần (${d.a} &amp; ${d.b} ${d.unit})</text>`;
+        html += `<text x="565" y="58" text-anchor="middle" font-size="13.5" fill="#475569">Tổng đạt ${d.pNum}/${d.pDen} = ${fmtNum(sumPart * 100, 1)}% ${d.workName}</text>`;
+
+        // Full 100% track
+        html += `<rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>`;
+        html += `<rect x="${barX + 2}" y="${barY + 2}" width="${Math.max(0, w1)}" height="${barH - 4}" fill="#1D4ED8"/>`;
+        html += `<rect x="${barX + 2 + w1}" y="${barY + 2}" width="${Math.max(0, w2)}" height="${barH - 4}" fill="#D97706"/>`;
+
+        // Zoomed detail bar showing the filled portion clearly
+        const zY = 148;
+        const zoomScale = 1 / sumPart;
+        const zw1 = barW * (part1 * zoomScale) * p;
+        const zw2 = barW * (part2 * zoomScale) * p;
+        html += `<text x="${barX}" y="${zY - 8}" font-size="13.5" font-weight="700" fill="#0B2B4D">Phóng to phần đã làm (${d.pNum}/${d.pDen} ${d.workName}):</text>`;
+        html += `<rect x="${barX}" y="${zY}" width="${barW}" height="32" rx="4" fill="#FFFFFF" stroke="#B8C7DC" stroke-width="1.5"/>`;
+        html += `<rect x="${barX + 1}" y="${zY + 1}" width="${Math.max(0, zw1)}" height="30" fill="#BFDBFE"/>`;
+        html += `<rect x="${barX + 1 + zw1}" y="${zY + 1}" width="${Math.max(0, zw2)}" height="30" fill="#FDE68A"/>`;
+
+        if (zw1 > 55) html += `<text x="${barX + zw1 / 2}" y="${zY + 21}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1D4ED8">${d.a}/${d.x} = ${fmtFrac(d.a, d.x)}</text>`;
+        if (zw2 > 55) html += `<text x="${barX + zw1 + zw2 / 2}" y="${zY + 21}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#D97706">${d.b}/${d.y} = ${fmtFrac(d.b, d.y)}</text>`;
+
+        html += `<text x="565" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">${fmtFrac(d.a, d.x)} + ${fmtFrac(d.b, d.y)} = ${d.pNum}/${d.pDen} ${d.workName}</text>`;
+      } else {
+        // Unit rate comparison (for Ví dụ 2 or Custom)
+        const r1 = 1 / d.x;
+        const r2 = 1 / d.y;
+        const maxR = Math.max(r1, r2);
+        const bx = 420, maxW = 240;
+        const w1 = maxW * (r1 / maxR) * p;
+        const w2 = maxW * (r2 / maxR) * p;
+
+        html += `<text x="565" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#0B2B4D">So sánh năng suất trong 1 ${d.unit}</text>`;
+
+        html += `<text x="${bx}" y="70" font-size="14" font-weight="700" fill="#1D4ED8">${d.obj1}: u = 1/${d.x} ${d.workName}/${d.unit}</text>`;
+        html += `<rect x="${bx}" y="78" width="${maxW}" height="28" rx="4" fill="#FFFFFF" stroke="#DCE4EF" stroke-width="1.5"/>`;
+        html += `<rect x="${bx}" y="78" width="${w1}" height="28" rx="4" fill="#1D4ED8"/>`;
+
+        html += `<text x="${bx}" y="134" font-size="14" font-weight="700" fill="#D97706">${d.obj2}: v = 1/${d.y} ${d.workName}/${d.unit}</text>`;
+        html += `<rect x="${bx}" y="142" width="${maxW}" height="28" rx="4" fill="#FFFFFF" stroke="#DCE4EF" stroke-width="1.5"/>`;
+        html += `<rect x="${bx}" y="142" width="${w2}" height="28" rx="4" fill="#D97706"/>`;
+
+        const ratio = d.y / d.x;
+        html += `<rect x="414" y="188" width="302" height="34" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>`;
+        html += `<text x="565" y="210" text-anchor="middle" font-size="14.5" font-weight="700" fill="#059669">Tỉ số năng suất: u / v = y / x = ${fmtFrac(d.y, d.x)} (${fmtNum(ratio, 2)} lần)</text>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    function renderTab2Steps() {
+      const d = getT2Data();
+      const body = document.getElementById('t2-steps-body');
+      const s = t2State.step;
+
+      if (d.mode === 'custom') {
+        const sumNum = d.x + d.y;
+        const sumDen = d.x * d.y;
+        const fSum = makeFrac(sumNum, sumDen);
+        body.innerHTML = `
+          <div class="step-box ${s === 2 ? 'step-2' : s === 3 ? 'step-3' : ''}">
+            <div class="step-heading">
+              <span>Công thức tổng quát bài toán Làm chung – Làm riêng</span>
+              <span class="pill pill-teal">x = ${d.x}, y = ${d.y}</span>
+            </div>
+            <div class="math-eq">
+              Năng suất ${d.obj1}: u = 1/${d.x} · Năng suất ${d.obj2}: v = 1/${d.y}<br/>
+              Tổng năng suất 1 giờ: u + v = 1/${d.x} + 1/${d.y} = ${fSum.n}/${fSum.d}<br/>
+              ⇒ Thời gian cùng làm xong: <span class="c-teal">T = 1 / (u + v) = ${fmtFrac(d.x * d.y, d.x + d.y)} ≈ ${fmtNum(d.TVal, 2)} giờ</span>
+            </div>
+            <div>Nhận xét quan trọng: <strong>T = ${fmtNum(d.TVal, 2)} giờ</strong> luôn nhỏ hơn cả x = ${d.x} giờ và y = ${d.y} giờ!</div>
+          </div>`;
+        return;
+      }
+
+      if (s === 1) {
+        const eq2 = d.mode === 'partial'
+          ? `${d.a}/x + ${d.b}/y = ${d.pNum}/${d.pDen}`
+          : `1/x = (${d.ratioNum}/${d.ratioDen}) · (1/y)`;
+        body.innerHTML = `
+          <div class="step-box">
+            <div class="step-heading">
+              <span>Bước 1: Chọn ẩn, quy về 1 ${d.unit} &amp; lập hệ</span>
+              <span class="pill pill-cobalt">Điều kiện: x &gt; ${d.T}; y &gt; ${d.T}</span>
+            </div>
+            <div>
+              • Gọi thời gian ${d.obj1} và ${d.obj2} làm riêng xong ${d.workName} lần lượt là <span class="c-cobalt">x</span> và <span class="c-amber">y</span> (${d.unit}).<br/>
+              • Trong 1 ${d.unit}: ${d.obj1} làm được <span class="c-cobalt">1/x</span>, ${d.obj2} làm được <span class="c-amber">1/y</span>, cả hai làm được <span class="c-teal">1/${d.T}</span> (${d.workName}).
+            </div>
+            <div class="math-eq">
+              <div class="sys-brace">
+                <div class="sys-brace-bar"></div>
+                <div class="sys-lines">
+                  <div>1/x + 1/y = 1/${d.T}</div>
+                  <div>${eq2}</div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      } else if (s === 2) {
+        let solveHtml = '';
+        if (d.id === 0) {
+          solveHtml =
+            `Đặt <span class="c-cobalt">u = 1/x</span>, <span class="c-amber">v = 1/y</span> (u, v &gt; 0), ta có hệ bậc nhất theo u, v:<br/>` +
+            `<div class="math-eq">u + v = 1/80  (×10)  ⇒  10u + 10v = 1/8<br/>10u + 12v = 2/15<br/>Trừ vế với vế: 2v = 2/15 − 1/8 = 1/120 ⇒ <span class="c-amber">v = 1/240</span><br/>Thế lại: u = 1/80 − 1/240 = 2/240 = <span class="c-cobalt">1/120</span></div>`;
+        } else if (d.id === 1) {
+          solveHtml =
+            `Đặt <span class="c-cobalt">u = 1/x</span>, <span class="c-amber">v = 1/y</span> (u, v &gt; 0), đổi 25% = 1/4:<br/>` +
+            `<div class="math-eq">u + v = 1/16  (×3)  ⇒  3u + 3v = 3/16<br/>3u + 6v = 1/4<br/>Trừ vế với vế: 3v = 1/4 − 3/16 = 1/16 ⇒ <span class="c-amber">v = 1/48</span><br/>Thế lại: u = 1/16 − 1/48 = 2/48 = <span class="c-cobalt">1/24</span></div>`;
+        } else {
+          solveHtml =
+            `Đặt <span class="c-cobalt">u = 1/x</span>, <span class="c-amber">v = 1/y</span> (u, v &gt; 0), dùng phương pháp thế:<br/>` +
+            `<div class="math-eq">u = (3/2)v  thế vào  u + v = 1/24:<br/>(3/2)v + v = 1/24  ⇔  (5/2)v = 1/24 ⇒ <span class="c-amber">v = 1/60</span><br/>Suy ra: u = (3/2) · (1/60) = <span class="c-cobalt">1/40</span></div>`;
+        }
+        body.innerHTML = `
+          <div class="step-box step-2">
+            <div class="step-heading">
+              <span>Bước 2: Đặt ẩn phụ u = 1/x, v = 1/y &amp; giải hệ</span>
+              <span class="pill pill-amber">Hệ bậc nhất hai ẩn u, v</span>
+            </div>
+            <div>${solveHtml}</div>
+          </div>`;
+      } else {
+        const extraNote = d.id === 0 ? ' (tức 2 giờ và 4 giờ)' : '';
+        body.innerHTML = `
+          <div class="step-box step-3">
+            <div class="step-heading">
+              <span>Bước 3: Trả về ẩn x, y, kiểm tra ĐK &amp; Kết luận</span>
+              <span class="pill pill-teal">Thỏa mãn x &gt; ${d.T}, y &gt; ${d.T}</span>
+            </div>
+            <div class="math-eq">
+              • u = 1/x = 1/${d.x} ⇒ <span class="c-cobalt">x = ${d.x}</span> (thỏa mãn ĐK x &gt; ${d.T})<br/>
+              • v = 1/y = 1/${d.y} ⇒ <span class="c-amber">y = ${d.y}</span> (thỏa mãn ĐK y &gt; ${d.T})
+            </div>
+            <div>
+              <strong>Kết luận:</strong> Nếu làm riêng, <strong>${d.obj1}</strong> hoàn thành trong <strong>${d.x} ${d.unit}</strong>,
+              <strong>${d.obj2}</strong> hoàn thành trong <strong>${d.y} ${d.unit}</strong>${extraNote}.
+            </div>
+          </div>`;
+      }
+    }
+
+    /* ============================================================
+       TAB 3: NĂNG SUẤT %, SỐ HỌC & THỐNG KÊ
+       ============================================================ */
+    const t3State = {
+      caseIdx: 0,
+      step: 1,
+      showTrap: false,
+      // Bài 1.17 (thóc)
+      p0_oldTotal: 3600,
+      p0_r1: 15,
+      p0_r2: 12,
+      p0_newTotal: 4095,
+      // Bài 1.15 (số 2 chữ số)
+      p1_sum: 12,
+      p1_diff: 36,
+      // Bài 1.16 (bắn súng — học sinh thử kéo x)
+      p2_tryX: 14,
+      // Ví dụ 1 (phép chia có dư)
+      p3_sum: 1006,
+      p3_q: 2,
+      p3_rem: 124
+    };
+
+    function selectT3Case(idx) {
+      t3State.caseIdx = idx;
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('t3-pre-' + i).classList.toggle('active', i === idx);
+      }
+      buildT3Controls();
+      renderTab3();
+    }
+
+    function resetT3Current() {
+      if (t3State.caseIdx === 0) {
+        t3State.p0_oldTotal = 3600; t3State.p0_r1 = 15; t3State.p0_r2 = 12; t3State.p0_newTotal = 4095;
+      } else if (t3State.caseIdx === 1) {
+        t3State.p1_sum = 12; t3State.p1_diff = 36;
+      } else if (t3State.caseIdx === 2) {
+        t3State.p2_tryX = 14;
+      } else {
+        t3State.p3_sum = 1006; t3State.p3_q = 2; t3State.p3_rem = 124;
+      }
+      buildT3Controls();
+      renderTab3();
+    }
+
+    function setT3Step(s) {
+      t3State.step = s;
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById('t3-st-' + i).classList.toggle('active', i === s);
+      }
+      renderTab3Steps();
+    }
+
+    function toggleT3Trap() {
+      t3State.showTrap = !t3State.showTrap;
+      document.getElementById('t3-btn-trap').classList.toggle('rose-active', t3State.showTrap);
+      renderTab3Trap();
+    }
+
+    function buildT3Controls() {
+      const area = document.getElementById('t3-controls-area');
+      const idx = t3State.caseIdx;
+
+      if (idx === 0) {
+        area.innerHTML = `
+          <div class="slider-item">
+            <div class="slider-head"><span>Tổng sản lượng năm ngoái</span><span class="slider-val" id="t3-v0">${fmtIntSpace(t3State.p0_oldTotal)} tấn</span></div>
+            <input type="range" min="2000" max="5000" step="100" value="${t3State.p0_oldTotal}" oninput="t3State.p0_oldTotal=Number(this.value);renderTab3();" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><span>Đơn vị I vượt mức (%)</span><span class="slider-val" id="t3-v1">+${t3State.p0_r1}%</span></div>
+            <input type="range" min="5" max="30" step="1" value="${t3State.p0_r1}" oninput="t3State.p0_r1=Number(this.value);renderTab3();" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><span>Đơn vị II vượt mức (%)</span><span class="slider-val amber" id="t3-v2">+${t3State.p0_r2}%</span></div>
+            <input type="range" class="amber-range" min="2" max="25" step="1" value="${t3State.p0_r2}" oninput="t3State.p0_r2=Number(this.value);renderTab3();" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><span>Tổng sản lượng năm nay</span><span class="slider-val teal" id="t3-v3">${fmtIntSpace(t3State.p0_newTotal)} tấn</span></div>
+            <input type="range" class="teal-range" min="2200" max="6200" step="5" value="${t3State.p0_newTotal}" oninput="t3State.p0_newTotal=Number(this.value);renderTab3();" />
+          </div>`;
+      } else if (idx === 1) {
+        area.innerHTML = `
+          <div class="slider-item">
+            <div class="slider-head"><span>Tổng hai chữ số (x + y)</span><span class="slider-val" id="t3-v0">${t3State.p1_sum}</span></div>
+            <input type="range" min="3" max="17" step="1" value="${t3State.p1_sum}" oninput="t3State.p1_sum=Number(this.value);renderTab3();" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><span>Số đảo ngược lớn hơn (10y + x) − (10x + y)</span><span class="slider-val amber" id="t3-v1">${t3State.p1_diff}</span></div>
+            <input type="range" class="amber-range" min="9" max="72" step="9" value="${t3State.p1_diff}" oninput="t3State.p1_diff=Number(this.value);renderTab3();" />
+          </div>`;
+      } else if (idx === 2) {
+        area.innerHTML = `
+          <div class="slider-item">
+            <div class="slider-head"><span>Thử kéo số lần đạt 8 điểm (x) — tự giữ x + y = 18</span><span class="slider-val" id="t3-v0">x = ${t3State.p2_tryX}, y = ${18 - t3State.p2_tryX}</span></div>
+            <input type="range" min="0" max="18" step="1" value="${t3State.p2_tryX}" oninput="t3State.p2_tryX=Number(this.value);renderTab3();" />
+          </div>`;
+      } else {
+        area.innerHTML = `
+          <div class="slider-item">
+            <div class="slider-head"><span>Tổng hai số (x + y)</span><span class="slider-val" id="t3-v0">${fmtIntSpace(t3State.p3_sum)}</span></div>
+            <input type="range" min="400" max="1500" step="1" value="${t3State.p3_sum}" oninput="t3State.p3_sum=Number(this.value);renderTab3();" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><span>Thương phép chia (q)</span><span class="slider-val amber" id="t3-v1">${t3State.p3_q}</span></div>
+            <input type="range" class="amber-range" min="1" max="5" step="1" value="${t3State.p3_q}" oninput="t3State.p3_q=Number(this.value);renderTab3();" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><span>Số dư phép chia (r)</span><span class="slider-val teal" id="t3-v2">${t3State.p3_rem}</span></div>
+            <input type="range" class="teal-range" min="10" max="300" step="2" value="${t3State.p3_rem}" oninput="t3State.p3_rem=Number(this.value);renderTab3();" />
+          </div>`;
+      }
+    }
+
+    function renderTab3() {
+      const idx = t3State.caseIdx;
+      const pBox = document.getElementById('t3-problem-text');
+
+      if (idx === 0) {
+        document.getElementById('t3-v0').textContent = fmtIntSpace(t3State.p0_oldTotal) + ' tấn';
+        document.getElementById('t3-v1').textContent = '+' + t3State.p0_r1 + '%';
+        document.getElementById('t3-v2').textContent = '+' + t3State.p0_r2 + '%';
+        document.getElementById('t3-v3').textContent = fmtIntSpace(t3State.p0_newTotal) + ' tấn';
+        pBox.innerHTML = `<strong>Bài 1.17 (tr. 23):</strong> Năm ngoái hai đơn vị thu hoạch <strong>${fmtIntSpace(t3State.p0_oldTotal)} tấn</strong> thóc. Năm nay thu hoạch <strong>${fmtIntSpace(t3State.p0_newTotal)} tấn</strong>. Biết năm nay đơn vị I vượt mức <strong>${t3State.p0_r1}%</strong>, đơn vị II vượt mức <strong>${t3State.p0_r2}%</strong>. Hỏi <strong>năm nay</strong> mỗi đơn vị thu hoạch bao nhiêu tấn?`;
+      } else if (idx === 1) {
+        document.getElementById('t3-v0').textContent = t3State.p1_sum;
+        document.getElementById('t3-v1').textContent = t3State.p1_diff;
+        pBox.innerHTML = `<strong>Bài 1.15 (tr. 23):</strong> Tìm số tự nhiên n có hai chữ số, biết tổng hai chữ số bằng <strong>${t3State.p1_sum}</strong>, và nếu viết hai chữ số theo thứ tự ngược lại thì được số mới lớn hơn n là <strong>${t3State.p1_diff} đơn vị</strong>.`;
+      } else if (idx === 2) {
+        document.getElementById('t3-v0').textContent = `x = ${t3State.p2_tryX}, y = ${18 - t3State.p2_tryX}`;
+        pBox.innerHTML = `<strong>Bài 1.16 (tr. 23):</strong> Điểm trung bình của vận động viên sau <strong>100 lần bắn</strong> là <strong>8,69 điểm</strong>. Bảng ghi: 10 điểm (25 lần), 9 điểm (42 lần), <strong>8 điểm (x?)</strong>, 7 điểm (15 lần), <strong>6 điểm (y?)</strong>. Tìm hai số bị mờ x, y.`;
+      } else {
+        document.getElementById('t3-v0').textContent = fmtIntSpace(t3State.p3_sum);
+        document.getElementById('t3-v1').textContent = t3State.p3_q;
+        document.getElementById('t3-v2').textContent = t3State.p3_rem;
+        pBox.innerHTML = `<strong>Ví dụ 1 (tr. 21):</strong> Tìm hai số tự nhiên có tổng bằng <strong>${fmtIntSpace(t3State.p3_sum)}</strong>, biết rằng nếu lấy số lớn chia cho số nhỏ thì được thương là <strong>${t3State.p3_q}</strong> và số dư là <strong>${t3State.p3_rem}</strong>.`;
+      }
+
+      renderTab3Viz();
+      renderTab3Steps();
+      renderTab3Trap();
+    }
+
+    function renderTab3Trap() {
+      const box = document.getElementById('t3-trap-box');
+      box.classList.toggle('show', t3State.showTrap);
+      if (!t3State.showTrap) return;
+      const idx = t3State.caseIdx;
+
+      if (idx === 0) {
+        box.innerHTML =
+          `<div class="trap-title">⚠ Bẫy kết luận: Đề hỏi NĂM NAY, không phải năm ngoái!</div>` +
+          `Vì ta gọi ẩn x, y là sản lượng <strong>năm ngoái</strong>, nên sau khi tìm ra x = 2 100 và y = 1 500 ` +
+          `phải tính thêm sản lượng năm nay: <span class="c-teal">1,15x = 2 415 tấn</span> và <span class="c-teal">1,12y = 1 680 tấn</span>!`;
+      } else if (idx === 1) {
+        box.innerHTML =
+          `<div class="trap-title">⚠ Bẫy cấu tạo số: Viết nhầm xy (phép nhân) thay vì 10x + y!</div>` +
+          `Số có hai chữ số với hàng chục x và hàng đơn vị y phải viết dưới dạng tổng giá trị vị trí: ` +
+          `<strong>n = 10x + y</strong> (ví dụ 48 = 10·4 + 8), số đảo ngược là <strong>10y + x</strong>. Điều kiện chặt: x, y ∈ ℕ; 1 ≤ x ≤ 9; 0 ≤ y ≤ 9.`;
+      } else if (idx === 2) {
+        box.innerHTML =
+          `<div class="trap-title">⚠ Bẫy công thức điểm trung bình!</div>` +
+          `Tổng điểm của 100 lần bắn là <strong>8,69 × 100 = 869 điểm</strong>, không phải chia cho 5 mức điểm! ` +
+          `Mỗi mức điểm phải nhân với tần số tương ứng: 10·25 + 9·42 + 8x + 7·15 + 6y = 869.`;
+      } else {
+        box.innerHTML =
+          `<div class="trap-title">⚠ Bẫy quên điều kiện số chia lớn hơn số dư (y &gt; r)!</div>` +
+          `Trong phép chia có dư x = q·y + r, số chia y bắt buộc phải <strong>lớn hơn số dư r</strong> (` +
+          `ở Ví dụ 1 là <strong>y &gt; ${t3State.p3_rem}</strong>). Nếu giải ra y ≤ r thì phải loại nghiệm!`;
+      }
+    }
+
+    function renderTab3Viz() {
+      const idx = t3State.caseIdx;
+      const svg = document.getElementById('t3-svg');
+      const vTitle = document.getElementById('t3-viz-title');
+      const vPill = document.getElementById('t3-viz-pill');
+
+      if (idx === 0) {
+        vTitle.textContent = 'Biểu đồ sản lượng thóc Năm ngoái vs Năm nay (Bài 1.17)';
+        const { p0_oldTotal: T0, p0_r1: r1, p0_r2: r2, p0_newTotal: T1 } = t3State;
+        const diffR = r1 - r2;
+        const inc = T1 - T0;
+        // (r1/100)x + (r2/100)y = inc, x+y=T0 => (r1-r2)x = 100*inc - r2*T0
+        let valid = diffR !== 0;
+        let x = 0, y = 0;
+        if (valid) {
+          x = (100 * inc - r2 * T0) / diffR;
+          y = T0 - x;
+          valid = x > 0 && y > 0 && x < T0 && y < T0;
+        }
+        vPill.className = valid ? 'pill pill-teal' : 'pill pill-rose';
+        vPill.textContent = valid ? `Tăng thêm +${fmtIntSpace(inc)} tấn` : 'Điều chỉnh dữ kiện';
+
+        if (!valid) {
+          svg.innerHTML =
+            `<rect x="40" y="55" width="680" height="130" rx="8" fill="#FFF1F2" stroke="#FECDD3" stroke-width="2"/>` +
+            `<text x="380" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#E11D48">Sản lượng năm nay nằm ngoài khoảng [${fmtNum(T0 * (1 + Math.min(r1, r2) / 100), 0)}, ${fmtNum(T0 * (1 + Math.max(r1, r2) / 100), 0)}] tấn</text>` +
+            `<text x="380" y="140" text-anchor="middle" font-size="15" fill="#881337">Hoặc hai mức vượt % bằng nhau (r₁ = r₂). Hãy chỉnh thanh trượt hoặc bấm Khôi phục số liệu SGK.</text>`;
+          return;
+        }
+
+        const xNew = x * (1 + r1 / 100);
+        const yNew = y * (1 + r2 / 100);
+        const maxVal = Math.max(xNew, yNew) * 1.18;
+        const baseY = 198, maxH = 148;
+
+        const drawBar = (cx, val, addVal, colorMain, colorAdd, labelTop, labelBot) => {
+          const hBase = (val / maxVal) * maxH;
+          const hAdd = (addVal / maxVal) * maxH;
+          let s = '';
+          s += `<rect x="${cx - 38}" y="${baseY - hBase}" width="76" height="${hBase}" fill="${colorMain}"/>`;
+          if (hAdd > 0) {
+            s += `<rect x="${cx - 38}" y="${baseY - hBase - hAdd}" width="76" height="${hAdd}" fill="${colorAdd}"/>`;
+          }
+          s += `<text x="${cx}" y="${baseY - hBase - hAdd - 8}" text-anchor="middle" font-size="14" font-weight="700" fill="#0B2B4D">${labelTop}</text>`;
+          s += `<text x="${cx}" y="${baseY + 20}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#475569">${labelBot}</text>`;
+          return s;
+        };
+
+        let html = '';
+        html += `<line x1="48" y1="${baseY}" x2="712" y2="${baseY}" stroke="#0B2B4D" stroke-width="2"/>`;
+        html += drawBar(140, x, 0, '#93C5FD', '#1D4ED8', fmtNum(x, 0) + ' tấn', 'ĐV I · Năm ngoái');
+        html += drawBar(250, x, xNew - x, '#93C5FD', '#1D4ED8', fmtNum(xNew, 0) + ' tấn', `ĐV I · Năm nay (+${r1}%)`);
+        html += drawBar(470, y, 0, '#FCD34D', '#D97706', fmtNum(y, 0) + ' tấn', 'ĐV II · Năm ngoái');
+        html += drawBar(580, y, yNew - y, '#FCD34D', '#D97706', fmtNum(yNew, 0) + ' tấn', `ĐV II · Năm nay (+${r2}%)`);
+
+        // Legend
+        html += `<rect x="295" y="14" width="170" height="28" rx="4" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>`;
+        html += `<text x="380" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">Đậm = phần vượt mức</text>`;
+        svg.innerHTML = html;
+
+      } else if (idx === 1) {
+        vTitle.textContent = 'Cấu tạo thập phân số có 2 chữ số & số đảo ngược (Bài 1.15)';
+        const S = t3State.p1_sum;
+        const D = t3State.p1_diff;
+        const diffDigit = D / 9; // y - x
+        const x = (S - diffDigit) / 2;
+        const y = (S + diffDigit) / 2;
+        const valid = Number.isInteger(x) && Number.isInteger(y) && x >= 1 && x <= 9 && y >= 0 && y <= 9;
+
+        vPill.className = valid ? 'pill pill-teal' : 'pill pill-rose';
+        vPill.textContent = valid ? `Số cần tìm: n = ${x}${y}` : 'Không là chữ số nguyên';
+
+        if (!valid) {
+          svg.innerHTML =
+            `<rect x="40" y="55" width="680" height="130" rx="8" fill="#FFF1F2" stroke="#FECDD3" stroke-width="2"/>` +
+            `<text x="380" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#E11D48">Nghiệm x = ${fmtNum(x, 1)}, y = ${fmtNum(y, 1)} không thỏa mãn chữ số tự nhiên (1 ≤ x ≤ 9, 0 ≤ y ≤ 9)</text>` +
+            `<text x="380" y="140" text-anchor="middle" font-size="15" fill="#881337">Gợi ý: S = x + y và D/9 = y − x phải cùng chẵn hoặc cùng lẻ!</text>`;
+          return;
+        }
+
+        const nOrig = 10 * x + y;
+        const nRev = 10 * y + x;
+        let html = '';
+        // Card 1: Original number
+        html += `<rect x="28" y="28" width="290" height="186" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>`;
+        html += `<text x="173" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#1D4ED8">Số ban đầu: n = 10x + y</text>`;
+        html += `<rect x="74" y="76" width="84" height="72" rx="6" fill="#1D4ED8"/>`;
+        html += `<text x="116" y="124" text-anchor="middle" font-size="38" font-weight="800" fill="#FFFFFF">${x}</text>`;
+        html += `<text x="116" y="168" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1D4ED8">Chục: ${x}×10</text>`;
+        html += `<rect x="188" y="76" width="84" height="72" rx="6" fill="#D97706"/>`;
+        html += `<text x="230" y="124" text-anchor="middle" font-size="38" font-weight="800" fill="#FFFFFF">${y}</text>`;
+        html += `<text x="230" y="168" text-anchor="middle" font-size="13.5" font-weight="700" fill="#D97706">Đơn vị: ${y}×1</text>`;
+        html += `<text x="173" y="200" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0B2B4D">= ${10 * x} + ${y} = ${nOrig}</text>`;
+
+        // Center arrow
+        html += `<text x="380" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">Đảo vị trí</text>`;
+        html += `<line x1="332" y1="114" x2="424" y2="114" stroke="#059669" stroke-width="3"/>`;
+        html += `<polygon points="424,107 438,114 424,121" fill="#059669"/>`;
+        html += `<rect x="332" y="132" width="96" height="32" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>`;
+        html += `<text x="380" y="153" text-anchor="middle" font-size="15" font-weight="700" fill="#059669">+${D} đv</text>`;
+
+        // Card 2: Reversed number
+        html += `<rect x="442" y="28" width="290" height="186" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2"/>`;
+        html += `<text x="587" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#D97706">Số đảo ngược: 10y + x</text>`;
+        html += `<rect x="488" y="76" width="84" height="72" rx="6" fill="#D97706"/>`;
+        html += `<text x="530" y="124" text-anchor="middle" font-size="38" font-weight="800" fill="#FFFFFF">${y}</text>`;
+        html += `<text x="530" y="168" text-anchor="middle" font-size="13.5" font-weight="700" fill="#D97706">Chục: ${y}×10</text>`;
+        html += `<rect x="602" y="76" width="84" height="72" rx="6" fill="#1D4ED8"/>`;
+        html += `<text x="644" y="124" text-anchor="middle" font-size="38" font-weight="800" fill="#FFFFFF">${x}</text>`;
+        html += `<text x="644" y="168" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1D4ED8">Đơn vị: ${x}×1</text>`;
+        html += `<text x="587" y="200" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0B2B4D">= ${10 * y} + ${x} = ${nRev}</text>`;
+
+        svg.innerHTML = html;
+
+      } else if (idx === 2) {
+        vTitle.textContent = 'Biểu đồ tần số 100 lần bắn & Điểm trung bình (Bài 1.16)';
+        const x = t3State.p2_tryX;
+        const y = 18 - x;
+        const totalScore = 10 * 25 + 9 * 42 + 8 * x + 7 * 15 + 6 * y;
+        const avg = totalScore / 100;
+        const isExact = x === 14;
+
+        vPill.className = isExact ? 'pill pill-teal' : 'pill pill-amber';
+        vPill.textContent = isExact ? 'Khớp chuẩn: TB = 8,69 điểm!' : `Thử nghiệm: TB = ${fmtNum(avg, 2)} (mục tiêu 8,69)`;
+
+        const bars = [
+          { score: 10, freq: 25, color: '#94A3B8', tag: '25' },
+          { score: 9,  freq: 42, color: '#94A3B8', tag: '42' },
+          { score: 8,  freq: x,  color: '#1D4ED8', tag: `x = ${x}` },
+          { score: 7,  freq: 15, color: '#94A3B8', tag: '15' },
+          { score: 6,  freq: y,  color: '#D97706', tag: `y = ${y}` }
+        ];
+
+        const baseY = 196, maxH = 136, maxF = 45;
+        let html = '';
+        html += `<line x1="46" y1="${baseY}" x2="500" y2="${baseY}" stroke="#0B2B4D" stroke-width="2"/>`;
+        bars.forEach((b, i) => {
+          const cx = 92 + i * 90;
+          const h = (b.freq / maxF) * maxH;
+          html += `<rect x="${cx - 28}" y="${baseY - h}" width="56" height="${h}" rx="3" fill="${b.color}"/>`;
+          html += `<text x="${cx}" y="${baseY - h - 8}" text-anchor="middle" font-size="14" font-weight="700" fill="${b.color === '#94A3B8' ? '#334155' : b.color}">${b.tag}</text>`;
+          html += `<text x="${cx}" y="${baseY + 22}" text-anchor="middle" font-size="14" font-weight="700" fill="#0B2B4D">${b.score} điểm</text>`;
+        });
+
+        // Right gauge box
+        const boxFill = isExact ? '#ECFDF5' : '#FFFBEB';
+        const boxStroke = isExact ? '#059669' : '#D97706';
+        html += `<rect x="524" y="24" width="218" height="196" rx="8" fill="${boxFill}" stroke="${boxStroke}" stroke-width="2"/>`;
+        html += `<text x="633" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#0B2B4D">Kiểm tra tổng điểm</text>`;
+        html += `<text x="633" y="96" text-anchor="middle" font-size="30" font-weight="800" fill="${boxStroke}">${fmtNum(avg, 2)}</text>`;
+        html += `<text x="633" y="122" text-anchor="middle" font-size="13.5" font-weight="600" fill="#475569">Mục tiêu SGK: 8,69 điểm</text>`;
+        html += `<line x1="546" y1="138" x2="720" y2="138" stroke="#CBD5E1" stroke-width="1.5"/>`;
+        html += `<text x="633" y="164" text-anchor="middle" font-size="14" font-weight="700" fill="#0B2B4D">Tổng điểm: ${totalScore} / 869</text>`;
+        html += `<text x="633" y="190" text-anchor="middle" font-size="13.5" font-weight="700" fill="${isExact ? '#059669' : '#E11D48'}">${isExact ? '✓ Nghiệm chính xác!' : `Lệch ${fmtIntSpace(totalScore - 869)} điểm`}</text>`;
+
+        svg.innerHTML = html;
+
+      } else {
+        vTitle.textContent = 'Sơ đồ đoạn thẳng phép chia có dư (Ví dụ 1, tr. 21)';
+        const { p3_sum: S, p3_q: q, p3_rem: r } = t3State;
+        // x + y = S, x = q*y + r => (q+1)y = S - r
+        const y = (S - r) / (q + 1);
+        const x = S - y;
+        const isInt = (S - r) % (q + 1) === 0;
+        const valid = isInt && y > r && x > y;
+
+        vPill.className = valid ? 'pill pill-teal' : 'pill pill-rose';
+        vPill.textContent = valid ? `x = ${x}, y = ${y} (y > ${r})` : (y <= r ? `Loại: y ≤ số dư ${r}` : 'Không phải số tự nhiên');
+
+        if (y <= 0) {
+          svg.innerHTML = `<text x="380" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#E11D48">Hãy tăng tổng S lớn hơn số dư r!</text>`;
+          return;
+        }
+
+        const scaleX = 560 / Math.max(x, 1);
+        const yW = y * scaleX;
+        const rW = r * scaleX;
+        const startX = 148;
+
+        let html = '';
+        // Row 1: Số nhỏ y
+        html += `<text x="134" y="72" text-anchor="end" font-size="15.5" font-weight="700" fill="#D97706">Số nhỏ (y):</text>`;
+        html += `<rect x="${startX}" y="48" width="${yW}" height="36" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>`;
+        html += `<text x="${startX + yW / 2}" y="72" text-anchor="middle" font-size="14.5" font-weight="700" fill="#92400E">y = ${fmtNum(y, 1)}</text>`;
+
+        // Row 2: Số lớn x = q*y + r
+        html += `<text x="134" y="138" text-anchor="end" font-size="15.5" font-weight="700" fill="#1D4ED8">Số lớn (x):</text>`;
+        for (let k = 0; k < q; k++) {
+          const bx = startX + k * yW;
+          html += `<rect x="${bx}" y="114" width="${yW}" height="36" rx="3" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2"/>`;
+          if (yW > 42) {
+            html += `<text x="${bx + yW / 2}" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">y</text>`;
+          }
+        }
+        const remX = startX + q * yW;
+        html += `<rect x="${remX}" y="114" width="${Math.max(rW, 24)}" height="36" rx="3" fill="#FECDD3" stroke="#E11D48" stroke-width="2"/>`;
+        html += `<text x="${remX + Math.max(rW, 24) / 2}" y="138" text-anchor="middle" font-size="13.5" font-weight="700" fill="#E11D48">+${r}</text>`;
+
+        // Bottom equation summary
+        html += `<rect x="46" y="176" width="668" height="48" rx="6" fill="${valid ? '#ECFDF5' : '#FFF1F2'}" stroke="${valid ? '#A7F3D0' : '#FECDD3'}" stroke-width="1.5"/>`;
+        html += `<text x="380" y="206" text-anchor="middle" font-size="15.5" font-weight="700" fill="${valid ? '#059669' : '#E11D48'}">Tổng x + y = (${q} + 1)y + ${r} = ${fmtIntSpace(S)}  ⇒  ${q + 1}y = ${fmtIntSpace(S - r)}  ⇒  y = ${fmtNum(y, 2)}, x = ${fmtNum(x, 2)}</text>`;
+
+        svg.innerHTML = html;
+      }
+    }
+
+    function renderTab3Steps() {
+      const idx = t3State.caseIdx;
+      const s = t3State.step;
+      const body = document.getElementById('t3-steps-body');
+
+      if (idx === 0) {
+        const { p0_oldTotal: T0, p0_r1: r1, p0_r2: r2, p0_newTotal: T1 } = t3State;
+        const inc = T1 - T0;
+        const diffR = r1 - r2;
+        const x = diffR !== 0 ? (100 * inc - r2 * T0) / diffR : NaN;
+        const y = T0 - x;
+        const valid = isFinite(x) && x > 0 && y > 0 && x < T0;
+        const xNew = x * (1 + r1 / 100);
+        const yNew = y * (1 + r2 / 100);
+
+        if (s === 1) {
+          body.innerHTML = `
+            <div class="step-box">
+              <div class="step-heading"><span>Bước 1: Gọi ẩn sản lượng năm ngoái &amp; lập hệ</span><span class="pill pill-cobalt">0 &lt; x, y &lt; ${fmtIntSpace(T0)}</span></div>
+              <div>• Gọi sản lượng năm ngoái của đơn vị I là <span class="c-cobalt">x</span> (tấn), đơn vị II là <span class="c-amber">y</span> (tấn).<br/>
+              • Sản lượng vượt mức năm nay: đơn vị I tăng <strong>${fmtNum(r1 / 100, 2)}x</strong>, đơn vị II tăng <strong>${fmtNum(r2 / 100, 2)}y</strong>; tổng tăng thêm <strong>${fmtIntSpace(T1)} − ${fmtIntSpace(T0)} = ${fmtIntSpace(inc)} tấn</strong>.</div>
+              <div class="math-eq">
+                <div class="sys-brace"><div class="sys-brace-bar"></div>
+                  <div class="sys-lines">
+                    <div>x + y = ${fmtIntSpace(T0)}</div>
+                    <div>${fmtNum(r1 / 100, 2)}x + ${fmtNum(r2 / 100, 2)}y = ${fmtIntSpace(inc)}  (hay ${fmtNum(1 + r1 / 100, 2)}x + ${fmtNum(1 + r2 / 100, 2)}y = ${fmtIntSpace(T1)})</div>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        } else if (s === 2) {
+          body.innerHTML = `
+            <div class="step-box step-2">
+              <div class="step-heading"><span>Bước 2: Giải hệ bằng phương pháp cộng đại số</span><span class="pill pill-amber">Khử ẩn y</span></div>
+              <div>Nhân phương trình (1) với <strong>${fmtNum(r2 / 100, 2)}</strong> rồi trừ từng vế:</div>
+              <div class="math-eq">
+                ${fmtNum(r2 / 100, 2)}x + ${fmtNum(r2 / 100, 2)}y = ${fmtNum((r2 / 100) * T0, 2)}<br/>
+                (${fmtNum(r1 / 100, 2)} − ${fmtNum(r2 / 100, 2)})x = ${fmtIntSpace(inc)} − ${fmtNum((r2 / 100) * T0, 2)} = ${fmtNum(inc - (r2 / 100) * T0, 2)}<br/>
+                ⇒ <span class="c-cobalt">x = ${fmtNum(x, 1)}</span> (tấn) · <span class="c-amber">y = ${fmtIntSpace(T0)} − x = ${fmtNum(y, 1)}</span> (tấn)
+              </div>
+            </div>`;
+        } else {
+          body.innerHTML = `
+            <div class="step-box step-3">
+              <div class="step-heading"><span>Bước 3: Tính sản lượng NĂM NAY &amp; Kết luận</span><span class="pill ${valid ? 'pill-teal' : 'pill-rose'}">${valid ? 'Thỏa mãn ĐK' : 'Không hợp lệ'}</span></div>
+              ${valid ? `
+                <div class="kpi-grid">
+                  <div class="kpi-card cobalt"><span class="kpi-label">ĐV I năm nay (×${fmtNum(1 + r1 / 100, 2)})</span><span class="kpi-value">${fmtNum(xNew, 1)} tấn</span></div>
+                  <div class="kpi-card amber"><span class="kpi-label">ĐV II năm nay (×${fmtNum(1 + r2 / 100, 2)})</span><span class="kpi-value">${fmtNum(yNew, 1)} tấn</span></div>
+                  <div class="kpi-card teal"><span class="kpi-label">Tổng kiểm chứng</span><span class="kpi-value">${fmtNum(xNew + yNew, 1)} tấn</span></div>
+                </div>
+                <div><strong>Kết luận:</strong> Năm nay đơn vị thứ nhất thu hoạch <strong>${fmtNum(xNew, 1)} tấn</strong>, đơn vị thứ hai thu hoạch <strong>${fmtNum(yNew, 1)} tấn</strong>.</div>
+              ` : `<div style="color:#E11D48;font-weight:600;">Dữ kiện hiện tại không tạo nghiệm dương trong khoảng (0; ${fmtIntSpace(T0)}).</div>`}
+            </div>`;
+        }
+      } else if (idx === 1) {
+        const S = t3State.p1_sum, D = t3State.p1_diff, d9 = D / 9;
+        const x = (S - d9) / 2, y = (S + d9) / 2;
+        const valid = Number.isInteger(x) && Number.isInteger(y) && x >= 1 && x <= 9 && y >= 0 && y <= 9;
+        if (s === 1) {
+          body.innerHTML = `
+            <div class="step-box">
+              <div class="step-heading"><span>Bước 1: Biểu diễn cấu tạo thập phân &amp; lập hệ</span><span class="pill pill-cobalt">x, y ∈ ℕ; 1 ≤ x ≤ 9; 0 ≤ y ≤ 9</span></div>
+              <div>• Số cần tìm là <strong>n = 10x + y</strong>; viết ngược lại được số mới <strong>10y + x</strong>.<br/>
+              • Hiệu hai số: (10y + x) − (10x + y) = 9y − 9x = ${D} ⇔ <strong>−x + y = ${d9}</strong>.</div>
+              <div class="math-eq">
+                <div class="sys-brace"><div class="sys-brace-bar"></div>
+                  <div class="sys-lines">
+                    <div>x + y = ${S}</div>
+                    <div>−x + y = ${d9}</div>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        } else if (s === 2) {
+          body.innerHTML = `
+            <div class="step-box step-2">
+              <div class="step-heading"><span>Bước 2: Cộng từng vế hai phương trình</span><span class="pill pill-amber">Khử ẩn x</span></div>
+              <div class="math-eq">
+                (x − x) + (y + y) = ${S} + ${d9}  ⇔  2y = ${S + d9}  ⇒  <span class="c-amber">y = ${fmtNum(y, 1)}</span><br/>
+                Thay vào (1): x = ${S} − ${fmtNum(y, 1)} = <span class="c-cobalt">${fmtNum(x, 1)}</span>
+              </div>
+            </div>`;
+        } else {
+          body.innerHTML = `
+            <div class="step-box step-3">
+              <div class="step-heading"><span>Bước 3: Đối chiếu điều kiện chữ số &amp; Kết luận</span><span class="pill ${valid ? 'pill-teal' : 'pill-rose'}">${valid ? 'Thỏa mãn ĐK' : 'Loại nghiệm'}</span></div>
+              <div>${valid
+                ? `Cả x = <strong>${x}</strong> và y = <strong>${y}</strong> đều là chữ số tự nhiên thỏa mãn điều kiện. Thử lại: ${y}${x} − ${x}${y} = ${D}.<br/><strong>Kết luận:</strong> Số tự nhiên n cần tìm là <strong>${x}${y}</strong>.`
+                : `<span style="color:#E11D48;font-weight:600;">Nghiệm x = ${fmtNum(x, 1)}, y = ${fmtNum(y, 1)} không thỏa mãn điều kiện chữ số tự nhiên (1 ≤ x ≤ 9; 0 ≤ y ≤ 9).</span>`}</div>
+            </div>`;
+        }
+      } else if (idx === 2) {
+        if (s === 1) {
+          body.innerHTML = `
+            <div class="step-box">
+              <div class="step-heading"><span>Bước 1: Lập hệ từ tổng số lần bắn &amp; tổng điểm</span><span class="pill pill-cobalt">x, y ∈ ℕ*</span></div>
+              <div>• Tổng 100 lần bắn: 25 + 42 + x + 15 + y = 100 ⇔ <strong>x + y = 18</strong>.<br/>
+              • Tổng điểm = 100 × 8,69 = 869: 250 + 378 + 8x + 105 + 6y = 869 ⇔ 8x + 6y = 136 ⇔ <strong>4x + 3y = 68</strong>.</div>
+              <div class="math-eq">
+                <div class="sys-brace"><div class="sys-brace-bar"></div>
+                  <div class="sys-lines">
+                    <div>x + y = 18</div>
+                    <div>4x + 3y = 68</div>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        } else if (s === 2) {
+          body.innerHTML = `
+            <div class="step-box step-2">
+              <div class="step-heading"><span>Bước 2: Nhân phương trình (1) với 3 rồi trừ từng vế</span><span class="pill pill-amber">Khử ẩn y</span></div>
+              <div class="math-eq">
+                3x + 3y = 54  và  4x + 3y = 68<br/>
+                Trừ vế với vế: (4x − 3x) = 68 − 54 ⇒ <span class="c-cobalt">x = 14</span><br/>
+                Thay vào (1): <span class="c-amber">y = 18 − 14 = 4</span>
+              </div>
+            </div>`;
+        } else {
+          body.innerHTML = `
+            <div class="step-box step-3">
+              <div class="step-heading"><span>Bước 3: Kiểm tra &amp; Kết luận (Bài 1.16)</span><span class="pill pill-teal">Thỏa mãn x, y ∈ ℕ*</span></div>
+              <div>Thử lại: (10·25 + 9·42 + 8·14 + 7·15 + 6·4) / 100 = 869 / 100 = <strong>8,69 điểm</strong>.<br/>
+              <strong>Kết luận:</strong> Số lần bắn được 8 điểm là <strong>14 lần</strong>, số lần bắn được 6 điểm là <strong>4 lần</strong>.</div>
+            </div>`;
+        }
+      } else {
+        const { p3_sum: S, p3_q: q, p3_rem: r } = t3State;
+        const y = (S - r) / (q + 1);
+        const x = S - y;
+        const valid = (S - r) % (q + 1) === 0 && y > r && x > y;
+        if (s === 1) {
+          body.innerHTML = `
+            <div class="step-box">
+              <div class="step-heading"><span>Bước 1: Chọn ẩn &amp; đặt điều kiện phép chia có dư</span><span class="pill pill-cobalt">x, y ∈ ℕ; y &gt; ${r}; x &gt; y</span></div>
+              <div>• Gọi số lớn là <span class="c-cobalt">x</span>, số nhỏ là <span class="c-amber">y</span> (số chia y phải lớn hơn số dư ${r}).<br/>
+              • Phép chia x cho y được thương ${q} dư ${r} cho ta đẳng thức <strong>x = ${q}y + ${r}</strong>.</div>
+              <div class="math-eq">
+                <div class="sys-brace"><div class="sys-brace-bar"></div>
+                  <div class="sys-lines">
+                    <div>x + y = ${fmtIntSpace(S)}</div>
+                    <div>x − ${q}y = ${r}</div>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        } else if (s === 2) {
+          body.innerHTML = `
+            <div class="step-box step-2">
+              <div class="step-heading"><span>Bước 2: Trừ từng vế để khử x</span><span class="pill pill-amber">Cộng đại số</span></div>
+              <div class="math-eq">
+                (x + y) − (x − ${q}y) = ${fmtIntSpace(S)} − ${r}<br/>
+                ⇔ ${q + 1}y = ${fmtIntSpace(S - r)} ⇒ <span class="c-amber">y = ${fmtNum(y, 2)}</span><br/>
+                ⇒ <span class="c-cobalt">x = ${fmtIntSpace(S)} − ${fmtNum(y, 2)} = ${fmtNum(x, 2)}</span>
+              </div>
+            </div>`;
+        } else {
+          body.innerHTML = `
+            <div class="step-box step-3">
+              <div class="step-heading"><span>Bước 3: Đối chiếu điều kiện y &gt; ${r} &amp; Kết luận</span><span class="pill ${valid ? 'pill-teal' : 'pill-rose'}">${valid ? 'Thỏa mãn ĐK' : 'Loại nghiệm'}</span></div>
+              <div>${valid
+                ? `Cả x = <strong>${fmtIntSpace(x)}</strong> và y = <strong>${fmtIntSpace(y)}</strong> đều là số tự nhiên và y = ${y} &gt; ${r}.<br/><strong>Kết luận:</strong> Hai số tự nhiên cần tìm là <strong>${fmtIntSpace(x)}</strong> và <strong>${fmtIntSpace(y)}</strong>.`
+                : `<span style="color:#E11D48;font-weight:600;">Nghiệm y = ${fmtNum(y, 2)} không thỏa mãn đồng thời y ∈ ℕ và y &gt; ${r}. Hãy chỉnh lại tổng S, thương q hoặc số dư r!</span>`}</div>
+            </div>`;
+        }
+      }
+    }
+
+    /* ============================================================
+       INITIALIZE
+       ============================================================ */
+    buildT3Controls();
+    renderTab1();
+    renderTab2();
+    renderTab3();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 7 KNTT - Bài 36: Hình hộp chữ nhật và hình lập phương | HPEduVerse MathLab</title>
+  <style>
+    :root {
+      --navy-900: #0B2B4D;
+      --navy-700: #163E6C;
+      --coral-500: #FF6036;
+      --bg-app: #F3F6FA;
+      --bg-panel: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-light: #D9E2EC;
+      --border-strong: #BCCCDC;
+      --text-main: #102A43;
+      --text-muted: #486581;
+      --cobalt: #1D4ED8;
+      --cobalt-bg: #EFF6FF;
+      --cobalt-border: #93C5FD;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FCD34D;
+      --teal: #059669;
+      --teal-bg: #ECFDF5;
+      --teal-border: #6EE7B7;
+      --rose: #E11D48;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FDA4AF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Top Brand Bar */
+    .topbar {
+      height: 58px;
+      min-height: 58px;
+      background-color: var(--navy-900);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 3px solid var(--coral-500);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-safezone {
+      width: 40px;
+      height: 40px;
+      background-color: #FFFFFF;
+      border-radius: 6px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-safezone svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-chapter {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #CBD5E1;
+    }
+
+    .brand-lesson {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      height: 100%;
+      align-items: flex-end;
+    }
+
+    .tab-btn {
+      background-color: var(--navy-700);
+      color: #E2E8F0;
+      border: 1px solid #2A5282;
+      border-bottom: none;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px 6px 0 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: #1E4E87;
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active {
+      background-color: var(--bg-app);
+      color: var(--navy-900);
+      border-color: var(--bg-app);
+      font-weight: 700;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      display: none;
+      grid-template-columns: 1.28fr 1fr;
+      gap: 14px;
+      padding: 14px;
+      overflow: hidden;
+      height: calc(100dvh - 58px);
+    }
+
+    .workspace.active {
+      display: grid;
+    }
+
+    .panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 10px 14px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 13.8px;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid transparent;
+    }
+
+    .badge-navy {
+      background-color: var(--navy-900);
+      color: #FFFFFF;
+    }
+
+    .badge-cobalt {
+      background-color: var(--cobalt-bg);
+      color: var(--cobalt);
+      border-color: var(--cobalt-border);
+    }
+
+    .badge-amber {
+      background-color: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .badge-teal {
+      background-color: var(--teal-bg);
+      color: var(--teal);
+      border-color: var(--teal-border);
+    }
+
+    .badge-rose {
+      background-color: var(--rose-bg);
+      color: var(--rose);
+      border-color: var(--rose-border);
+    }
+
+    .panel-body {
+      flex: 1;
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .svg-stage {
+      width: 100%;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 305px;
+      display: block;
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .preset-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+    }
+
+    .preset-btn.trap-btn {
+      background-color: var(--rose-bg);
+      color: var(--rose);
+      border-color: var(--rose-border);
+    }
+
+    .preset-btn.trap-btn.active {
+      background-color: var(--rose);
+      color: #FFFFFF;
+      border-color: var(--rose);
+    }
+
+    .control-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .control-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .control-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+    }
+
+    .math-box {
+      border-radius: 6px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-subtle);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .math-box.cobalt {
+      background-color: var(--cobalt-bg);
+      border-color: var(--cobalt-border);
+    }
+
+    .math-box.amber {
+      background-color: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .math-box.teal {
+      background-color: var(--teal-bg);
+      border-color: var(--teal-border);
+    }
+
+    .math-box.rose {
+      background-color: var(--rose-bg);
+      border-color: var(--rose-border);
+    }
+
+    .box-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .formula-line {
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+      padding: 3px 0;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .step-item {
+      padding: 8px 10px;
+      border-radius: 5px;
+      border-left: 4px solid var(--cobalt);
+      background-color: var(--bg-subtle);
+      font-size: 12.8px;
+      line-height: 1.5;
+    }
+
+    .step-item.amber {
+      border-left-color: var(--amber);
+    }
+
+    .step-item.teal {
+      border-left-color: var(--teal);
+    }
+
+    .step-item.rose {
+      border-left-color: var(--rose);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-light);
+      padding: 5px 7px;
+      text-align: center;
+    }
+
+    .data-table th {
+      background-color: var(--bg-subtle);
+      color: var(--navy-900);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Brand Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="logo-safezone" title="HPEduVerse Brand Symbol">
+          <svg viewBox="0 0 430 516" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#0B2B4D" fill-rule="evenodd" d="M116,150 L75,174 L76,357 L116,381 L116,319 L117,318 L166,318 L168,320 L168,414 L208,438 L208,252 L207,251 L207,247 L208,246 L207,243 L208,241 L192,231 L180,225 L175,221 L167,218 L167,275 L166,276 L117,276 L116,275 Z M290,137 L214,177 L214,221 L259,196 L261,194 L270,190 L279,184 L288,180 L290,178 Z M7,139 L7,382 L22,392 L40,402 L45,406 L78,425 L83,429 L101,439 L106,443 L129,456 L134,460 L214,508 L224,503 L229,499 L252,486 L304,453 L422,382 L422,139 L375,111 L368,106 L362,107 L360,109 L332,123 L358,140 L379,152 L387,158 L387,363 L314,409 L298,418 L293,422 L216,468 L212,467 L187,452 L182,448 L149,429 L144,425 L126,415 L121,411 L108,404 L103,400 L90,393 L85,389 L72,382 L42,363 L42,158 L47,154 L103,121 L103,120 L68,102 Z M80,86 L83,89 L212,156 L215,156 L226,149 L241,142 L243,140 L312,104 L313,105 L313,142 L309,147 L307,176 L331,176 L328,147 L325,143 L325,100 L328,97 L330,97 L349,87 L349,86 L327,74 L315,66 L298,57 L276,43 L271,41 L259,33 L254,31 L214,7 Z" />
+            <path fill="#FF6036" fill-rule="evenodd" d="M318,184 L291,198 L275,208 L261,215 L254,220 L231,232 L224,237 L224,244 L225,245 L225,248 L224,249 L224,257 L225,258 L225,438 L267,414 L267,355 L266,354 L266,345 L268,338 L329,338 L359,315 L359,209 Z M318,229 L319,230 L319,296 L318,297 L267,297 L266,296 L266,255 L268,253 L300,237 L302,237 L312,231 Z M139,137 L139,179 L141,181 L148,184 L164,194 L171,197 L173,199 L213,221 L213,177 L204,173 L202,171 L186,163 L179,158 L168,153 L150,142 Z" />
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-chapter">Toán 7 Tập 2 · Kết nối tri thức · Chương X (Trang 85–91)</span>
+          <span class="brand-lesson">Bài 36: Hình hộp chữ nhật và hình lập phương</span>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Tiến trình bài học">
+        <button class="tab-btn active" data-tab="tab1">1. Cấu tạo &amp; Hình khai triển (Bài 10.1–10.3)</button>
+        <button class="tab-btn" data-tab="tab2">2. Diện tích &amp; Thể tích (LT1, LT2, Vận dụng)</button>
+        <button class="tab-btn" data-tab="tab3">3. Bài toán thực tế (Bài 10.4, 10.5, 10.6)</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: CẤU TẠO HÌNH HỘP CHỮ NHẬT, HÌNH LẬP PHƯƠNG & KHAI TRIỂN (TRANG 86-88, BÀI 10.1-10.3) -->
+    <section id="tab1" class="workspace active">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="badge badge-navy">Mục 1 · SGK Trang 86–88</span>
+            <span>Các yếu tố (6 mặt, 8 đỉnh, 12 cạnh, 4 đường chéo) &amp; Hình khai triển</span>
+          </div>
+          <span id="t1-badge-shape" class="badge badge-cobalt">Hình hộp chữ nhật ABCD.EFGH</span>
+        </div>
+        <div class="panel-body">
+          <div class="preset-bar" id="t1-presets">
+            <button class="preset-btn active" data-preset="bt102">Bài 10.2 (Hình 10.12 tr.90) &amp; 10.3: Hình hộp chữ nhật &amp; Khai triển</button>
+            <button class="preset-btn" data-preset="cube">HĐ3 (tr.86): Hình lập phương (6 mặt đều là hình vuông bằng nhau)</button>
+            <button class="preset-btn" data-preset="diag">Khám phá 4 đường chéo: AG, BH, CE, DF</button>
+            <button class="preset-btn" data-preset="bt101">Bài 10.1 (Hình 10.11 tr.90): Đếm 1 + 3 + 5 = 9 hình lập phương nhỏ</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="t1-svg" viewBox="0 0 640 275" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <div class="control-grid-3">
+            <div class="control-card">
+              <div class="control-label">
+                <span>Chiều dài đáy (a)</span>
+                <strong id="t1-val-a" style="color: var(--cobalt);">4,0 cm</strong>
+              </div>
+              <input type="range" id="t1-slider-a" min="2.0" max="5.0" step="0.5" value="4.0" />
+            </div>
+            <div class="control-card">
+              <div class="control-label">
+                <span>Chiều rộng đáy (b)</span>
+                <strong id="t1-val-b" style="color: var(--amber);">2,5 cm</strong>
+              </div>
+              <input type="range" id="t1-slider-b" min="1.5" max="4.0" step="0.5" value="2.5" />
+            </div>
+            <div class="control-card">
+              <div class="control-label">
+                <span>Chiều cao (c)</span>
+                <strong id="t1-val-c" style="color: var(--teal);">3,0 cm</strong>
+              </div>
+              <input type="range" id="t1-slider-c" min="1.5" max="4.0" step="0.5" value="3.0" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="badge badge-cobalt">Lý thuyết &amp; Bài tập 10.1–10.3</span>
+            <span>Đặc điểm hình hộp chữ nhật và hình lập phương</span>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="math-box cobalt">
+            <div class="box-title">
+              <span>Cấu tạo Hình hộp chữ nhật &amp; Hình lập phương (SGK Trang 87)</span>
+              <span class="badge badge-cobalt">6 Mặt · 8 Đỉnh · 12 Cạnh</span>
+            </div>
+            <div>
+              &bull; <strong>Hình hộp chữ nhật</strong> có <strong>6 mặt</strong> là các hình chữ nhật (2 mặt đáy, 4 mặt bên), <strong>8 đỉnh</strong>, <strong>12 cạnh</strong> (3 nhóm kích thước: dài a, rộng b, cao c) và <strong>4 đường chéo</strong>.<br />
+              &bull; <strong>Hình lập phương</strong> là hình hộp chữ nhật có <strong>6 mặt là các hình vuông</strong> bằng nhau (12 cạnh đều bằng a).
+            </div>
+          </div>
+
+          <ul class="step-list" id="t1-steps"></ul>
+
+          <div class="math-box amber">
+            <div class="box-title">
+              <span>Bảng đối chiếu các yếu tố (Bài tập 10.2 · Hình 10.12 Trang 90)</span>
+              <span class="badge badge-amber">Hình hộp ABCD.EFGH</span>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Yếu tố</th>
+                  <th>Số lượng</th>
+                  <th>Liệt kê cụ thể trên hình ABCD.EFGH</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Đỉnh</strong></td>
+                  <td><strong>8 đỉnh</strong></td>
+                  <td>A, B, C, D (đáy trên) và E, F, G, H (đáy dưới)</td>
+                </tr>
+                <tr>
+                  <td><strong>Cạnh</strong></td>
+                  <td><strong>12 cạnh</strong></td>
+                  <td>8 cạnh đáy (AB, BC, CD, DA, EF, FG, GH, HE) + 4 cạnh bên (AE, BF, CG, DH)</td>
+                </tr>
+                <tr>
+                  <td><strong>Mặt</strong></td>
+                  <td><strong>6 mặt</strong></td>
+                  <td>2 mặt đáy (ABCD, EFGH) + 4 mặt bên (ABFE, BCGF, CDHG, DAEH)</td>
+                </tr>
+                <tr>
+                  <td><strong>Đường chéo</strong></td>
+                  <td><strong>4 đường</strong></td>
+                  <td style="color:var(--rose); font-weight:700;">AG, BH, CE, DF</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DIỆN TÍCH XUNG QUANH, TOÀN PHẦN & THỂ TÍCH (TRANG 88-90, LT1, LT2, VẬN DỤNG) -->
+    <section id="tab2" class="workspace">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="badge badge-navy">Mục 2 · SGK Trang 88–90</span>
+            <span>Công thức diện tích xung quanh S_xq, diện tích toàn phần S_tp và thể tích V</span>
+          </div>
+          <span id="t2-badge-summary" class="badge badge-teal">S_xq = 15 m² | V = 9 m³</span>
+        </div>
+        <div class="panel-body">
+          <div class="preset-bar" id="t2-presets">
+            <button class="preset-btn active" data-preset="lt1">LT1 (tr.88): Sơn 4 mặt ngoài thành bể (3 m &times; 2 m &times; 1,5 m &rArr; 300 000 đ)</button>
+            <button class="preset-btn" data-preset="lt2">LT2 (tr.90): Hình lập phương có S_xq = 100 cm² &rArr; a = 5 cm, V = 125 cm³</button>
+            <button class="preset-btn" data-preset="vd">Vận dụng (tr.90): Thùng giữ nhiệt (50 cm &times; 30 cm &times; 30 cm &rArr; 45 lít)</button>
+            <button class="preset-btn trap-btn" data-preset="trap">Bẫy sai lầm: Nhầm S_xq (4 mặt bên) với S_tp (6 mặt cả 2 đáy)!</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="t2-svg" viewBox="0 0 640 275" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <div class="control-grid-3">
+            <div class="control-card">
+              <div class="control-label">
+                <span>Chiều dài (a)</span>
+                <strong id="t2-val-a" style="color: var(--cobalt);">3,0</strong>
+              </div>
+              <input type="range" id="t2-slider-a" min="1.0" max="10.0" step="0.5" value="3.0" />
+            </div>
+            <div class="control-card">
+              <div class="control-label">
+                <span>Chiều rộng (b)</span>
+                <strong id="t2-val-b" style="color: var(--amber);">2,0</strong>
+              </div>
+              <input type="range" id="t2-slider-b" min="1.0" max="10.0" step="0.5" value="2.0" />
+            </div>
+            <div class="control-card">
+              <div class="control-label">
+                <span>Chiều cao (c)</span>
+                <strong id="t2-val-c" style="color: var(--teal);">1,5</strong>
+              </div>
+              <input type="range" id="t2-slider-c" min="1.0" max="10.0" step="0.5" value="1.5" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="badge badge-teal">Công thức &amp; Lời giải SGK</span>
+            <span>Diện tích xung quanh và thể tích</span>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="math-box teal">
+            <div class="box-title">
+              <span>Công thức trọng tâm (SGK Trang 89)</span>
+              <span class="badge badge-teal">HHCN &amp; HLP</span>
+            </div>
+            <div>
+              &bull; <strong>Hình hộp chữ nhật (a, b, c):</strong>
+              <strong>S<sub>xq</sub> = 2(a + b)c</strong> &nbsp;|&nbsp;
+              <strong>S<sub>tp</sub> = S<sub>xq</sub> + 2ab</strong> &nbsp;|&nbsp;
+              <strong>V = a &middot; b &middot; c</strong><br />
+              &bull; <strong>Hình lập phương (cạnh d):</strong>
+              <strong>S<sub>xq</sub> = 4d²</strong> &nbsp;|&nbsp;
+              <strong>S<sub>tp</sub> = 6d²</strong> &nbsp;|&nbsp;
+              <strong>V = d³</strong>
+            </div>
+            <div class="formula-line" id="t2-formula-main">
+              S_xq = 2·(3 + 2)·1,5 = 15 m² &nbsp;|&nbsp; S_tp = 15 + 2·3·2 = 27 m² &nbsp;|&nbsp; V = 9 m³
+            </div>
+          </div>
+
+          <ul class="step-list" id="t2-steps"></ul>
+
+          <div class="math-box rose">
+            <div class="box-title">
+              <span>Cảnh báo phân biệt trong bài toán thực tế</span>
+              <span class="badge badge-rose">Tránh nhầm công thức</span>
+            </div>
+            <div>
+              &bull; <strong>Sơn 4 mặt xung quanh thành bể (Luyện tập 1 tr.88):</strong> Chỉ tính <strong>S<sub>xq</sub> = 2(a + b)c</strong> (không cộng 2 đáy!).<br />
+              &bull; <strong>Làm vỏ hộp sữa kín cả 6 mặt (Bài 10.5 tr.91):</strong> Phải tính <strong>diện tích toàn phần S<sub>tp</sub> = S<sub>xq</sub> + 2ab</strong>.<br />
+              &bull; <strong>Đổi đơn vị dung tích (Vận dụng tr.90):</strong> <strong>1 lít = 1 dm³ = 1000 cm³</strong>; <strong>1 m³ = 1000 lít</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BÀI TOÁN THỰC TẾ & TÌM KÍCH THƯỚC NGƯỢC (BÀI 10.4, 10.5, 10.6 TRANG 91) -->
+    <section id="tab3" class="workspace">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="badge badge-navy">Bài tập 10.4, 10.5, 10.6 · Trang 91</span>
+            <span>Mô phỏng bể nước dâng theo số thùng (Bài 10.6), hộp sữa 1 lít (10.5) &amp; xe đông lạnh (10.4)</span>
+          </div>
+          <span id="t3-badge-scene" class="badge badge-cobalt">Bài 10.6: Rộng 1,5 m | Cao bể 1,2 m</span>
+        </div>
+        <div class="panel-body">
+          <div class="preset-bar" id="t3-presets">
+            <button class="preset-btn active" data-preset="bt106">Bài 10.6 (tr.91): Bể nước dài 2 m (120 thùng &rarr; cao 0,8 m; thêm 60 thùng đầy bể)</button>
+            <button class="preset-btn" data-preset="bt105">Bài 10.5 (tr.91): Hộp sữa 1 lít = 1000 cm³ (dài 10 cm, rộng 5 cm, cao 20 cm &rArr; S_tp = 700 cm²)</button>
+            <button class="preset-btn" data-preset="bt104">Bài 10.4 (tr.91): Thùng xe đông lạnh (5,6 m &times; 2 m &times; 2 m &rArr; V = 22,4 m³)</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="t3-svg" viewBox="0 0 640 275" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <div class="control-grid-2">
+            <div class="control-card">
+              <div class="control-label">
+                <span id="t3-lbl-s1">Số thùng nước (20 lít/thùng) đổ vào bể (Bài 10.6)</span>
+                <strong id="t3-val-s1" style="color: var(--cobalt);">120 thùng (2400 lít = 2,4 m³)</strong>
+              </div>
+              <input type="range" id="t3-slider-s1" min="0" max="180" step="10" value="120" />
+            </div>
+            <div class="control-card">
+              <div class="control-label">
+                <span>Chọn nhanh hai mốc của Bài tập 10.6 (Trang 91)</span>
+                <strong style="color: var(--teal);">Mốc a (120 thùng) &amp; Mốc b (180 thùng)</strong>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="preset-btn" id="t3-btn-120" style="flex:1;">Câu a: 120 thùng (h = 0,8 m)</button>
+                <button class="preset-btn" id="t3-btn-180" style="flex:1;">Câu b: 180 thùng (Đầy bể 1,2 m)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="badge badge-amber">Lời giải chi tiết Bài 10.4 – 10.6</span>
+            <span>Tính ngược kích thước từ thể tích &amp; diện tích toàn phần</span>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="math-box cobalt" id="t3-summary-box">
+            <div class="box-title">
+              <span id="t3-summary-title">Bài tập 10.6 (SGK Trang 91): Bài toán đổ nước vào bể</span>
+              <span class="badge badge-cobalt" id="t3-summary-badge">Rộng 1,5 m · Cao 1,2 m</span>
+            </div>
+            <div id="t3-summary-desc">
+              Bể nước hình hộp chữ nhật có chiều dài a = 2 m. Đổ 120 thùng nước (20 lít/thùng) thì mực nước cao h₁ = 0,8 m. Đổ thêm 60 thùng nữa (tổng 180 thùng) thì đầy bể.
+            </div>
+            <div class="formula-line" id="t3-formula-main">
+              a) Rộng b = 2,4 : (2 · 0,8) = 1,5 m &nbsp;|&nbsp; b) Cao c = 3,6 : (2 · 1,5) = 1,2 m
+            </div>
+          </div>
+
+          <ul class="step-list" id="t3-steps"></ul>
+
+          <div class="math-box teal">
+            <div class="box-title">
+              <span>Tổng hợp đáp số Bài 10.4, 10.5, 10.6 (SGK Trang 91)</span>
+              <span class="badge badge-teal">Kiểm tra nhanh</span>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Bài tập</th>
+                  <th>Thông số đề bài</th>
+                  <th>Kết quả chuẩn SGK</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Bài 10.4</strong></td>
+                  <td>Thùng xe đông lạnh: 5,6 m &times; 2 m &times; 2 m</td>
+                  <td style="color:var(--cobalt); font-weight:700;">V = 22,4 m³</td>
+                </tr>
+                <tr>
+                  <td><strong>Bài 10.5</strong></td>
+                  <td>Hộp sữa 1 lít (1000 cm³): dài 10 cm, rộng 5 cm, cao 20 cm</td>
+                  <td style="color:var(--amber); font-weight:700;">S_tp = 600 + 100 = 700 cm²</td>
+                </tr>
+                <tr>
+                  <td><strong>Bài 10.6</strong></td>
+                  <td>Bể dài 2 m: 120 thùng &rarr; cao 0,8 m; +60 thùng đầy bể</td>
+                  <td style="color:var(--teal); font-weight:700;">Rộng = 1,5 m; Cao = 1,2 m</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      function fmtDec(val, digits) {
+        return Number(val).toFixed(digits).replace(".", ",");
+      }
+
+      // Tab Switching
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const workspaces = document.querySelectorAll(".workspace");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-tab");
+          tabBtns.forEach(function (b) { b.classList.remove("active"); });
+          workspaces.forEach(function (w) { w.classList.remove("active"); });
+          btn.classList.add("active");
+          document.getElementById(target).classList.add("active");
+        });
+      });
+
+      // Helper to project 3D box (0..W, 0..D, 0..H) to 2D oblique coordinates
+      function drawBox3D(x0, y0, wPx, dPx, hPx, opts) {
+        const ox = dPx * 0.55;
+        const oy = -dPx * 0.42;
+
+        // Bottom face EFGH: E(front-left), F(front-right), G(back-right), H(back-left)
+        const E = { x: x0, y: y0 };
+        const F = { x: x0 + wPx, y: y0 };
+        const G = { x: x0 + wPx + ox, y: y0 + oy };
+        const H = { x: x0 + ox, y: y0 + oy };
+
+        // Top face ABCD: A(front-left), B(front-right), C(back-right), D(back-left)
+        const A = { x: E.x, y: E.y - hPx };
+        const B = { x: F.x, y: F.y - hPx };
+        const C = { x: G.x, y: G.y - hPx };
+        const D = { x: H.x, y: H.y - hPx };
+
+        let svg = "";
+
+        // Optional water level fill inside tank
+        if (opts && opts.waterRatio > 0) {
+          const wh = hPx * opts.waterRatio;
+          const wA = { x: E.x, y: E.y - wh };
+          const wB = { x: F.x, y: F.y - wh };
+          const wC = { x: G.x, y: G.y - wh };
+          const wD = { x: H.x, y: H.y - wh };
+          svg +=
+            /* Front water face */
+            '<polygon points="' + E.x + ',' + E.y + ' ' + F.x + ',' + F.y + ' ' + wB.x + ',' + wB.y + ' ' + wA.x + ',' + wA.y + '" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.2" />' +
+            /* Right water face */
+            '<polygon points="' + F.x + ',' + F.y + ' ' + G.x + ',' + G.y + ' ' + wC.x + ',' + wC.y + ' ' + wB.x + ',' + wB.y + '" fill="#93C5FD" stroke="#1D4ED8" stroke-width="1.2" />' +
+            /* Top water surface */
+            '<polygon points="' + wA.x + ',' + wA.y + ' ' + wB.x + ',' + wB.y + ' ' + wC.x + ',' + wC.y + ' ' + wD.x + ',' + wD.y + '" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5" />';
+        } else {
+          // Standard solid faces
+          svg +=
+            '<polygon points="' + E.x + ',' + E.y + ' ' + F.x + ',' + F.y + ' ' + B.x + ',' + B.y + ' ' + A.x + ',' + A.y + '" fill="#EFF6FF" stroke="none" />' +
+            '<polygon points="' + F.x + ',' + F.y + ' ' + G.x + ',' + G.y + ' ' + C.x + ',' + C.y + ' ' + B.x + ',' + B.y + '" fill="#DBEAFE" stroke="none" />' +
+            '<polygon points="' + A.x + ',' + A.y + ' ' + B.x + ',' + B.y + ' ' + C.x + ',' + C.y + ' ' + D.x + ',' + D.y + '" fill="#F8FAFC" stroke="none" />';
+        }
+
+        // Hidden back edges from H (HE, HG, HD)
+        svg +=
+          '<line x1="' + H.x + '" y1="' + H.y + '" x2="' + E.x + '" y2="' + E.y + '" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4,4" />' +
+          '<line x1="' + H.x + '" y1="' + H.y + '" x2="' + G.x + '" y2="' + G.y + '" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4,4" />' +
+          '<line x1="' + H.x + '" y1="' + H.y + '" x2="' + D.x + '" y2="' + D.y + '" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4,4" />';
+
+        // Optional 4 main diagonals AG, BH, CE, DF
+        if (opts && opts.showDiagonals) {
+          svg +=
+            '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + G.x + '" y2="' + G.y + '" stroke="#E11D48" stroke-width="2.2" />' +
+            '<line x1="' + B.x + '" y1="' + B.y + '" x2="' + H.x + '" y2="' + H.y + '" stroke="#D97706" stroke-width="2.2" />' +
+            '<line x1="' + C.x + '" y1="' + C.y + '" x2="' + E.x + '" y2="' + E.y + '" stroke="#059669" stroke-width="2.2" />' +
+            '<line x1="' + D.x + '" y1="' + D.y + '" x2="' + F.x + '" y2="' + F.y + '" stroke="#1D4ED8" stroke-width="2.2" />';
+        }
+
+        // Visible outer edges
+        svg +=
+          '<polygon points="' + A.x + ',' + A.y + ' ' + B.x + ',' + B.y + ' ' + C.x + ',' + C.y + ' ' + D.x + ',' + D.y + '" fill="none" stroke="#0B2B4D" stroke-width="2.2" />' +
+          '<line x1="' + E.x + '" y1="' + E.y + '" x2="' + F.x + '" y2="' + F.y + '" stroke="#0B2B4D" stroke-width="2.2" />' +
+          '<line x1="' + F.x + '" y1="' + F.y + '" x2="' + G.x + '" y2="' + G.y + '" stroke="#0B2B4D" stroke-width="2.2" />' +
+          '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + E.x + '" y2="' + E.y + '" stroke="#0B2B4D" stroke-width="2.2" />' +
+          '<line x1="' + B.x + '" y1="' + B.y + '" x2="' + F.x + '" y2="' + F.y + '" stroke="#0B2B4D" stroke-width="2.2" />' +
+          '<line x1="' + C.x + '" y1="' + C.y + '" x2="' + G.x + '" y2="' + G.y + '" stroke="#0B2B4D" stroke-width="2.2" />';
+
+        // Vertex dots and labels if requested
+        if (opts && opts.showLabels) {
+          const pts = [
+            { p: A, lbl: "A", dx: -12, dy: -4 },
+            { p: B, lbl: "B", dx: 0, dy: -8 },
+            { p: C, lbl: "C", dx: 10, dy: -4 },
+            { p: D, lbl: "D", dx: -10, dy: -6 },
+            { p: E, lbl: "E", dx: -12, dy: 12 },
+            { p: F, lbl: "F", dx: 6, dy: 14 },
+            { p: G, lbl: "G", dx: 12, dy: 6 },
+            { p: H, lbl: "H", dx: -12, dy: -2 }
+          ];
+          pts.forEach(function (it) {
+            svg +=
+              '<circle cx="' + it.p.x + '" cy="' + it.p.y + '" r="4.5" fill="#0B2B4D" />' +
+              '<text x="' + (it.p.x + it.dx) + '" y="' + (it.p.y + it.dy) + '" font-size="11.5" font-weight="700" fill="#0B2B4D">' + it.lbl + '</text>';
+          });
+        }
+
+        return { svg: svg, A: A, B: B, C: C, D: D, E: E, F: F, G: G, H: H };
+      }
+
+      /* ============================================================
+         TAB 1: CẤU TẠO & HÌNH KHAI TRIỂN (TRANG 86-88, BÀI 10.1-10.3)
+         ============================================================ */
+      const t1State = {
+        preset: "bt102",
+        a: 4.0,
+        b: 2.5,
+        c: 3.0
+      };
+
+      const t1Svg = document.getElementById("t1-svg");
+      const t1SliderA = document.getElementById("t1-slider-a");
+      const t1SliderB = document.getElementById("t1-slider-b");
+      const t1SliderC = document.getElementById("t1-slider-c");
+      const t1ValA = document.getElementById("t1-val-a");
+      const t1ValB = document.getElementById("t1-val-b");
+      const t1ValC = document.getElementById("t1-val-c");
+      const t1BadgeShape = document.getElementById("t1-badge-shape");
+      const t1Steps = document.getElementById("t1-steps");
+
+      function renderTab1() {
+        const a = t1State.a;
+        const b = t1State.b;
+        const c = t1State.c;
+
+        t1ValA.textContent = fmtDec(a, 1) + " cm";
+        t1ValB.textContent = fmtDec(b, 1) + " cm";
+        t1ValC.textContent = fmtDec(c, 1) + " cm";
+
+        const isCube = Math.abs(a - b) < 0.01 && Math.abs(b - c) < 0.01;
+        t1BadgeShape.className = "badge " + (isCube ? "badge-teal" : "badge-cobalt");
+        t1BadgeShape.textContent = isCube
+          ? "Hình lập phương cạnh a = " + fmtDec(a, 1) + " cm (6 mặt vuông)"
+          : "Hình hộp chữ nhật ABCD.EFGH (" + fmtDec(a, 1) + " × " + fmtDec(b, 1) + " × " + fmtDec(c, 1) + ")";
+
+        if (t1State.preset === "bt101") {
+          // Bài 10.1 (Hình 10.11 trang 90): Đếm 1 + 3 + 5 = 9 hình lập phương nhỏ
+          let cubesSvg = "";
+          const s = 34;
+          // Bottom layer: 5 cubes (3 in back row + 2 in front row)
+          // Let's draw 3 stair layers clearly labeled: Tầng 1 (dưới cùng: 5 hình), Tầng 2 (giữa: 3 hình), Tầng 3 (trên cùng: 1 hình)
+          const layers = [
+            { label: "Hàng dưới cùng: 5 hình lập phương nhỏ", count: 5, yBase: 215, xStart: 130, col: "#1D4ED8" },
+            { label: "Hàng ở giữa: 3 hình lập phương nhỏ", count: 3, yBase: 155, xStart: 165, col: "#D97706" },
+            { label: "Hàng trên cùng: 1 hình lập phương nhỏ", count: 1, yBase: 95, xStart: 200, col: "#059669" }
+          ];
+          layers.forEach(function (ly) {
+            for (let i = 0; i < ly.count; i++) {
+              const b3 = drawBox3D(ly.xStart + i * (s + 4), ly.yBase, s, s * 0.7, s, {});
+              cubesSvg += b3.svg;
+            }
+          });
+
+          t1Svg.innerHTML =
+            '<text x="320" y="22" font-size="13" font-weight="700" fill="#0B2B4D" text-anchor="middle">BÀI TẬP 10.1 (HÌNH 10.11 TRANG 90): ĐẾM SỐ HÌNH LẬP PHƯƠNG NHỎ THEO TỪNG TẦNG</text>' +
+            cubesSvg +
+            '<rect x="380" y="62" width="235" height="150" rx="6" fill="#F8FAFC" stroke="#D9E2EC" />' +
+            '<text x="497" y="88" font-size="12.5" font-weight="700" fill="#059669" text-anchor="middle">&bull; Tầng trên cùng: 1 hình</text>' +
+            '<text x="497" y="118" font-size="12.5" font-weight="700" fill="#D97706" text-anchor="middle">&bull; Tầng ở giữa: 3 hình</text>' +
+            '<text x="497" y="148" font-size="12.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">&bull; Tầng dưới cùng: 5 hình</text>' +
+            '<line x1="405" y1="165" x2="590" y2="165" stroke="#BCCCDC" />' +
+            '<text x="497" y="192" font-size="14" font-weight="700" fill="#0B2B4D" text-anchor="middle">Tổng: 1 + 3 + 5 = 9 hình</text>' +
+            '<text x="320" y="260" font-size="12" font-weight="700" fill="#0B2B4D" text-anchor="middle">Phương pháp Bài 10.1: Chia khối hình thành các lớp (tầng) từ trên xuống dưới rồi cộng số hình ở mỗi tầng</text>';
+
+          t1Steps.innerHTML =
+            '<li class="step-item">' +
+              '<strong>Bài 10.1 (Trang 90 - Đếm theo tầng từ trên xuống):</strong><br />' +
+              '&bull; Tầng trên cùng có <strong>1</strong> hình lập phương nhỏ.<br />' +
+              '&bull; Tầng giữa có 1 + 2 = <strong>3</strong> hình lập phương nhỏ.<br />' +
+              '&bull; Tầng dưới cùng có 3 + 2 = <strong>5</strong> hình lập phương nhỏ.<br />' +
+              '&rArr; Tổng số hình lập phương nhỏ là: <strong>1 + 3 + 5 = 9 (hình)</strong>.' +
+            '</li>';
+          return;
+        }
+
+        // Left side: 3D Box ABCD.EFGH
+        const scale3D = 26;
+        const box = drawBox3D(55, 212, a * scale3D, b * scale3D, c * scale3D, {
+          showLabels: true,
+          showDiagonals: t1State.preset === "diag"
+        });
+
+        // Right side: 2D Net (Hình khai triển 6 mặt - Bài 10.3 trang 90)
+        const sNet = 17;
+        const nw = a * sNet;
+        const nd = b * sNet;
+        const nh = c * sNet;
+        const netX0 = 355 + nd;
+        const netY0 = 50 + nd;
+
+        const netSvg =
+          '<text x="480" y="36" font-size="12" font-weight="700" fill="#0B2B4D" text-anchor="middle">Hình khai triển 6 mặt (Bài 10.3 tr.90)</text>' +
+          /* Top base (a x b) */
+          '<rect x="' + netX0 + '" y="' + (netY0 - nd) + '" width="' + nw + '" height="' + nd + '" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" />' +
+          '<text x="' + (netX0 + nw / 2) + '" y="' + (netY0 - nd / 2 + 4) + '" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">Đáy trên</text>' +
+          /* Bottom base (a x b) */
+          '<rect x="' + netX0 + '" y="' + (netY0 + nh) + '" width="' + nw + '" height="' + nd + '" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" />' +
+          '<text x="' + (netX0 + nw / 2) + '" y="' + (netY0 + nh + nd / 2 + 4) + '" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">Đáy dưới</text>' +
+          /* Left lateral face (b x c) */
+          '<rect x="' + (netX0 - nd) + '" y="' + netY0 + '" width="' + nd + '" height="' + nh + '" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" />' +
+          /* Center lateral face 1 (a x c) */
+          '<rect x="' + netX0 + '" y="' + netY0 + '" width="' + nw + '" height="' + nh + '" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" />' +
+          '<text x="' + (netX0 + nw / 2) + '" y="' + (netY0 + nh / 2 + 4) + '" font-size="10" font-weight="700" fill="#1D4ED8" text-anchor="middle">Mặt bên</text>' +
+          /* Right lateral face (b x c) */
+          '<rect x="' + (netX0 + nw) + '" y="' + netY0 + '" width="' + nd + '" height="' + nh + '" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" />' +
+          /* Far right lateral face (a x c) */
+          '<rect x="' + (netX0 + nw + nd) + '" y="' + netY0 + '" width="' + nw + '" height="' + nh + '" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" />';
+
+        t1Svg.innerHTML =
+          '<text x="320" y="18" font-size="13" font-weight="700" fill="#0B2B4D" text-anchor="middle">MÔ HÌNH 3D ABCD.EFGH (BÀI 10.2 TR.90) &amp; HÌNH KHAI TRIỂN 6 MẶT (BÀI 10.3 TR.90)</text>' +
+          box.svg +
+          netSvg +
+          '<text x="320" y="262" font-size="12" font-weight="700" fill="#0B2B4D" text-anchor="middle">' +
+            '4 mặt bên màu xanh lam ghép thành diện tích xung quanh  |  2 mặt đáy màu xanh lá ở hai đầu' +
+          '</text>';
+
+        t1Steps.innerHTML =
+          '<li class="step-item">' +
+            '<strong>Bài 10.2 (Hình 10.12 Trang 90):</strong> Hình hộp chữ nhật ABCD.EFGH có <strong>8 đỉnh</strong> (A, B, C, D, E, F, G, H), <strong>12 cạnh</strong>, <strong>6 mặt</strong> và <strong>4 đường chéo</strong> (AG, BH, CE, DF).' +
+          '</li>' +
+          '<li class="step-item amber">' +
+            '<strong>Bài 10.3 (Trang 90 - Hình khai triển):</strong> Khi trải phẳng 6 mặt của hình hộp chữ nhật lên mặt phẳng, ta thu được <strong>4 hình chữ nhật mặt bên</strong> nối liền nhau thành một dải có chiều dài bằng chu vi đáy <strong>2(a + b)</strong> và <strong>2 hình chữ nhật mặt đáy</strong>.' +
+          '</li>';
+      }
+
+      document.querySelectorAll("#t1-presets .preset-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#t1-presets .preset-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          const key = btn.getAttribute("data-preset");
+          t1State.preset = key;
+          if (key === "bt102" || key === "diag") {
+            t1State.a = 4.0; t1State.b = 2.5; t1State.c = 3.0;
+          } else if (key === "cube") {
+            t1State.a = 3.0; t1State.b = 3.0; t1State.c = 3.0;
+          }
+          t1SliderA.value = t1State.a;
+          t1SliderB.value = t1State.b;
+          t1SliderC.value = t1State.c;
+          renderTab1();
+        });
+      });
+
+      [t1SliderA, t1SliderB, t1SliderC].forEach(function (sl) {
+        sl.addEventListener("input", function () {
+          if (t1State.preset === "bt101") t1State.preset = "bt102";
+          t1State.a = parseFloat(t1SliderA.value);
+          t1State.b = parseFloat(t1SliderB.value);
+          t1State.c = parseFloat(t1SliderC.value);
+          renderTab1();
+        });
+      });
+
+      /* ============================================================
+         TAB 2: DIỆN TÍCH & THỂ TÍCH (TRANG 88-90, LT1, LT2, VẬN DỤNG)
+         ============================================================ */
+      const t2State = {
+        preset: "lt1",
+        a: 3.0,
+        b: 2.0,
+        c: 1.5,
+        unit: "m"
+      };
+
+      const t2Svg = document.getElementById("t2-svg");
+      const t2SliderA = document.getElementById("t2-slider-a");
+      const t2SliderB = document.getElementById("t2-slider-b");
+      const t2SliderC = document.getElementById("t2-slider-c");
+      const t2ValA = document.getElementById("t2-val-a");
+      const t2ValB = document.getElementById("t2-val-b");
+      const t2ValC = document.getElementById("t2-val-c");
+      const t2BadgeSummary = document.getElementById("t2-badge-summary");
+      const t2FormulaMain = document.getElementById("t2-formula-main");
+      const t2Steps = document.getElementById("t2-steps");
+
+      function renderTab2() {
+        const a = t2State.a;
+        const b = t2State.b;
+        const c = t2State.c;
+        const u = t2State.unit;
+
+        t2ValA.textContent = fmtDec(a, 1) + " " + u;
+        t2ValB.textContent = fmtDec(b, 1) + " " + u;
+        t2ValC.textContent = fmtDec(c, 1) + " " + u;
+
+        const perimBase = 2 * (a + b);
+        const sXq = perimBase * c;
+        const sBase = a * b;
+        const sTp = sXq + 2 * sBase;
+        const vol = a * b * c;
+
+        t2BadgeSummary.textContent =
+          "S_xq = " + fmtDec(sXq, 2) + " " + u + "² | S_tp = " + fmtDec(sTp, 2) + " " + u + "² | V = " + fmtDec(vol, 2) + " " + u + "³";
+        t2FormulaMain.textContent =
+          "S_xq = 2·(" + fmtDec(a, 1) + " + " + fmtDec(b, 1) + ")·" + fmtDec(c, 1) + " = " + fmtDec(sXq, 2) + " " + u + "²  |  V = " +
+          fmtDec(a, 1) + "·" + fmtDec(b, 1) + "·" + fmtDec(c, 1) + " = " + fmtDec(vol, 2) + " " + u + "³";
+
+        const maxDim = Math.max(a, b, c);
+        const scale = 115 / maxDim;
+        const box = drawBox3D(75, 212, a * scale, b * scale, c * scale, { showLabels: false });
+
+        t2Svg.innerHTML =
+          '<text x="320" y="20" font-size="13" font-weight="700" fill="#0B2B4D" text-anchor="middle">TÍNH DIỆN TÍCH XUNG QUANH S_xq, DIỆN TÍCH TOÀN PHẦN S_tp VÀ THỂ TÍCH V</text>' +
+          box.svg +
+          /* Dimension callouts on 3D box */
+          '<text x="' + ((box.E.x + box.F.x) / 2) + '" y="' + (box.E.y + 20) + '" font-size="12.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">Dài a = ' + fmtDec(a, 1) + ' ' + u + '</text>' +
+          '<text x="' + ((box.F.x + box.G.x) / 2 + 28) + '" y="' + ((box.F.y + box.G.y) / 2 + 10) + '" font-size="12.5" font-weight="700" fill="#D97706" text-anchor="middle">Rộng b = ' + fmtDec(b, 1) + ' ' + u + '</text>' +
+          '<text x="' + (box.E.x - 10) + '" y="' + ((box.A.y + box.E.y) / 2) + '" font-size="12.5" font-weight="700" fill="#059669" text-anchor="end">Cao c = ' + fmtDec(c, 1) + ' ' + u + '</text>' +
+          /* Right summary cards inside SVG */
+          '<rect x="335" y="42" width="275" height="58" rx="6" fill="#EFF6FF" stroke="#93C5FD" />' +
+          '<text x="348" y="63" font-size="12" font-weight="700" fill="#1D4ED8">1. Diện tích xung quanh (4 mặt bên):</text>' +
+          '<text x="348" y="84" font-size="13" font-weight="700" fill="#0B2B4D">S_xq = 2(a + b)c = ' + fmtDec(sXq, 2) + ' ' + u + '²</text>' +
+          '<rect x="335" y="110" width="275" height="58" rx="6" fill="#FFFBEB" stroke="#FCD34D" />' +
+          '<text x="348" y="131" font-size="12" font-weight="700" fill="#D97706">2. Diện tích toàn phần (4 mặt bên + 2 đáy):</text>' +
+          '<text x="348" y="152" font-size="13" font-weight="700" fill="#0B2B4D">S_tp = S_xq + 2ab = ' + fmtDec(sTp, 2) + ' ' + u + '²</text>' +
+          '<rect x="335" y="178" width="275" height="58" rx="6" fill="#ECFDF5" stroke="#6EE7B7" />' +
+          '<text x="348" y="199" font-size="12" font-weight="700" fill="#059669">3. Thể tích (Tích 3 kích thước):</text>' +
+          '<text x="348" y="220" font-size="13" font-weight="700" fill="#0B2B4D">V = a · b · c = ' + fmtDec(vol, 2) + ' ' + u + '³</text>' +
+          '<text x="320" y="262" font-size="12" font-weight="700" fill="#0B2B4D" text-anchor="middle">' +
+            (t2State.preset === "lt1"
+              ? "Luyện tập 1 (tr.88): Sơn 4 mặt ngoài thành bể = S_xq = 15 m² \u21D2 Chi phí = 15 × 20 000 = 300 000 đồng"
+              : (t2State.preset === "lt2"
+                ? "Luyện tập 2 (tr.90): Hình lập phương có S_xq = 4a² = 100 cm² \u21D2 a = 5 cm \u21D2 V = 5³ = 125 cm³"
+                : "Vận dụng (tr.90): Thùng giữ nhiệt 5 dm × 3 dm × 3 dm (50 cm × 30 cm × 30 cm) \u21D2 V = 45 dm³ = 45 lít")) +
+          '</text>';
+
+        t2Steps.innerHTML =
+          '<li class="step-item">' +
+            '<strong>Luyện tập 1 (Trang 88 - Chi phí sơn 4 mặt ngoài bể nước):</strong><br />' +
+            'Với a = 3 m, b = 2 m, c = 1,5 m: Diện tích xung quanh <strong>S<sub>xq</sub> = 2·(3 + 2)·1,5 = 15 m²</strong> &rArr; Tiền sơn: <strong>15 · 20 000 = 300 000 đồng</strong>.' +
+          '</li>' +
+          '<li class="step-item amber">' +
+            '<strong>Luyện tập 2 (Trang 90 - Tìm thể tích hình lập phương từ S<sub>xq</sub> = 100 cm²):</strong><br />' +
+            'Ta có <strong>4a² = 100 &rArr; a² = 25 &rArr; a = 5 cm</strong> (vì a &gt; 0) &rArr; Thể tích <strong>V = 5³ = 125 cm³</strong>.' +
+          '</li>' +
+          '<li class="step-item teal">' +
+            '<strong>Vận dụng (Trang 90 - Thùng giữ nhiệt 50 cm &times; 30 cm &times; 30 cm):</strong><br />' +
+            'Thể tích lòng thùng: <strong>V = 50 · 30 · 30 = 45 000 cm³ = 45 dm³ = 45 lít</strong>.' +
+          '</li>';
+      }
+
+      document.querySelectorAll("#t2-presets .preset-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#t2-presets .preset-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          const key = btn.getAttribute("data-preset");
+          t2State.preset = key;
+          if (key === "lt1" || key === "trap") {
+            t2State.a = 3.0; t2State.b = 2.0; t2State.c = 1.5; t2State.unit = "m";
+          } else if (key === "lt2") {
+            t2State.a = 5.0; t2State.b = 5.0; t2State.c = 5.0; t2State.unit = "cm";
+          } else if (key === "vd") {
+            t2State.a = 5.0; t2State.b = 3.0; t2State.c = 3.0; t2State.unit = "dm";
+          }
+          t2SliderA.value = t2State.a;
+          t2SliderB.value = t2State.b;
+          t2SliderC.value = t2State.c;
+          renderTab2();
+        });
+      });
+
+      [t2SliderA, t2SliderB, t2SliderC].forEach(function (sl) {
+        sl.addEventListener("input", function () {
+          t2State.a = parseFloat(t2SliderA.value);
+          t2State.b = parseFloat(t2SliderB.value);
+          t2State.c = parseFloat(t2SliderC.value);
+          renderTab2();
+        });
+      });
+
+      /* ============================================================
+         TAB 3: BÀI TOÁN THỰC TẾ (BÀI 10.4, 10.5, 10.6 TRANG 91)
+         ============================================================ */
+      const t3State = {
+        scene: "bt106",
+        buckets: 120
+      };
+
+      const t3Svg = document.getElementById("t3-svg");
+      const t3SliderS1 = document.getElementById("t3-slider-s1");
+      const t3ValS1 = document.getElementById("t3-val-s1");
+      const t3BadgeScene = document.getElementById("t3-badge-scene");
+      const t3SummaryTitle = document.getElementById("t3-summary-title");
+      const t3SummaryBadge = document.getElementById("t3-summary-badge");
+      const t3SummaryDesc = document.getElementById("t3-summary-desc");
+      const t3FormulaMain = document.getElementById("t3-formula-main");
+      const t3Steps = document.getElementById("t3-steps");
+
+      function renderTab3() {
+        if (t3State.scene === "bt106") {
+          const n = t3State.buckets;
+          const liters = n * 20;
+          const volM3 = liters / 1000;
+          const waterH = (n / 180) * 1.2; // 120 buckets -> 0.8 m, 180 buckets -> 1.2 m
+
+          t3ValS1.textContent = n + " thùng (" + liters + " lít = " + fmtDec(volM3, 2) + " m³)";
+          t3BadgeScene.className = "badge badge-cobalt";
+          t3BadgeScene.textContent = "Bài 10.6: Rộng b = 1,5 m | Cao bể c = 1,2 m | Mực nước = " + fmtDec(waterH, 2) + " m";
+          t3SummaryTitle.textContent = "Bài tập 10.6 (SGK Trang 91): Bể nước dài 2 m & Thùng nước 20 lít";
+          t3SummaryBadge.textContent = "b = 1,5 m; c = 1,2 m";
+          t3SummaryDesc.textContent =
+            "Đổ 120 thùng nước (20 lít/thùng) vào bể dài 2 m thì mực nước dâng cao 0,8 m. Đổ thêm 60 thùng nữa (tổng 180 thùng) thì đầy bể.";
+          t3FormulaMain.textContent =
+            "a) Rộng b = 2,4 : (2 · 0,8) = 1,5 m   |   b) Cao bể c = 3,6 : (2 · 1,5) = 1,2 m";
+
+          const tank = drawBox3D(85, 215, 165, 105, 115, {
+            waterRatio: n / 180,
+            showLabels: false
+          });
+
+          t3Svg.innerHTML =
+            '<text x="320" y="20" font-size="13" font-weight="700" fill="#0B2B4D" text-anchor="middle">MÔ PHỎNG BÀI 10.6 (TRANG 91): ĐỔ ' + n + ' THÙNG NƯỚC (20 LÍT/THÙNG) VÀO BỂ DÀI 2 m</text>' +
+            tank.svg +
+            '<text x="167" y="236" font-size="12.5" font-weight="700" fill="#0B2B4D" text-anchor="middle">Chiều dài a = 2 m</text>' +
+            '<text x="295" y="202" font-size="12.5" font-weight="700" fill="#D97706">Chiều rộng b = 1,5 m</text>' +
+            '<text x="72" y="155" font-size="12.5" font-weight="700" fill="#1D4ED8" text-anchor="end">Mực nước: ' + fmtDec(waterH, 2) + ' m</text>' +
+            /* Info panel on right of SVG */
+            '<rect x="355" y="48" width="255" height="175" rx="6" fill="#F8FAFC" stroke="#D9E2EC" />' +
+            '<text x="482" y="74" font-size="12.5" font-weight="700" fill="#0B2B4D" text-anchor="middle">Trạng thái bể nước hiện tại</text>' +
+            '<text x="370" y="102" font-size="12" fill="#102A43">&bull; Số thùng đã đổ: <tspan font-weight="700" fill="#1D4ED8">' + n + ' thùng</tspan></text>' +
+            '<text x="370" y="128" font-size="12" fill="#102A43">&bull; Thể tích nước: <tspan font-weight="700" fill="#1D4ED8">' + liters + ' lít = ' + fmtDec(volM3, 2) + ' m³</tspan></text>' +
+            '<text x="370" y="154" font-size="12" fill="#102A43">&bull; Diện tích đáy bể: <tspan font-weight="700" fill="#059669">2 × 1,5 = 3,0 m²</tspan></text>' +
+            '<text x="370" y="180" font-size="12" fill="#102A43">&bull; Chiều cao mực nước: <tspan font-weight="700" fill="#D97706">' + fmtDec(waterH, 2) + ' m / 1,20 m</tspan></text>' +
+            '<text x="370" y="206" font-size="12" font-weight="700" fill="' + (n === 180 ? "#059669" : "#486581") + '">' +
+              (n === 180 ? "\u2713 Bể đã ĐẦY NƯỚC (Cao 1,2 m)!" : (n === 120 ? "\u2713 Mốc câu a: 120 thùng \u2192 cao 0,8 m" : "Kéo thanh trượt để đổ thêm nước")) +
+            '</text>' +
+            '<text x="320" y="262" font-size="12" font-weight="700" fill="#0B2B4D" text-anchor="middle">Đổi đơn vị: 120 × 20 = 2400 lít = 2400 dm³ = 2,4 m³  |  180 × 20 = 3600 lít = 3,6 m³</text>';
+
+          t3Steps.innerHTML =
+            '<li class="step-item">' +
+              '<strong>Câu a (Tính chiều rộng bể nước khi đổ 120 thùng):</strong><br />' +
+              'Thể tích 120 thùng nước: <strong>V₁ = 120 · 20 = 2400 lít = 2,4 m³</strong>.<br />' +
+              'Vì V₁ = dài · rộng · cao nước = 2 · b · 0,8 = 1,6·b &rArr; <strong>Chiều rộng b = 2,4 : 1,6 = 1,5 m</strong>.' +
+            '</li>' +
+            '<li class="step-item teal">' +
+              '<strong>Câu b (Tính chiều cao bể khi đổ thêm 60 thùng thì đầy):</strong><br />' +
+              'Tổng số thùng nước khi đầy bể: 120 + 60 = <strong>180 thùng</strong> &rArr; Thể tích bể: <strong>V = 180 · 20 = 3600 lít = 3,6 m³</strong>.<br />' +
+              'Chiều cao của bể nước là: <strong>c = 3,6 : (2 · 1,5) = 3,6 : 3 = 1,2 m</strong>.' +
+            '</li>';
+        } else if (t3State.scene === "bt105") {
+          // Bài 10.5 (Trang 91): Hộp sữa tươi 1 lít = 1000 cm³, dài 10 cm, rộng 5 cm, cao 20 cm
+          t3BadgeScene.className = "badge badge-amber";
+          t3BadgeScene.textContent = "Bài 10.5: Hộp sữa 1 lít (10 × 5 × 20 cm) \u21D2 Vật liệu S_tp = 700 cm²";
+          t3SummaryTitle.textContent = "Bài tập 10.5 (SGK Trang 91): Hộp sữa tươi dung tích 1 lít";
+          t3SummaryBadge.textContent = "S_tp = 700 cm²";
+          t3SummaryDesc.textContent =
+            "Hộp sữa tươi hình hộp chữ nhật có dung tích 1 lít (= 1000 cm³), chiều cao 20 cm, chiều dài 10 cm, chiều rộng 5 cm.";
+          t3FormulaMain.textContent =
+            "S_xq = 2·(10 + 5)·20 = 600 cm²  |  2·S_đáy = 2·(10·5) = 100 cm²  \u21D2  S_tp = 700 cm²";
+
+          const milk = drawBox3D(130, 222, 85, 50, 145, { showLabels: false });
+          t3Svg.innerHTML =
+            '<text x="320" y="20" font-size="13" font-weight="700" fill="#0B2B4D" text-anchor="middle">BÀI 10.5 (TRANG 91): HỘP SỮA TƯƠI 1 LÍT (10 cm × 5 cm × 20 cm)</text>' +
+            milk.svg +
+            '<text x="172" y="242" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">Dài a = 10 cm</text>' +
+            '<text x="248" y="212" font-size="12" font-weight="700" fill="#D97706">Rộng b = 5 cm</text>' +
+            '<text x="118" y="150" font-size="12" font-weight="700" fill="#059669" text-anchor="end">Cao c = 20 cm</text>' +
+            '<rect x="330" y="50" width="275" height="168" rx="6" fill="#FFFBEB" stroke="#FCD34D" />' +
+            '<text x="467" y="76" font-size="12.5" font-weight="700" fill="#0B2B4D" text-anchor="middle">Tính diện tích vỏ hộp sữa (S_tp)</text>' +
+            '<text x="345" y="105" font-size="12" fill="#102A43">&bull; Dung tích: 1 lít = 1 dm³ = 1000 cm³</text>' +
+            '<text x="345" y="132" font-size="12" fill="#102A43">&bull; Diện tích xung quanh: 2(10+5)·20 = 600 cm²</text>' +
+            '<text x="345" y="159" font-size="12" fill="#102A43">&bull; Diện tích 2 mặt đáy: 2·(10·5) = 100 cm²</text>' +
+            '<text x="345" y="190" font-size="13.5" font-weight="700" fill="#059669">&rArr; Tổng diện tích vỏ hộp: 700 cm²</text>' +
+            '<text x="320" y="262" font-size="12" font-weight="700" fill="#0B2B4D" text-anchor="middle">Kiểm tra thể tích: V = 10 × 5 × 20 = 1000 cm³ = 1 dm³ = 1 lít</text>';
+
+          t3Steps.innerHTML =
+            '<li class="step-item">' +
+              '<strong>Bước 1 (Tính diện tích xung quanh của hộp sữa):</strong><br />' +
+              '<strong>S<sub>xq</sub> = 2 · (10 + 5) · 20 = 2 · 15 · 20 = 600 (cm²)</strong>.' +
+            '</li>' +
+            '<li class="step-item amber">' +
+              '<strong>Bước 2 (Tính diện tích 2 mặt đáy):</strong><br />' +
+              '<strong>2 · S<sub>đáy</sub> = 2 · (10 · 5) = 100 (cm²)</strong>.' +
+            '</li>' +
+            '<li class="step-item teal">' +
+              '<strong>Bước 3 (Tính diện tích vật liệu làm vỏ hộp sữa):</strong><br />' +
+              '<strong>S<sub>tp</sub> = S<sub>xq</sub> + 2 · S<sub>đáy</sub> = 600 + 100 = 700 (cm²)</strong>.' +
+            '</li>';
+        } else {
+          // Bài 10.4 (Trang 91): Thùng xe đông lạnh 5,6 m x 2 m x 2 m => V = 22,4 m³
+          t3BadgeScene.className = "badge badge-teal";
+          t3BadgeScene.textContent = "Bài 10.4: Thùng xe đông lạnh (5,6 m × 2 m × 2 m) \u21D2 V = 22,4 m³";
+          t3SummaryTitle.textContent = "Bài tập 10.4 (SGK Trang 91): Thể tích lòng thùng xe đông lạnh";
+          t3SummaryBadge.textContent = "V = 22,4 m³";
+          t3SummaryDesc.textContent =
+            "Một xe đông lạnh có thùng hàng dạng hình hộp chữ nhật, kích thước lòng thùng hàng dài 5,6 m, rộng 2 m, cao 2 m.";
+          t3FormulaMain.textContent = "Thể tích lòng thùng hàng: V = 5,6 · 2 · 2 = 22,4 (m³)";
+
+          const truck = drawBox3D(75, 210, 210, 80, 95, { showLabels: false });
+          t3Svg.innerHTML =
+            '<text x="320" y="20" font-size="13" font-weight="700" fill="#0B2B4D" text-anchor="middle">BÀI 10.4 (TRANG 91): THÙNG HÀNG XE ĐÔNG LẠNH (5,6 m × 2 m × 2 m)</text>' +
+            truck.svg +
+            '<text x="180" y="232" font-size="12.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">Chiều dài a = 5,6 m</text>' +
+            '<text x="325" y="198" font-size="12.5" font-weight="700" fill="#D97706">Rộng b = 2 m</text>' +
+            '<text x="65" y="162" font-size="12.5" font-weight="700" fill="#059669" text-anchor="end">Cao c = 2 m</text>' +
+            '<rect x="370" y="65" width="235" height="135" rx="6" fill="#ECFDF5" stroke="#6EE7B7" />' +
+            '<text x="487" y="95" font-size="12.5" font-weight="700" fill="#0B2B4D" text-anchor="middle">Thể tích lòng thùng xe</text>' +
+            '<text x="487" y="130" font-size="14" font-weight="700" fill="#059669" text-anchor="middle">V = 5,6 × 2 × 2 = 22,4 m³</text>' +
+            '<text x="487" y="162" font-size="12" fill="#486581" text-anchor="middle">(= 22 400 dm³ = 22 400 lít)</text>' +
+            '<text x="320" y="262" font-size="12" font-weight="700" fill="#0B2B4D" text-anchor="middle">Áp dụng công thức thể tích hình hộp chữ nhật: V = a · b · c = 5,6 · 2 · 2 = 22,4 m³</text>';
+
+          t3Steps.innerHTML =
+            '<li class="step-item">' +
+              '<strong>Bước 1 (Xác định 3 kích thước lòng thùng hàng):</strong> Chiều dài <strong>a = 5,6 m</strong>, chiều rộng <strong>b = 2 m</strong>, chiều cao <strong>c = 2 m</strong>.' +
+            '</li>' +
+            '<li class="step-item teal">' +
+              '<strong>Bước 2 (Tính thể tích lòng thùng hàng):</strong><br />' +
+              '<strong>V = a · b · c = 5,6 · 2 · 2 = 22,4 (m³)</strong>.' +
+            '</li>';
+        }
+      }
+
+      document.querySelectorAll("#t3-presets .preset-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#t3-presets .preset-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          t3State.scene = btn.getAttribute("data-preset");
+          renderTab3();
+        });
+      });
+
+      t3SliderS1.addEventListener("input", function () {
+        t3State.scene = "bt106";
+        document.querySelectorAll("#t3-presets .preset-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-preset") === "bt106");
+        });
+        t3State.buckets = parseInt(t3SliderS1.value, 10);
+        renderTab3();
+      });
+
+      document.getElementById("t3-btn-120").addEventListener("click", function () {
+        t3State.scene = "bt106";
+        t3State.buckets = 120;
+        t3SliderS1.value = 120;
+        renderTab3();
+      });
+
+      document.getElementById("t3-btn-180").addEventListener("click", function () {
+        t3State.scene = "bt106";
+        t3State.buckets = 180;
+        t3SliderS1.value = 180;
+        renderTab3();
+      });
+
+      // Initial render for all 3 tabs
+      renderTab1();
+      renderTab2();
+      renderTab3();
+    })();
+  </script>
+</body>
+</html>

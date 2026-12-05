@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toán 7 KNTT · Bài 7: Tập hợp các số thực | HPEduVerse MathLab</title>
+  <style>
+    /* ==========================================================================
+       1. HỆ THỐNG BIẾN MÀU & QUY CHUẨN THƯƠNG HIỆU HPEDUVERSE (FLAT GEOMETRIC)
+       Tuyệt đối không dùng gradient, không dùng box-shadow/text-shadow/blur.
+       ========================================================================== */
+    :root {
+      /* Brand Shell Colors */
+      --hp-navy: #0B2B4D;
+      --hp-navy-dark: #071E36;
+      --hp-navy-border: #1A426E;
+      --hp-coral: #FF6036;
+      --hp-white: #FFFFFF;
+
+      /* MathLab Canvas & Surface Colors */
+      --bg-workspace: #F3F6FA;
+      --bg-panel: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-muted: #EEF2F7;
+
+      /* Text Hierarchy */
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+
+      /* Borders */
+      --border-strong: #CBD5E1;
+      --border-light: #E2E8F0;
+
+      /* Semantic Mathematics Palette */
+      --math-cobalt: #1D4ED8;
+      --math-cobalt-bg: #EFF6FF;
+      --math-cobalt-border: #93C5FD;
+
+      --math-amber: #D97706;
+      --math-amber-bg: #FFFBEB;
+      --math-amber-border: #FCD34D;
+
+      --math-teal: #059669;
+      --math-teal-bg: #ECFDF5;
+      --math-teal-border: #6EE7B7;
+
+      --math-rose: #E11D48;
+      --math-rose-bg: #FFF1F2;
+      --math-rose-border: #FDA4AF;
+
+      /* Typography */
+      --font-sans: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "Consolas", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-workspace);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       2. KHUNG BỐ CỤC CHÍNH (100vw x 100dvh, OVERFLOW HIDDEN)
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* --------------------------------------------------------------------------
+       2.1. Thanh điều hướng thương hiệu (Brand Header)
+       -------------------------------------------------------------------------- */
+    .brand-header {
+      height: 58px;
+      min-height: 58px;
+      background-color: var(--hp-navy);
+      color: var(--hp-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 3px solid var(--hp-coral);
+      gap: 12px;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    /* Khung vùng an toàn nền trắng chuẩn cho HP_Symbol_Navy_Coral */
+    .logo-safezone {
+      width: 38px;
+      height: 42px;
+      background-color: var(--hp-white);
+      border: 1px solid var(--hp-coral);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .logo-safezone svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-overline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+    }
+
+    .brand-badge-coral {
+      background-color: var(--hp-coral);
+      color: var(--hp-white);
+      padding: 1px 6px;
+      border-radius: 2px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .brand-lesson-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--hp-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hệ thống Tab điều hướng trên thanh Header */
+    .header-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab {
+      background-color: var(--hp-navy-dark);
+      color: #CBD5E1;
+      border: 1px solid var(--hp-navy-border);
+      padding: 7px 12px;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .nav-tab:hover {
+      background-color: #133B66;
+      color: var(--hp-white);
+    }
+
+    .nav-tab.active {
+      background-color: var(--hp-coral);
+      color: var(--hp-white);
+      border-color: var(--hp-coral);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 3px;
+      background-color: rgba(255, 255, 255, 0.16);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* --------------------------------------------------------------------------
+       2.2. Không gian làm việc MathLab (Subject Workspace)
+       -------------------------------------------------------------------------- */
+    .workspace {
+      flex: 1;
+      height: calc(100dvh - 58px);
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .tab-view {
+      display: none;
+      width: 100%;
+      height: 100%;
+      grid-template-columns: 388px 1fr;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .tab-view.active {
+      display: grid;
+    }
+
+    /* Cột điều khiển bên trái */
+    .control-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .control-column::-webkit-scrollbar,
+    .step-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .control-column::-webkit-scrollbar-track,
+    .step-scroll::-webkit-scrollbar-track {
+      background: var(--bg-muted);
+    }
+    .control-column::-webkit-scrollbar-thumb,
+    .step-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 2px;
+    }
+
+    /* Cột mô phỏng bên phải */
+    .stage-column {
+      display: grid;
+      grid-template-rows: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: 10px;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* --------------------------------------------------------------------------
+       3. THÀNH PHẦN GIAO DIỆN PHẲNG (CARDS, BUTTONS, SLIDERS, BADGES)
+       -------------------------------------------------------------------------- */
+    .panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 6px;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--hp-navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .title-indicator {
+      width: 8px;
+      height: 14px;
+      border-radius: 2px;
+      background-color: var(--hp-coral);
+      display: inline-block;
+    }
+
+    .title-indicator.cobalt { background-color: var(--math-cobalt); }
+    .title-indicator.amber  { background-color: var(--math-amber); }
+    .title-indicator.teal   { background-color: var(--math-teal); }
+    .title-indicator.rose   { background-color: var(--math-rose); }
+
+    .sgk-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background-color: var(--bg-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    /* Lưới nút bấm preset */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .preset-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .btn {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--math-cobalt-bg);
+      border-color: var(--math-cobalt);
+      color: var(--math-cobalt);
+    }
+
+    .btn.active {
+      background-color: var(--math-cobalt);
+      border-color: var(--math-cobalt);
+      color: var(--hp-white);
+    }
+
+    .btn.amber-active {
+      background-color: var(--math-amber-bg);
+      border-color: var(--math-amber);
+      color: #92400E;
+    }
+
+    .btn.amber-active.active {
+      background-color: var(--math-amber);
+      border-color: var(--math-amber);
+      color: var(--hp-white);
+    }
+
+    .btn.teal-btn {
+      background-color: var(--math-teal-bg);
+      border-color: var(--math-teal-border);
+      color: #065F46;
+    }
+
+    .btn.teal-btn:hover,
+    .btn.teal-btn.active {
+      background-color: var(--math-teal);
+      border-color: var(--math-teal);
+      color: var(--hp-white);
+    }
+
+    .btn.rose-btn {
+      background-color: var(--math-rose-bg);
+      border-color: var(--math-rose-border);
+      color: var(--math-rose);
+    }
+
+    .btn.rose-btn:hover,
+    .btn.rose-btn.active {
+      background-color: var(--math-rose);
+      border-color: var(--math-rose);
+      color: var(--hp-white);
+    }
+
+    /* Thanh trượt điều khiển */
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .val-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-subtle);
+    }
+
+    .val-chip.cobalt { color: var(--math-cobalt); border-color: var(--math-cobalt-border); background-color: var(--math-cobalt-bg); }
+    .val-chip.amber  { color: #B45309; border-color: var(--math-amber-border); background-color: var(--math-amber-bg); }
+    .val-chip.teal   { color: var(--math-teal); border-color: var(--math-teal-border); background-color: var(--math-teal-bg); }
+    .val-chip.rose   { color: var(--math-rose); border-color: var(--math-rose-border); background-color: var(--math-rose-bg); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      background: var(--math-cobalt);
+      border: 2px solid var(--hp-white);
+      cursor: pointer;
+    }
+
+    input[type="range"].amber-slider::-webkit-slider-thumb {
+      background: var(--math-amber);
+    }
+
+    input[type="range"].teal-slider::-webkit-slider-thumb {
+      background: var(--math-teal);
+    }
+
+    /* Hộp ghi chú sư phạm */
+    .callout {
+      padding: 8px 10px;
+      border-radius: 4px;
+      border-left: 4px solid var(--math-cobalt);
+      background-color: var(--math-cobalt-bg);
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+
+    .callout.amber {
+      border-left-color: var(--math-amber);
+      background-color: var(--math-amber-bg);
+    }
+
+    .callout.teal {
+      border-left-color: var(--math-teal);
+      background-color: var(--math-teal-bg);
+    }
+
+    .callout.rose {
+      border-left-color: var(--math-rose);
+      background-color: var(--math-rose-bg);
+    }
+
+    /* --------------------------------------------------------------------------
+       4. KHÔNG GIAN TRỰC QUAN SVG & LỜI GIẢI ĐỒNG BỘ
+       -------------------------------------------------------------------------- */
+    .canvas-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .svg-viewport {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .svg-viewport svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Khung lời giải và nhật ký từng bước ở nửa dưới bên phải */
+    .bottom-split {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .step-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 3px;
+    }
+
+    .step-item {
+      padding: 7px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-subtle);
+      font-size: 12.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .step-item.active-cobalt {
+      border-color: var(--math-cobalt);
+      background-color: var(--math-cobalt-bg);
+    }
+
+    .step-item.active-amber {
+      border-color: var(--math-amber);
+      background-color: var(--math-amber-bg);
+    }
+
+    .step-item.active-teal {
+      border-color: var(--math-teal);
+      background-color: var(--math-teal-bg);
+    }
+
+    .step-item.active-rose {
+      border-color: var(--math-rose);
+      background-color: var(--math-rose-bg);
+    }
+
+    .step-idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 3px;
+      background-color: var(--hp-navy);
+      color: var(--hp-white);
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-idx.cobalt { background-color: var(--math-cobalt); }
+    .step-idx.amber  { background-color: var(--math-amber); }
+    .step-idx.teal   { background-color: var(--math-teal); }
+    .step-idx.rose   { background-color: var(--math-rose); }
+
+    /* Công thức phân số & toán học chuẩn */
+    .math-formula-box {
+      padding: 10px 12px;
+      background-color: var(--bg-subtle);
+      border: 2px solid var(--math-cobalt);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      margin: 0 2px;
+    }
+
+    .frac-num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 1px 4px;
+    }
+
+    .frac-den {
+      padding: 1px 4px 0 4px;
+    }
+
+    /* Chú giải màu sắc */
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    /* Responsive cho màn hình máy tính bảng */
+    @media (max-width: 1060px) {
+      .tab-view.active {
+        grid-template-columns: 335px 1fr;
+      }
+      .brand-lesson-name {
+        font-size: 13.5px;
+      }
+      .nav-tab {
+        padding: 6px 9px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- ========================================================================
+       THANH ĐIỀU HƯỚNG THƯƠNG HIỆU (BRAND SHELL: #0B2B4D + #FF6036)
+       Chỉ sử dụng duy nhất biểu trưng HP_Symbol_Navy_Coral trong khung trắng
+       ======================================================================== -->
+  <header class="brand-header">
+    <div class="brand-identity">
+      <div class="logo-safezone" title="HPEduVerse Brand Symbol">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 516" role="img" aria-label="HP_Symbol_Navy_Coral">
+          <path fill="#0B2B4D" fill-rule="evenodd" d="M116,150 L75,174 L76,357 L116,381 L116,319 L117,318 L166,318 L168,320 L168,414 L208,438 L208,252 L207,251 L207,247 L208,246 L207,243 L208,241 L192,231 L180,225 L175,221 L167,218 L167,275 L166,276 L117,276 L116,275 Z M290,137 L214,177 L214,221 L259,196 L261,194 L270,190 L279,184 L288,180 L290,178 Z M7,139 L7,382 L22,392 L40,402 L45,406 L78,425 L83,429 L101,439 L106,443 L129,456 L134,460 L214,508 L224,503 L229,499 L252,486 L304,453 L422,382 L422,139 L375,111 L368,106 L362,107 L360,109 L332,123 L358,140 L379,152 L387,158 L387,363 L314,409 L298,418 L293,422 L216,468 L212,467 L187,452 L182,448 L149,429 L144,425 L126,415 L121,411 L108,404 L103,400 L90,393 L85,389 L72,382 L42,363 L42,158 L47,154 L103,121 L103,120 L68,102 Z M80,86 L83,89 L212,156 L215,156 L226,149 L241,142 L243,140 L312,104 L313,105 L313,142 L309,147 L307,176 L331,176 L328,147 L325,143 L325,100 L328,97 L330,97 L349,87 L349,86 L327,74 L315,66 L298,57 L276,43 L271,41 L259,33 L254,31 L214,7 Z"/>
+          <path fill="#FF6036" fill-rule="evenodd" d="M318,184 L291,198 L275,208 L261,215 L254,220 L231,232 L224,237 L224,244 L225,245 L225,248 L224,249 L224,257 L225,258 L225,438 L267,414 L267,355 L266,354 L266,345 L268,338 L329,338 L359,315 L359,209 Z M318,229 L319,230 L319,296 L318,297 L267,297 L266,296 L266,255 L268,253 L300,237 L302,237 L312,231 Z M139,137 L139,179 L141,181 L148,184 L164,194 L171,197 L173,199 L213,221 L213,177 L204,173 L202,171 L186,163 L179,158 L168,153 L150,142 Z"/>
+        </svg>
+      </div>
+      <div class="brand-titles">
+        <div class="brand-overline">
+          <span class="brand-badge-coral">TOÁN 7 · KNTT</span>
+          <span>CHƯƠNG II: SỐ THỰC · TRANG 33–36</span>
+        </div>
+        <h1 class="brand-lesson-name">Bài 7: Tập hợp các số thực</h1>
+      </div>
+    </div>
+
+    <nav class="header-tabs" role="tablist" aria-label="Các mục học tập Bài 7">
+      <button class="nav-tab active" role="tab" aria-selected="true" data-tab="tab1">
+        <span class="tab-num">1</span>
+        <span>Số thực &amp; Số đối (ℝ = ℚ ∪ 𝕀)</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="tab2">
+        <span class="tab-num">2</span>
+        <span>Trục số thực &amp; Thứ tự trong ℝ</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="tab3">
+        <span class="tab-num">3</span>
+        <span>Giá trị tuyệt đối của số thực</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       KHÔNG GIAN MÔ PHỎNG TOÁN HỌC (SUBJECT WORKSPACE)
+       ======================================================================== -->
+  <main class="workspace">
+
+    <!-- ======================================================================
+         TAB 1: KHÁI NIỆM SỐ THỰC & SỐ ĐỐI (MỤC 1, LT1, BÀI 2.13, 2.14 TRANG 33, 36)
+         ====================================================================== -->
+    <section id="tab1" class="tab-view active" role="tabpanel">
+      <aside class="control-column">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator cobalt"></span>Tập hợp A trong Bài 2.13 &amp; 2.14 (Trang 36)</span>
+            <span class="sgk-tag">A = B ∪ C</span>
+          </div>
+          <div class="preset-grid">
+            <button class="btn active" data-t1item="i1">7,1 = 71/10 (∈ ℚ)</button>
+            <button class="btn" data-t1item="i2">−2,(61) (∈ ℚ)</button>
+            <button class="btn" data-t1item="i3">0 (∈ ℕ ⊂ ℤ ⊂ ℚ)</button>
+            <button class="btn" data-t1item="i4">5,14 = 257/50 (∈ ℚ)</button>
+            <button class="btn" data-t1item="i5">4/7 = 0,(571428)</button>
+            <button class="btn teal-btn" data-t1item="i6">√15 ≈ 3,8729... (∈ 𝕀)</button>
+            <button class="btn amber-active" data-t1item="i7">−√81 = −9 (∈ ℤ ⊂ ℚ)</button>
+            <button class="btn rose-btn" data-t1item="trap">Bẫy: Thấy dấu √ là ∈ 𝕀?</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator teal"></span>Luyện tập 1 (Trang 33): Kí hiệu ∈, ∉ &amp; Số đối</span>
+            <span class="sgk-tag">SGK Trang 33</span>
+          </div>
+          <div class="preset-grid">
+            <button class="btn" data-t1item="lt1a1">LT1a: √2 ∈ ℚ (Sai!)</button>
+            <button class="btn" data-t1item="lt1a2">LT1a: 15 ∈ ℝ (Đúng!)</button>
+            <button class="btn" data-t1item="lt1b1">LT1b: Số đối 5,08(299)</button>
+            <button class="btn" data-t1item="lt1b2">LT1b: Số đối √5</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator amber"></span>Tổng hợp tập hợp B, C, A' (Bài 2.13 &amp; 2.14)</span>
+          </div>
+          <div class="callout cobalt" style="font-size:12px;">
+            • <strong>Bài 2.13 (Số hữu tỉ B ⊂ A):</strong> <span class="mono">B = {7,1; −2,(61); 0; 5,14; 4/7; −√81}</span><br>
+            • <strong>Bài 2.13 (Số vô tỉ C ⊂ A):</strong> <span class="mono">C = {√15}</span><br>
+            • <strong>Bài 2.14 (Tập số đối A'):</strong> <span class="mono">A' = {−7,1; 2,(61); 0; −5,14; −4/7; −√15; √81}</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="stage-column">
+        <div class="canvas-panel">
+          <div class="panel-header">
+            <span class="panel-title" id="t1CanvasTitle"><span class="title-indicator cobalt"></span>Sơ đồ cấu trúc Tập hợp số thực ℝ = ℚ ∪ 𝕀 &amp; Đối xứng hai số đối nhau qua gốc 0</span>
+            <div class="legend-bar">
+              <span class="legend-item"><span class="legend-dot" style="background:#1D4ED8"></span>Số hữu tỉ (ℚ)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#059669"></span>Số vô tỉ (𝕀)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#D97706"></span>Số đối (−x)</span>
+            </div>
+          </div>
+          <div class="svg-viewport">
+            <svg id="t1Svg" viewBox="0 0 760 285" aria-label="Sơ đồ Tập hợp số thực và Số đối"></svg>
+          </div>
+        </div>
+
+        <div class="bottom-split">
+          <div class="canvas-panel">
+            <div class="panel-header">
+              <span class="panel-title"><span class="title-indicator amber"></span>Phân loại tập hợp &amp; Số đối</span>
+              <span class="sgk-tag" id="t1BadgeTag">Bài 2.13 &amp; 2.14 (Trang 36)</span>
+            </div>
+            <div class="math-formula-box" id="t1FormulaBox">
+              7,1 = 71/10 ∈ ℚ ⊂ ℝ &nbsp;|&nbsp; Số đối của 7,1 là −7,1
+            </div>
+            <div class="callout teal" id="t1SubNote" style="margin-top:auto;">
+              Số hữu tỉ và số vô tỉ được gọi chung là số thực. Tập hợp các số thực được kí hiệu là ℝ.
+            </div>
+          </div>
+
+          <div class="canvas-panel">
+            <div class="panel-header">
+              <span class="panel-title"><span class="title-indicator teal"></span>Lời giải &amp; Giải thích từng bước</span>
+            </div>
+            <div class="step-scroll" id="t1StepList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: TRỤC SỐ THỰC & THỨ TỰ TRONG ℝ (MỤC 1, 2, LT2, LT3, BÀI 2.15 TRANG 34–36)
+         ====================================================================== -->
+    <section id="tab2" class="tab-view" role="tabpanel">
+      <aside class="control-column">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator cobalt"></span>Chế độ trực quan Mục 1 &amp; Mục 2</span>
+            <span class="sgk-tag">SGK Trang 34–36</span>
+          </div>
+          <div class="preset-grid-3">
+            <button class="btn active" data-t2mode="comp">
+              1. Dựng √2 &amp; −√10
+            </button>
+            <button class="btn" data-t2mode="b215">
+              2. Bài 2.15: Trục số
+            </button>
+            <button class="btn teal-btn" data-t2mode="lt3">
+              3. LT3: So sánh ℝ
+            </button>
+          </div>
+        </div>
+
+        <!-- Điều khiển Chế độ 1: Dựng điểm sqrt(2) và -sqrt(10) bằng compa trên trục số thực -->
+        <div class="panel" id="t2CompControls">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator amber"></span>Biểu diễn số vô tỉ trên trục số (Trang 33–34)</span>
+            <span class="sgk-tag">Compa &amp; Tam giác vuông</span>
+          </div>
+          <div class="preset-grid">
+            <button class="btn active" data-t2compass="sqrt2">
+              Ví dụ SGK (Tr. 33): Dựng điểm √2
+            </button>
+            <button class="btn teal-btn" data-t2compass="neg_sqrt10">
+              Luyện tập 2 (Tr. 34): Dựng điểm −√10
+            </button>
+          </div>
+
+          <div class="control-row" style="margin-top:4px;">
+            <div class="control-label">
+              <span>Tiến trình dựng hình (Bước 1 → Bước 3):</span>
+              <span class="val-chip cobalt" id="t2CompStepChip">Bước 3/3: Hạ cung tròn compa</span>
+            </div>
+            <input type="range" id="t2CompStepSlider" min="1" max="3" step="1" value="3">
+          </div>
+        </div>
+
+        <!-- Điều khiển Chế độ 2: Bài 2.15 (Trang 36) Đọc điểm A, B, C, D trên trục số chia 20 phần -->
+        <div class="panel" id="t2B215Controls" style="display:none;">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator teal"></span>Bài 2.15 (Trang 36): Xác định điểm trên trục số</span>
+            <span class="sgk-tag">Chia 20 phần bằng nhau</span>
+          </div>
+          <div class="preset-grid">
+            <button class="btn active" data-t2b215="a">
+              Bài 2.15a: Đoạn [0; 1] → Điểm A, B
+            </button>
+            <button class="btn teal-btn" data-t2b215="b">
+              Bài 2.15b: Đoạn [4,6; 4,7] → Điểm C, D
+            </button>
+          </div>
+
+          <div class="control-row" style="margin-top:4px;">
+            <div class="control-label">
+              <span>Dò vạch chia thứ k ∈ [0; 20] trên đoạn:</span>
+              <span class="val-chip amber" id="t2TickChip">Vạch k = 13 → Điểm A = 13/20 = 0,65</span>
+            </div>
+            <input type="range" id="t2TickSlider" class="amber-slider" min="0" max="20" step="1" value="13">
+          </div>
+        </div>
+
+        <!-- Điều khiển Chế độ 3: Luyện tập 3 (Trang 35) So sánh hai số thực -->
+        <div class="panel" id="t2Lt3Controls" style="display:none;">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator cobalt"></span>Luyện tập 3 &amp; Ví dụ (Trang 34–35): So sánh</span>
+            <span class="sgk-tag">a &lt; b ⇔ a bên trái b</span>
+          </div>
+          <div class="preset-grid">
+            <button class="btn active" data-t2cmp="lt3a">
+              LT3a: 1,313233... và 1,(32)
+            </button>
+            <button class="btn" data-t2cmp="lt3b">
+              LT3b: √5 và 2,36
+            </button>
+            <button class="btn teal-btn" data-t2cmp="vdu">
+              Ví dụ: √2 và √3 (2 &lt; 3 ⇒ √2 &lt; √3)
+            </button>
+            <button class="btn rose-btn" data-t2cmp="neg">
+              Số âm: −√5 và −√2 (−√5 &lt; −√2)
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator teal"></span>Ghi nhớ Trục số thực &amp; Thứ tự (Trang 34–35)</span>
+          </div>
+          <div class="callout cobalt" style="font-size:12px;">
+            • Mỗi số thực được biểu diễn bởi một điểm trên trục số; ngược lại, mỗi điểm trên trục số đều biểu diễn một số thực (số thực <strong>lấp đầy trục số</strong>).<br>
+            • Với <span class="mono">a, b &gt; 0</span>: Nếu <span class="mono">a &gt; b</span> thì <span class="mono">√a &gt; √b</span>.
+          </div>
+        </div>
+      </aside>
+
+      <div class="stage-column">
+        <div class="canvas-panel">
+          <div class="panel-header">
+            <span class="panel-title" id="t2CanvasTitle"><span class="title-indicator cobalt"></span>Biểu diễn số vô tỉ trên trục số thực bằng tam giác vuông &amp; cung tròn compa</span>
+            <div class="legend-bar">
+              <span class="legend-item"><span class="legend-dot" style="background:#1D4ED8"></span>Tam giác vuông / Trục số</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#FF6036"></span>Cung tròn compa (R = cạnh huyền)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#059669"></span>Điểm biểu diễn trên trục số</span>
+            </div>
+          </div>
+          <div class="svg-viewport">
+            <svg id="t2Svg" viewBox="0 0 760 285" aria-label="Mô hình Trục số thực và Thứ tự"></svg>
+          </div>
+        </div>
+
+        <div class="bottom-split">
+          <div class="canvas-panel">
+            <div class="panel-header">
+              <span class="panel-title"><span class="title-indicator amber"></span>Công thức &amp; Bất đẳng thức đồng bộ</span>
+              <span class="sgk-tag" id="t2BadgeTag">Ví dụ SGK (Trang 33)</span>
+            </div>
+            <div class="math-formula-box" id="t2FormulaBox">
+              OA = √(1² + 1²) = √2 ≈ 1,414...
+            </div>
+            <div class="callout teal" id="t2SubNote" style="margin-top:auto;">
+              Các điểm biểu diễn số hữu tỉ không lấp đầy trục số. Chỉ khi bổ sung thêm các số vô tỉ, trục số mới được phủ kín hoàn toàn!
+            </div>
+          </div>
+
+          <div class="canvas-panel">
+            <div class="panel-header">
+              <span class="panel-title"><span class="title-indicator teal"></span>Các bước dựng hình &amp; Lời giải chi tiết</span>
+            </div>
+            <div class="step-scroll" id="t2StepList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: GIÁ TRỊ TUYỆT ĐỐI CỦA SỐ THỰC (MỤC 3, LT4, BÀI 2.16–2.18 TRANG 35–36)
+         ====================================================================== -->
+    <section id="tab3" class="tab-view" role="tabpanel">
+      <aside class="control-column">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator cobalt"></span>Chế độ thực hành Mục 3</span>
+            <span class="sgk-tag">SGK Trang 35–36</span>
+          </div>
+          <div class="preset-grid">
+            <button class="btn active" data-t3mode="calc">
+              Tính |x| (LT4, Bài 2.16 &amp; 2.17)
+            </button>
+            <button class="btn teal-btn" data-t3mode="eq">
+              Tìm x từ |x| = a (Bài 2.18)
+            </button>
+          </div>
+        </div>
+
+        <!-- Điều khiển Chế độ 1: Tính |x| (Luyện tập 4, Bài 2.16, Bài 2.17) -->
+        <div class="panel" id="t3CalcControls">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator amber"></span>Bộ mẫu SGK: LT4, Bài 2.16 &amp; Bài 2.17 (Tr. 36)</span>
+            <span class="sgk-tag">|x| ≥ 0</span>
+          </div>
+          <div class="preset-grid">
+            <button class="btn active" data-t3num="lt4a">LT4a: |−2,3| = 2,3</button>
+            <button class="btn" data-t3num="lt4b">LT4b: |7/5| = 7/5</button>
+            <button class="btn" data-t3num="lt4c">LT4c: |−11| = 11</button>
+            <button class="btn teal-btn" data-t3num="lt4d">LT4d: |−√8| = √8</button>
+            <button class="btn" data-t3num="b216a">Bài 2.16a: |−3,5| = 3,5</button>
+            <button class="btn" data-t3num="b216b">Bài 2.16b: |−4/9| = 4/9</button>
+            <button class="btn" data-t3num="b216c">Bài 2.16c: |0| = 0</button>
+            <button class="btn" data-t3num="b216d">Bài 2.16d: |2,0(3)|</button>
+            <button class="btn amber-active" data-t3num="b217a">Bài 2.17a: a = 1,25</button>
+            <button class="btn amber-active" data-t3num="b217b">Bài 2.17b: b = −4,1</button>
+          </div>
+          <button class="btn teal-btn" data-t3num="b217c" style="width:100%;">
+            Bài 2.17c: c = −1,414213562... (= −√2) ⇒ |c| = 1,414213562...
+          </button>
+        </div>
+
+        <!-- Điều khiển Chế độ 2: Tìm x biết |x| = a (Bài 2.18 Trang 36) -->
+        <div class="panel" id="t3EqControls" style="display:none;">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator teal"></span>Bài 2.18 (Trang 36): Tìm tất cả số thực x biết |x| = a</span>
+            <span class="sgk-tag">Khoảng cách đến 0</span>
+          </div>
+          <div class="preset-grid">
+            <button class="btn active" data-t3eq="b218">
+              Bài 2.18 SGK: |x| = 2,5 (2 nghiệm)
+            </button>
+            <button class="btn teal-btn" data-t3eq="sqrt2">
+              Mở rộng: |x| = √2 (x = ±√2)
+            </button>
+            <button class="btn amber-active" data-t3eq="zero">
+              Trường hợp biên: |x| = 0 (x = 0)
+            </button>
+            <button class="btn rose-btn" data-t3eq="neg">
+              Phản ví dụ: |x| = −2,5 (Vô nghiệm!)
+            </button>
+          </div>
+
+          <div class="control-row" style="margin-top:4px;">
+            <div class="control-label">
+              <span>Thay đổi khoảng cách a ∈ [−2,0; 4,5]:</span>
+              <span class="val-chip teal" id="t3EqAChip">|x| = 2,5 ⇒ x = ±2,5</span>
+            </div>
+            <input type="range" id="t3EqASlider" class="teal-slider" min="-20" max="45" step="5" value="25">
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator teal"></span>Định nghĩa Giá trị tuyệt đối (SGK Trang 35)</span>
+          </div>
+          <div class="callout teal" style="font-size:12px;">
+            • Khoảng cách từ điểm <span class="mono">a</span> trên trục số đến gốc <span class="mono">O</span> là <strong>giá trị tuyệt đối</strong> của số <span class="mono">a</span>, kí hiệu là <span class="mono">|a|</span>.<br>
+            • Hai số đối nhau thì có giá trị tuyệt đối bằng nhau: <span class="mono">|−a| = |a|</span>.<br>
+            • <span class="mono">|a| = a</span> khi <span class="mono">a &gt; 0</span>; <span class="mono">|a| = −a</span> khi <span class="mono">a &lt; 0</span>; <span class="mono">|0| = 0</span>.
+          </div>
+        </div>
+      </aside>
+
+      <div class="stage-column">
+        <div class="canvas-panel">
+          <div class="panel-header">
+            <span class="panel-title" id="t3CanvasTitle"><span class="title-indicator cobalt"></span>Minh họa khoảng cách từ điểm biểu diễn số thực đến gốc O trên trục số</span>
+            <div class="legend-bar">
+              <span class="legend-item"><span class="legend-dot" style="background:#1D4ED8"></span>Điểm xét x</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#D97706"></span>Số đối −x</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#059669"></span>Khoảng cách |x| ≥ 0</span>
+            </div>
+          </div>
+          <div class="svg-viewport">
+            <svg id="t3Svg" viewBox="0 0 760 285" aria-label="Mô hình Giá trị tuyệt đối của số thực"></svg>
+          </div>
+        </div>
+
+        <div class="bottom-split">
+          <div class="canvas-panel">
+            <div class="panel-header">
+              <span class="panel-title"><span class="title-indicator amber"></span>Biểu thức Giá trị tuyệt đối</span>
+              <span class="sgk-tag" id="t3BadgeTag">Luyện tập 4a (Trang 36)</span>
+            </div>
+            <div class="math-formula-box" id="t3FormulaBox">
+              Vì −2,3 &lt; 0 nên |−2,3| = −(−2,3) = 2,3
+            </div>
+            <div class="callout teal" id="t3SubNote" style="margin-top:auto;">
+              Giá trị tuyệt đối của một số thực luôn là một số không âm: |x| ≥ 0 với mọi x ∈ ℝ.
+            </div>
+          </div>
+
+          <div class="canvas-panel">
+            <div class="panel-header">
+              <span class="panel-title"><span class="title-indicator teal"></span>Lời giải từng bước theo SGK KNTT</span>
+            </div>
+            <div class="step-scroll" id="t3StepList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  /* ==========================================================================
+     TIỆN ÍCH ĐỊNH DẠNG TOÁN HỌC TIẾNG VIỆT (DẤU PHẨY THẬP PHÂN CHUẨN SGK KNTT)
+     ========================================================================== */
+  function fmtVN(num, maxDec) {
+    if (typeof maxDec === 'undefined') maxDec = 4;
+    var rounded = Number(Math.round(num + 'e' + maxDec) + 'e-' + maxDec);
+    var parts = rounded.toString().split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return parts.join(',');
+  }
+
+  /* ==========================================================================
+     ĐIỀU HƯỚNG TAB CHÍNH
+     ========================================================================== */
+  var tabButtons = document.querySelectorAll('.nav-tab');
+  var tabViews = document.querySelectorAll('.tab-view');
+
+  tabButtons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-tab');
+      tabButtons.forEach(function(b) {
+        var isAct = b === btn;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      tabViews.forEach(function(v) {
+        v.classList.toggle('active', v.id === target);
+      });
+    });
+  });
+
+  /* ==========================================================================
+     TAB 1: KHÁI NIỆM SỐ THỰC & SỐ ĐỐI (LT1, BÀI 2.13, 2.14 TRANG 33, 36)
+     ========================================================================== */
+  var T1_ITEMS = {
+    i1: {
+      tag: 'Bài 2.13 & 2.14 (Trang 36)',
+      label: '7,1', oppLabel: '−7,1', val: 7.1,
+      setZone: 'Q', // 'N' | 'Z' | 'Q' | 'I'
+      decType: 'Số thập phân hữu hạn (7,1 = 71/10)',
+      belongs: '7,1 ∈ ℚ ⊂ ℝ (Thuộc tập B)',
+      formula: '7,1 = 71/10 ∈ ℚ ⊂ ℝ  |  Số đối của 7,1 là −7,1 (∈ A\')',
+      steps: [
+        { badge: 'B1', cls: 'cobalt', text: 'Số <span class="mono">7,1</span> là số thập phân hữu hạn (<span class="mono">7,1 = 71/10</span>) nên <span class="mono">7,1</span> là <strong>số hữu tỉ</strong> (<span class="mono">7,1 ∈ B</span>).' },
+        { badge: 'B2', cls: 'teal',   text: 'Mọi số hữu tỉ đều là số thực: <span class="mono">7,1 ∈ ℝ</span>.' },
+        { badge: 'B3', cls: 'amber',  text: '<strong>Bài 2.14:</strong> Đổi dấu <span class="mono">7,1</span> ta được số đối là <span class="mono">−7,1 ∈ A\'</span>.' }
+      ]
+    },
+    i2: {
+      tag: 'Bài 2.13 & 2.14 (Trang 36)',
+      label: '−2,(61)', oppLabel: '2,(61)', val: -2.6161,
+      setZone: 'Q',
+      decType: 'Số thập phân vô hạn tuần hoàn chu kì (61)',
+      belongs: '−2,(61) ∈ ℚ ⊂ ℝ (Thuộc tập B)',
+      formula: '−2,(61) = −259/99 ∈ ℚ ⊂ ℝ  |  Số đối của −2,(61) là 2,(61)',
+      steps: [
+        { badge: 'B1', cls: 'cobalt', text: 'Số <span class="mono">−2,(61) = −2,616161...</span> là số thập phân <strong>vô hạn tuần hoàn</strong> nên là <strong>số hữu tỉ</strong> (<span class="mono">−2,(61) ∈ B</span>).' },
+        { badge: 'B2', cls: 'amber',  text: '<strong>Bài 2.14:</strong> Số đối của số âm <span class="mono">−2,(61)</span> là số dương <span class="mono">2,(61) ∈ A\'</span>.' }
+      ]
+    },
+    i3: {
+      tag: 'Bài 2.13 & 2.14 (Trang 36)',
+      label: '0', oppLabel: '0', val: 0,
+      setZone: 'N',
+      decType: 'Số tự nhiên / Số nguyên / Số hữu tỉ (0 = 0/1)',
+      belongs: '0 ∈ ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ (Thuộc tập B)',
+      formula: '0 ∈ ℚ ⊂ ℝ  |  Số đối của 0 là chính nó: 0',
+      steps: [
+        { badge: 'B1', cls: 'cobalt', text: 'Số <span class="mono">0 = 0/1</span> là số hữu tỉ (<span class="mono">0 ∈ B</span>) và cũng là số thực (<span class="mono">0 ∈ ℝ</span>).' },
+        { badge: 'B2', cls: 'amber',  text: '<strong>Chú ý:</strong> Số <span class="mono">0</span> không là số thực dương cũng không là số thực âm. Số đối của <span class="mono">0</span> là <span class="mono">0</span>.' }
+      ]
+    },
+    i4: {
+      tag: 'Bài 2.13 & 2.14 (Trang 36)',
+      label: '5,14', oppLabel: '−5,14', val: 5.14,
+      setZone: 'Q',
+      decType: 'Số thập phân hữu hạn (5,14 = 257/50)',
+      belongs: '5,14 ∈ ℚ ⊂ ℝ (Thuộc tập B)',
+      formula: '5,14 = 257/50 ∈ ℚ ⊂ ℝ  |  Số đối của 5,14 là −5,14',
+      steps: [
+        { badge: 'B1', cls: 'cobalt', text: 'Số <span class="mono">5,14</span> là số thập phân hữu hạn nên là <strong>số hữu tỉ</strong> (<span class="mono">5,14 ∈ B</span>) — không nhầm với số vô tỉ <span class="mono">π ≈ 3,14159...</span>!' },
+        { badge: 'B2', cls: 'amber',  text: '<strong>Bài 2.14:</strong> Số đối của <span class="mono">5,14</span> là <span class="mono">−5,14 ∈ A\'</span>.' }
+      ]
+    },
+    i5: {
+      tag: 'Bài 2.13 & 2.14 (Trang 36)',
+      label: '4/7', oppLabel: '−4/7', val: 4 / 7,
+      setZone: 'Q',
+      decType: 'Phân số a/b với a, b ∈ ℤ, b ≠ 0 (4/7 = 0,(571428))',
+      belongs: '4/7 ∈ ℚ ⊂ ℝ (Thuộc tập B)',
+      formula: '4/7 ∈ ℚ ⊂ ℝ  |  Số đối của 4/7 là −4/7',
+      steps: [
+        { badge: 'B1', cls: 'cobalt', text: '<span class="mono">4/7</span> có dạng phân số <span class="mono">a/b</span> (<span class="mono">4, 7 ∈ ℤ; 7 ≠ 0</span>) nên hiển nhiên là <strong>số hữu tỉ</strong> (<span class="mono">4/7 ∈ B</span>).' },
+        { badge: 'B2', cls: 'amber',  text: '<strong>Bài 2.14:</strong> Số đối của <span class="mono">4/7</span> là <span class="mono">−4/7 ∈ A\'</span>.' }
+      ]
+    },
+    i6: {
+      tag: 'Bài 2.13 & 2.14 (Trang 36)',
+      label: '√15', oppLabel: '−√15', val: Math.sqrt(15),
+      setZone: 'I',
+      decType: 'Số thập phân vô hạn không tuần hoàn (√15 = 3,872983346...)',
+      belongs: '√15 ∈ 𝕀 ⊂ ℝ (Phần tử duy nhất của tập C)',
+      formula: '√15 = 3,872983... ∈ 𝕀 ⊂ ℝ  |  Số đối của √15 là −√15',
+      steps: [
+        { badge: 'B1', cls: 'teal',  text: 'Vì <span class="mono">15</span> không phải là số chính phương nên <span class="mono">√15 = 3,872983346...</span> là số thập phân vô hạn không tuần hoàn ⇒ <strong>số vô tỉ</strong> (<span class="mono">√15 ∈ C</span>).' },
+        { badge: 'B2', cls: 'amber', text: '<strong>Bài 2.14:</strong> Số đối của <span class="mono">√15</span> là <span class="mono">−√15 ∈ A\'</span>.' }
+      ]
+    },
+    i7: {
+      tag: 'Bài 2.13 & 2.14 (Trang 36)',
+      label: '−√81', oppLabel: '√81 (= 9)', val: -9,
+      setZone: 'Z',
+      decType: 'Căn bậc hai của số chính phương: −√81 = −9 = −9/1',
+      belongs: '−√81 = −9 ∈ ℤ ⊂ ℚ ⊂ ℝ (Thuộc tập B, KHÔNG thuộc C!)',
+      formula: '−√81 = −9 ∈ ℤ ⊂ ℚ ⊂ ℝ  |  Số đối của −√81 là √81 (= 9)',
+      steps: [
+        { badge: 'B1', cls: 'amber',  text: '<strong>Tính giá trị trước khi phân loại:</strong> Ta có <span class="mono">√81 = 9</span> nên <span class="mono">−√81 = −9</span>.' },
+        { badge: 'B2', cls: 'cobalt', text: 'Vì <span class="mono">−9 = −9/1</span> là số nguyên nên <span class="mono">−√81</span> là <strong>số hữu tỉ</strong> (<span class="mono">−√81 ∈ B</span>).' },
+        { badge: 'B3', cls: 'teal',   text: '<strong>Bài 2.14:</strong> Số đối của <span class="mono">−√81</span> là <span class="mono">√81</span> (hay <span class="mono">9</span>).' }
+      ]
+    },
+    trap: {
+      tag: 'Cảnh báo bẫy phân loại Bài 2.13',
+      label: '−√81 = −9', oppLabel: '√81 = 9', val: -9,
+      setZone: 'Z',
+      isTrap: true,
+      decType: 'BẪY: Nhìn thấy kí hiệu √ liền xếp vào tập số vô tỉ C',
+      belongs: '✗ SAI: −√81 ∈ 𝕀  |  ✓ ĐÚNG: −√81 = −9 ∈ ℤ ⊂ ℚ',
+      formula: '✗ SAI: C = {√15; −√81}  |  ✓ ĐÚNG: Vì −√81 = −9 ∈ ℚ nên C = {√15}',
+      steps: [
+        { badge: '!', cls: 'rose',   text: '<strong>Sai lầm phổ biến:</strong> Học sinh thấy <span class="mono">−√81</span> có dấu căn <span class="mono">√</span> nên vội xếp vào tập số vô tỉ <span class="mono">C</span>.' },
+        { badge: '✓', cls: 'teal',   text: '<strong>Quy tắc chuẩn:</strong> Nếu số dưới dấu căn là bình phương của một số hữu tỉ (<span class="mono">81 = 9²</span>) thì kết quả khai căn là <strong>số hữu tỉ</strong> (<span class="mono">−√81 = −9 ∈ ℚ</span>).' }
+      ]
+    },
+    lt1a1: {
+      tag: 'Luyện tập 1a (Trang 33)',
+      label: '√2', oppLabel: '−√2', val: Math.sqrt(2),
+      setZone: 'I',
+      decType: '√2 = 1,41421356... là số vô tỉ (𝕀), không thuộc ℚ',
+      belongs: 'Cách viết “√2 ∈ ℚ” là SAI (Phải viết: √2 ∈ 𝕀 hoặc √2 ∉ ℚ)',
+      formula: 'Luyện tập 1a: Cách viết √2 ∈ ℚ là SAI (vì √2 là số vô tỉ)',
+      steps: [
+        { badge: 'B1', cls: 'rose', text: 'Tập hợp <span class="mono">ℚ</span> (số hữu tỉ) và tập hợp <span class="mono">𝕀</span> (số vô tỉ) rời nhau (không có phần tử chung).' },
+        { badge: 'KL', cls: 'teal', text: 'Vì <span class="mono">√2</span> là số vô tỉ nên <span class="mono">√2 ∉ ℚ</span>. Do đó cách viết <span class="mono">√2 ∈ ℚ</span> là <strong>sai</strong>.' }
+      ]
+    },
+    lt1a2: {
+      tag: 'Luyện tập 1a (Trang 33)',
+      label: '15', oppLabel: '−15', val: 15,
+      setZone: 'N',
+      decType: '15 là số tự nhiên ⇒ số hữu tỉ ⇒ số thực',
+      belongs: 'Cách viết “15 ∈ ℝ” là ĐÚNG (vì 15 ∈ ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ)',
+      formula: 'Luyện tập 1a: Cách viết 15 ∈ ℝ là ĐÚNG (mọi số hữu tỉ đều là số thực)',
+      steps: [
+        { badge: 'B1', cls: 'cobalt', text: 'Số <span class="mono">15 = 15/1</span> là số hữu tỉ (<span class="mono">15 ∈ ℚ</span>).' },
+        { badge: 'KL', cls: 'teal',   text: 'Mà tập số thực <span class="mono">ℝ</span> bao gồm tất cả các số hữu tỉ và số vô tỉ, nên <span class="mono">15 ∈ ℝ</span> là <strong>đúng</strong>.' }
+      ]
+    },
+    lt1b1: {
+      tag: 'Luyện tập 1b (Trang 33)',
+      label: '5,08(299)', oppLabel: '−5,08(299)', val: 5.08299,
+      setZone: 'Q',
+      decType: 'Số thập phân vô hạn tuần hoàn chu kì (299)',
+      belongs: '5,08(299) ∈ ℚ ⊂ ℝ',
+      formula: 'Luyện tập 1b: Số đối của 5,08(299) là −5,08(299)',
+      steps: [
+        { badge: 'B1', cls: 'cobalt', text: 'Trên trục số thực, hai số đối nhau nằm về hai phía của điểm <span class="mono">0</span> và cách đều điểm <span class="mono">0</span>.' },
+        { badge: 'KL', cls: 'amber',  text: 'Vậy số đối của <span class="mono">5,08(299)</span> là <span class="mono">−5,08(299)</span>.' }
+      ]
+    },
+    lt1b2: {
+      tag: 'Luyện tập 1b (Trang 33)',
+      label: '√5', oppLabel: '−√5', val: Math.sqrt(5),
+      setZone: 'I',
+      decType: 'Số thập phân vô hạn không tuần hoàn (√5 ≈ 2,2360679...)',
+      belongs: '√5 ∈ 𝕀 ⊂ ℝ',
+      formula: 'Luyện tập 1b: Số đối của √5 là −√5',
+      steps: [
+        { badge: 'B1', cls: 'teal',  text: 'Số vô tỉ <span class="mono">√5 ≈ 2,236...</span> nằm bên phải gốc <span class="mono">0</span> một khoảng bằng <span class="mono">√5</span>.' },
+        { badge: 'KL', cls: 'amber', text: 'Điểm đối xứng với nó qua gốc <span class="mono">0</span> nằm bên trái gốc <span class="mono">0</span> và biểu diễn số đối là <span class="mono">−√5</span>.' }
+      ]
+    }
+  };
+
+  var t1CurrentKey = 'i1';
+
+  function renderTab1() {
+    var item = T1_ITEMS[t1CurrentKey];
+    var svg = document.getElementById('t1Svg');
+    var formulaBox = document.getElementById('t1FormulaBox');
+    var subNote = document.getElementById('t1SubNote');
+    var stepList = document.getElementById('t1StepList');
+    var badgeTag = document.getElementById('t1BadgeTag');
+
+    badgeTag.textContent = item.tag;
+    formulaBox.style.borderColor = item.isTrap ? '#E11D48' : (item.setZone === 'I' ? '#059669' : '#1D4ED8');
+    formulaBox.innerHTML = item.formula;
+
+    if (item.isTrap) {
+      subNote.className = 'callout rose';
+      subNote.innerHTML = '<strong>Cảnh báo:</strong> Luôn rút gọn căn bậc hai số học của số chính phương trước khi kết luận số đó thuộc <span class="mono">ℚ</span> hay <span class="mono">𝕀</span>!';
+    } else {
+      subNote.className = 'callout teal';
+      subNote.innerHTML = '<strong>Phân loại:</strong> ' + item.decType + ' &nbsp;⇒&nbsp; <strong>' + item.belongs + '</strong>.';
+    }
+
+    stepList.innerHTML = item.steps.map(function(s) {
+      return '<div class="step-item active-' + s.cls + '"><span class="step-idx ' + s.cls + '">' + s.badge + '</span><div>' + s.text + '</div></div>';
+    }).join('');
+
+    /* Vẽ SVG:
+       - Nửa trên (y: 12..178): Sơ đồ Venn hình học phẳng của ℝ = ℚ ∪ 𝕀 (với ℕ ⊂ ℤ ⊂ ℚ ở bên trái và 𝕀 ở bên phải)
+       - Nửa dưới (y: 186..274): Trục số đối xứng hiển thị x và số đối -x cách đều gốc O(0) */
+    var isQSide = (item.setZone !== 'I');
+    var html = '';
+
+    // Khung lớn Tập số thực R
+    html += '<rect x="18" y="10" width="724" height="168" rx="6" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2.2"/>';
+    html += '<rect x="28" y="18" width="228" height="22" rx="3" fill="#0B2B4D"/>';
+    html += '<text x="142" y="33" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">TẬP HỢP CÁC SỐ THỰC ℝ = ℚ ∪ 𝕀</text>';
+
+    // Khối bên trái: Tập số hữu tỉ Q (chứa Z chứa N)
+    var qStroke = isQSide ? '#1D4ED8' : '#93C5FD';
+    var qBg = isQSide ? '#EFF6FF' : '#F8FAFC';
+    html += '<rect x="28" y="44" width="435" height="124" rx="6" fill="' + qBg + '" stroke="' + qStroke + '" stroke-width="' + (isQSide ? 2.5 : 1.5) + '"/>';
+    html += '<text x="40" y="63" font-size="12" font-weight="800" fill="#1D4ED8">ℚ: Tập số hữu tỉ (Thập phân hữu hạn &amp; vô hạn tuần hoàn)</text>';
+
+    // Khối Z nằm trong Q
+    var isZSide = (item.setZone === 'Z' || item.setZone === 'N');
+    html += '<rect x="38" y="72" width="250" height="86" rx="5" fill="' + (isZSide ? '#DBEAFE' : '#FFFFFF') + '" stroke="#3B82F6" stroke-width="1.6"/>';
+    html += '<text x="48" y="90" font-size="11" font-weight="800" fill="#1E40AF">ℤ: Số nguyên (..., −9 = −√81, −2, ...)</text>';
+
+    // Khối N nằm trong Z
+    var isNSide = (item.setZone === 'N');
+    html += '<rect x="48" y="98" width="145" height="50" rx="4" fill="' + (isNSide ? '#BFDBFE' : '#F8FAFC') + '" stroke="#2563EB" stroke-width="1.4"/>';
+    html += '<text x="56" y="116" font-size="10.5" font-weight="800" fill="#1E3A8A">ℕ: Số tự nhiên (0; 15; ...)</text>';
+
+    // Các phần tử mẫu của Bài 2.13 trong từng vùng
+    html += '<text x="302" y="94" font-size="11.5" font-weight="700" fill="#1D4ED8">• 7,1 &nbsp;&nbsp; • 5,14</text>';
+    html += '<text x="302" y="114" font-size="11.5" font-weight="700" fill="#1D4ED8">• 4/7 &nbsp;&nbsp; • −2,(61)</text>';
+    html += '<text x="302" y="134" font-size="11.5" font-weight="700" fill="#1D4ED8">• 5,08(299)</text>';
+
+    // Khối bên phải: Tập số vô tỉ I
+    var iStroke = (!isQSide) ? '#059669' : '#6EE7B7';
+    var iBg = (!isQSide) ? '#ECFDF5' : '#F8FAFC';
+    html += '<rect x="475" y="44" width="255" height="124" rx="6" fill="' + iBg + '" stroke="' + iStroke + '" stroke-width="' + (!isQSide ? 2.5 : 1.5) + '"/>';
+    html += '<text x="487" y="63" font-size="12" font-weight="800" fill="#059669">𝕀: Tập số vô tỉ</text>';
+    html += '<text x="487" y="80" font-size="10.5" font-weight="700" fill="#047857">(Vô hạn KHÔNG tuần hoàn)</text>';
+    html += '<text x="492" y="104" font-size="11.5" font-weight="700" fill="#065F46">• √15 ≈ 3,872983...</text>';
+    html += '<text x="492" y="124" font-size="11.5" font-weight="700" fill="#065F46">• √2 ≈ 1,414213... &nbsp; • √5</text>';
+    html += '<text x="492" y="144" font-size="11.5" font-weight="700" fill="#065F46">• π ≈ 3,141592...</text>';
+
+    // Thẻ nổi bật phần tử đang chọn trên sơ đồ Venn
+    var badgeX = 365, badgeY = 136;
+    var badgeColor = item.isTrap ? '#E11D48' : '#FF6036';
+    if (item.setZone === 'N') { badgeX = 120; badgeY = 134; }
+    else if (item.setZone === 'Z') { badgeX = 238; badgeY = 134; }
+    else if (item.setZone === 'Q') { badgeX = 375; badgeY = 152; }
+    else if (item.setZone === 'I') { badgeX = 602; badgeY = 152; }
+
+    html += '<rect x="' + (badgeX - 58) + '" y="' + (badgeY - 16) + '" width="116" height="24" rx="4" fill="' + badgeColor + '"/>';
+    html += '<text x="' + badgeX + '" y="' + badgeY + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Đang xét: ' + item.label + '</text>';
+
+    // Nửa dưới: Trục số biểu diễn hai số đối nhau x và -x cách đều gốc O(0)
+    html += '<rect x="18" y="186" width="724" height="88" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+    html += '<text x="380" y="205" text-anchor="middle" font-size="12" font-weight="800" fill="#0B2B4D">Trục số thực: Hai số đối nhau nằm về hai phía gốc O(0) và cách đều gốc O</text>';
+
+    var axisY = 242, cx = 380;
+    html += '<line x1="55" y1="' + axisY + '" x2="705" y2="' + axisY + '" stroke="#0F172A" stroke-width="2.2"/>';
+    html += '<polygon points="710,' + axisY + ' 700,' + (axisY - 5) + ' 700,' + (axisY + 5) + '" fill="#0F172A"/>';
+
+    // Điểm gốc O(0)
+    html += '<line x1="' + cx + '" y1="' + (axisY - 10) + '" x2="' + cx + '" y2="' + (axisY + 10) + '" stroke="#0F172A" stroke-width="2.5"/>';
+    html += '<text x="' + cx + '" y="' + (axisY + 24) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">0</text>';
+
+    if (item.val === 0) {
+      html += '<circle cx="' + cx + '" cy="' + axisY + '" r="6" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>';
+      html += '<text x="' + cx + '" y="' + (axisY - 15) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#1D4ED8">x = −x = 0 (Trùng gốc O)</text>';
+    } else {
+      // Khoảng cách hiển thị tỉ lệ hợp lý trên trục (85px .. 245px)
+      var absV = Math.abs(item.val);
+      var distPx = Math.min(245, Math.max(95, Math.round(55 + absV * 13)));
+      var xPos = (item.val > 0) ? (cx + distPx) : (cx - distPx);
+      var oppPos = (item.val > 0) ? (cx - distPx) : (cx + distPx);
+
+      // Thanh khoảng cách đối xứng
+      html += '<line x1="' + cx + '" y1="' + (axisY - 18) + '" x2="' + xPos + '" y2="' + (axisY - 18) + '" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4,3"/>';
+      html += '<line x1="' + cx + '" y1="' + (axisY - 18) + '" x2="' + oppPos + '" y2="' + (axisY - 18) + '" stroke="#D97706" stroke-width="2" stroke-dasharray="4,3"/>';
+
+      // Điểm x đang xét
+      html += '<circle cx="' + xPos + '" cy="' + axisY + '" r="6" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>';
+      html += '<text x="' + xPos + '" y="' + (axisY + 24) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#1D4ED8">Số xét: ' + item.label + '</text>';
+
+      // Điểm số đối -x
+      html += '<circle cx="' + oppPos + '" cy="' + axisY + '" r="6" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>';
+      html += '<text x="' + oppPos + '" y="' + (axisY + 24) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#D97706">Số đối: ' + item.oppLabel + '</text>';
+    }
+
+    svg.innerHTML = html;
+  }
+
+  document.querySelectorAll('[data-t1item]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      t1CurrentKey = btn.getAttribute('data-t1item');
+      document.querySelectorAll('[data-t1item]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderTab1();
+    });
+  });
+
+  /* ==========================================================================
+     TAB 2: TRỤC SỐ THỰC & THỨ TỰ TRONG ℝ (DỰNG √2, −√10, BÀI 2.15, LT3)
+     ========================================================================== */
+  var t2State = {
+    mode: 'comp',          // 'comp' | 'b215' | 'lt3'
+    compassCase: 'sqrt2',  // 'sqrt2' | 'neg_sqrt10'
+    compassStep: 3,        // 1..3
+    b215Case: 'a',         // 'a' ([0; 1]) | 'b' ([4,6; 4,7])
+    b215Tick: 13,          // 0..20
+    lt3Case: 'lt3a'        // 'lt3a' | 'lt3b' | 'vdu' | 'neg'
+  };
+
+  function renderTab2() {
+    var svg = document.getElementById('t2Svg');
+    var formulaBox = document.getElementById('t2FormulaBox');
+    var subNote = document.getElementById('t2SubNote');
+    var stepList = document.getElementById('t2StepList');
+    var badgeTag = document.getElementById('t2BadgeTag');
+    var canvasTitle = document.getElementById('t2CanvasTitle');
+
+    document.getElementById('t2CompControls').style.display = (t2State.mode === 'comp') ? 'flex' : 'none';
+    document.getElementById('t2B215Controls').style.display = (t2State.mode === 'b215') ? 'flex' : 'none';
+    document.getElementById('t2Lt3Controls').style.display  = (t2State.mode === 'lt3')  ? 'flex' : 'none';
+
+    if (t2State.mode === 'comp') {
+      /* CHẾ ĐỘ 1: DỰNG ĐIỂM √2 (VÍ DỤ TRANG 33) VÀ −√10 (LUYỆN TẬP 2 TRANG 34) */
+      var stepLabels = [
+        'Bước 1/3: Vẽ trục số & đoạn đơn vị',
+        'Bước 2/3: Dựng tam giác vuông & cạnh huyền',
+        'Bước 3/3: Quay cung tròn compa cắt trục số'
+      ];
+      document.getElementById('t2CompStepChip').textContent = stepLabels[t2State.compassStep - 1];
+
+      var htmlC = '';
+      htmlC += '<rect x="18" y="12" width="724" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+
+      if (t2State.compassCase === 'sqrt2') {
+        canvasTitle.innerHTML = '<span class="title-indicator cobalt"></span>Ví dụ SGK (Trang 33): Biểu diễn số vô tỉ √2 trên trục số thực';
+        badgeTag.textContent = 'Ví dụ SGK (Trang 33)';
+
+        // Trục số từ -1 đến 3 (1 đơn vị = 135px; gốc O tại x = 220, y = 212)
+        var ox = 220, oy = 212, unit = 135;
+        htmlC += '<text x="380" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2B4D">Dựng hình vuông cạnh 1 đơn vị có đường chéo OA = √2, rồi dùng compa hạ xuống trục số</text>';
+        htmlC += '<line x1="55" y1="' + oy + '" x2="700" y2="' + oy + '" stroke="#0F172A" stroke-width="2.5"/>';
+        htmlC += '<polygon points="706,' + oy + ' 696,' + (oy - 5) + ' 696,' + (oy + 5) + '" fill="#0F172A"/>';
+
+        for (var m = -1; m <= 3; m++) {
+          var mx = ox + m * unit;
+          htmlC += '<line x1="' + mx + '" y1="' + (oy - 8) + '" x2="' + mx + '" y2="' + (oy + 8) + '" stroke="#0F172A" stroke-width="2"/>';
+          htmlC += '<text x="' + mx + '" y="' + (oy + 25) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">' + m + '</text>';
+        }
+        htmlC += '<text x="' + ox + '" y="' + (oy + 42) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2B4D">Gốc O</text>';
+
+        // Bước 2: Dựng hình vuông cạnh 1 & tam giác vuông cân đỉnh O, (1,0), A(1,1)
+        if (t2State.compassStep >= 2) {
+          var x1 = ox + unit;
+          var y1 = oy - unit;
+          htmlC += '<rect x="' + ox + '" y="' + y1 + '" width="' + unit + '" height="' + unit + '" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="4,3"/>';
+          htmlC += '<polygon points="' + ox + ',' + oy + ' ' + x1 + ',' + oy + ' ' + x1 + ',' + y1 + '" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>';
+          // Ký hiệu góc vuông tại (1,0)
+          htmlC += '<rect x="' + (x1 - 12) + '" y="' + (oy - 12) + '" width="12" height="12" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>';
+          htmlC += '<circle cx="' + x1 + '" cy="' + y1 + '" r="4.5" fill="#1D4ED8"/>';
+          htmlC += '<text x="' + (x1 + 10) + '" y="' + (y1 + 4) + '" font-size="12.5" font-weight="800" fill="#1D4ED8">A (Đường chéo OA = √2)</text>';
+          htmlC += '<text x="' + (ox + unit / 2) + '" y="' + (oy - 6) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E40AF">1 đơn vị</text>';
+          htmlC += '<text x="' + (x1 + 8) + '" y="' + (oy - unit / 2) + '" font-size="11.5" font-weight="800" fill="#1E40AF">1 đơn vị</text>';
+        }
+
+        // Bước 3: Quay cung tròn compa tâm O bán kính R = OA = sqrt(2) * unit cắt tia Ox dương
+        if (t2State.compassStep >= 3) {
+          var rad = Math.sqrt(2) * unit; // ~190.9px
+          var xA = ox + unit, yA = oy - unit;
+          var xTarget = ox + rad;
+          htmlC += '<path d="M ' + xA + ' ' + yA + ' A ' + rad + ' ' + rad + ' 0 0 1 ' + xTarget + ' ' + oy + '" fill="none" stroke="#FF6036" stroke-width="2.8" stroke-dasharray="6,4"/>';
+          htmlC += '<circle cx="' + xTarget + '" cy="' + oy + '" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>';
+          htmlC += '<rect x="' + (xTarget - 46) + '" y="' + (oy - 38) + '" width="92" height="24" rx="4" fill="#059669"/>';
+          htmlC += '<text x="' + xTarget + '" y="' + (oy - 22) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">Điểm √2</text>';
+          htmlC += '<text x="' + xTarget + '" y="' + (oy + 43) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">≈ 1,414</text>';
+        }
+
+        formulaBox.style.borderColor = '#1D4ED8';
+        formulaBox.innerHTML = 'Đường chéo hình vuông cạnh 1 là OA = √2 &nbsp;⇒&nbsp; Cung tròn (O; OA) cắt trục số dương tại điểm √2';
+        subNote.className = 'callout teal';
+        subNote.innerHTML = '<strong>Nhận xét SGK (Trang 33):</strong> Điểm biểu diễn số vô tỉ <span class="mono">√2</span> nằm giữa <span class="mono">1</span> và <span class="mono">2</span> (gần <span class="mono">1,414</span>). Điều này chứng tỏ các số hữu tỉ không lấp đầy trục số!';
+
+        stepList.innerHTML =
+          '<div class="step-item ' + (t2State.compassStep === 1 ? 'active-cobalt' : '') + '"><span class="step-idx cobalt">B1</span><div>Vẽ trục số nằm ngang, lấy đoạn đơn vị từ <span class="mono">0</span> đến <span class="mono">1</span> làm cạnh đáy của hình vuông.</div></div>' +
+          '<div class="step-item ' + (t2State.compassStep === 2 ? 'active-amber' : '') + '"><span class="step-idx amber">B2</span><div>Dựng hình vuông cạnh <span class="mono">1</span> đơn vị (diện tích bằng <span class="mono">1</span>). Đường chéo <span class="mono">OA</span> của hình vuông có độ dài đúng bằng <span class="mono">√2</span> (theo HĐ2 Bài 6).</div></div>' +
+          '<div class="step-item ' + (t2State.compassStep === 3 ? 'active-teal' : '') + '"><span class="step-idx teal">B3</span><div>Dùng compa tâm <span class="mono">O</span>, bán kính <span class="mono">R = OA = √2</span> quay cung tròn cắt tia số dương tại điểm biểu diễn số thực <span class="mono">√2</span>.</div></div>';
+
+      } else {
+        /* LUYỆN TẬP 2 (TRANG 34): BIỂU DIỄN SỐ −√10 TRÊN TRỤC SỐ */
+        canvasTitle.innerHTML = '<span class="title-indicator teal"></span>Luyện tập 2 (Trang 34): Biểu diễn số vô tỉ âm −√10 trên trục số bằng tam giác vuông cạnh 3 và 1';
+        badgeTag.textContent = 'Luyện tập 2 (Trang 34)';
+
+        // Trục số từ -4 đến 1 (1 đơn vị = 112px; gốc O tại x = 560, y = 212)
+        var ox2 = 560, oy2 = 212, unit2 = 112;
+        htmlC += '<text x="380" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2B4D">Luyện tập 2: Tam giác vuông có hai cạnh góc vuông 3 và 1 ⇒ Cạnh huyền = √(3² + 1²) = √10</text>';
+        htmlC += '<line x1="55" y1="' + oy2 + '" x2="705" y2="' + oy2 + '" stroke="#0F172A" stroke-width="2.5"/>';
+        htmlC += '<polygon points="711,' + oy2 + ' 701,' + (oy2 - 5) + ' 701,' + (oy2 + 5) + '" fill="#0F172A"/>';
+
+        for (var m2 = -4; m2 <= 1; m2++) {
+          var mx2 = ox2 + m2 * unit2;
+          htmlC += '<line x1="' + mx2 + '" y1="' + (oy2 - 8) + '" x2="' + mx2 + '" y2="' + (oy2 + 8) + '" stroke="#0F172A" stroke-width="2"/>';
+          htmlC += '<text x="' + mx2 + '" y="' + (oy2 + 25) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">' + m2 + '</text>';
+        }
+        htmlC += '<text x="' + ox2 + '" y="' + (oy2 + 42) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2B4D">Gốc O(0)</text>';
+
+        // Bước 2: Tam giác vuông từ O(0) sang trái đến -3 (cạnh đáy = 3 đơn vị), dựng đứng lên 1 đơn vị tại B(-3, 1)
+        if (t2State.compassStep >= 2) {
+          var xNeg3 = ox2 - 3 * unit2;
+          var yTop1 = oy2 - unit2;
+          htmlC += '<polygon points="' + ox2 + ',' + oy2 + ' ' + xNeg3 + ',' + oy2 + ' ' + xNeg3 + ',' + yTop1 + '" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>';
+          htmlC += '<rect x="' + xNeg3 + '" y="' + (oy2 - 12) + '" width="12" height="12" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>';
+          htmlC += '<circle cx="' + xNeg3 + '" cy="' + yTop1 + '" r="4.5" fill="#1D4ED8"/>';
+          htmlC += '<text x="' + xNeg3 + '" y="' + (yTop1 - 10) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#1D4ED8">Đỉnh A (OA = √10)</text>';
+          htmlC += '<text x="' + (ox2 - 1.5 * unit2) + '" y="' + (oy2 - 6) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E40AF">Cạnh góc vuông = 3 đơn vị</text>';
+          htmlC += '<text x="' + (xNeg3 + 8) + '" y="' + (oy2 - unit2 / 2) + '" font-size="11.5" font-weight="800" fill="#1E40AF">1 đơn vị</text>';
+        }
+
+        // Bước 3: Quay cung tròn compa tâm O bán kính R = sqrt(10) * unit2 về phía tia âm (bên trái gốc O)
+        if (t2State.compassStep >= 3) {
+          var rad2 = Math.sqrt(10) * unit2; // 3.162277 * 112 ≈ 354.17px
+          var xA2 = ox2 - 3 * unit2, yA2 = oy2 - unit2;
+          var xTarget2 = ox2 - rad2;
+          htmlC += '<path d="M ' + xA2 + ' ' + yA2 + ' A ' + rad2 + ' ' + rad2 + ' 0 0 0 ' + xTarget2 + ' ' + oy2 + '" fill="none" stroke="#FF6036" stroke-width="2.8" stroke-dasharray="6,4"/>';
+          htmlC += '<circle cx="' + xTarget2 + '" cy="' + oy2 + '" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>';
+          htmlC += '<rect x="' + (xTarget2 - 52) + '" y="' + (oy2 - 38) + '" width="104" height="24" rx="4" fill="#059669"/>';
+          htmlC += '<text x="' + xTarget2 + '" y="' + (oy2 - 22) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">Điểm −√10</text>';
+          htmlC += '<text x="' + xTarget2 + '" y="' + (oy2 + 43) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">≈ −3,162</text>';
+        }
+
+        formulaBox.style.borderColor = '#059669';
+        formulaBox.innerHTML = 'OA = √(3² + 1²) = √10 &nbsp;⇒&nbsp; Quay cung tròn sang bên trái gốc O được điểm −√10 ≈ −3,162';
+        subNote.className = 'callout amber';
+        subNote.innerHTML = '<strong>Chú ý hướng quay compa:</strong> Vì <span class="mono">−√10 &lt; 0</span> là số thực âm nên ta phải quay cung tròn cắt trục số ở <strong>bên trái gốc O(0)</strong> (nằm giữa <span class="mono">−3</span> và <span class="mono">−4</span>).';
+
+        stepList.innerHTML =
+          '<div class="step-item ' + (t2State.compassStep === 1 ? 'active-cobalt' : '') + '"><span class="step-idx cobalt">B1</span><div>Vẽ trục số nằm ngang có gốc <span class="mono">O(0)</span>. Xác định điểm <span class="mono">−3</span> ở bên trái gốc <span class="mono">O</span> (khoảng cách <span class="mono">3</span> đơn vị).</div></div>' +
+          '<div class="step-item ' + (t2State.compassStep === 2 ? 'active-amber' : '') + '"><span class="step-idx amber">B2</span><div>Tại điểm <span class="mono">−3</span>, dựng đoạn thẳng vuông góc với trục số cao <span class="mono">1</span> đơn vị được đỉnh <span class="mono">A</span>. Tam giác vuông có hai cạnh góc vuông <span class="mono">3</span> và <span class="mono">1</span> nên cạnh huyền <span class="mono">OA = √10</span>.</div></div>' +
+          '<div class="step-item ' + (t2State.compassStep === 3 ? 'active-teal' : '') + '"><span class="step-idx teal">B3</span><div>Dùng compa đặt tâm tại <span class="mono">O</span>, bán kính <span class="mono">OA = √10</span> quay cung tròn cắt tia số âm (bên trái <span class="mono">O</span>) tại điểm biểu diễn số <span class="mono">−√10</span>.</div></div>';
+      }
+
+      svg.innerHTML = htmlC;
+
+    } else if (t2State.mode === 'b215') {
+      /* CHẾ ĐỘ 2: BÀI 2.15 (TRANG 36) — ĐỌC ĐIỂM A, B, C, D TRÊN TRỤC SỐ CHIA 20 ĐOẠN BẰNG NHAU */
+      var k = t2State.b215Tick;
+      var htmlB = '';
+      htmlB += '<rect x="18" y="12" width="724" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+
+      var xL = 70, xR = 690, yAxis = 148;
+      var stepPx = (xR - xL) / 20; // 620 / 20 = 31px mỗi phần nhỏ
+
+      if (t2State.b215Case === 'a') {
+        canvasTitle.innerHTML = '<span class="title-indicator teal"></span>Bài 2.15a (Trang 36): Đoạn [0; 1] chia thành 20 phần bằng nhau → Xác định điểm A và B';
+        badgeTag.textContent = 'Bài 2.15a (Trang 36)';
+
+        var valK = k / 20;
+        var noteK = (k === 13) ? ' → Trùng điểm A!' : ((k === 19) ? ' → Trùng điểm B!' : '');
+        document.getElementById('t2TickChip').textContent = 'Vạch k = ' + k + '/20 = ' + fmtVN(valK, 2) + noteK;
+
+        htmlB += '<text x="380" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2B4D">Bài 2.15a: Đoạn đơn vị từ 0 đến 1 được chia thành 20 đoạn nhỏ bằng nhau (Mỗi đoạn = 1/20 = 0,05)</text>';
+        htmlB += '<line x1="40" y1="' + yAxis + '" x2="720" y2="' + yAxis + '" stroke="#0F172A" stroke-width="2.5"/>';
+        htmlB += '<polygon points="726,' + yAxis + ' 716,' + (yAxis - 5) + ' 716,' + (yAxis + 5) + '" fill="#0F172A"/>';
+
+        for (var i = 0; i <= 20; i++) {
+          var tx = xL + i * stepPx;
+          var isMajor = (i % 5 === 0);
+          var th = (i === 0 || i === 20) ? 18 : (isMajor ? 12 : 7);
+          htmlB += '<line x1="' + tx + '" y1="' + (yAxis - th) + '" x2="' + tx + '" y2="' + (yAxis + th) + '" stroke="#334155" stroke-width="' + (isMajor ? 2 : 1.2) + '"/>';
+          if (i === 0 || i === 20 || i === 5 || i === 10 || i === 15) {
+            htmlB += '<text x="' + tx + '" y="' + (yAxis + 32) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">' + (i === 0 ? '0' : (i === 20 ? '1' : (i + '/20'))) + '</text>';
+          }
+        }
+
+        // Điểm A (vạch 13) và Điểm B (vạch 19)
+        var xA13 = xL + 13 * stepPx;
+        var xB19 = xL + 19 * stepPx;
+        htmlB += '<circle cx="' + xA13 + '" cy="' + yAxis + '" r="6" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>';
+        htmlB += '<rect x="' + (xA13 - 46) + '" y="' + (yAxis - 48) + '" width="92" height="24" rx="4" fill="#1D4ED8"/>';
+        htmlB += '<text x="' + xA13 + '" y="' + (yAxis - 32) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">A = 13/20</text>';
+
+        htmlB += '<circle cx="' + xB19 + '" cy="' + yAxis + '" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>';
+        htmlB += '<rect x="' + (xB19 - 46) + '" y="' + (yAxis - 48) + '" width="92" height="24" rx="4" fill="#059669"/>';
+        htmlB += '<text x="' + xB19 + '" y="' + (yAxis - 32) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">B = 19/20</text>';
+
+        // Con trỏ dò vạch k của người dùng
+        var xCur = xL + k * stepPx;
+        htmlB += '<line x1="' + xCur + '" y1="' + (yAxis + 12) + '" x2="' + xCur + '" y2="' + (yAxis + 62) + '" stroke="#D97706" stroke-width="2.2"/>';
+        htmlB += '<rect x="' + Math.max(28, Math.min(570, xCur - 80)) + '" y="' + (yAxis + 62) + '" width="160" height="26" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>';
+        htmlB += '<text x="' + Math.max(108, Math.min(650, xCur)) + '" y="' + (yAxis + 79) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">Vạch ' + k + ': ' + k + '/20 = ' + fmtVN(valK, 2) + '</text>';
+
+        formulaBox.style.borderColor = '#1D4ED8';
+        formulaBox.innerHTML = 'Điểm A biểu diễn số thực 13/20 (= 0,65) &nbsp;|&nbsp; Điểm B biểu diễn số thực 19/20 (= 0,95)';
+        subNote.className = 'callout teal';
+        subNote.innerHTML = '<strong>Phương pháp đọc trục số:</strong> Lấy độ dài đoạn lớn <span class="mono">(1 − 0) = 1</span> chia cho <span class="mono">20</span> phần bằng nhau ⇒ mỗi vạch nhỏ ứng với <span class="mono">1/20 = 0,05</span>.';
+
+        stepList.innerHTML =
+          '<div class="step-item active-cobalt"><span class="step-idx cobalt">B1</span><div>Đoạn thẳng đơn vị từ <span class="mono">0</span> đến <span class="mono">1</span> được chia thành <span class="mono">20</span> đoạn nhỏ bằng nhau, mỗi đoạn nhỏ có độ dài <span class="mono">1/20 = 0,05</span>.</div></div>' +
+          '<div class="step-item active-amber"><span class="step-idx amber">B2</span><div>Điểm <span class="mono">A</span> nằm ở vạch thứ <span class="mono">13</span> bên phải gốc <span class="mono">0</span> nên biểu diễn số thực <span class="mono">13/20</span> (hay <span class="mono">0,65</span>).</div></div>' +
+          '<div class="step-item active-teal"><span class="step-idx teal">B3</span><div>Điểm <span class="mono">B</span> nằm ở vạch thứ <span class="mono">19</span> bên phải gốc <span class="mono">0</span> nên biểu diễn số thực <span class="mono">19/20</span> (hay <span class="mono">0,95</span>).</div></div>';
+
+      } else {
+        /* Bài 2.15b (Trang 36): Đoạn từ 4,6 đến 4,7 chia thành 20 phần bằng nhau -> Điểm C (vạch 3) và D (vạch 10) */
+        canvasTitle.innerHTML = '<span class="title-indicator teal"></span>Bài 2.15b (Trang 36): Đoạn [4,6; 4,7] chia 20 phần (mỗi phần 0,005) → Điểm C và D';
+        badgeTag.textContent = 'Bài 2.15b (Trang 36)';
+
+        var valKB = 4.6 + k * 0.005;
+        var noteKB = (k === 3) ? ' → Trùng điểm C!' : ((k === 10) ? ' → Trùng điểm D!' : '');
+        document.getElementById('t2TickChip').textContent = 'Vạch k = ' + k + ' → ' + fmtVN(valKB, 3) + noteKB;
+
+        htmlB += '<text x="380" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0B2B4D">Bài 2.15b: Đoạn từ 4,6 đến 4,7 dài 0,1 đơn vị, chia 20 phần ⇒ Mỗi đoạn nhỏ = 0,1 : 20 = 0,005</text>';
+        htmlB += '<line x1="40" y1="' + yAxis + '" x2="720" y2="' + yAxis + '" stroke="#0F172A" stroke-width="2.5"/>';
+        htmlB += '<polygon points="726,' + yAxis + ' 716,' + (yAxis - 5) + ' 716,' + (yAxis + 5) + '" fill="#0F172A"/>';
+
+        for (var j = 0; j <= 20; j++) {
+          var tx2 = xL + j * stepPx;
+          var isMajor2 = (j % 5 === 0);
+          var th2 = (j === 0 || j === 20) ? 18 : (isMajor2 ? 12 : 7);
+          htmlB += '<line x1="' + tx2 + '" y1="' + (yAxis - th2) + '" x2="' + tx2 + '" y2="' + (yAxis + th2) + '" stroke="#334155" stroke-width="' + (isMajor2 ? 2 : 1.2) + '"/>';
+          if (j % 5 === 0) {
+            var lblVal = fmtVN(4.6 + j * 0.005, 3);
+            htmlB += '<text x="' + tx2 + '" y="' + (yAxis + 32) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F172A">' + lblVal + '</text>';
+          }
+        }
+
+        // Điểm C (vạch 3 -> 4,615) và Điểm D (vạch 10 -> 4,65)
+        var xC3 = xL + 3 * stepPx;
+        var xD10 = xL + 10 * stepPx;
+        htmlB += '<circle cx="' + xC3 + '" cy="' + yAxis + '" r="6" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>';
+        htmlB += '<rect x="' + (xC3 - 48) + '" y="' + (yAxis - 48) + '" width="96" height="24" rx="4" fill="#1D4ED8"/>';
+        htmlB += '<text x="' + xC3 + '" y="' + (yAxis - 32) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">C = 4,615</text>';
+
+        htmlB += '<circle cx="' + xD10 + '" cy="' + yAxis + '" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>';
+        htmlB += '<rect x="' + (xD10 - 46) + '" y="' + (yAxis - 48) + '" width="92" height="24" rx="4" fill="#059669"/>';
+        htmlB += '<text x="' + xD10 + '" y="' + (yAxis - 32) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">D = 4,65</text>';
+
+        // Con trỏ dò vạch k
+        var xCur2 = xL + k * stepPx;
+        htmlB += '<line x1="' + xCur2 + '" y1="' + (yAxis + 12) + '" x2="' + xCur2 + '" y2="' + (yAxis + 62) + '" stroke="#D97706" stroke-width="2.2"/>';
+        htmlB += '<rect x="' + Math.max(28, Math.min(540, xCur2 - 95)) + '" y="' + (yAxis + 62) + '" width="190" height="26" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>';
+        htmlB += '<text x="' + Math.max(123, Math.min(635, xCur2)) + '" y="' + (yAxis + 79) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">4,6 + ' + k + ' · 0,005 = ' + fmtVN(valKB, 3) + '</text>';
+
+        formulaBox.style.borderColor = '#059669';
+        formulaBox.innerHTML = 'Điểm C = 4,6 + 3 · 0,005 = 4,615 &nbsp;|&nbsp; Điểm D = 4,6 + 10 · 0,005 = 4,65';
+        subNote.className = 'callout amber';
+        subNote.innerHTML = '<strong>Chú ý:</strong> Khoảng cách giữa hai mốc lớn là <span class="mono">4,7 − 4,6 = 0,1</span>. Chia cho <span class="mono">20</span> phần bằng nhau thì mỗi phần nhỏ có giá trị <span class="mono">0,1 : 20 = 0,005</span>.';
+
+        stepList.innerHTML =
+          '<div class="step-item active-cobalt"><span class="step-idx cobalt">B1</span><div>Độ dài mỗi đoạn nhỏ trên trục số là: <span class="mono">(4,7 − 4,6) : 20 = 0,1 : 20 = 0,005</span>.</div></div>' +
+          '<div class="step-item active-amber"><span class="step-idx amber">B2</span><div>Điểm <span class="mono">C</span> nằm cách mốc <span class="mono">4,6</span> về bên phải <span class="mono">3</span> đoạn nhỏ ⇒ <span class="mono">C = 4,6 + 3 · 0,005 = 4,615</span>.</div></div>' +
+          '<div class="step-item active-teal"><span class="step-idx teal">B3</span><div>Điểm <span class="mono">D</span> nằm cách mốc <span class="mono">4,6</span> về bên phải <span class="mono">10</span> đoạn nhỏ (chính giữa <span class="mono">4,6</span> và <span class="mono">4,7</span>) ⇒ <span class="mono">D = 4,6 + 10 · 0,005 = 4,65</span>.</div></div>';
+      }
+
+      svg.innerHTML = htmlB;
+
+    } else {
+      /* CHẾ ĐỘ 3: LUYỆN TẬP 3 & VÍ DỤ (TRANG 34–35) — SO SÁNH HAI SỐ THỰC */
+      var CMP_CASES = {
+        lt3a: {
+          tag: 'Luyện tập 3a (Trang 35)',
+          title: 'Luyện tập 3a: So sánh 1,313233... và 1,(32)',
+          leftLbl: '1,313233...', rightLbl: '1,(32) = 1,323232...',
+          minV: 1.30, maxV: 1.34,
+          v1: 1.313233, v2: 1.323232,
+          digitRow1: ['1', ',', '3', '1', '3', '2', '3', '3', '...'],
+          digitRow2: ['1', ',', '3', '2', '3', '2', '3', '2', '...'],
+          diffIdx: 3, // hàng phần trăm: 1 < 2
+          formula: '1,(32) = 1,323232...  ⇒  Vì ở hàng phần trăm 1 < 2 nên 1,313233... < 1,(32)',
+          note: 'Khi so sánh một số thập phân vô hạn không tuần hoàn với một số thập phân vô hạn tuần hoàn, ta khai triển chu kì rồi so sánh từng hàng từ trái sang phải.',
+          steps: [
+            { badge: 'B1', cls: 'cobalt', text: 'Viết số thập phân vô hạn tuần hoàn dưới dạng khai triển: <span class="mono">1,(32) = 1,323232...</span>' },
+            { badge: 'B2', cls: 'amber',  text: 'So sánh từng chữ số từ trái sang phải: Phần nguyên cùng là <span class="mono">1</span>, chữ số hàng phần mười cùng là <span class="mono">3</span>; đến <strong>hàng phần trăm</strong> thì <span class="mono">1 &lt; 2</span>.' },
+            { badge: 'KL', cls: 'teal',   text: 'Vậy <span class="mono">1,313233... &lt; 1,(32)</span> (trên trục số, điểm <span class="mono">1,313233...</span> nằm bên trái điểm <span class="mono">1,(32)</span>).' }
+          ]
+        },
+        lt3b: {
+          tag: 'Luyện tập 3b (Trang 35)',
+          title: 'Luyện tập 3b: So sánh √5 và 2,36',
+          leftLbl: '√5 ≈ 2,236...', rightLbl: '2,36',
+          minV: 2.10, maxV: 2.50,
+          v1: Math.sqrt(5), v2: 2.36,
+          digitRow1: ['2', ',', '2', '3', '6', '0', '6', '7', '...'],
+          digitRow2: ['2', ',', '3', '6', '0', '0', '0', '0', ''],
+          diffIdx: 2, // hàng phần mười: 2 < 3
+          formula: '√5 = 2,2360679... < 2,36  ⇒  √5 < 2,36',
+          note: 'Ngoài cách bấm máy tính √5 ≈ 2,236..., ta cũng có thể bình phương hai số dương: 2,36² = 5,5696 > 5 ⇒ √5 < √5,5696 = 2,36.',
+          steps: [
+            { badge: 'B1', cls: 'cobalt', text: 'Dùng máy tính cầm tay tính giá trị gần đúng: <span class="mono">√5 = 2,2360679...</span>' },
+            { badge: 'B2', cls: 'amber',  text: 'So sánh <span class="mono">2,236...</span> và <span class="mono">2,36</span>: ở hàng phần mười có <span class="mono">2 &lt; 3</span> nên <span class="mono">2,236... &lt; 2,36</span>.' },
+            { badge: 'KL', cls: 'teal',   text: 'Vậy <span class="mono">√5 &lt; 2,36</span>.' }
+          ]
+        },
+        vdu: {
+          tag: 'Ví dụ SGK (Trang 34)',
+          title: 'Quy tắc so sánh hai căn bậc hai số học: Với a, b > 0, nếu a < b thì √a < √b',
+          leftLbl: '√2 ≈ 1,414...', rightLbl: '√3 ≈ 1,732...',
+          minV: 1.20, maxV: 2.00,
+          v1: Math.sqrt(2), v2: Math.sqrt(3),
+          digitRow1: ['1', ',', '4', '1', '4', '2', '1', '3', '...'],
+          digitRow2: ['1', ',', '7', '3', '2', '0', '5', '0', '...'],
+          diffIdx: 2,
+          formula: 'Vì 0 < 2 < 3 nên √2 < √3 (1,4142... < 1,7320...)',
+          note: 'Quy tắc SGK trang 34: Với hai số thực dương a và b, nếu a > b thì √a > √b.',
+          steps: [
+            { badge: 'B1', cls: 'cobalt', text: 'Áp dụng tính chất SGK trang 34: Với <span class="mono">a, b &gt; 0</span>, nếu <span class="mono">a &lt; b</span> thì <span class="mono">√a &lt; √b</span>.' },
+            { badge: 'KL', cls: 'teal',   text: 'Vì <span class="mono">2 &lt; 3</span> nên suy ra ngay <span class="mono">√2 &lt; √3</span> mà không cần tính ra số thập phân.' }
+          ]
+        },
+        neg: {
+          tag: 'So sánh hai số thực âm',
+          title: 'So sánh hai số thực âm: −√5 và −√2',
+          leftLbl: '−√5 ≈ −2,236...', rightLbl: '−√2 ≈ −1,414...',
+          minV: -2.50, maxV: -1.20,
+          v1: -Math.sqrt(5), v2: -Math.sqrt(2),
+          digitRow1: ['−2', ',', '2', '3', '6', '0', '6', '7', '...'],
+          digitRow2: ['−1', ',', '4', '1', '4', '2', '1', '3', '...'],
+          diffIdx: 0,
+          formula: 'Vì 5 > 2 ⇒ √5 > √2 ⇒ −√5 < −√2 (Đổi chiều khi thêm dấu trừ!)',
+          note: 'Với hai số thực âm, số nào có giá trị tuyệt đối lớn hơn thì số đó nhỏ hơn (nằm xa gốc 0 hơn về phía bên trái).',
+          steps: [
+            { badge: 'B1', cls: 'cobalt', text: 'So sánh hai số dương đối của chúng: Vì <span class="mono">5 &gt; 2</span> nên <span class="mono">√5 &gt; √2</span>.' },
+            { badge: 'KL', cls: 'rose',   text: 'Khi thêm dấu trừ vào hai số dương thì bất đẳng thức đổi chiều: <span class="mono">−√5 &lt; −√2</span>.' }
+          ]
+        }
+      };
+
+      var c = CMP_CASES[t2State.lt3Case];
+      canvasTitle.innerHTML = '<span class="title-indicator cobalt"></span>' + c.title;
+      badgeTag.textContent = c.tag;
+      formulaBox.style.borderColor = '#1D4ED8';
+      formulaBox.innerHTML = c.formula;
+      subNote.className = 'callout teal';
+      subNote.innerHTML = c.note;
+
+      stepList.innerHTML = c.steps.map(function(s) {
+        return '<div class="step-item active-' + s.cls + '"><span class="step-idx ' + s.cls + '">' + s.badge + '</span><div>' + s.text + '</div></div>';
+      }).join('');
+
+      var htmlL = '';
+      // Nửa trên: Bảng đối chiếu từng chữ số thập phân từ trái sang phải
+      htmlL += '<rect x="18" y="12" width="724" height="128" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+      htmlL += '<text x="380" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0B2B4D">Đối chiếu từng hàng chữ số từ trái sang phải (Phát hiện vị trí khác nhau đầu tiên)</text>';
+
+      var startX = 185, boxW = 44, boxH = 34;
+      htmlL += '<text x="170" y="68" text-anchor="end" font-size="12" font-weight="800" fill="#1D4ED8">' + c.leftLbl.split(' ')[0] + ' =</text>';
+      htmlL += '<text x="170" y="110" text-anchor="end" font-size="12" font-weight="800" fill="#059669">' + c.rightLbl.split(' ')[0] + ' =</text>';
+
+      for (var d = 0; d < c.digitRow1.length; d++) {
+        var dx = startX + d * 48;
+        var isDiff = (d === c.diffIdx);
+        var bg1 = isDiff ? '#FFFBEB' : '#F8FAFC';
+        var bg2 = isDiff ? '#ECFDF5' : '#F8FAFC';
+        var st1 = isDiff ? '#D97706' : '#CBD5E1';
+        var st2 = isDiff ? '#059669' : '#CBD5E1';
+
+        htmlL += '<rect x="' + dx + '" y="46" width="' + boxW + '" height="' + boxH + '" rx="4" fill="' + bg1 + '" stroke="' + st1 + '" stroke-width="' + (isDiff ? 2.2 : 1.2) + '"/>';
+        htmlL += '<text x="' + (dx + boxW / 2) + '" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="' + (isDiff ? '#B45309' : '#0F172A') + '">' + c.digitRow1[d] + '</text>';
+
+        htmlL += '<rect x="' + dx + '" y="88" width="' + boxW + '" height="' + boxH + '" rx="4" fill="' + bg2 + '" stroke="' + st2 + '" stroke-width="' + (isDiff ? 2.2 : 1.2) + '"/>';
+        htmlL += '<text x="' + (dx + boxW / 2) + '" y="110" text-anchor="middle" font-size="14" font-weight="800" fill="' + (isDiff ? '#065F46' : '#0F172A') + '">' + c.digitRow2[d] + '</text>';
+      }
+
+      // Nửa dưới: Trục số thực thể hiện điểm nhỏ hơn nằm bên trái điểm lớn hơn
+      htmlL += '<rect x="18" y="150" width="724" height="122" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+      htmlL += '<text x="380" y="172" text-anchor="middle" font-size="12" font-weight="800" fill="#0B2B4D">Vị trí trên trục số thực: Điểm nhỏ hơn luôn nằm ở BÊN TRÁI điểm lớn hơn</text>';
+
+      var axL = 90, axR = 670, ayL = 224;
+      htmlL += '<line x1="55" y1="' + ayL + '" x2="705" y2="' + ayL + '" stroke="#0F172A" stroke-width="2.5"/>';
+      htmlL += '<polygon points="711,' + ayL + ' 701,' + (ayL - 5) + ' 701,' + (ayL + 5) + '" fill="#0F172A"/>';
+
+      // Mốc đầu và cuối đoạn phóng đại
+      htmlL += '<line x1="' + axL + '" y1="' + (ayL - 8) + '" x2="' + axL + '" y2="' + (ayL + 8) + '" stroke="#64748B" stroke-width="2"/>';
+      htmlL += '<text x="' + axL + '" y="' + (ayL + 24) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">' + fmtVN(c.minV, 2) + '</text>';
+      htmlL += '<line x1="' + axR + '" y1="' + (ayL - 8) + '" x2="' + axR + '" y2="' + (ayL + 8) + '" stroke="#64748B" stroke-width="2"/>';
+      htmlL += '<text x="' + axR + '" y="' + (ayL + 24) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">' + fmtVN(c.maxV, 2) + '</text>';
+
+      var p1x = axL + ((c.v1 - c.minV) / (c.maxV - c.minV)) * (axR - axL);
+      var p2x = axL + ((c.v2 - c.minV) / (c.maxV - c.minV)) * (axR - axL);
+
+      htmlL += '<circle cx="' + p1x + '" cy="' + ayL + '" r="6.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>';
+      htmlL += '<rect x="' + (p1x - 65) + '" y="' + (ayL - 42) + '" width="130" height="24" rx="4" fill="#D97706"/>';
+      htmlL += '<text x="' + p1x + '" y="' + (ayL - 26) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">' + c.leftLbl + '</text>';
+
+      htmlL += '<circle cx="' + p2x + '" cy="' + ayL + '" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>';
+      htmlL += '<rect x="' + (p2x - 75) + '" y="' + (ayL - 42) + '" width="150" height="24" rx="4" fill="#059669"/>';
+      htmlL += '<text x="' + p2x + '" y="' + (ayL - 26) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">' + c.rightLbl + '</text>';
+
+      svg.innerHTML = htmlL;
+    }
+  }
+
+  /* Sự kiện Tab 2 */
+  document.querySelectorAll('[data-t2mode]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      t2State.mode = btn.getAttribute('data-t2mode');
+      document.querySelectorAll('[data-t2mode]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderTab2();
+    });
+  });
+
+  document.querySelectorAll('[data-t2compass]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      t2State.compassCase = btn.getAttribute('data-t2compass');
+      t2State.compassStep = 3;
+      document.getElementById('t2CompStepSlider').value = 3;
+      document.querySelectorAll('[data-t2compass]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderTab2();
+    });
+  });
+
+  document.getElementById('t2CompStepSlider').addEventListener('input', function(e) {
+    t2State.compassStep = parseInt(e.target.value, 10);
+    renderTab2();
+  });
+
+  document.querySelectorAll('[data-t2b215]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      t2State.b215Case = btn.getAttribute('data-t2b215');
+      t2State.b215Tick = (t2State.b215Case === 'a') ? 13 : 3;
+      document.getElementById('t2TickSlider').value = t2State.b215Tick;
+      document.querySelectorAll('[data-t2b215]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderTab2();
+    });
+  });
+
+  document.getElementById('t2TickSlider').addEventListener('input', function(e) {
+    t2State.b215Tick = parseInt(e.target.value, 10);
+    renderTab2();
+  });
+
+  document.querySelectorAll('[data-t2cmp]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      t2State.lt3Case = btn.getAttribute('data-t2cmp');
+      document.querySelectorAll('[data-t2cmp]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderTab2();
+    });
+  });
+
+  /* ==========================================================================
+     TAB 3: GIÁ TRỊ TUYỆT ĐỐI CỦA SỐ THỰC (LT4, BÀI 2.16, 2.17, 2.18 TRANG 36)
+     ========================================================================== */
+  var T3_NUM_PRESETS = {
+    lt4a:  { tag: 'Luyện tập 4a (Trang 36)', expr: '−2,3', val: -2.3, absExpr: '2,3', signStr: 'Số thực âm (−2,3 < 0)' },
+    lt4b:  { tag: 'Luyện tập 4b (Trang 36)', expr: '7/5',  val: 1.4,  absExpr: '7/5 (= 1,4)', signStr: 'Số thực dương (7/5 > 0)' },
+    lt4c:  { tag: 'Luyện tập 4c (Trang 36)', expr: '−11',  val: -11,  absExpr: '11', signStr: 'Số thực âm (−11 < 0)' },
+    lt4d:  { tag: 'Luyện tập 4d (Trang 36)', expr: '−√8',  val: -Math.sqrt(8), absExpr: '√8 (≈ 2,828...)', signStr: 'Số thực âm (−√8 < 0)' },
+    b216a: { tag: 'Bài 2.16a (Trang 36)',    expr: '−3,5', val: -3.5, absExpr: '3,5', signStr: 'Số thực âm (−3,5 < 0)' },
+    b216b: { tag: 'Bài 2.16b (Trang 36)',    expr: '−4/9', val: -4/9, absExpr: '4/9', signStr: 'Số thực âm (−4/9 < 0)' },
+    b216c: { tag: 'Bài 2.16c (Trang 36)',    expr: '0',    val: 0,    absExpr: '0', signStr: 'Số 0 (không âm, không dương)' },
+    b216d: { tag: 'Bài 2.16d (Trang 36)',    expr: '2,0(3)', val: 2.0333, absExpr: '2,0(3)', signStr: 'Số thực dương (2,0(3) > 0)' },
+    b217a: { tag: 'Bài 2.17a (Trang 36)',    expr: '1,25', val: 1.25, absExpr: '1,25', signStr: 'Số thực dương (a = 1,25 > 0)' },
+    b217b: { tag: 'Bài 2.17b (Trang 36)',    expr: '−4,1', val: -4.1, absExpr: '4,1', signStr: 'Số thực âm (b = −4,1 < 0)' },
+    b217c: { tag: 'Bài 2.17c (Trang 36)',    expr: '−1,414213562...', val: -Math.sqrt(2), absExpr: '1,414213562...', signStr: 'Số thực âm (c = −1,414213562... < 0)' }
+  };
+
+  var t3State = {
+    mode: 'calc',       // 'calc' | 'eq'
+    numKey: 'lt4a',
+    eqPreset: 'b218',   // 'b218' | 'sqrt2' | 'zero' | 'neg'
+    eqA10: 25           // -20..45 (a = eqA10 / 10)
+  };
+
+  function renderTab3() {
+    var svg = document.getElementById('t3Svg');
+    var formulaBox = document.getElementById('t3FormulaBox');
+    var subNote = document.getElementById('t3SubNote');
+    var stepList = document.getElementById('t3StepList');
+    var badgeTag = document.getElementById('t3BadgeTag');
+    var canvasTitle = document.getElementById('t3CanvasTitle');
+
+    document.getElementById('t3CalcControls').style.display = (t3State.mode === 'calc') ? 'flex' : 'none';
+    document.getElementById('t3EqControls').style.display   = (t3State.mode === 'eq')   ? 'flex' : 'none';
+
+    if (t3State.mode === 'calc') {
+      var p = T3_NUM_PRESETS[t3State.numKey];
+      badgeTag.textContent = p.tag;
+      canvasTitle.innerHTML = '<span class="title-indicator cobalt"></span>Khoảng cách từ điểm ' + p.expr + ' đến gốc O(0) trên trục số thực là |' + p.expr + '| = ' + p.absExpr;
+
+      var htmlA = '';
+      htmlA += '<rect x="18" y="12" width="724" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+      htmlA += '<text x="380" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2B4D">' + p.tag + ': Xác định dấu và tính giá trị tuyệt đối của ' + p.expr + '</text>';
+
+      var cx = 380, ay = 152;
+      htmlA += '<line x1="55" y1="' + ay + '" x2="705" y2="' + ay + '" stroke="#0F172A" stroke-width="2.5"/>';
+      htmlA += '<polygon points="711,' + ay + ' 701,' + (ay - 5) + ' 701,' + (ay + 5) + '" fill="#0F172A"/>';
+
+      // Gốc O(0)
+      htmlA += '<line x1="' + cx + '" y1="' + (ay - 12) + '" x2="' + cx + '" y2="' + (ay + 12) + '" stroke="#0F172A" stroke-width="2.5"/>';
+      htmlA += '<text x="' + cx + '" y="' + (ay + 28) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0F172A">O (0)</text>';
+
+      if (p.val === 0) {
+        htmlA += '<circle cx="' + cx + '" cy="' + ay + '" r="7" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>';
+        htmlA += '<rect x="290" y="76" width="180" height="32" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>';
+        htmlA += '<text x="380" y="97" text-anchor="middle" font-size="14" font-weight="800" fill="#065F46">Khoảng cách |0| = 0</text>';
+      } else {
+        var distPx = Math.min(250, Math.max(95, Math.round(45 + Math.abs(p.val) * 38)));
+        var xPt = (p.val > 0) ? (cx + distPx) : (cx - distPx);
+        var oppPt = (p.val > 0) ? (cx - distPx) : (cx + distPx);
+
+        // Thước đo khoảng cách |x| từ O đến điểm xét
+        var leftBar = Math.min(cx, xPt);
+        htmlA += '<rect x="' + leftBar + '" y="' + (ay - 48) + '" width="' + distPx + '" height="24" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>';
+        htmlA += '<text x="' + (leftBar + distPx / 2) + '" y="' + (ay - 32) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#065F46">Khoảng cách |' + p.expr + '| = ' + p.absExpr + '</text>';
+        htmlA += '<line x1="' + xPt + '" y1="' + (ay - 24) + '" x2="' + xPt + '" y2="' + ay + '" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4,3"/>';
+        htmlA += '<line x1="' + cx + '" y1="' + (ay - 24) + '" x2="' + cx + '" y2="' + ay + '" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>';
+
+        // Điểm xét x
+        htmlA += '<circle cx="' + xPt + '" cy="' + ay + '" r="6.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>';
+        htmlA += '<text x="' + xPt + '" y="' + (ay + 28) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1D4ED8">Điểm xét: ' + p.expr + '</text>';
+
+        // Điểm đối xứng -x
+        htmlA += '<circle cx="' + oppPt + '" cy="' + ay + '" r="5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>';
+        htmlA += '<text x="' + oppPt + '" y="' + (ay + 28) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">Điểm đối xứng</text>';
+      }
+
+      // Hộp tóm tắt dấu và giá trị tuyệt đối ở dưới
+      htmlA += '<rect x="80" y="202" width="600" height="52" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>';
+      htmlA += '<text x="380" y="223" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">Nhận xét dấu: ' + p.signStr + '</text>';
+      htmlA += '<text x="380" y="244" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">⇒ Giá trị tuyệt đối: |' + p.expr + '| = ' + p.absExpr + '</text>';
+
+      svg.innerHTML = htmlA;
+
+      formulaBox.style.borderColor = '#1D4ED8';
+      if (p.val < 0) {
+        formulaBox.innerHTML = 'Vì ' + p.expr + ' &lt; 0 nên |' + p.expr + '| = −(' + p.expr + ') = ' + p.absExpr;
+      } else if (p.val > 0) {
+        formulaBox.innerHTML = 'Vì ' + p.expr + ' &gt; 0 nên |' + p.expr + '| = ' + p.absExpr;
+      } else {
+        formulaBox.innerHTML = '|0| = 0';
+      }
+
+      subNote.className = 'callout teal';
+      subNote.innerHTML = '<strong>Quy tắc SGK (Trang 35):</strong> Giá trị tuyệt đối của một số dương là chính nó; giá trị tuyệt đối của một số âm là <strong>số đối</strong> của nó.';
+
+      stepList.innerHTML =
+        '<div class="step-item active-cobalt"><span class="step-idx cobalt">B1</span><div>Xác định dấu của số thực: <span class="mono">' + p.signStr + '</span>.</div></div>' +
+        '<div class="step-item active-amber"><span class="step-idx amber">B2</span><div>' +
+          (p.val < 0
+            ? ('Vì số đã cho là số âm nên giá trị tuyệt đối của nó bằng số đối của nó: <span class="mono">|' + p.expr + '| = −(' + p.expr + ')</span>.')
+            : ('Vì số đã cho không âm nên giá trị tuyệt đối của nó bằng chính nó.')) +
+        '</div></div>' +
+        '<div class="step-item active-teal"><span class="step-idx teal">KL</span><div>Vậy <span class="mono">|' + p.expr + '| = ' + p.absExpr + '</span>.</div></div>';
+
+    } else {
+      /* CHẾ ĐỘ 2: BÀI 2.18 (TRANG 36) — TÌM TẤT CẢ CÁC SỐ THỰC x THỎA MÃN |x| = a */
+      var isSqrt2 = (t3State.eqPreset === 'sqrt2');
+      var aVal = isSqrt2 ? Math.sqrt(2) : (t3State.eqA10 / 10);
+      var aStr = isSqrt2 ? '√2' : fmtVN(aVal, 1);
+
+      badgeTag.textContent = (t3State.eqPreset === 'b218') ? 'Bài 2.18 (Trang 36)' : 'Mở rộng Bài 2.18';
+      canvasTitle.innerHTML = '<span class="title-indicator teal"></span>Bài 2.18 (Trang 36): Tìm tất cả các số thực x cách gốc O(0) một khoảng bằng a';
+
+      if (aVal < 0) {
+        document.getElementById('t3EqAChip').textContent = '|x| = ' + aStr + ' (< 0) ⇒ Vô nghiệm';
+      } else if (aVal === 0) {
+        document.getElementById('t3EqAChip').textContent = '|x| = 0 ⇒ x = 0 (1 nghiệm)';
+      } else {
+        document.getElementById('t3EqAChip').textContent = '|x| = ' + aStr + ' ⇒ x = ' + aStr + ' hoặc x = −' + aStr;
+      }
+
+      var htmlE = '';
+      htmlE += '<rect x="18" y="12" width="724" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+
+      if (aVal < 0) {
+        htmlE += '<rect x="55" y="34" width="650" height="214" rx="6" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.2"/>';
+        htmlE += '<text x="380" y="74" text-anchor="middle" font-size="16" font-weight="800" fill="#E11D48">PHẢN VÍ DỤ: Phương trình |x| = ' + aStr + ' VÔ NGHIỆM!</text>';
+        htmlE += '<text x="380" y="118" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0B2B4D">Vì khoảng cách từ điểm x đến gốc O trên trục số luôn không âm: |x| ≥ 0 với mọi x ∈ ℝ</text>';
+        htmlE += '<text x="380" y="152" text-anchor="middle" font-size="13" font-weight="800" fill="#9F1239">Mà vế phải ' + aStr + ' &lt; 0 nên không có số thực x nào thỏa mãn |x| = ' + aStr + '.</text>';
+
+        formulaBox.style.borderColor = '#E11D48';
+        formulaBox.innerHTML = '<span style="color:#E11D48">Với |x| = ' + aStr + ' &lt; 0: Không có số thực x nào thỏa mãn (Vì |x| ≥ 0 với mọi x ∈ ℝ)</span>';
+        subNote.className = 'callout rose';
+        subNote.innerHTML = '<strong>Chú ý:</strong> Trước khi chia hai trường hợp <span class="mono">x = a</span> hoặc <span class="mono">x = −a</span>, luôn phải kiểm tra vế phải <span class="mono">a ≥ 0</span>!';
+
+        stepList.innerHTML =
+          '<div class="step-item active-rose"><span class="step-idx rose">1</span><div>Theo tính chất giá trị tuyệt đối, ta luôn có <span class="mono">|x| ≥ 0</span> với mọi số thực <span class="mono">x</span>.</div></div>' +
+          '<div class="step-item active-rose"><span class="step-idx rose">KL</span><div>Vì <span class="mono">' + aStr + ' &lt; 0</span> nên không tồn tại số thực <span class="mono">x</span> nào thỏa mãn <span class="mono">|x| = ' + aStr + '</span>.</div></div>';
+
+      } else {
+        var cx2 = 380, ay2 = 152;
+        htmlE += '<text x="380" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2B4D">Tìm các điểm trên trục số thực cách gốc O(0) một khoảng bằng ' + aStr + ' đơn vị</text>';
+        htmlE += '<line x1="55" y1="' + ay2 + '" x2="705" y2="' + ay2 + '" stroke="#0F172A" stroke-width="2.5"/>';
+        htmlE += '<polygon points="711,' + ay2 + ' 701,' + (ay2 - 5) + ' 701,' + (ay2 + 5) + '" fill="#0F172A"/>';
+
+        for (var tick = -4; tick <= 4; tick++) {
+          var txE = cx2 + tick * 62;
+          htmlE += '<line x1="' + txE + '" y1="' + (ay2 - 7) + '" x2="' + txE + '" y2="' + (ay2 + 7) + '" stroke="#64748B" stroke-width="1.5"/>';
+          htmlE += '<text x="' + txE + '" y="' + (ay2 + 24) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">' + tick + '</text>';
+        }
+
+        if (aVal === 0) {
+          htmlE += '<circle cx="' + cx2 + '" cy="' + ay2 + '" r="7" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>';
+          htmlE += '<rect x="285" y="80" width="190" height="30" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>';
+          htmlE += '<text x="380" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">Chỉ có 1 điểm duy nhất: x = 0</text>';
+        } else {
+          var rPx = Math.round(aVal * 62);
+          var xRight = cx2 + rPx;
+          var xLeft = cx2 - rPx;
+
+          // Hai thanh khoảng cách sang phải và sang trái từ gốc O
+          htmlE += '<rect x="' + cx2 + '" y="' + (ay2 - 48) + '" width="' + rPx + '" height="22" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>';
+          htmlE += '<text x="' + (cx2 + rPx / 2) + '" y="' + (ay2 - 33) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1D4ED8">Khoảng cách = ' + aStr + '</text>';
+
+          htmlE += '<rect x="' + xLeft + '" y="' + (ay2 - 48) + '" width="' + rPx + '" height="22" rx="3" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>';
+          htmlE += '<text x="' + (cx2 - rPx / 2) + '" y="' + (ay2 - 33) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">Khoảng cách = ' + aStr + '</text>';
+
+          // Hai điểm nghiệm x = a và x = -a
+          htmlE += '<circle cx="' + xRight + '" cy="' + ay2 + '" r="6.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>';
+          htmlE += '<rect x="' + (xRight - 46) + '" y="' + (ay2 + 34) + '" width="92" height="24" rx="4" fill="#1D4ED8"/>';
+          htmlE += '<text x="' + xRight + '" y="' + (ay2 + 50) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">x = ' + aStr + '</text>';
+
+          htmlE += '<circle cx="' + xLeft + '" cy="' + ay2 + '" r="6.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>';
+          htmlE += '<rect x="' + (xLeft - 48) + '" y="' + (ay2 + 34) + '" width="96" height="24" rx="4" fill="#D97706"/>';
+          htmlE += '<text x="' + xLeft + '" y="' + (ay2 + 50) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">x = −' + aStr + '</text>';
+        }
+
+        formulaBox.style.borderColor = '#059669';
+        formulaBox.innerHTML = (aVal === 0)
+          ? '|x| = 0 &nbsp;⇒&nbsp; x = 0'
+          : ('|x| = ' + aStr + ' &nbsp;⇒&nbsp; x = ' + aStr + ' &nbsp;hoặc&nbsp; x = −' + aStr);
+
+        subNote.className = 'callout teal';
+        subNote.innerHTML = '<strong>Đáp số Bài 2.18 SGK (Trang 36):</strong> Với <span class="mono">|x| = 2,5</span>, có hai số thực thỏa mãn là <span class="mono">x = 2,5</span> và <span class="mono">x = −2,5</span>.';
+
+        stepList.innerHTML =
+          '<div class="step-item active-cobalt"><span class="step-idx cobalt">B1</span><div><span class="mono">|x| = ' + aStr + '</span> có nghĩa là điểm biểu diễn số thực <span class="mono">x</span> trên trục số cách gốc <span class="mono">O(0)</span> một khoảng bằng <span class="mono">' + aStr + '</span> đơn vị.</div></div>' +
+          '<div class="step-item active-teal"><span class="step-idx teal">KL</span><div>' +
+            (aVal === 0
+              ? 'Chỉ có duy nhất số <span class="mono">x = 0</span> thỏa mãn.'
+              : ('Trên trục số có hai điểm đối xứng nhau qua gốc <span class="mono">0</span> thỏa mãn là <span class="mono">x = ' + aStr + '</span> và <span class="mono">x = −' + aStr + '</span>.')) +
+          '</div></div>';
+      }
+
+      svg.innerHTML = htmlE;
+    }
+  }
+
+  /* Sự kiện Tab 3 */
+  document.querySelectorAll('[data-t3mode]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      t3State.mode = btn.getAttribute('data-t3mode');
+      document.querySelectorAll('[data-t3mode]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderTab3();
+    });
+  });
+
+  document.querySelectorAll('[data-t3num]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      t3State.numKey = btn.getAttribute('data-t3num');
+      document.querySelectorAll('[data-t3num]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderTab3();
+    });
+  });
+
+  document.querySelectorAll('[data-t3eq]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var eqKey = btn.getAttribute('data-t3eq');
+      t3State.eqPreset = eqKey;
+      document.querySelectorAll('[data-t3eq]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      var slider = document.getElementById('t3EqASlider');
+      if (eqKey === 'b218') { t3State.eqA10 = 25; slider.value = 25; }
+      else if (eqKey === 'zero') { t3State.eqA10 = 0; slider.value = 0; }
+      else if (eqKey === 'neg') { t3State.eqA10 = -20; slider.value = -20; }
+      renderTab3();
+    });
+  });
+
+  document.getElementById('t3EqASlider').addEventListener('input', function(e) {
+    t3State.eqA10 = parseInt(e.target.value, 10);
+    t3State.eqPreset = 'custom';
+    document.querySelectorAll('[data-t3eq]').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    renderTab3();
+  });
+
+  /* Khởi tạo cả 3 Tab khi mở trang */
+  renderTab1();
+  renderTab2();
+  renderTab3();
+</script>
+</body>
+</html>

@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HPEduVerse · ScienceLab · KHTN 6 · Bài 23: Thực hành xây dựng khoá lưỡng phân</title>
+<style>
+  :root {
+    /* Brand Colors - STRICTLY FOR NAVIGATION MENU ONLY */
+    --nav-navy: #0B2B4D;
+    --nav-coral: #FF6036;
+
+    /* ScienceLab Workspace Palette (Chuyên biệt môn Khoa học tự nhiên - KHTN) */
+    --bg-workspace: #F2F8F6;
+    --dot-color: #D7E6E1;
+    --card-bg: #FFFFFF;
+    --card-border: #CBD5E1;
+
+    --primary: #059669;       /* Lab Emerald */
+    --primary-hover: #047857;
+    --primary-light: #ECFDF5;
+    --cyan: #0284C7;          /* Bio-Cyan */
+    --cyan-light: #F0F9FF;
+    --teal: #0D9488;          /* Lab Teal */
+    --teal-light: #F0FDFA;
+    --amber: #D97706;         /* Solar Amber */
+    --amber-light: #FFFBEB;
+    --crimson: #DC2626;       /* Hazard Crimson */
+    --crimson-light: #FEF2F2;
+
+    --text-main: #0F172A;
+    --text-sub: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100vw;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-workspace);
+    background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+    background-size: 20px 20px;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 961px) {
+    html, body {
+      height: 100vh;
+      overflow: hidden;
+    }
+  }
+
+  /* A. NAVIGATION MENU (VÙNG DUY NHẤT DÙNG MÀU THƯƠNG HIỆU NAVY & CORAL) */
+  .top-nav {
+    background-color: var(--nav-navy);
+    color: #FFFFFF;
+    padding: 0 20px;
+    min-height: 54px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 2px solid #071D36;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+  }
+
+  .logo-badge {
+    width: 32px;
+    height: 36px;
+    background: #FFFFFF;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .brand-text .hp { color: #FFFFFF; }
+  .brand-text .verse { color: var(--nav-coral); }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #CBD5E1;
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .breadcrumb strong { color: #FFFFFF; font-weight: 600; }
+
+  .ct-pill {
+    background: rgba(255, 96, 54, 0.2);
+    border: 1px solid rgba(255, 96, 54, 0.55);
+    color: #FFD8CC;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    flex-wrap: wrap;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 100%;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 12px 10px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .nav-tab:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-tab.active {
+    color: #FFFFFF;
+    border-bottom-color: var(--nav-coral);
+    background-color: rgba(255, 96, 54, 0.14);
+  }
+
+  .tab-badge {
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+  }
+
+  .nav-tab.active .tab-badge {
+    background: var(--nav-coral);
+    color: #FFFFFF;
+  }
+
+  .nav-tool-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 6px;
+    padding: 5px 9px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+
+  .nav-tool-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .nav-tool-btn.active {
+    background: rgba(255, 96, 54, 0.22);
+    border-color: var(--nav-coral);
+  }
+
+  /* B. KHÔNG GIAN THÍ NGHIỆM TOÀN MÀN HÌNH (100% VIEWPORT) */
+  .main-container {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lab-grid {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 31% calc(69% - 14px);
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 960px) {
+    .lab-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #E2E8F0;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .title-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--primary);
+  }
+
+  /* BẢNG ĐIỀU KHIỂN THAM SỐ */
+  .tab-controls {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .control-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .value-pill {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #A7F3D0;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 10.8px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .value-pill.amber {
+    background: var(--amber-light);
+    color: var(--amber);
+    border-color: #FDE68A;
+  }
+
+  .value-pill.cyan {
+    background: var(--cyan-light);
+    color: var(--cyan);
+    border-color: #BAE6FD;
+  }
+
+  .btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .btn-group-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+
+  .choice-btn {
+    padding: 6px 7px;
+    border: 1px solid var(--card-border);
+    background: #F8FAFC;
+    color: var(--text-sub);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    line-height: 1.25;
+  }
+
+  .choice-btn:hover {
+    border-color: var(--primary);
+    color: var(--text-main);
+  }
+
+  .choice-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+
+  .choice-btn.amber-active.active {
+    background: var(--amber-light);
+    border-color: var(--amber);
+    color: var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber);
+  }
+
+  .choice-btn.cyan-active.active {
+    background: var(--cyan-light);
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px var(--cyan);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 6.5px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .toggle-row:hover { border-color: var(--cyan); }
+
+  .switch-pill {
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 10px;
+    font-weight: 700;
+    background: #E2E8F0;
+    color: var(--text-sub);
+  }
+
+  .switch-pill.on { background: var(--primary); color: #FFFFFF; }
+
+  .obs-mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.6px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .obs-mini-table th {
+    background: #F1F5F9;
+    color: #0F172A;
+    font-weight: 700;
+    padding: 4px 6px;
+    text-align: left;
+    border-bottom: 1px solid #CBD5E1;
+  }
+
+  .obs-mini-table td {
+    padding: 3.5px 6px;
+    border-bottom: 1px solid #E2E8F0;
+    color: #334155;
+  }
+
+  .action-btn-primary {
+    width: 100%;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 7.5px 10px;
+    font-family: inherit;
+    font-size: 11.8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .action-btn-primary:hover { background: var(--primary-hover); }
+
+  .action-btn-cyan {
+    width: 100%;
+    background: var(--cyan);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 7.5px 10px;
+    font-family: inherit;
+    font-size: 11.8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .action-btn-cyan:hover { background: #0369A1; }
+
+  .action-btn-amber {
+    width: 100%;
+    background: var(--amber);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 11.4px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .action-btn-amber:hover { background: #B45309; }
+
+  .question-card {
+    background: #F8FAFC;
+    border: 1.5px solid var(--cyan);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .question-title {
+    font-size: 11.6px;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.35;
+  }
+
+  .pair-opt-btn {
+    padding: 7px 9px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0F172A;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    line-height: 1.3;
+    transition: all 0.15s;
+  }
+
+  .pair-opt-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: #065F46;
+  }
+
+  .action-row {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .btn-reset {
+    width: 100%;
+    background: #FFFFFF;
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 12.2px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-reset:hover { background: #F1F5F9; border-color: #94A3B8; }
+
+  /* SÂN KHẤU THÍ NGHIỆM */
+  .stage-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 0;
+  }
+
+  .stage-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .instrument-cluster {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .digital-meter {
+    background: #0F172A;
+    color: #34D399;
+    border: 2px solid #475569;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .digital-meter.amber {
+    color: #FBBF24;
+    border-color: #D97706;
+  }
+
+  .digital-meter .lcd-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: #94A3B8;
+    text-transform: uppercase;
+  }
+
+  .meter-box {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .meter-label { color: var(--text-sub); font-weight: 500; }
+  .meter-val { font-weight: 700; color: var(--primary); font-size: 12px; }
+
+  .bench-stage-wrap {
+    flex: 1;
+    min-height: 360px;
+    width: 100%;
+    position: relative;
+    background: #0F172A;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  #sim-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: default;
+  }
+
+  /* THẤU KÍNH VI MÔ (.micro-lens 208x82) */
+  .micro-lens {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 228px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1.5px solid var(--cyan);
+    border-radius: 8px;
+    padding: 7px 9px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 5;
+  }
+
+  .micro-header {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cyan);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .micro-canvas-box {
+    border: 1px solid #CBD5E1;
+    border-radius: 5px;
+    background: #0F172A;
+    overflow: hidden;
+    position: relative;
+    height: 82px;
+  }
+
+  .micro-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-sub);
+  }
+
+  /* HỘP QUAN SÁT & KẾT LUẬN KHOA HỌC */
+  .conclusion-box {
+    background: var(--teal-light);
+    border: 1px solid #99F6E4;
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12.6px;
+    line-height: 1.45;
+    flex-shrink: 0;
+  }
+
+  .conclusion-box.amber {
+    background: var(--amber-light);
+    border-color: #FDE68A;
+    border-left-color: var(--amber);
+  }
+
+  .conclusion-box.crimson {
+    background: var(--crimson-light);
+    border-color: #FECACA;
+    border-left-color: var(--crimson);
+  }
+
+  .conclusion-tag {
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+
+  .conclusion-box.amber .conclusion-tag { background: var(--amber); }
+  .conclusion-box.crimson .conclusion-tag { background: var(--crimson); }
+
+  /* MODAL UNIT TEST V5.1 */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-card {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 580px;
+    padding: 18px 20px;
+    box-shadow: 0 20px 35px rgba(15, 23, 42, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 10px;
+  }
+
+  .modal-head h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .modal-close {
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .test-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 12.5px;
+  }
+
+  .test-item {
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .test-item.pass { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+  .test-item.fail { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+
+  .footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-sub);
+    padding: 6px 16px;
+    border-top: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+  <!-- A. NAVIGATION MENU (VÙNG DUY NHẤT DÙNG MÀU THƯƠNG HIỆU NAVY & CORAL) -->
+  <header class="top-nav">
+    <div class="brand-area">
+      <div class="logo-badge" title="HPEduVerse">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="30" viewBox="0 0 468 545" role="img" aria-label="HPEduVerse"><g transform="translate(20,20)" shape-rendering="geometricPrecision"><polygon points="121,156 82,179 83,360 122,383 122,323 176,322 177,417 216,439 216,245 177,223 177,279 123,280" fill="#0B2B4D"/><polygon points="296,143 223,181 223,224 296,183" fill="#0B2B4D"/><polygon points="15,142 76,106 112,125 50,161 50,366 216,472 398,366 398,161 340,127 376,110 427,140 427,388 216,505 15,385" fill="#0B2B4D"/><polygon points="88,90 221,10 358,90 333,103 333,145 337,154 339,180 316,180 317,152 322,145 320,109 220,160" fill="#0B2B4D"/><polygon points="148,141 148,183 222,225 222,181" fill="#FF6036"/><path d="M 336,191 L 224,245 L 224,439 L 264,415 L 264,346 L 337,346 L 368,318 L 368,211 Z M 326,236 L 327,304 L 276,305 L 274,264 Z" fill="#FF6036" fill-rule="evenodd"/></g></svg>
+      </div>
+      <div class="brand-text"><span class="hp">HPEdu</span><span class="verse">Verse</span></div>
+      <div class="breadcrumb">
+        <span>ScienceLab</span>
+        <span>▸</span>
+        <span>KHTN 6</span>
+        <span>▸</span>
+        <strong>Bài 23: Thực hành xây dựng khoá lưỡng phân</strong>
+        <span class="ct-pill" title="Yêu cầu cần đạt CTGDPT 2018">KHTN6.C6.23</span>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" id="tab-btn-1" onclick="switchTab(1)">
+          <span class="tab-badge">Bước 1</span> Lập bảng đặc điểm (Hình 23.1)
+        </button>
+        <button class="nav-tab" id="tab-btn-2" onclick="switchTab(2)">
+          <span class="tab-badge">Bước 2</span> Xây dựng sơ đồ (Hình 23.2)
+        </button>
+        <button class="nav-tab" id="tab-btn-3" onclick="switchTab(3)">
+          <span class="tab-badge">Bước 3</span> Định danh &amp; Mở rộng
+        </button>
+      </nav>
+      <button class="nav-tool-btn active" id="btn-sound" onclick="toggleSound()" title="Bật/tắt âm thanh tự nhiên thực địa">
+        <span id="sound-icon">🔊</span> <span id="sound-text">Âm thanh</span>
+      </button>
+      <button class="nav-tool-btn" onclick="openUnitTestModal()" title="Kiểm thử tự động logic thí nghiệm (V5.1)">
+        🧪 Unit Test
+      </button>
+    </div>
+  </header>
+
+  <!-- B. KHÔNG GIAN THÍ NGHIỆM TOÀN MÀN HÌNH (100% VIEWPORT) -->
+  <main class="main-container">
+    <div class="lab-grid">
+
+      <!-- LEFT: BẢNG ĐIỀU KHIỂN THÍ NGHIỆM (31%) -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-dot"></span> Bảng điều khiển thực hành</div>
+        </div>
+
+        <!-- TAB 1 CONTROLS: QUAN SÁT & LẬP BẢNG ĐẶC ĐIỂM (BƯỚC 1 · HÌNH 23.1) -->
+        <div id="controls-1" class="tab-controls" style="display:flex; flex-direction:column; gap:8px;">
+          <div class="control-group">
+            <div class="control-label">
+              <span>1. Chọn 1 trong 7 đại diện (Hình 23.1)</span>
+              <span class="value-pill" id="lbl-t1-logged">1 / 7 loài</span>
+            </div>
+            <div class="btn-group" id="t1-species-grid"></div>
+          </div>
+
+          <div class="toggle-row" onclick="toggleLoupe()">
+            <span>🔍 Kính lúp soi đặc điểm hình thái (2,5×)</span>
+            <span class="switch-pill on" id="loupe-pill">ĐANG BẬT</span>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>2. Sổ tay đặc điểm phân loại:</span>
+              <span class="value-pill cyan" id="lbl-t1-cur">Con chim</span>
+            </div>
+            <table class="obs-mini-table">
+              <thead><tr><th style="width:42%;">Tiêu chí đối lập</th><th>Đặc điểm quan sát</th></tr></thead>
+              <tbody id="tbody-t1-traits"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2 CONTROLS: XÂY DỰNG SƠ ĐỒ KHOÁ LƯỠNG PHÂN (BƯỚC 2 · HÌNH 23.2) -->
+        <div id="controls-2" class="tab-controls" style="display:none; flex-direction:column; gap:8px;">
+          <div class="control-group">
+            <div class="control-label">
+              <span>1. Tiến trình dựng cây khoá lưỡng phân</span>
+              <span class="value-pill" id="lbl-build-step">Bước 1 / 6</span>
+            </div>
+            <div class="question-card" id="build-q-card">
+              <div class="question-title" id="build-q-title">Bước 1: Chọn cặp đặc điểm đối lập chia 7 sinh vật thành 2 nhóm ban đầu (tách Cây hoa sen):</div>
+              <div id="build-options-list" style="display:flex; flex-direction:column; gap:5px;"></div>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="action-btn-amber" onclick="hintBuildStep()">💡 Gợi ý bước tiếp</button>
+            <button class="action-btn-primary" onclick="completeBuildTree()">⚡ Hoàn thiện mẫu SGK</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>2. Nhóm sinh vật tách được tại bước này:</span></div>
+            <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:7px; padding:7px 9px; font-size:11.2px; color:#334155; line-height:1.38;" id="build-split-note">
+              Đang xét toàn bộ 7 sinh vật: Chim, Cá, Ếch, Thỏ, Bướm, Giun đất, Cây hoa sen.
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3 CONTROLS: THỰC HÀNH ĐỊNH DANH & MỞ RỘNG (BƯỚC 3) -->
+        <div id="controls-3" class="tab-controls" style="display:none; flex-direction:column; gap:8px;">
+          <div class="control-group">
+            <div class="control-label">
+              <span>1. Bộ mẫu định danh (7 SGK + 3 Mở rộng)</span>
+              <span class="value-pill" id="lbl-id-score">0 / 10 đúng</span>
+            </div>
+            <div class="btn-group">
+              <button class="choice-btn active" id="btn-set-sgk" onclick="setPracticeSet('sgk')">📘 7 loài Hình 23.1<br><small>(Trong SGK)</small></button>
+              <button class="choice-btn amber-active" id="btn-set-ext" onclick="setPracticeSet('ext')">🌟 3 loài mở rộng<br><small>(Chuồn chuồn, Rắn, Chó)</small></button>
+            </div>
+            <div class="btn-group" id="t3-sample-grid"></div>
+          </div>
+
+          <div class="question-card" id="t3-q-card">
+            <div class="question-title" id="t3-q-title">Nút 1: Sinh vật này có khả năng di chuyển không?</div>
+            <div class="btn-group" id="t3-q-btns">
+              <button class="action-btn-primary" id="btn-t3-a" onclick="answerIdentifyBranch('a')">1a. Có di chuyển</button>
+              <button class="action-btn-cyan" id="btn-t3-b" onclick="answerIdentifyBranch('b')">1b. Không di chuyển</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-reset" onclick="resetExperiment()">↺ Làm lại thí nghiệm ban đầu</button>
+        </div>
+      </section>
+
+      <!-- RIGHT: SÂN KHẤU PHÒNG THÍ NGHIỆM TRỰC QUAN HiDPI (69%) -->
+      <section class="card stage-card">
+        <div class="stage-top-bar">
+          <div class="card-title"><span class="title-dot" style="background:var(--cyan);"></span> <span id="stage-heading">Bước 1: Quan sát &amp; Lập bảng đặc điểm 7 sinh vật (SGK Tr. 81 · Hình 23.1)</span></div>
+          <div class="instrument-cluster">
+            <div class="digital-meter amber" id="main-lcd-box">
+              <span class="lcd-tag" id="lcd-label">TIẾN ĐỘ</span>
+              <span id="lcd-value">1 / 7 LOÀI</span>
+            </div>
+            <div class="meter-box">
+              <span class="meter-label" id="meter-lbl">Đang soi:</span>
+              <span class="meter-val" id="meter-val">Con chim (Chim bồ câu)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bench-stage-wrap">
+          <!-- THẤU KÍNH VI MÔ (.micro-lens 208x82) -->
+          <div class="micro-lens" id="micro-lens">
+            <div class="micro-header">
+              <span id="lens-title">📋 Tiến độ thực hành</span>
+              <span style="color:var(--primary);" id="lens-sub">Bước 1/3</span>
+            </div>
+            <div class="micro-canvas-box">
+              <canvas id="micro-canvas" width="208" height="82"></canvas>
+            </div>
+            <div class="micro-legend">
+              <span id="lens-leg-1" style="color:#34D399;">■ 7 loài Hình 23.1</span>
+              <span id="lens-leg-2" style="color:#38BDF8;">● Kính lúp 2,5×</span>
+            </div>
+          </div>
+
+          <!-- CANVAS HiDPI TOÀN SÂN KHẤU -->
+          <canvas id="sim-canvas"></canvas>
+        </div>
+
+        <!-- HỘP QUAN SÁT & KẾT LUẬN KHOA HỌC -->
+        <div class="conclusion-box" id="conclusion-box">
+          <span class="conclusion-tag" id="conclusion-tag">Bước 1 · Quan sát</span>
+          <div id="conclusion-text">
+            <strong>Con chim (Chim bồ câu):</strong> Có khả năng di chuyển, sống trên cạn, có <strong>cánh bay</strong> và <strong>lông vũ</strong> bao phủ cơ thể. Di chuột trên sân khấu để dùng kính lúp 2,5× soi chi tiết từng bộ phận!
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL KIỂM THỬ UNIT TEST (V5.1) -->
+  <div class="modal-backdrop" id="unittest-modal" onclick="if(event.target===this) closeUnitTestModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🧪 Kết quả kiểm thử tự động · KHTN6.C6.23</h3>
+        <button class="modal-close" onclick="closeUnitTestModal()">Đóng ✕</button>
+      </div>
+      <div class="test-list" id="unittest-results"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    HPEduVerse · ScienceLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+<!-- BLOCK 1: HPEDU-CORE-BRIDGE -->
+<script id="hpedu-core-bridge">
+  window.HPEDU_META = {
+    platform: 'HPEduVerse',
+    lab: 'ScienceLab',
+    subjectGroup: 'KHTN',
+    subjectPalette: 'ScienceLab-KHTN',
+    themePalette: 'ScienceLab-Emerald-Teal-Cyan',
+    brandWordmark: { HPEdu: '#FFFFFF', Verse: '#FF6036' },
+    noKHKTExport: true,
+    grade: 6,
+    subject: 'KHTN',
+    book: 'Kết nối tri thức với cuộc sống',
+    lessonCode: 'khtn6_bai23',
+    lessonTitle: 'Bài 23: Thực hành xây dựng khoá lưỡng phân',
+    ctgdpt2018: ['KHTN6.C6.23'],
+    version: 'V5.1'
+  };
+
+  function emitCoreEvent(action, detail) {
+    try {
+      window.parent.postMessage({
+        type: 'HPEDU_SIM_EVENT',
+        meta: window.HPEDU_META,
+        payload: Object.assign({ action: action, timestamp: Date.now() }, detail || {})
+      }, '*');
+    } catch (e) {}
+  }
+</script>
+
+<!-- BLOCK 2: SIM-ENGINE (LOGIC KHOÁ LƯỠNG PHÂN & ĐẶC ĐIỂM ĐỐI LẬP THUẦN) -->
+<script id="sim-engine">
+  const ORGANISMS_7 = {
+    bird: {
+      id: 'bird', name: 'Con chim', sub: 'Chim bồ câu', isExtended: false,
+      traits: { move: 'Có khả năng di chuyển', habitat: 'Sống trên cạn', locomotion: 'Có cánh bay & 2 chân', covering: 'Lông vũ bao phủ' },
+      path: ['1a', '2b', '3a', '4a'],
+      desc: 'Có khả năng di chuyển, sống trên cạn, có cánh bay và lớp lông vũ bao phủ cơ thể.'
+    },
+    fish: {
+      id: 'fish', name: 'Con cá', sub: 'Cá chép', isExtended: false,
+      traits: { move: 'Có khả năng di chuyển', habitat: 'Sống hoàn toàn dưới nước', locomotion: 'Bơi bằng vây (không chân)', covering: 'Vảy cá & chất nhầy' },
+      path: ['1a', '2a'],
+      desc: 'Có khả năng di chuyển, sống hoàn toàn dưới nước, thở bằng mang, cơ thể phủ vảy và có vây.'
+    },
+    frog: {
+      id: 'frog', name: 'Con ếch', sub: 'Ếch đồng', isExtended: false,
+      traits: { move: 'Có khả năng di chuyển', habitat: 'Cả dưới nước và trên cạn', locomotion: 'Có 4 chân (không cánh)', covering: 'Da trần ẩm ướt' },
+      path: ['1a', '2b', '3b', '5a', '6b'],
+      desc: 'Sống được cả dưới nước và trên cạn, không có cánh, có 4 chân và da trần ẩm ướt.'
+    },
+    rabbit: {
+      id: 'rabbit', name: 'Con thỏ', sub: 'Thỏ trắng', isExtended: false,
+      traits: { move: 'Có khả năng di chuyển', habitat: 'Sống trên cạn', locomotion: 'Có 4 chân chạy (không cánh)', covering: 'Lông mao dày' },
+      path: ['1a', '2b', '3b', '5a', '6a'],
+      desc: 'Sống trên cạn, không có cánh, di chuyển bằng 4 chân và cơ thể phủ lông mao.'
+    },
+    butterfly: {
+      id: 'butterfly', name: 'Con bướm', sub: 'Bướm cải', isExtended: false,
+      traits: { move: 'Có khả năng di chuyển', habitat: 'Sống trên cạn (bay lượn)', locomotion: 'Có 2 đôi cánh lớn & 6 chân', covering: 'Cánh phủ phấn màu' },
+      path: ['1a', '2b', '3a', '4b'],
+      desc: 'Côn trùng có 2 đôi cánh lớn phủ vảy phấn màu (không có lông vũ) và 6 chân.'
+    },
+    earthworm: {
+      id: 'earthworm', name: 'Con giun đất', sub: 'Giun đất', isExtended: false,
+      traits: { move: 'Có khả năng di chuyển', habitat: 'Sống trong đất ẩm', locomotion: 'Không có chân (bò trườn)', covering: 'Cơ thể mềm phân đốt' },
+      path: ['1a', '2b', '3b', '5b'],
+      desc: 'Sống trong đất ẩm, không có cánh và không có chân, cơ thể mềm phân đốt.'
+    },
+    lotus: {
+      id: 'lotus', name: 'Cây hoa sen', sub: 'Sen hồng', isExtended: false,
+      traits: { move: 'Không có khả năng di chuyển', habitat: 'Sống cố định dưới nước', locomotion: 'Không có cơ quan di chuyển', covering: 'Lá tròn lớn, hoa nhiều cánh' },
+      path: ['1b'],
+      desc: 'Thực vật sống cố định trong đầm nước, không có khả năng di chuyển.'
+    }
+  };
+
+  // 3 sinh vật mở rộng ngoài SGK (Bước 3)
+  const EXTENDED_3 = {
+    dragonfly: {
+      id: 'dragonfly', name: 'Con chuồn chuồn', sub: 'Mở rộng #1', isExtended: true,
+      traits: { move: 'Có khả năng di chuyển', habitat: 'Trên cạn / bay lượn', locomotion: '2 đôi cánh mỏng & 6 chân', covering: 'Không có lông vũ' },
+      path: ['1a', '2b', '3a', '4b'],
+      desc: 'Thuộc nhánh 4b (Có cánh bay nhưng không có lông vũ) — cùng nhánh côn trùng với Con bướm!'
+    },
+    snake: {
+      id: 'snake', name: 'Con rắn', sub: 'Mở rộng #2', isExtended: true,
+      traits: { move: 'Có khả năng di chuyển', habitat: 'Sống trên cạn', locomotion: 'Không có chân (bò sát)', covering: 'Vảy sừng khô' },
+      path: ['1a', '2b', '3b', '5b'],
+      desc: 'Thuộc nhánh 5b (Sống trên cạn, không có cánh và không có chân) — cùng nhánh với Con giun đất!'
+    },
+    dog: {
+      id: 'dog', name: 'Con chó', sub: 'Mở rộng #3', isExtended: true,
+      traits: { move: 'Có khả năng di chuyển', habitat: 'Sống trên cạn', locomotion: 'Có 4 chân (không cánh)', covering: 'Lông mao' },
+      path: ['1a', '2b', '3b', '5a', '6a'],
+      desc: 'Thuộc nhánh 6a (Không có cánh, có chân, có lông mao) — cùng nhánh lớp Thú với Con thỏ!'
+    }
+  };
+
+  // 6 bước xây dựng sơ đồ khoá lưỡng phân (Hình 23.2 SGK)
+  const BUILD_STEPS = [
+    {
+      step: 1,
+      prompt: 'Bước 1: Chia 7 sinh vật thành 2 nhóm ban đầu (tách riêng Cây hoa sen):',
+      splitInfo: '7 sinh vật → Tách được Cây hoa sen (nhóm 1b), còn 6 động vật di chuyển được (nhóm 1a).',
+      options: [
+        { id: 'ok', text: '1a. Có khả năng di chuyển  |  1b. Không có khả năng di chuyển', valid: true, reason: 'Chính xác! Cặp đặc điểm đối lập hoàn toàn giúp tách ngay Cây hoa sen (1b) khỏi 6 loài động vật (1a).' },
+        { id: 'e1', text: '1a. Có cánh bay  |  1b. Sống dưới nước', valid: false, reason: 'Chưa đối lập! Con thỏ và giun đất không có cánh bay nhưng cũng không sống dưới nước.' },
+        { id: 'e2', text: '1a. Màu xanh lục  |  1b. Có 4 chân', valid: false, reason: 'Hai đặc điểm này không đối lập nhau trên cùng một tiêu chí phân loại.' }
+      ]
+    },
+    {
+      step: 2,
+      prompt: 'Bước 2: Chia tiếp 6 động vật ở nhánh 1a (tách riêng Con cá):',
+      splitInfo: '6 động vật → Tách được Con cá (nhóm 2a), còn 5 loài (Chim, Bướm, Thỏ, Ếch, Giun đất) ở nhóm 2b.',
+      options: [
+        { id: 'ok', text: '2a. Sống hoàn toàn dưới nước  |  2b. Sống trên cạn (hoặc cả nước & cạn)', valid: true, reason: 'Đúng! Cá sống hoàn toàn dưới nước (2a) tách khỏi 5 loài sống trên cạn hoặc lưỡng cư (2b).' },
+        { id: 'e1', text: '2a. Biết bơi  |  2b. Biết bay', valid: false, reason: 'Chưa bao quát hết 6 loài: Thỏ và Giun đất không biết bay và không sống dưới nước.' }
+      ]
+    },
+    {
+      step: 3,
+      prompt: 'Bước 3: Chia 5 loài ở nhánh 2b (Chim, Bướm, Thỏ, Ếch, Giun đất):',
+      splitInfo: '5 loài → Tách thành nhóm có cánh (Chim, Bướm: 3a) và nhóm không có cánh (Thỏ, Ếch, Giun đất: 3b).',
+      options: [
+        { id: 'ok', text: '3a. Có cánh bay  |  3b. Không có cánh', valid: true, reason: 'Tuyệt vời! Cặp "Có cánh / Không có cánh" chia đôi chính xác 2 loài có cánh và 3 loài không cánh.' },
+        { id: 'e1', text: '3a. Có lông vũ  |  3b. Có lông mao', valid: false, reason: 'Chưa đủ: Bướm, Ếch và Giun đất không có lông vũ cũng không có lông mao.' }
+      ]
+    },
+    {
+      step: 4,
+      prompt: 'Bước 4: Phân biệt 2 loài có cánh ở nhánh 3a (Con chim và Con bướm):',
+      splitInfo: 'Nhóm 3a → Định danh xong Con chim (4a) và Con bướm (4b)!',
+      options: [
+        { id: 'ok', text: '4a. Có lông vũ  |  4b. Không có lông vũ (cánh phủ phấn)', valid: true, reason: 'Chính xác! Chim có lông vũ (4a), còn Bướm có cánh phủ phấn màu và không có lông vũ (4b).' },
+        { id: 'e1', text: '4a. Có cánh  |  4b. Biết bay', valid: false, reason: 'Cả chim và bướm đều có cánh và biết bay nên không phân biệt được.' }
+      ]
+    },
+    {
+      step: 5,
+      prompt: 'Bước 5: Chia 3 loài không có cánh ở nhánh 3b (Thỏ, Ếch, Giun đất):',
+      splitInfo: 'Nhóm 3b → Định danh xong Con giun đất (5b), còn Thỏ và Ếch ở nhóm 5a.',
+      options: [
+        { id: 'ok', text: '5a. Có chân  |  5b. Không có chân', valid: true, reason: 'Đúng! Giun đất không có chân (5b) được tách khỏi Thỏ và Ếch đều có 4 chân (5a).' },
+        { id: 'e1', text: '5a. Có lông mao  |  5b. Có vảy sừng', valid: false, reason: 'Ếch và Giun đất không có lông mao lẫn vảy sừng.' }
+      ]
+    },
+    {
+      step: 6,
+      prompt: 'Bước 6: Phân biệt 2 loài có chân ở nhánh 5a (Con thỏ và Con ếch):',
+      splitInfo: 'Nhóm 5a → Định danh xong Con thỏ (6a) và Con ếch (6b). Hoàn thiện sơ đồ!',
+      options: [
+        { id: 'ok', text: '6a. Có lông mao  |  6b. Da trần ẩm ướt (không lông mao)', valid: true, reason: 'Xuất sắc! Hoàn thiện toàn bộ sơ đồ khoá lưỡng phân chuẩn Hình 23.2 SGK!' },
+        { id: 'e1', text: '6a. Có 4 chân  |  6b. Sống trên cạn', valid: false, reason: 'Cả thỏ và ếch đều có 4 chân nên cần dùng đặc điểm lớp phủ cơ thể (lông mao vs da trần).' }
+      ]
+    }
+  ];
+
+  // Bảng câu hỏi rẽ nhánh cho Tab 3 (Định danh)
+  const IDENTIFY_NODES = {
+    '1': { q: 'Nút 1: Sinh vật này có khả năng tự di chuyển không?', a: '1a. Có khả năng di chuyển', b: '1b. Không có khả năng di chuyển', nextA: '2', nextB: 'lotus' },
+    '2': { q: 'Nút 2: Sinh vật này sống hoàn toàn dưới nước hay trên cạn/cả hai?', a: '2a. Sống hoàn toàn dưới nước', b: '2b. Sống trên cạn / cả nước & cạn', nextA: 'fish', nextB: '3' },
+    '3': { q: 'Nút 3: Sinh vật này có cánh để bay không?', a: '3a. Có cánh bay', b: '3b. Không có cánh', nextA: '4', nextB: '5' },
+    '4': { q: 'Nút 4: Cơ thể sinh vật có lông vũ bao phủ không?', a: '4a. Có lông vũ', b: '4b. Không có lông vũ (cánh phấn/mỏng)', nextA: 'bird', nextB: 'butterfly' },
+    '5': { q: 'Nút 5: Sinh vật này có chân để di chuyển không?', a: '5a. Có chân', b: '5b. Không có chân', nextA: '6', nextB: 'earthworm' },
+    '6': { q: 'Nút 6: Cơ thể sinh vật có lông mao bao phủ không?', a: '6a. Có lông mao', b: '6b. Da trần ẩm ướt', nextA: 'rabbit', nextB: 'frog' }
+  };
+
+  function validateDichotomousPair(optA, optB) {
+    var a = String(optA || '').toLowerCase();
+    var b = String(optB || '').toLowerCase();
+    return a.length > 0 && b.length > 0 && a !== b && (b.indexOf('không') !== -1 || a.indexOf('không') !== -1 || b.indexOf('trần') !== -1 || b.indexOf('cạn') !== -1);
+  }
+
+  function getSpeciesPath(id) {
+    var org = ORGANISMS_7[id] || EXTENDED_3[id];
+    return org ? org.path.slice() : [];
+  }
+
+  function evaluateBuildChoice(stepNum, optId) {
+    var st = BUILD_STEPS[stepNum - 1];
+    if (!st) return { valid: false, reason: 'Bước không hợp lệ.' };
+    var found = st.options.find(function (o) { return o.id === optId; });
+    return found ? { valid: found.valid, reason: found.reason } : { valid: false, reason: 'Không tìm thấy lựa chọn.' };
+  }
+
+  const SimState = {
+    currentTab: 1,
+    soundEnabled: true,
+
+    // Tab 1: Observe & Traits table
+    t1SpeciesId: 'bird',
+    t1Logged: { bird: true },
+    loupeEnabled: true,
+
+    // Tab 2: Build Dichotomous Key Tree (1..6)
+    buildStep: 1,        // 1..6 (7 = completed all 6)
+    buildFeedback: null,
+
+    // Tab 3: Identify & Extend
+    practiceSet: 'sgk',  // 'sgk' | 'ext'
+    t3SampleId: 'bird',
+    t3Node: '1',
+    t3History: [],
+    t3Solved: {},
+    t3Feedback: null,
+
+    mouseX: -999,
+    mouseY: -999,
+    hitRegions: []
+  };
+</script>
+
+<!-- BLOCK 3: SIM-TESTS (KIỂM THỬ TỰ ĐỘNG V5.1 - 6 TEST CASE) -->
+<script id="sim-tests">
+  function runSimUnitTests() {
+    var results = [];
+    function assert(name, cond, detail) {
+      results.push({ name: name, pass: Boolean(cond), detail: detail });
+    }
+
+    assert(
+      'TC01: Đủ 7 đại diện sinh vật trong SGK Hình 23.1',
+      Object.keys(ORGANISMS_7).length === 7,
+      Object.values(ORGANISMS_7).map(function (o) { return o.name; }).join(', ')
+    );
+
+    assert(
+      'TC02: Kiểm tra tính đối lập của cặp đặc điểm khoá lưỡng phân',
+      validateDichotomousPair('Có khả năng di chuyển', 'Không có khả năng di chuyển') === true &&
+      validateDichotomousPair('Có cánh', 'Có cánh') === false,
+      'Cặp đối lập hợp lệ = true'
+    );
+
+    var pLotus = getSpeciesPath('lotus');
+    var pRabbit = getSpeciesPath('rabbit');
+    assert(
+      'TC03: Lộ trình khoá lưỡng phân Cây hoa sen [1b] và Con thỏ [1a→2b→3b→5a→6a]',
+      pLotus.join('→') === '1b' && pRabbit.join('→') === '1a→2b→3b→5a→6a',
+      'Sen=[' + pLotus.join('→') + '], Thỏ=[' + pRabbit.join('→') + ']'
+    );
+
+    var okStep = evaluateBuildChoice(1, 'ok');
+    var errStep = evaluateBuildChoice(1, 'e1');
+    assert(
+      'TC04: Đánh giá đúng/sai khi xây dựng bước phân nhánh đầu tiên',
+      okStep.valid === true && errStep.valid === false,
+      'ok=' + okStep.valid + ', err=' + errStep.valid
+    );
+
+    assert(
+      'TC05: 3 sinh vật mở rộng phân nhánh chính xác (Chuồn chuồn→4b, Rắn→5b, Chó→6a)',
+      getSpeciesPath('dragonfly').slice(-1)[0] === '4b' &&
+      getSpeciesPath('snake').slice(-1)[0] === '5b' &&
+      getSpeciesPath('dog').slice(-1)[0] === '6a',
+      'Chuồn chuồn=4b, Rắn=5b, Chó=6a'
+    );
+
+    assert(
+      'TC06: Sơ đồ khoá lưỡng phân có đủ 6 cặp nhánh tương ứng 6 bước xây dựng',
+      BUILD_STEPS.length === 6 && Object.keys(IDENTIFY_NODES).length === 6,
+      'steps=' + BUILD_STEPS.length + ', nodes=' + Object.keys(IDENTIFY_NODES).length
+    );
+
+    return results;
+  }
+
+  function openUnitTestModal() {
+    var modal = document.getElementById('unittest-modal');
+    var list = document.getElementById('unittest-results');
+    var tests = runSimUnitTests();
+    list.innerHTML = tests.map(function (t) {
+      return '<div class="test-item ' + (t.pass ? 'pass' : 'fail') + '"><div><strong>' +
+        (t.pass ? '✔ PASS' : '✘ FAIL') + '</strong> · ' + t.name +
+        '<div style="font-size:11px; opacity:0.85;">' + t.detail + '</div></div></div>';
+    }).join('');
+    modal.classList.add('open');
+    emitCoreEvent('UNIT_TEST_RUN', { total: tests.length, passed: tests.filter(function (t) { return t.pass; }).length });
+  }
+
+  function closeUnitTestModal() {
+    document.getElementById('unittest-modal').classList.remove('open');
+  }
+</script>
+
+<!-- BLOCK 4: SIM-UI (ÂM THANH TỰ NHIÊN THỰC ĐỊA, CANVAS HiDPI & API) -->
+<script id="sim-ui">
+  var audioCtx = null;
+
+  function initAudioContext() {
+    if (!SimState.soundEnabled) return null;
+    if (!audioCtx) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      audioCtx = new Ctx();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+    return audioCtx;
+  }
+
+  ['pointerdown', 'keydown'].forEach(function (evt) {
+    window.addEventListener(evt, function () { if (SimState.soundEnabled) initAudioContext(); }, { once: true });
+  });
+
+  function toggleSound() {
+    SimState.soundEnabled = !SimState.soundEnabled;
+    var btn = document.getElementById('btn-sound');
+    btn.classList.toggle('active', SimState.soundEnabled);
+    document.getElementById('sound-icon').textContent = SimState.soundEnabled ? '🔊' : '🔇';
+    if (SimState.soundEnabled) initAudioContext();
+  }
+
+  // Tiếng lật trang sổ tay thực địa / tiếng bước chân nhẹ trên lá rừng
+  function playFieldNotebookFlip() {
+    if (!SimState.soundEnabled) return;
+    var ctxA = initAudioContext();
+    if (!ctxA || ctxA.state !== 'running') return;
+    var now = ctxA.currentTime;
+    var dur = 0.22;
+    var buf = ctxA.createBuffer(1, Math.floor(ctxA.sampleRate * dur), ctxA.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / d.length) * Math.PI);
+    var src = ctxA.createBufferSource(); src.buffer = buf;
+    var flt = ctxA.createBiquadFilter(); flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(1100, now);
+    flt.frequency.linearRampToValueAtTime(1750, now + dur);
+    flt.Q.value = 1.6;
+    var g = ctxA.createGain();
+    g.gain.setValueAtTime(0.055, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    src.connect(flt); flt.connect(g); g.connect(ctxA.destination);
+    src.start(now);
+  }
+
+  // Tiếng màn trập ống kính máy ảnh thực địa nhẹ khi định danh thành công
+  function playFieldCameraShutter() {
+    if (!SimState.soundEnabled) return;
+    var ctxA = initAudioContext();
+    if (!ctxA || ctxA.state !== 'running') return;
+    var now = ctxA.currentTime;
+    [0, 0.045].forEach(function (off, idx) {
+      var dur = 0.025;
+      var buf = ctxA.createBuffer(1, Math.floor(ctxA.sampleRate * dur), ctxA.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+      var src = ctxA.createBufferSource(); src.buffer = buf;
+      var flt = ctxA.createBiquadFilter(); flt.type = 'bandpass';
+      flt.frequency.value = idx === 0 ? 1800 : 1400;
+      var g = ctxA.createGain();
+      g.gain.setValueAtTime(0.07, now + off);
+      g.gain.exponentialRampToValueAtTime(0.001, now + off + dur);
+      src.connect(flt); flt.connect(g); g.connect(ctxA.destination);
+      src.start(now + off);
+    });
+  }
+
+  window.HPEduSimAPI = {
+    getInfo: function () {
+      return Object.assign({}, window.HPEDU_META, {
+        activeTab: SimState.currentTab,
+        t1SpeciesId: SimState.t1SpeciesId,
+        buildStep: SimState.buildStep,
+        t3SolvedCount: Object.keys(SimState.t3Solved).length
+      });
+    },
+    setTab: function (id) { if ([1, 2, 3].indexOf(Number(id)) !== -1) switchTab(Number(id)); },
+    runTests: function () { return runSimUnitTests(); },
+    reset: function () { resetExperiment(); }
+  };
+
+  // --- CONTROLS (ZERO UI BEEP/CLICK) ---
+  function switchTab(tabId) {
+    SimState.currentTab = tabId;
+    [1, 2, 3].forEach(function (id) {
+      document.getElementById('tab-btn-' + id).classList.toggle('active', id === tabId);
+      document.getElementById('controls-' + id).style.display = (id === tabId) ? 'flex' : 'none';
+    });
+    updateUI();
+    emitCoreEvent('TAB_CHANGE', { tabId: tabId });
+  }
+
+  // Tab 1
+  function selectT1Species(id) {
+    SimState.t1SpeciesId = id;
+    SimState.t1Logged[id] = true;
+    playFieldNotebookFlip();
+    updateUI();
+  }
+
+  function toggleLoupe() {
+    SimState.loupeEnabled = !SimState.loupeEnabled;
+    var p = document.getElementById('loupe-pill');
+    p.textContent = SimState.loupeEnabled ? 'ĐANG BẬT' : 'ĐANG TẮT';
+    p.classList.toggle('on', SimState.loupeEnabled);
+  }
+
+  // Tab 2
+  function chooseBuildOption(optId) {
+    if (SimState.buildStep > 6) return;
+    var res = evaluateBuildChoice(SimState.buildStep, optId);
+    if (res.valid) {
+      SimState.buildFeedback = { ok: true, text: res.reason };
+      SimState.buildStep++;
+      playFieldNotebookFlip();
+      if (SimState.buildStep > 6) playFieldCameraShutter();
+    } else {
+      SimState.buildFeedback = { ok: false, text: res.reason };
+    }
+    updateUI();
+  }
+
+  function hintBuildStep() {
+    if (SimState.buildStep > 6) return;
+    var hints = [
+      'Gợi ý Bước 1: Trong 7 sinh vật có 6 động vật tự di chuyển được và 1 thực vật sống cố định (Cây hoa sen).',
+      'Gợi ý Bước 2: Trong 6 động vật, chỉ có Con cá sống hoàn toàn dưới nước và thở bằng mang.',
+      'Gợi ý Bước 3: Hãy quan sát cơ quan bay trên lưng của Con chim và Con bướm so với 3 loài còn lại.',
+      'Gợi ý Bước 4: Lớp phủ cơ thể của Chim là lông vũ, còn cánh Bướm phủ vảy phấn màu.',
+      'Gợi ý Bước 5: Hãy đếm số chân của Con thỏ, Con ếch so với Con giun đất.',
+      'Gợi ý Bước 6: Quan sát lớp da bên ngoài của Con thỏ (lông mao) và Con ếch (da trần ẩm ướt).'
+    ];
+    SimState.buildFeedback = { ok: true, text: hints[SimState.buildStep - 1] };
+    updateUI();
+  }
+
+  function completeBuildTree() {
+    SimState.buildStep = 7;
+    SimState.buildFeedback = { ok: true, text: 'Đã hoàn thiện toàn bộ sơ đồ khoá lưỡng phân 6 cặp đặc điểm đối lập chuẩn Hình 23.2 SGK!' };
+    playFieldCameraShutter();
+    updateUI();
+  }
+
+  // Tab 3
+  function setPracticeSet(setKey) {
+    SimState.practiceSet = setKey;
+    document.getElementById('btn-set-sgk').classList.toggle('active', setKey === 'sgk');
+    document.getElementById('btn-set-ext').classList.toggle('active', setKey === 'ext');
+    var firstId = setKey === 'sgk' ? 'bird' : 'dragonfly';
+    selectT3Sample(firstId);
+  }
+
+  function selectT3Sample(id) {
+    SimState.t3SampleId = id;
+    SimState.t3Node = '1';
+    SimState.t3History = [];
+    SimState.t3Feedback = null;
+    playFieldNotebookFlip();
+    updateUI();
+  }
+
+  function answerIdentifyBranch(branch) {
+    var curOrg = ORGANISMS_7[SimState.t3SampleId] || EXTENDED_3[SimState.t3SampleId];
+    var nodeObj = IDENTIFY_NODES[SimState.t3Node];
+    if (!curOrg || !nodeObj) return;
+
+    var chosenCode = SimState.t3Node + branch; // e.g. '1a' or '1b'
+    var expectedCode = curOrg.path[SimState.t3History.length];
+
+    if (chosenCode !== expectedCode) {
+      SimState.t3Feedback = {
+        ok: false,
+        text: 'Chưa đúng nhánh! Hãy quan sát kĩ đặc điểm của sinh vật đang xét (' + curOrg.traits.move + ', ' + curOrg.traits.locomotion + ') rồi chọn lại.'
+      };
+      updateUI();
+      return;
+    }
+
+    SimState.t3History.push(chosenCode);
+    var nextTarget = branch === 'a' ? nodeObj.nextA : nodeObj.nextB;
+
+    if (IDENTIFY_NODES[nextTarget]) {
+      SimState.t3Node = nextTarget;
+      SimState.t3Feedback = { ok: true, text: 'Đúng nhánh ' + chosenCode + '! Tiếp tục chọn đặc điểm tiếp theo.' };
+      playFieldNotebookFlip();
+    } else {
+      SimState.t3Node = 'done';
+      SimState.t3Solved[curOrg.id] = true;
+      SimState.t3Feedback = {
+        ok: true,
+        done: true,
+        text: 'Chính xác! Lộ trình [' + curOrg.path.join(' → ') + '] → Định danh thành công: ' + curOrg.name + '! ' + curOrg.desc
+      };
+      playFieldCameraShutter();
+    }
+    updateUI();
+  }
+
+  function resetExperiment() {
+    if (SimState.currentTab === 1) {
+      SimState.t1Logged = { bird: true };
+      SimState.loupeEnabled = true;
+      document.getElementById('loupe-pill').textContent = 'ĐANG BẬT';
+      document.getElementById('loupe-pill').classList.add('on');
+      selectT1Species('bird');
+    } else if (SimState.currentTab === 2) {
+      SimState.buildStep = 1;
+      SimState.buildFeedback = null;
+      updateUI();
+    } else {
+      SimState.t3Solved = {};
+      setPracticeSet('sgk');
+    }
+    emitCoreEvent('RESET', { tab: SimState.currentTab });
+  }
+
+  // --- UI SYNC ---
+  function updateUI() {
+    var heading = document.getElementById('stage-heading');
+    var lcdLbl = document.getElementById('lcd-label');
+    var lcdVal = document.getElementById('lcd-value');
+    var meterLbl = document.getElementById('meter-lbl');
+    var meterVal = document.getElementById('meter-val');
+    var concBox = document.getElementById('conclusion-box');
+    var concTag = document.getElementById('conclusion-tag');
+    var concText = document.getElementById('conclusion-text');
+    concBox.className = 'conclusion-box';
+
+    if (SimState.currentTab === 1) {
+      var cur = ORGANISMS_7[SimState.t1SpeciesId];
+      var loggedCnt = Object.keys(SimState.t1Logged).length;
+      heading.textContent = 'Bước 1: Quan sát & Lập bảng đặc điểm 7 sinh vật (SGK Tr. 81 · Hình 23.1)';
+      document.getElementById('lbl-t1-logged').textContent = loggedCnt + ' / 7 loài';
+      document.getElementById('lbl-t1-cur').textContent = cur.name;
+
+      document.getElementById('t1-species-grid').innerHTML = Object.values(ORGANISMS_7).map(function (o) {
+        return '<button class="choice-btn ' + (o.id === SimState.t1SpeciesId ? 'active' : '') +
+          '" onclick="selectT1Species(\'' + o.id + '\')">' + o.name + (SimState.t1Logged[o.id] ? ' ✓' : '') + '</button>';
+      }).join('');
+
+      document.getElementById('tbody-t1-traits').innerHTML =
+        '<tr><td>Khả năng di chuyển</td><td><strong>' + cur.traits.move + '</strong></td></tr>' +
+        '<tr><td>Môi trường sống</td><td>' + cur.traits.habitat + '</td></tr>' +
+        '<tr><td>Cơ quan di chuyển</td><td>' + cur.traits.locomotion + '</td></tr>' +
+        '<tr><td>Lớp phủ cơ thể</td><td>' + cur.traits.covering + '</td></tr>';
+
+      lcdLbl.textContent = 'ĐÃ GHI SỔ';
+      lcdVal.textContent = loggedCnt + ' / 7 LOÀI';
+      meterLbl.textContent = 'Đang soi:';
+      meterVal.textContent = cur.name + ' (' + cur.sub + ')';
+      meterVal.style.color = 'var(--primary)';
+
+      document.getElementById('lens-title').textContent = '📋 Tiến độ Bước 1';
+      document.getElementById('lens-sub').textContent = loggedCnt + '/7 loài';
+      document.getElementById('lens-leg-1').textContent = '■ 7 loài Hình 23.1';
+      document.getElementById('lens-leg-2').textContent = '🔍 Kính lúp 2,5×';
+
+      concTag.textContent = cur.name;
+      concText.innerHTML = '<strong>' + cur.name + ' (' + cur.sub + '):</strong> ' + cur.desc + ' Di chuột trên sân khấu để dùng kính lúp 2,5× soi chi tiết hình thái!';
+    } else if (SimState.currentTab === 2) {
+      var doneSteps = Math.min(6, SimState.buildStep - 1);
+      var isFinished = SimState.buildStep > 6;
+      heading.textContent = 'Bước 2: Xây dựng sơ đồ khoá lưỡng phân 7 sinh vật (SGK Tr. 82 · Hình 23.2)';
+      document.getElementById('lbl-build-step').textContent = isFinished ? 'Hoàn thành 6/6' : ('Bước ' + SimState.buildStep + ' / 6');
+
+      if (!isFinished) {
+        var stObj = BUILD_STEPS[SimState.buildStep - 1];
+        document.getElementById('build-q-title').textContent = stObj.prompt;
+        document.getElementById('build-split-note').textContent = stObj.splitInfo;
+        document.getElementById('build-options-list').innerHTML = stObj.options.map(function (op) {
+          return '<button class="pair-opt-btn" onclick="chooseBuildOption(\'' + op.id + '\')">' + op.text + '</button>';
+        }).join('');
+      } else {
+        document.getElementById('build-q-title').textContent = '✔ Đã hoàn thiện toàn bộ sơ đồ khoá lưỡng phân 6 bước!';
+        document.getElementById('build-split-note').textContent = 'Cả 7 sinh vật đều đã được phân tách đến tận cùng từng nhánh riêng biệt.';
+        document.getElementById('build-options-list').innerHTML = '';
+      }
+
+      lcdLbl.textContent = 'SƠ ĐỒ CÂY';
+      lcdVal.textContent = doneSteps + ' / 6 CẶP';
+      meterLbl.textContent = 'Trạng thái:';
+      meterVal.textContent = isFinished ? 'Hoàn thiện Hình 23.2' : ('Đang dựng bước ' + SimState.buildStep);
+      meterVal.style.color = isFinished ? 'var(--primary)' : 'var(--amber)';
+
+      document.getElementById('lens-title').textContent = '🌳 Tiến độ sơ đồ';
+      document.getElementById('lens-sub').textContent = Math.round((doneSteps / 6) * 100) + '%';
+      document.getElementById('lens-leg-1').textContent = '■ Nhánh đã dựng';
+      document.getElementById('lens-leg-2').textContent = '6 cặp đối lập';
+
+      if (SimState.buildFeedback) {
+        if (!SimState.buildFeedback.ok) concBox.classList.add('crimson');
+        concTag.textContent = SimState.buildFeedback.ok ? '✔ Hợp lệ' : '✗ Chưa đối lập';
+        concText.innerHTML = SimState.buildFeedback.text;
+      } else {
+        concTag.textContent = 'Bước 2 · Dựng cây';
+        concText.innerHTML = 'Chọn cặp đặc điểm đối lập ở mỗi bước để chia đôi nhóm sinh vật cho đến khi xác định được từng loài riêng biệt.';
+      }
+    } else {
+      var listObj = SimState.practiceSet === 'sgk' ? ORGANISMS_7 : EXTENDED_3;
+      var curSample = ORGANISMS_7[SimState.t3SampleId] || EXTENDED_3[SimState.t3SampleId];
+      var solvedAll = Object.keys(SimState.t3Solved).length;
+      var isDone = SimState.t3Node === 'done';
+
+      heading.textContent = 'Bước 3: Thực hành định danh 7 sinh vật SGK & Mở rộng (SGK Tr. 82)';
+      document.getElementById('lbl-id-score').textContent = solvedAll + ' / 10 đúng';
+      document.getElementById('t3-sample-grid').innerHTML = Object.values(listObj).map(function (o, idx) {
+        var ok = Boolean(SimState.t3Solved[o.id]);
+        var label = o.isExtended ? ('Mở rộng #' + (idx + 1) + (ok ? ' ✓' : ' ?')) : ('Mẫu #' + (idx + 1) + (ok ? ' ✓' : ' ?'));
+        return '<button class="choice-btn ' + (o.id === SimState.t3SampleId ? 'active' : '') +
+          '" onclick="selectT3Sample(\'' + o.id + '\')">' + label + '</button>';
+      }).join('');
+
+      if (!isDone) {
+        var nd = IDENTIFY_NODES[SimState.t3Node];
+        document.getElementById('t3-q-title').textContent = nd.q;
+        document.getElementById('btn-t3-a').textContent = nd.a;
+        document.getElementById('btn-t3-b').textContent = nd.b;
+        document.getElementById('t3-q-btns').style.display = 'grid';
+      } else {
+        document.getElementById('t3-q-title').textContent = '✔ Kết quả định danh: ' + curSample.name;
+        document.getElementById('t3-q-btns').style.display = 'none';
+      }
+
+      lcdLbl.textContent = 'ĐỊNH DANH';
+      lcdVal.textContent = solvedAll + ' / 10';
+      meterLbl.textContent = 'Mẫu đang xét:';
+      meterVal.textContent = isDone ? curSample.name : 'Quan sát hình & chọn nhánh';
+      meterVal.style.color = isDone ? 'var(--primary)' : 'var(--cyan)';
+
+      document.getElementById('lens-title').textContent = '🎯 Tiến độ định danh';
+      document.getElementById('lens-sub').textContent = solvedAll + '/10 loài';
+      document.getElementById('lens-leg-1').textContent = '■ SGK (7)';
+      document.getElementById('lens-leg-2').textContent = '■ Mở rộng (3)';
+
+      if (SimState.t3Feedback) {
+        if (!SimState.t3Feedback.ok) concBox.classList.add('crimson');
+        concTag.textContent = SimState.t3Feedback.ok ? (isDone ? '✔ Thành công' : 'Đúng nhánh') : '✗ Thử lại';
+        concText.innerHTML = SimState.t3Feedback.text;
+      } else {
+        concTag.textContent = 'Bước 3 · Định danh';
+        concText.innerHTML = 'Quan sát đặc điểm hình thái của mẫu vật trên sân khấu và lần lượt bấm chọn nhánh <strong>a</strong> hoặc <strong>b</strong> theo khoá lưỡng phân!';
+      }
+    }
+  }
+
+  // =========================================================================
+  // HiDPI CANVAS 2D ENGINE (CUSTOM drawRoundRect, 100% BROWSER COMPATIBLE)
+  // =========================================================================
+  var canvas = document.getElementById('sim-canvas');
+  var ctx = canvas.getContext('2d');
+  var W = 820, H = 400;
+
+  function drawRoundRect(c, x, y, w, h, r) {
+    var rad = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + rad, y);
+    c.lineTo(x + w - rad, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + rad);
+    c.lineTo(x + w, y + h - rad);
+    c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    c.lineTo(x + rad, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - rad);
+    c.lineTo(x, y + rad);
+    c.quadraticCurveTo(x, y, x + rad, y);
+    c.closePath();
+  }
+
+  function resizeCanvas() {
+    var rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : null;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = (rect && rect.width > 100) ? rect.width : 820;
+    H = (rect && rect.height > 100) ? rect.height : 400;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function getCanvasCoords(e) {
+    var rect = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (W / rect.width),
+      y: (e.clientY - rect.top) * (H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('mousemove', function (e) {
+    var pt = getCanvasCoords(e);
+    SimState.mouseX = pt.x; SimState.mouseY = pt.y;
+    var hit = SimState.hitRegions.some(function (r) {
+      return pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h;
+    });
+    canvas.style.cursor = (SimState.currentTab === 1 && SimState.loupeEnabled) ? 'none' : (hit ? 'pointer' : 'default');
+  });
+  canvas.addEventListener('mouseleave', function () { SimState.mouseX = -999; SimState.mouseY = -999; });
+  canvas.addEventListener('click', function (e) {
+    var pt = getCanvasCoords(e);
+    for (var i = SimState.hitRegions.length - 1; i >= 0; i--) {
+      var r = SimState.hitRegions[i];
+      if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) {
+        r.onClick();
+        return;
+      }
+    }
+  });
+
+  // =========================================================================
+  // NATURAL HISTORY 2D ILLUSTRATIONS (7 SGK + 3 EXTENDED SPECIES)
+  // =========================================================================
+  function drawSpeciesIllustration(c, id, cx, cy, scale) {
+    c.save(); c.translate(cx, cy); c.scale(scale, scale);
+
+    if (id === 'bird') {
+      // Con chim (Chim bồ câu: lông vũ xếp lớp, cánh, mỏ, 2 chân)
+      c.fillStyle = '#64748B'; c.strokeStyle = '#334155'; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(-20, 8); c.lineTo(-42, 18); c.lineTo(-36, 24); c.lineTo(-14, 14); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#CBD5E1';
+      c.beginPath(); c.ellipse(0, 4, 24, 14, -0.25, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(20, -10, 10, 0, Math.PI * 2); c.fill(); c.stroke();
+      // Wing feather rows
+      c.fillStyle = '#475569';
+      c.beginPath(); c.ellipse(-3, 2, 16, 7.5, -0.35, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.strokeStyle = '#E2E8F0'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(-12, 4); c.lineTo(4, -2); c.moveTo(-10, 8); c.lineTo(6, 2); c.stroke();
+      c.fillStyle = '#F59E0B';
+      c.beginPath(); c.moveTo(29, -11); c.lineTo(38, -8); c.lineTo(29, -5); c.closePath(); c.fill();
+      c.strokeStyle = '#DC2626'; c.lineWidth = 1.8;
+      c.beginPath(); c.moveTo(-2, 16); c.lineTo(-4, 26); c.moveTo(5, 16); c.lineTo(4, 26); c.stroke();
+    } else if (id === 'fish') {
+      // Con cá (Cá chép: vảy xếp lớp, vây tia, nắp mang)
+      c.fillStyle = '#0284C7'; c.strokeStyle = '#0C4A6E'; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(-28, 0); c.lineTo(-44, -15); c.lineTo(-40, 0); c.lineTo(-44, 15); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(-12, -13); c.lineTo(0, -24); c.lineTo(12, -13); c.closePath(); c.fill(); c.stroke();
+      var fg = c.createLinearGradient(0, -16, 0, 16);
+      fg.addColorStop(0, '#0369A1'); fg.addColorStop(0.5, '#38BDF8'); fg.addColorStop(1, '#E0F2FE');
+      c.fillStyle = fg;
+      c.beginPath(); c.ellipse(0, 0, 32, 15, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.strokeStyle = 'rgba(12,74,110,0.5)'; c.lineWidth = 1;
+      c.beginPath(); c.arc(14, 0, 11, Math.PI * 0.65, Math.PI * 1.35); c.stroke();
+      for (var sx = -16; sx <= 6; sx += 7) {
+        c.beginPath(); c.arc(sx, -4, 3.5, -0.8, 0.8); c.stroke();
+        c.beginPath(); c.arc(sx, 4, 3.5, -0.8, 0.8); c.stroke();
+      }
+      c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(22, -4, 3, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#0F172A'; c.beginPath(); c.arc(22.6, -4, 1.7, 0, Math.PI * 2); c.fill();
+    } else if (id === 'frog') {
+      // Con ếch (Da trần ẩm ướt đốm xanh, mắt lồi, 4 chân)
+      c.fillStyle = '#16A34A'; c.strokeStyle = '#14532D'; c.lineWidth = 1.6;
+      c.beginPath(); c.ellipse(-18, 12, 14, 7, -0.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(2, 4, 24, 15, -0.2, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#15803D';
+      c.beginPath(); c.arc(-4, 0, 3.5, 0, Math.PI * 2); c.arc(6, 4, 3, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#14532D'; c.lineWidth = 2.6;
+      c.beginPath(); c.moveTo(14, 12); c.lineTo(18, 24); c.moveTo(-22, 16); c.lineTo(-30, 24); c.stroke();
+      // Protruding frog eyes
+      c.fillStyle = '#FACC15'; c.beginPath(); c.arc(16, -9, 4.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#0F172A'; c.beginPath(); c.arc(17, -9, 2, 0, Math.PI * 2); c.fill();
+    } else if (id === 'rabbit') {
+      // Con thỏ (Lông mao trắng, tai dài, 4 chân)
+      c.fillStyle = '#F8FAFC'; c.strokeStyle = '#64748B'; c.lineWidth = 1.6;
+      c.beginPath(); c.arc(-28, 12, 6.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(-2, 10, 26, 16, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(22, -2, 12.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(15, -25, 4.2, 15, -0.15, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(23, -25, 4.2, 15, 0.1, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#FDA4AF';
+      c.beginPath(); c.ellipse(15, -25, 1.8, 10, -0.15, 0, Math.PI * 2); c.ellipse(23, -25, 1.8, 10, 0.1, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#0F172A'; c.beginPath(); c.arc(26, -4, 2, 0, Math.PI * 2); c.fill();
+    } else if (id === 'butterfly') {
+      // Con bướm (2 đôi cánh lớn phủ phấn màu, đốm mắt cánh, râu đầu)
+      c.fillStyle = '#FACC15'; c.strokeStyle = '#B45309'; c.lineWidth = 1.5;
+      c.beginPath(); c.ellipse(-16, -12, 18, 12, -0.4, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(16, -12, 18, 12, 0.4, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#FB923C';
+      c.beginPath(); c.ellipse(-13, 8, 13, 10, 0.3, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(13, 8, 13, 10, -0.3, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#0284C7';
+      c.beginPath(); c.arc(-18, -12, 3.5, 0, Math.PI * 2); c.arc(18, -12, 3.5, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#1E293B'; drawRoundRect(c, -2.5, -14, 5, 28, 2.5); c.fill();
+      c.strokeStyle = '#1E293B'; c.lineWidth = 1.3;
+      c.beginPath(); c.moveTo(-1, -14); c.quadraticCurveTo(-7, -24, -11, -22); c.moveTo(1, -14); c.quadraticCurveTo(7, -24, 11, -22); c.stroke();
+    } else if (id === 'earthworm') {
+      // Con giun đất (Cơ thể mềm phân đốt, đai sinh dục, không chân)
+      c.strokeStyle = '#B91C1C'; c.lineWidth = 9; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-34, 8); c.bezierCurveTo(-14, -14, 10, 20, 34, -4); c.stroke();
+      c.strokeStyle = '#FCA5A5'; c.lineWidth = 7;
+      c.beginPath(); c.moveTo(-34, 8); c.bezierCurveTo(-14, -14, 10, 20, 34, -4); c.stroke();
+      // Clitellum (đai sinh dục)
+      c.strokeStyle = '#F59E0B'; c.lineWidth = 8.5;
+      c.beginPath(); c.moveTo(-10, -1); c.lineTo(-2, 3); c.stroke();
+      // Body segments
+      c.strokeStyle = '#991B1B'; c.lineWidth = 1;
+      for (var sg = -28; sg <= 28; sg += 5) {
+        c.beginPath(); c.moveTo(sg, -10); c.lineTo(sg, 14); c.stroke();
+      }
+    } else if (id === 'lotus') {
+      // Cây hoa sen (Lá tròn gân toả tròn + Hoa hồng nhiều cánh)
+      c.fillStyle = '#16A34A'; c.strokeStyle = '#14532D'; c.lineWidth = 1.5;
+      c.beginPath(); c.ellipse(0, 16, 34, 10, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.strokeStyle = '#86EFAC'; c.lineWidth = 1;
+      for (var v = 0; v < 8; v++) {
+        var va = (v / 8) * Math.PI * 2;
+        c.beginPath(); c.moveTo(0, 16); c.lineTo(Math.cos(va) * 30, 16 + Math.sin(va) * 8); c.stroke();
+      }
+      [-14, -7, 0, 7, 14].forEach(function (dx, i) {
+        c.fillStyle = i === 2 ? '#F472B6' : '#FBCFE8'; c.strokeStyle = '#BE185D'; c.lineWidth = 1.2;
+        c.beginPath(); c.ellipse(dx, -4, 7, 16, dx * 0.03, 0, Math.PI * 2); c.fill(); c.stroke();
+      });
+    } else if (id === 'dragonfly') {
+      // Con chuồn chuồn (2 đôi cánh mỏng gân lưới, bụng dài)
+      c.fillStyle = 'rgba(224,242,254,0.8)'; c.strokeStyle = '#0284C7'; c.lineWidth = 1.2;
+      c.beginPath(); c.ellipse(-20, -6, 20, 4.5, -0.15, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(20, -6, 20, 4.5, 0.15, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(-18, 3, 18, 4, 0.15, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(18, 3, 18, 4, -0.15, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#0284C7'; drawRoundRect(c, -2.5, -14, 5, 36, 2.5); c.fill();
+    } else if (id === 'snake') {
+      // Con rắn (Không chân, thân uốn sóng, vảy sừng)
+      c.strokeStyle = '#15803D'; c.lineWidth = 7.5; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-34, 10); c.bezierCurveTo(-16, -16, 4, 18, 22, -6); c.lineTo(34, -8); c.stroke();
+      c.strokeStyle = '#EF4444'; c.lineWidth = 1.4;
+      c.beginPath(); c.moveTo(37, -8); c.lineTo(44, -11); c.moveTo(37, -8); c.lineTo(44, -5); c.stroke();
+    } else {
+      // Con chó (Lông mao vàng nâu, 4 chân, đuôi cong)
+      c.fillStyle = '#D97706'; c.strokeStyle = '#78350F'; c.lineWidth = 1.6;
+      c.beginPath(); c.ellipse(0, 6, 26, 14, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(24, -6, 11, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#92400E';
+      c.beginPath(); c.ellipse(19, -4, 4, 9, 0.2, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#78350F'; c.lineWidth = 3.5;
+      c.beginPath(); c.moveTo(-16, 16); c.lineTo(-16, 28); c.moveTo(14, 16); c.lineTo(14, 28); c.stroke();
+    }
+
+    c.restore();
+  }
+
+  // =========================================================================
+  // TAB 1 RENDERER: 7 SPECIES GALLERY + INTERACTIVE 2.5× MORPHOLOGY LOUPE
+  // =========================================================================
+  function drawTab1Scene(c) {
+    var bg = c.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#E7F3EE'); bg.addColorStop(0.75, '#F5FAF8');
+    bg.addColorStop(0.76, '#475569'); bg.addColorStop(1, '#1E293B');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+
+    var list = Object.values(ORGANISMS_7);
+    // 4 cards top row, 3 cards bottom row (leaving right top corner clear for .micro-lens)
+    var colsTop = 4;
+    var cardW = Math.min(132, (W - 260) / 3.4);
+    var cardH = 126;
+
+    list.forEach(function (org, idx) {
+      var isTop = idx < colsTop;
+      var col = isTop ? idx : (idx - colsTop);
+      var x = 22 + col * (cardW + 12) + (isTop ? 0 : cardW * 0.45);
+      var y = isTop ? 24 : (24 + cardH + 18);
+      var isSel = SimState.t1SpeciesId === org.id;
+
+      c.save();
+      c.shadowColor = 'rgba(15,23,42,0.14)'; c.shadowBlur = 8;
+      c.fillStyle = isSel ? '#ECFDF5' : '#FFFFFF';
+      drawRoundRect(c, x, y, cardW, cardH, 10); c.fill();
+      c.shadowBlur = 0;
+      c.strokeStyle = isSel ? '#059669' : '#CBD5E1';
+      c.lineWidth = isSel ? 2.8 : 1.4;
+      c.stroke();
+
+      drawSpeciesIllustration(c, org.id, x + cardW / 2, y + 48, 0.85);
+
+      c.fillStyle = '#0F172A'; c.font = '800 11.5px Inter, sans-serif'; c.textAlign = 'center';
+      c.fillText(org.name, x + cardW / 2, y + 96);
+      c.fillStyle = isSel ? '#059669' : '#64748B'; c.font = '600 9.8px Inter, sans-serif';
+      c.fillText(org.sub, x + cardW / 2, y + 112);
+      c.restore();
+
+      if (c === ctx) {
+        SimState.hitRegions.push({ x: x, y: y, w: cardW, h: cardH, onClick: function () { selectT1Species(org.id); } });
+      }
+    });
+
+    // Bottom hint banner on granite desk
+    c.fillStyle = '#F8FAFC'; c.font = '700 12px Inter, sans-serif'; c.textAlign = 'center';
+    c.fillText(SimState.loupeEnabled ? '🔍 Di chuột lên từng sinh vật để dùng kính lúp 2,5× soi chi tiết hình thái' : 'Bấm chọn từng sinh vật để lập bảng đặc điểm phân loại', W * 0.44, H - 24);
+  }
+
+  function renderTab1() {
+    drawTab1Scene(ctx);
+
+    if (SimState.loupeEnabled && SimState.mouseX > 0 && SimState.mouseY > 0) {
+      var lx = SimState.mouseX, ly = SimState.mouseY, lr = 56;
+      ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 11; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(lx + lr * 0.72, ly + lr * 0.72); ctx.lineTo(lx + lr * 1.4, ly + lr * 1.4); ctx.stroke();
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(lx, ly, lr, 0, Math.PI * 2); ctx.clip();
+      ctx.translate(lx, ly); ctx.scale(2.5, 2.5); ctx.translate(-lx, -ly);
+      drawTab1Scene(ctx);
+      ctx.restore();
+
+      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.beginPath(); ctx.ellipse(lx - 18, ly - 22, 22, 9, -0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#059669'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(lx, ly, lr, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+
+  // =========================================================================
+  // TAB 2 & TAB 3 RENDERER: DICHOTOMOUS KEY TREE (HÌNH 23.2 SGK)
+  // =========================================================================
+  function renderDichotomousTree(builtUpToStep, highlightPath, activeLeafId) {
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0F172A'); bg.addColorStop(1, '#1E293B');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    var sX = W / 820, sY = H / 400;
+    function X(v) { return v * sX; }
+    function Y(v) { return v * sY; }
+
+    var nodes = [
+      { id: 'root', step: 0, x: 280, y: 26,  w: 230, h: 24, txt: '7 sinh vật (Hình 23.1 SGK)' },
+      // Step 1
+      { id: '1a',   step: 1, x: 210, y: 74,  w: 162, h: 24, txt: '1a. Có khả năng di chuyển' },
+      { id: '1b',   step: 1, x: 510, y: 74,  w: 176, h: 24, txt: '1b. Không di chuyển' },
+      { id: 'lotus',step: 1, x: 510, y: 128, w: 118, h: 42, txt: 'Cây hoa sen', leaf: 'lotus' },
+      // Step 2
+      { id: '2a',   step: 2, x: 74,  y: 128, w: 126, h: 24, txt: '2a. Sống dưới nước' },
+      { id: '2b',   step: 2, x: 295, y: 128, w: 158, h: 24, txt: '2b. Sống trên cạn / lưỡng cư' },
+      { id: 'fish', step: 2, x: 74,  y: 184, w: 112, h: 42, txt: 'Con cá', leaf: 'fish' },
+      // Step 3
+      { id: '3a',   step: 3, x: 188, y: 184, w: 114, h: 24, txt: '3a. Có cánh bay' },
+      { id: '3b',   step: 3, x: 420, y: 184, w: 122, h: 24, txt: '3b. Không có cánh' },
+      // Step 4
+      { id: '4a',   step: 4, x: 132, y: 242, w: 108, h: 24, txt: '4a. Có lông vũ' },
+      { id: '4b',   step: 4, x: 256, y: 242, w: 118, h: 24, txt: '4b. Không lông vũ' },
+      { id: 'bird', step: 4, x: 132, y: 298, w: 106, h: 42, txt: 'Con chim', leaf: 'bird' },
+      { id: 'butterfly', step: 4, x: 256, y: 298, w: 112, h: 42, txt: 'Con bướm', leaf: 'butterfly' },
+      // Step 5
+      { id: '5a',   step: 5, x: 382, y: 242, w: 98,  h: 24, txt: '5a. Có chân' },
+      { id: '5b',   step: 5, x: 516, y: 242, w: 112, h: 24, txt: '5b. Không chân' },
+      { id: 'earthworm', step: 5, x: 516, y: 298, w: 116, h: 42, txt: 'Con giun đất', leaf: 'earthworm' },
+      // Step 6
+      { id: '6a',   step: 6, x: 356, y: 312, w: 104, h: 24, txt: '6a. Lông mao' },
+      { id: '6b',   step: 6, x: 472, y: 312, w: 104, h: 24, txt: '6b. Da trần ẩm' },
+      { id: 'rabbit', step: 6, x: 356, y: 368, w: 104, h: 42, txt: 'Con thỏ', leaf: 'rabbit' },
+      { id: 'frog', step: 6, x: 472, y: 368, w: 104, h: 42, txt: 'Con ếch', leaf: 'frog' }
+    ];
+
+    var edges = [
+      ['root', '1a'], ['root', '1b'], ['1b', 'lotus'],
+      ['1a', '2a'], ['1a', '2b'], ['2a', 'fish'],
+      ['2b', '3a'], ['2b', '3b'],
+      ['3a', '4a'], ['3a', '4b'], ['4a', 'bird'], ['4b', 'butterfly'],
+      ['3b', '5a'], ['3b', '5b'], ['5b', 'earthworm'],
+      ['5a', '6a'], ['5a', '6b'], ['6a', 'rabbit'], ['6b', 'frog']
+    ];
+
+    var map = {};
+    nodes.forEach(function (n) { map[n.id] = n; });
+
+    edges.forEach(function (pair) {
+      var a = map[pair[0]], b = map[pair[1]];
+      if (b.step > builtUpToStep) return;
+      var isHl = highlightPath.indexOf(b.id) !== -1 || (b.leaf && activeLeafId === b.leaf);
+      ctx.strokeStyle = isHl ? '#34D399' : '#475569';
+      ctx.lineWidth = isHl ? 2.8 : 1.4;
+      ctx.beginPath();
+      ctx.moveTo(X(a.x), Y(a.y + a.h / 2));
+      ctx.lineTo(X(b.x), Y(b.y - b.h / 2));
+      ctx.stroke();
+    });
+
+    nodes.forEach(function (n) {
+      if (n.step > builtUpToStep) return;
+      var isHl = n.id === 'root' || highlightPath.indexOf(n.id) !== -1 || (n.leaf && activeLeafId === n.leaf);
+      var nx = X(n.x), ny = Y(n.y), nw = X(n.w), nh = Y(n.h);
+
+      ctx.fillStyle = isHl ? (n.leaf ? '#059669' : '#0284C7') : '#334155';
+      drawRoundRect(ctx, nx - nw / 2, ny - nh / 2, nw, nh, 6); ctx.fill();
+      ctx.strokeStyle = isHl ? '#FBBF24' : '#64748B';
+      ctx.lineWidth = isHl ? 2 : 1; ctx.stroke();
+
+      if (n.leaf) {
+        drawSpeciesIllustration(ctx, n.leaf, nx, ny - nh * 0.16, 0.34);
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '700 9.5px Inter, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(n.txt, nx, ny + nh * 0.30);
+      } else {
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '700 9.8px Inter, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(n.txt, nx, ny);
+      }
+    });
+  }
+
+  function renderTab3() {
+    var built = 6;
+    var isDone = SimState.t3Node === 'done';
+    var curSample = ORGANISMS_7[SimState.t3SampleId] || EXTENDED_3[SimState.t3SampleId];
+    var activeLeaf = isDone ? curSample.path[curSample.path.length - 1] : null;
+    var leafMap = { '1b': 'lotus', '2a': 'fish', '4a': 'bird', '4b': 'butterfly', '5b': 'earthworm', '6a': 'rabbit', '6b': 'frog' };
+
+    renderDichotomousTree(built, SimState.t3History, leafMap[activeLeaf] || null);
+
+    // Floating Specimen Card on Bottom-Right so students can observe morphology while identifying
+    var cx = W - 124, cy = H - 88;
+    ctx.fillStyle = 'rgba(255,255,255,0.96)';
+    ctx.strokeStyle = isDone ? '#059669' : '#F59E0B';
+    ctx.lineWidth = 2.2;
+    drawRoundRect(ctx, cx - 104, cy - 72, 208, 144, 12); ctx.fill(); ctx.stroke();
+
+    drawSpeciesIllustration(ctx, curSample.id, cx, cy - 16, 0.95);
+
+    ctx.fillStyle = '#0F172A'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(isDone ? curSample.name : 'Mẫu cần định danh', cx, cy + 32);
+    ctx.fillStyle = isDone ? '#059669' : '#475569'; ctx.font = '600 10px Inter, sans-serif';
+    ctx.fillText(isDone ? '✔ Hoàn tất định danh!' : 'Quan sát hình & chọn nhánh', cx, cy + 50);
+  }
+
+  // --- MICRO LENS CANVAS (208x82) ---
+  function updateMicroCanvas() {
+    var mc = document.getElementById('micro-canvas');
+    if (!mc) return;
+    var mctx = mc.getContext('2d');
+    mctx.clearRect(0, 0, 208, 82);
+    mctx.fillStyle = '#0F172A'; mctx.fillRect(0, 0, 208, 82);
+
+    if (SimState.currentTab === 1) {
+      var logged = Object.keys(SimState.t1Logged).length;
+      mctx.fillStyle = '#334155'; mctx.fillRect(18, 28, 172, 16);
+      mctx.fillStyle = '#34D399'; mctx.fillRect(18, 28, (logged / 7) * 172, 16);
+      mctx.fillStyle = '#FFFFFF'; mctx.font = '800 10.5px Inter, sans-serif'; mctx.textAlign = 'center';
+      mctx.fillText('Đã ghi sổ: ' + logged + ' / 7 loài', 104, 62);
+    } else if (SimState.currentTab === 2) {
+      var done = Math.min(6, SimState.buildStep - 1);
+      for (var i = 0; i < 6; i++) {
+        mctx.fillStyle = i < done ? '#34D399' : '#334155';
+        mctx.fillRect(18 + i * 29, 26, 23, 22);
+      }
+      mctx.fillStyle = '#CBD5E1'; mctx.font = '700 10px Inter, sans-serif'; mctx.textAlign = 'center';
+      mctx.fillText('Hoàn thành ' + done + ' / 6 cặp đối lập', 104, 66);
+    } else {
+      var sgkDone = Object.keys(ORGANISMS_7).filter(function (k) { return SimState.t3Solved[k]; }).length;
+      var extDone = Object.keys(EXTENDED_3).filter(function (k) { return SimState.t3Solved[k]; }).length;
+      mctx.fillStyle = '#34D399'; mctx.fillRect(34, 58 - (sgkDone / 7) * 42, 46, Math.max(4, (sgkDone / 7) * 42));
+      mctx.fillStyle = '#FBBF24'; mctx.fillRect(128, 58 - (extDone / 3) * 42, 46, Math.max(4, (extDone / 3) * 42));
+      mctx.fillStyle = '#CBD5E1'; mctx.font = '700 9.5px Inter, sans-serif'; mctx.textAlign = 'center';
+      mctx.fillText('SGK: ' + sgkDone + '/7', 57, 73);
+      mctx.fillText('Mở rộng: ' + extDone + '/3', 151, 73);
+    }
+  }
+
+  function animLoop() {
+    SimState.hitRegions = [];
+    if (SimState.currentTab === 1) renderTab1();
+    else if (SimState.currentTab === 2) renderDichotomousTree(Math.min(6, SimState.buildStep - 1), [], null);
+    else renderTab3();
+    updateMicroCanvas();
+    requestAnimationFrame(animLoop);
+  }
+
+  updateUI();
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

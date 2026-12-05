@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HPEduVerse · ScienceLab · KHTN 9 · Bài 9: Thực hành đo tiêu cự của thấu kính hội tụ (KHTN9.C2.09)</title>
+<style>
+  :root {
+    --navy: #0B2B4D;
+    --navy-dark: #071D34;
+    --coral: #FF6036;
+    --coral-soft: rgba(255, 96, 54, 0.16);
+    --emerald: #059669;
+    --emerald-dark: #047857;
+    --emerald-soft: #ECFDF5;
+    --emerald-border: #A7F3D0;
+    --cyan: #0284C7;
+    --crimson: #DC2626;
+    --crimson-soft: #FEF2F2;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
+    --bg-lab: #F2F8F6;
+    --dot-lab: #D1E5DF;
+    --surface: #FFFFFF;
+    --surface-sub: #F8FAFC;
+    --border: #D1E5DE;
+    --border-strong: #CBD5E1;
+    --text-main: #0F172A;
+    --text-muted: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-lab);
+    background-image: radial-gradient(var(--dot-lab) 1.25px, transparent 1.25px);
+    background-size: 20px 20px;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 1024px) {
+    html, body {
+      height: 100vh;
+      overflow: hidden;
+    }
+  }
+
+  /* TOP NAVIGATION BAR (HPEduVerse V5.1) */
+  .topbar {
+    background: var(--navy);
+    color: #FFFFFF;
+    min-height: 56px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 3px solid var(--coral);
+    flex-shrink: 0;
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+  }
+
+  .logo-box {
+    width: 32px;
+    height: 36px;
+    background: #FFFFFF;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .brand-tagline {
+    font-size: 10px;
+    color: #CBD5E1;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .lesson-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.2px;
+    color: #E2E8F0;
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.22);
+    flex-wrap: wrap;
+  }
+
+  .code-badge {
+    background: rgba(255, 96, 54, 0.22);
+    border: 1px solid rgba(255, 96, 54, 0.65);
+    color: #FFD9CE;
+    font-size: 10.2px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .mode-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+
+  .mode-tab {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #CBD5E1;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 14px 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+  }
+
+  .mode-tab:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .mode-tab.active {
+    color: #FFFFFF;
+    border-bottom-color: var(--coral);
+    background: var(--coral-soft);
+  }
+
+  .mode-num {
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .mode-tab.active .mode-num {
+    background: var(--coral);
+  }
+
+  .tool-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+  }
+
+  .tool-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .tool-btn.active {
+    background: rgba(5, 150, 105, 0.35);
+    border-color: #34D399;
+  }
+
+  /* MAIN 2-COLUMN WORKSPACE */
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 62% calc(38% - 14px);
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 1023px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    box-shadow: 0 2px 10px rgba(11, 43, 77, 0.05);
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
+  .panel-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    background: var(--emerald);
+  }
+
+  .canvas-frame {
+    flex: 1;
+    min-height: 360px;
+    position: relative;
+    border-radius: 10px;
+    border: 1px solid #1E3A5F;
+    background: radial-gradient(circle at 36% 30%, #102746 0%, #09172A 64%, #050C17 100%);
+    overflow: hidden;
+  }
+
+  #lab-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  #lab-canvas:active {
+    cursor: grabbing;
+  }
+
+  .telemetry-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    .telemetry-bar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .tele-card {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tele-label {
+    font-size: 9.8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+  }
+
+  .tele-value {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--emerald);
+  }
+
+  .tele-value.crimson { color: var(--crimson); }
+  .tele-value.cyan { color: var(--cyan); }
+  .tele-value.amber { color: var(--amber); }
+
+  /* RIGHT CONTROL PANEL */
+  .controls-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .ctrl-section {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ctrl-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border: 1px solid var(--emerald-border);
+    white-space: nowrap;
+  }
+
+  .pill.crimson {
+    background: var(--crimson-soft);
+    color: var(--crimson);
+    border-color: #FECACA;
+  }
+
+  .pill.amber {
+    background: var(--amber-soft);
+    color: var(--amber);
+    border-color: #FDE68A;
+  }
+
+  .pill.cyan {
+    background: #F0F9FF;
+    color: var(--cyan);
+    border-color: #BAE6FD;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+
+  .opt-btn {
+    background: var(--surface-sub);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 5px 5px;
+    font-family: inherit;
+    font-size: 10.1px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: center;
+    cursor: pointer;
+    line-height: 1.24;
+    transition: all 0.15s ease;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--emerald);
+    color: var(--text-main);
+  }
+
+  .opt-btn.active {
+    background: var(--emerald-soft);
+    border-color: var(--emerald);
+    color: var(--emerald);
+    box-shadow: inset 0 0 0 1px var(--emerald);
+  }
+
+  .opt-btn.amber.active {
+    background: var(--amber-soft);
+    border-color: var(--amber);
+    color: var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber);
+  }
+
+  .opt-btn.cyan.active {
+    background: #F0F9FF;
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px var(--cyan);
+  }
+
+  .action-btn {
+    background: var(--emerald);
+    border: none;
+    border-radius: 8px;
+    padding: 6.5px 9px;
+    font-family: inherit;
+    font-size: 10.8px;
+    font-weight: 700;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+  }
+
+  .action-btn:hover { background: var(--emerald-dark); }
+  .action-btn.coral { background: var(--coral); }
+  .action-btn.coral:hover { background: #E54D24; }
+  .action-btn.navy { background: var(--navy); }
+  .action-btn.navy:hover { background: var(--navy-dark); }
+
+  .slider-card {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--emerald);
+    cursor: pointer;
+  }
+
+  .step-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .step-btn {
+    background: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 9.2px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 2px 0;
+    cursor: pointer;
+  }
+
+  .step-btn:hover {
+    border-color: var(--emerald);
+    color: var(--emerald);
+  }
+
+  .input-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .num-input {
+    flex: 1;
+    padding: 6px 9px;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+    user-select: text;
+  }
+
+  .num-input:focus {
+    outline: none;
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 2px var(--emerald-soft);
+  }
+
+  /* SGK 3-TRIAL REPORT TABLE */
+  .data-table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5px;
+    text-align: center;
+  }
+
+  .data-table th {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 4px 2px;
+    font-weight: 700;
+  }
+
+  .data-table td {
+    padding: 3.5px 2px;
+    border-top: 1px solid #E2E8F0;
+    color: #1E293B;
+    font-weight: 600;
+  }
+
+  .data-table tr:nth-child(even) td {
+    background: #F8FAFC;
+  }
+
+  .data-table tr.summary-row td {
+    background: var(--emerald-soft);
+    color: var(--emerald-dark);
+    font-weight: 800;
+  }
+
+  .knowledge-card {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--emerald);
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 10.6px;
+    line-height: 1.4;
+    color: #1E293B;
+  }
+
+  .observation-box {
+    background: var(--emerald-soft);
+    border: 1px solid var(--emerald-border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 10.8px;
+    line-height: 1.4;
+    color: #064E3B;
+  }
+
+  .observation-box.alert {
+    background: var(--crimson-soft);
+    border-color: #FECACA;
+    color: #7F1D1D;
+  }
+
+  .formula-strip {
+    background: #0F172A;
+    color: #E2E8F0;
+    border-radius: 7px;
+    padding: 5.5px 8px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 10px;
+    line-height: 1.35;
+    border-left: 3px solid var(--coral);
+  }
+
+  /* UNIT TEST MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 43, 77, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 999;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    background: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 760px;
+    padding: 18px 20px;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .modal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 10px;
+  }
+
+  .modal-top h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .test-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 390px;
+    overflow-y: auto;
+  }
+
+  .test-row {
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .test-row.pass {
+    background: var(--emerald-soft);
+    border-color: var(--emerald-border);
+    color: #065F46;
+  }
+
+  .test-row.fail {
+    background: var(--crimson-soft);
+    border-color: #FECACA;
+    color: #991B1B;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 10.8px;
+    color: var(--text-muted);
+    padding: 5px 14px;
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR (HPEduVerse V5.1) -->
+  <header class="topbar">
+    <div class="brand-group" title="Khám phá tri thức – Kiến tạo tương lai">
+      <div class="logo-box" title="HPEduVerse">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="30" viewBox="0 0 468 545" role="img" aria-label="HPEduVerse">
+          <g transform="translate(20,20)" shape-rendering="geometricPrecision">
+            <polygon points="121,156 82,179 83,360 122,383 122,323 176,322 177,417 216,439 216,245 177,223 177,279 123,280" fill="#0B2B4D"/>
+            <polygon points="296,143 223,181 223,224 296,183" fill="#0B2B4D"/>
+            <polygon points="15,142 76,106 112,125 50,161 50,366 216,472 398,366 398,161 340,127 376,110 427,140 427,388 216,505 15,385" fill="#0B2B4D"/>
+            <polygon points="88,90 221,10 358,90 333,103 333,145 337,154 339,180 316,180 317,152 322,145 320,109 220,160" fill="#0B2B4D"/>
+            <polygon points="148,141 148,183 222,225 222,181" fill="#FF6036"/>
+            <path d="M 336,191 L 224,245 L 224,439 L 264,415 L 264,346 L 337,346 L 368,318 L 368,211 Z M 326,236 L 327,304 L 276,305 L 274,264 Z" fill="#FF6036" fill-rule="evenodd"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name"><span style="color:#FFFFFF;font-weight:800">HPEdu</span><span style="color:#FF6036;font-weight:800">Verse</span></div>
+        <div class="brand-tagline">Khám phá tri thức – Kiến tạo tương lai</div>
+      </div>
+      <div class="lesson-meta">
+        <span>KHTN 9 · Bài 9: Thực hành đo tiêu cự của thấu kính hội tụ</span>
+        <span class="code-badge">KHTN9.C2.09</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <nav class="mode-tabs" role="tablist">
+        <button class="mode-tab active" id="tab-silbermann" onclick="SimUI.switchMode('silbermann')">
+          <span class="mode-num">1</span> Phương pháp đối xứng (d = d' = 2f)
+        </button>
+        <button class="mode-tab" id="tab-distant" onclick="SimUI.switchMode('distant')">
+          <span class="mode-num">2</span> Vật ở rất xa (d &gt;&gt; f)
+        </button>
+        <button class="mode-tab" id="tab-error" onclick="SimUI.switchMode('error')">
+          <span class="mode-num">3</span> Vệt nhòe &amp; Độ sâu trường ảnh
+        </button>
+        <button class="mode-tab" id="tab-mystery" onclick="SimUI.switchMode('mystery')">
+          <span class="mode-num">4</span> Thử thách Thấu kính bí ẩn
+        </button>
+      </nav>
+      <button class="tool-btn active" id="btn-audio" onclick="SimUI.toggleAudio()">
+        🔊 Âm thanh: BẬT
+      </button>
+      <button class="tool-btn" onclick="SimUI.resetLab()" title="Đặt lại thí nghiệm">
+        ↺ Đặt lại
+      </button>
+      <button class="tool-btn" id="btn-tests" onclick="SimUI.openTestModal()">
+        🧪 Kiểm thử (6/6)
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN 2-COLUMN WORKSPACE -->
+  <main class="workspace">
+
+    <!-- LEFT COLUMN: HiDPI OPTICAL BENCH CANVAS + TELEMETRY -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="dot-indicator"></span>
+          <span id="stage-title">Chế độ 1: Phương pháp đối xứng (d = d' = 2f) trên Giá quang học 0,0–100,0 cm</span>
+        </div>
+        <span class="pill cyan" id="stage-chip">d = 30,0 cm · d' = 30,0 cm · h' = 3,00 cm · Độ nét S = 100%</span>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="lab-canvas"></canvas>
+      </div>
+
+      <div class="telemetry-bar">
+        <div class="tele-card">
+          <span class="tele-label" id="tele-lbl-1">Vật–TK (d) &amp; TK–Màn (d')</span>
+          <span class="tele-value cyan" id="tele-val-1">d = 30,0 cm · d' = 30,0 cm</span>
+        </div>
+        <div class="tele-card">
+          <span class="tele-label" id="tele-lbl-2">Chiều cao ảnh h' &amp; Độ phóng đại</span>
+          <span class="tele-value amber" id="tele-val-2">h' = 3,00 cm (k = −1,00)</span>
+        </div>
+        <div class="tele-card">
+          <span class="tele-label" id="tele-lbl-3">Vệt nhòe (b) &amp; Độ nét (S)</span>
+          <span class="tele-value" id="tele-val-3">b = 0,00 cm · S = 100%</span>
+        </div>
+        <div class="tele-card">
+          <span class="tele-label" id="tele-lbl-4">Tiêu cự đo f = (d + d')/4</span>
+          <span class="tele-value" id="tele-val-4">f_đo = 15,00 cm (Đạt đối xứng!)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: CONTROLS + SGK 3-TRIAL REPORT TABLE + KNOWLEDGE -->
+    <aside class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="dot-indicator" style="background:var(--coral);"></span>
+          <span>Bảng điều khiển &amp; Báo cáo thực hành KHTN 9</span>
+        </div>
+        <button class="opt-btn" style="padding:2px 7px;" onclick="SimUI.clearTrials()">Xóa bảng đo</button>
+      </div>
+
+      <div class="controls-scroll">
+
+        <!-- CHẾ ĐỘ 1: PHƯƠNG PHÁP ĐỐI XỨNG (d = d' = 2f) -->
+        <div id="ctrl-silbermann" style="display:flex; flex-direction:column; gap:6px;">
+          <div class="ctrl-section">
+            <div class="ctrl-label">
+              <span>1. Chọn thấu kính hội tụ &amp; Nguồn sáng (h = 3,0 cm)</span>
+              <span class="pill" id="m1-lens-pill">TK2 (f = 15,0 cm)</span>
+            </div>
+            <div class="grid-3">
+              <button class="opt-btn cyan" id="btn-m1-TK1" onclick="SimUI.selectLens('TK1')">🔬 Thấu kính TK1<br><small>f = 10,0 cm</small></button>
+              <button class="opt-btn active" id="btn-m1-TK2" onclick="SimUI.selectLens('TK2')">🔍 Thấu kính TK2<br><small>f = 15,0 cm</small></button>
+              <button class="opt-btn amber" id="btn-m1-TK3" onclick="SimUI.selectLens('TK3')">🔎 Thấu kính TK3<br><small>f = 20,0 cm</small></button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="slider-card">
+              <div class="ctrl-label"><span>Vật x<sub>vật</sub></span><span class="pill" id="lbl-m1-xObj">10,0 cm</span></div>
+              <input type="range" id="sl-m1-xObj" min="0" max="90" step="0.1" value="10" oninput="SimUI.onSliderChange('m1')">
+              <div class="step-row">
+                <button class="step-btn" onclick="SimUI.stepPos('m1','obj',-1)">-1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m1','obj',-0.1)">-0,1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m1','obj',0.1)">+0,1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m1','obj',1)">+1</button>
+              </div>
+            </div>
+            <div class="slider-card">
+              <div class="ctrl-label"><span>Kính x<sub>TK</sub></span><span class="pill cyan" id="lbl-m1-xLens">40,0 cm</span></div>
+              <input type="range" id="sl-m1-xLens" min="2" max="98" step="0.1" value="40" oninput="SimUI.onSliderChange('m1')">
+              <div class="step-row">
+                <button class="step-btn" onclick="SimUI.stepPos('m1','lens',-1)">-1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m1','lens',-0.1)">-0,1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m1','lens',0.1)">+0,1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m1','lens',1)">+1</button>
+              </div>
+            </div>
+            <div class="slider-card">
+              <div class="ctrl-label"><span>Màn x<sub>màn</sub></span><span class="pill amber" id="lbl-m1-xScr">70,0 cm</span></div>
+              <input type="range" id="sl-m1-xScr" min="4" max="100" step="0.1" value="70" oninput="SimUI.onSliderChange('m1')">
+              <div class="step-row">
+                <button class="step-btn" onclick="SimUI.stepPos('m1','scr',-1)">-1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m1','scr',-0.1)">-0,1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m1','scr',0.1)">+0,1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m1','scr',1)">+1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <button class="opt-btn active" id="btn-m1-source" onclick="SimUI.toggleSourceShape()">💡 Nguồn: Đèn chữ F</button>
+            <button class="opt-btn active" id="btn-m1-foci" onclick="SimUI.toggleFociMarkers()">📐 Tiêu điểm F, 2F</button>
+            <button class="action-btn coral" onclick="SimUI.snapSymmetric()">⚡ Đặt d = d' = 2f</button>
+          </div>
+          <button class="action-btn" id="btn-record-m1" onclick="SimUI.recordTrial()">📋 Ghi kết quả vào bảng (Lần 1–3)</button>
+        </div>
+
+        <!-- CHẾ ĐỘ 2: PHƯƠNG PHÁP VẬT Ở RẤT XA (d >> f) -->
+        <div id="ctrl-distant" style="display:none; flex-direction:column; gap:6px;">
+          <div class="ctrl-section">
+            <div class="ctrl-label">
+              <span>1. Chọn nguồn sáng ở rất xa trước thấu kính TK2 (f = 15,0 cm)</span>
+              <span class="pill cyan" id="m2-src-pill">Cây xanh ngoài sân trường (d = 500 cm)</span>
+            </div>
+            <div class="grid-2">
+              <button class="opt-btn active" id="btn-m2-tree" onclick="SimUI.selectDistantSource('tree')">🌳 Cây xanh ngoài sân trường<br><small>d = 500 cm (d'₀ = 15,46 cm)</small></button>
+              <button class="opt-btn amber" id="btn-m2-sun" onclick="SimUI.selectDistantSource('sun')">☀️ Ánh sáng Mặt Trời<br><small>d → ∞ (Hội tụ đúng F': d'₀ = 15,0 cm)</small></button>
+            </div>
+          </div>
+
+          <div class="slider-card">
+            <div class="ctrl-label"><span>2. Dịch chuyển màn hứng x<sub>màn</sub> để tìm điểm hội tụ nét nhất (d')</span><span class="pill cyan" id="lbl-m2-dprime">15,0 cm</span></div>
+            <input type="range" id="sl-m2-dprime" min="5" max="32" step="0.1" value="15" oninput="SimUI.onDistantSlider()">
+            <div class="step-row">
+              <button class="step-btn" onclick="SimUI.stepDistant(-1)">-1,0 cm</button>
+              <button class="step-btn" onclick="SimUI.stepDistant(-0.1)">-0,1 cm</button>
+              <button class="step-btn" onclick="SimUI.stepDistant(0.1)">+0,1 cm</button>
+              <button class="step-btn" onclick="SimUI.stepDistant(1)">+1,0 cm</button>
+            </div>
+          </div>
+
+          <button class="action-btn" onclick="SimUI.recordDistantTrial()">📋 Ghi kết quả vào bảng (Lần 1–3)</button>
+        </div>
+
+        <!-- CHẾ ĐỘ 3: PHÂN TÍCH VỆT NHÒE & ĐỘ SÂU TRƯỜNG ẢNH -->
+        <div id="ctrl-error" style="display:none; flex-direction:column; gap:6px;">
+          <div class="slider-card">
+            <div class="ctrl-label"><span>1. Độ lệch màn hứng Δd' quanh tiêu diện d'₀ = 30,0 cm (d = 2f)</span><span class="pill crimson" id="lbl-m3-offset">Δd' = 0,0 cm (b = 0,00 cm)</span></div>
+            <input type="range" id="sl-m3-offset" min="-10" max="10" step="0.1" value="0" oninput="SimUI.onErrorSlider()">
+            <div class="step-row">
+              <button class="step-btn" onclick="SimUI.stepErrorOffset(-1)">-1,0 cm</button>
+              <button class="step-btn" onclick="SimUI.stepErrorOffset(-0.1)">-0,1 cm</button>
+              <button class="step-btn" onclick="SimUI.stepErrorOffset(0.1)">+0,1 cm</button>
+              <button class="step-btn" onclick="SimUI.stepErrorOffset(1)">+1,0 cm</button>
+            </div>
+          </div>
+
+          <div class="slider-card">
+            <div class="ctrl-label"><span>2. Sai số dụng cụ Δf<sub>dc</sub> của thước đo (0,1 – 0,5 cm)</span><span class="pill cyan" id="lbl-m3-inst">0,10 cm</span></div>
+            <input type="range" id="sl-m3-inst" min="0.1" max="0.5" step="0.05" value="0.1" oninput="SimUI.onErrorSlider()">
+          </div>
+        </div>
+
+        <!-- CHẾ ĐỘ 4: THỬ THÁCH THẤU KÍNH BÍ ẨN -->
+        <div id="ctrl-mystery" style="display:none; flex-direction:column; gap:6px;">
+          <div class="ctrl-section">
+            <div class="ctrl-label">
+              <span>1. Thấu kính bí ẩn TK_MYSTERY (f<sub>ẩn</sub> ∈ [8,0; 22,0] cm)</span>
+              <button class="opt-btn amber" style="padding:3px 8px;" onclick="SimUI.newMysteryLens()">🎲 Đổi thấu kính bí ẩn mới</button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="slider-card">
+              <div class="ctrl-label"><span>Vật x<sub>vật</sub></span><span class="pill" id="lbl-m4-xObj">10,0 cm</span></div>
+              <input type="range" id="sl-m4-xObj" min="0" max="90" step="0.1" value="10" oninput="SimUI.onSliderChange('m4')">
+              <div class="step-row">
+                <button class="step-btn" onclick="SimUI.stepPos('m4','obj',-1)">-1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m4','obj',-0.1)">-0,1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m4','obj',0.1)">+0,1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m4','obj',1)">+1</button>
+              </div>
+            </div>
+            <div class="slider-card">
+              <div class="ctrl-label"><span>Kính x<sub>TK</sub></span><span class="pill cyan" id="lbl-m4-xLens">38,0 cm</span></div>
+              <input type="range" id="sl-m4-xLens" min="2" max="98" step="0.1" value="38" oninput="SimUI.onSliderChange('m4')">
+              <div class="step-row">
+                <button class="step-btn" onclick="SimUI.stepPos('m4','lens',-1)">-1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m4','lens',-0.1)">-0,1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m4','lens',0.1)">+0,1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m4','lens',1)">+1</button>
+              </div>
+            </div>
+            <div class="slider-card">
+              <div class="ctrl-label"><span>Màn x<sub>màn</sub></span><span class="pill amber" id="lbl-m4-xScr">66,0 cm</span></div>
+              <input type="range" id="sl-m4-xScr" min="4" max="100" step="0.1" value="66" oninput="SimUI.onSliderChange('m4')">
+              <div class="step-row">
+                <button class="step-btn" onclick="SimUI.stepPos('m4','scr',-1)">-1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m4','scr',-0.1)">-0,1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m4','scr',0.1)">+0,1</button>
+                <button class="step-btn" onclick="SimUI.stepPos('m4','scr',1)">+1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <button class="action-btn navy" onclick="SimUI.recordTrial()">📋 Ghi lần đo</button>
+            <input type="number" step="0.1" class="num-input" id="inp-mystery-f" placeholder="Nhập f_kết luận (cm)...">
+            <button class="action-btn coral" onclick="SimUI.checkMysteryAnswer()">✔ Kiểm tra đáp án</button>
+          </div>
+        </div>
+
+        <!-- SGK 3-TRIAL DATA TABLE -->
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Lần đo</th>
+                <th>d (cm)</th>
+                <th>d' (cm)</th>
+                <th>h' (cm)</th>
+                <th>L = d + d' (cm)</th>
+                <th>f = (d+d')/4 (cm)</th>
+              </tr>
+            </thead>
+            <tbody id="trials-table-body">
+              <tr><td>Lần 1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>Lần 2</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>Lần 3</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr class="summary-row"><td colspan="6">f̄ = — · Δf̄ = — · Δf_dc = 0,10 cm · Kết quả: Chưa ghi số liệu</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- FORMULA STRIP -->
+        <div class="formula-strip" id="formula-strip">
+          1/f = 1/d + 1/d'_0 | Khi d = d' = 2f ⇒ h' = h = 3,0 cm, f_đo = (d + d')/4 | b = D·|1 − d'/d'_0| | Δf = Δf̄ + Δf_dc | δf = (Δf/f̄)·100%
+        </div>
+
+        <!-- SGK KNOWLEDGE CARD -->
+        <div class="knowledge-card" id="sgk-knowledge">
+          <strong>Thực hành đo tiêu cự của thấu kính hội tụ (SGK KHTN 9 – Kết nối tri thức · Bài 9):</strong><br>
+          • Đặt vật sáng chữ F (cao <em>h = 3,0 cm</em>) trước thấu kính hội tụ, dịch chuyển đồng thời vật, thấu kính và màn hứng sao cho <em>d = d'</em> và thu được <strong>ảnh thật ngược chiều, rõ nét, cao bằng vật</strong> (<em>h' = h = 3,0 cm</em>).<br>
+          • Khi đó <em>d = d' = 2f</em>, suy ra <em>f = (d + d')/4</em>. Đo lặp lại 3 lần để tính giá trị trung bình <em>f̄</em> và sai số <em>Δf = Δf̄ + Δf<sub>dc</sub></em>.
+        </div>
+
+        <!-- REAL-TIME OBSERVATION BOX -->
+        <div class="observation-box" id="observation-log">
+          <strong>Ghi nhận thực nghiệm:</strong> Tại d = 30,0 cm và d' = 30,0 cm (L = 60,0 cm), ảnh chữ F hiện ngược chiều sắc nét (b = 0,00 cm, S = 100%), cao bằng vật (h' = 3,00 cm) ⇒ f_đo = 15,00 cm.
+        </div>
+
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- UNIT TEST MODAL -->
+  <div class="modal-overlay" id="test-modal" onclick="if(event.target===this) SimUI.closeTestModal()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>🧪 Báo cáo kiểm thử tự động · ScienceLab KHTN 9 · Bài 9 (6/6)</h3>
+        <button class="opt-btn" style="padding:4px 10px;" onclick="SimUI.closeTestModal()">Đóng ✕</button>
+      </div>
+      <div class="test-rows" id="test-list"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    HPEduVerse · ScienceLab · KHTN 9 (Kết nối tri thức với cuộc sống) · Bài 9: Thực hành đo tiêu cự của thấu kính hội tụ (KHTN9.C2.09)
+  </footer>
+
+<!-- =========================================================================
+     BLOCK 1: hpedu-core-bridge
+     ========================================================================= -->
+<script id="hpedu-core-bridge">
+  window.HPEduBridge = {
+    meta: {
+      appId: "hpeduverse_sciencelab_khtn9_bai9",
+      grade: 9,
+      subject: "KHTN",
+      lesson: 9,
+      code: "KHTN9.C2.09",
+      version: "5.1"
+    },
+    audioEnabled: true,
+    audioCtx: null,
+    logTelemetry(event, data = {}) {
+      try {
+        window.parent.postMessage({
+          source: "HPEDU_SCIENCELAB",
+          type: "HPEDU_TELEMETRY",
+          event,
+          meta: this.meta,
+          timestamp: Date.now(),
+          data
+        }, "*");
+      } catch (e) {}
+    },
+    initAudio() {
+      if (!this.audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.audioCtx = new AC();
+      }
+      if (this.audioCtx && this.audioCtx.state === "suspended") {
+        this.audioCtx.resume().catch(() => {});
+      }
+      return this.audioCtx;
+    },
+    playBeep(freq = 660, dur = 0.08, type = "sine") {
+      if (!this.audioEnabled) return;
+      const ctx = this.initAudio();
+      if (!ctx || ctx.state !== "running") return;
+      try {
+        const t0 = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(Math.max(40, freq), t0);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(0.055, t0 + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.015);
+      } catch (e) {}
+    }
+  };
+
+  ["pointerdown", "keydown"].forEach(ev => {
+    window.addEventListener(ev, () => {
+      if (window.HPEduBridge.audioEnabled) window.HPEduBridge.initAudio();
+    }, { once: true });
+  });
+
+  window.addEventListener("DOMContentLoaded", () => {
+    window.HPEduBridge.logTelemetry("SIM_READY", { version: "5.1" });
+  });
+</script>
+
+<!-- =========================================================================
+     BLOCK 2: sim-engine (Pure Deterministic Physics & Error-Analysis Engine)
+     ========================================================================= -->
+<script id="sim-engine">
+  window.SimEngine = {
+    LENSES: {
+      TK1: { id: "TK1", name: "Thấu kính TK1", fTrue: 10.0, aperture: 4.0 },
+      TK2: { id: "TK2", name: "Thấu kính TK2", fTrue: 15.0, aperture: 4.0 },
+      TK3: { id: "TK3", name: "Thấu kính TK3", fTrue: 20.0, aperture: 4.0 }
+    },
+    OBJECT_HEIGHT_CM: 3.0,
+
+    // Generate random hidden focal length f_true in [8.0, 22.0] cm (step 0.5 cm)
+    generateMysteryLens() {
+      const steps = Math.floor((22.0 - 8.0) / 0.5) + 1; // 29 discrete values
+      const idx = Math.floor(Math.random() * steps);
+      const f = Number((8.0 + idx * 0.5).toFixed(1));
+      return { id: "TK_MYSTERY", name: "Thấu kính bí ẩn", fTrue: f, aperture: 4.0 };
+    },
+
+    // Enforce x_obj < x_lens < x_scr with minimum 2.0 cm separation on [0.0, 100.0] cm bench
+    clampBenchPositions(xObj, xLens, xScr, movedRole = "lens") {
+      let o = Math.max(0.0, Math.min(96.0, Number(xObj)));
+      let l = Math.max(2.0, Math.min(98.0, Number(xLens)));
+      let s = Math.max(4.0, Math.min(100.0, Number(xScr)));
+
+      if (movedRole === "obj") {
+        o = Math.min(o, l - 2.0);
+        o = Math.max(0.0, o);
+      } else if (movedRole === "scr") {
+        s = Math.max(s, l + 2.0);
+        s = Math.min(100.0, s);
+      } else {
+        l = Math.max(o + 2.0, Math.min(s - 2.0, l));
+      }
+
+      if (l - o < 2.0) l = Math.min(98.0, o + 2.0);
+      if (s - l < 2.0) s = Math.min(100.0, l + 2.0);
+
+      return {
+        xObj: Number(o.toFixed(1)),
+        xLens: Number(l.toFixed(1)),
+        xScr: Number(s.toFixed(1))
+      };
+    },
+
+    // Evaluate thin-lens optics, blur circle diameter b, sharpness S, and Silbermann focal length
+    evaluateOptics({ fTrue, d, dPrime, aperture = 4.0, hObj = 3.0 }) {
+      const f = Number(fTrue);
+      const distObj = Number(d);
+      const distScr = Number(dPrime);
+      const D = Number(aperture);
+      const h = Number(hObj);
+
+      const L = Number((distObj + distScr).toFixed(2));
+      const fSilbermann = Number((L / 4.0).toFixed(2));
+
+      if (distObj <= f) {
+        // Virtual image regime (d <= f): diverging rays on screen, no real image
+        const d0Virtual = Math.abs(distObj - f) < 1e-6 ? -Infinity : (distObj * f) / (distObj - f);
+        return {
+          isRealImage: false,
+          d: Number(distObj.toFixed(2)),
+          dPrime: Number(distScr.toFixed(2)),
+          d0: Number.isFinite(d0Virtual) ? Number(d0Virtual.toFixed(2)) : -Infinity,
+          k: Infinity,
+          hPrime: Infinity,
+          blurDiameter: D,
+          sharpness: 0,
+          L,
+          fSilbermann,
+          isSymmetricSharp: false
+        };
+      }
+
+      const d0 = (distObj * f) / (distObj - f);
+      const k = -d0 / distObj;
+      const hPrime = Math.abs(k) * h;
+      const blurDiameter = D * Math.abs(1.0 - distScr / d0);
+      const sharpness = Math.max(0, 100.0 * Math.exp(-2.8 * blurDiameter));
+      const isSymmetricSharp = Math.abs(distObj - distScr) <= 0.3 && blurDiameter <= 0.08;
+
+      return {
+        isRealImage: true,
+        d: Number(distObj.toFixed(2)),
+        dPrime: Number(distScr.toFixed(2)),
+        d0: Number(d0.toFixed(2)),
+        k: Number(k.toFixed(3)),
+        hPrime: Number(hPrime.toFixed(2)),
+        blurDiameter: Number(blurDiameter.toFixed(3)),
+        sharpness: Number(sharpness.toFixed(1)),
+        L,
+        fSilbermann,
+        isSymmetricSharp
+      };
+    },
+
+    // Statistical uncertainty analysis across up to 3 trials
+    analyzeTrials(trials, deltaFdc = 0.1) {
+      const instErr = Math.max(0.05, Number(deltaFdc) || 0.1);
+      if (!Array.isArray(trials) || trials.length === 0) {
+        return {
+          count: 0,
+          fMean: null,
+          randomErr: null,
+          instErr: Number(instErr.toFixed(2)),
+          totalErr: null,
+          relErrPct: null
+        };
+      }
+
+      const n = trials.length;
+      const fMean = trials.reduce((acc, t) => acc + Number(t.fMeasured), 0) / n;
+      const randomErr = trials.reduce((acc, t) => acc + Math.abs(Number(t.fMeasured) - fMean), 0) / n;
+      const totalErr = randomErr + instErr;
+      const relErrPct = fMean > 0 ? (totalErr / fMean) * 100.0 : 0;
+
+      return {
+        count: n,
+        fMean: Number(fMean.toFixed(2)),
+        randomErr: Number(randomErr.toFixed(2)),
+        instErr: Number(instErr.toFixed(2)),
+        totalErr: Number(totalErr.toFixed(2)),
+        relErrPct: Number(relErrPct.toFixed(2))
+      };
+    }
+  };
+</script>
+
+<!-- =========================================================================
+     BLOCK 3: sim-tests (Automated 6-Test Diagnostic Suite)
+     ========================================================================= -->
+<script id="sim-tests">
+  window.SimTests = {
+    runAll() {
+      const results = [];
+      const pushTest = (id, title, pass, detail) => {
+        results.push({ id, title, pass: Boolean(pass), detail });
+      };
+
+      // 1. test_silbermann_symmetry
+      const t1 = window.SimEngine.evaluateOptics({ fTrue: 15.0, d: 30.0, dPrime: 30.0, aperture: 4.0, hObj: 3.0 });
+      pushTest(
+        "test_silbermann_symmetry",
+        "1. Phương pháp đối xứng Silbermann (f = 15 cm, d = 30 cm, d' = 30 cm)",
+        t1.isRealImage && t1.d0 === 30.0 && t1.hPrime === 3.0 && t1.blurDiameter === 0 && t1.fSilbermann === 15.0 && t1.isSymmetricSharp,
+        `d'_0 = ${t1.d0} cm, h' = ${t1.hPrime} cm, b = ${t1.blurDiameter} cm, f_đo = ${t1.fSilbermann} cm`
+      );
+
+      // 2. test_blur_circle_defocus
+      const t2 = window.SimEngine.evaluateOptics({ fTrue: 10.0, d: 20.0, dPrime: 25.0, aperture: 4.0, hObj: 3.0 });
+      pushTest(
+        "test_blur_circle_defocus",
+        "2. Đường kính vệt nhòe khi lệch tiêu diện (f = 10 cm, d = 20 cm, d' = 25 cm, D = 4 cm)",
+        Math.abs(t2.blurDiameter - 1.0) < 1e-6,
+        `d'_0 = ${t2.d0} cm ⇒ b = 4·|1 − 25/20| = ${t2.blurDiameter} cm`
+      );
+
+      // 3. test_distant_object_limit
+      const t3 = window.SimEngine.evaluateOptics({ fTrue: 20.0, d: 10000.0, dPrime: 20.0, aperture: 4.0, hObj: 3.0 });
+      pushTest(
+        "test_distant_object_limit",
+        "3. Giới hạn vật ở rất xa (f = 20 cm, d = 10000 cm ⇒ |d'_0 − 20| < 0,05 cm)",
+        t3.isRealImage && Math.abs(t3.d0 - 20.0) < 0.05,
+        `d'_0 = ${t3.d0} cm (Sai lệch |d'_0 − f| = ${Math.abs(t3.d0 - 20.0).toFixed(3)} cm < 0,05 cm)`
+      );
+
+      // 4. test_virtual_image_regime
+      const t4 = window.SimEngine.evaluateOptics({ fTrue: 15.0, d: 10.0, dPrime: 30.0, aperture: 4.0, hObj: 3.0 });
+      pushTest(
+        "test_virtual_image_regime",
+        "4. Vật đặt trong khoảng tiêu cự (f = 15 cm, d = 10 cm < f ⇒ d'_0 < 0, không tạo ảnh thật trên màn)",
+        !t4.isRealImage && t4.d0 < 0,
+        `d'_0 = ${t4.d0} cm < 0 (Ảnh ảo cùng chiều, màn hứng chỉ nhận vùng sáng phân kì)`
+      );
+
+      // 5. test_statistics_three_trials
+      const t5 = window.SimEngine.analyzeTrials([
+        { fMeasured: 14.9 },
+        { fMeasured: 15.1 },
+        { fMeasured: 15.0 }
+      ], 0.1);
+      pushTest(
+        "test_statistics_three_trials",
+        "5. Thống kê 3 lần đo [14,9; 15,1; 15,0] cm với Δf_dc = 0,1 cm ⇒ f̄ = 15,00 cm, Δf ≈ 0,17 cm",
+        t5.fMean === 15.0 && Math.abs(t5.totalErr - 0.17) <= 0.01,
+        `f̄ = ${t5.fMean.toFixed(2)} cm, Δf̄ = ${t5.randomErr.toFixed(2)} cm, Δf = ${t5.totalErr.toFixed(2)} cm (δf = ${t5.relErrPct.toFixed(2)}%)`
+      );
+
+      // 6. test_mystery_lens_bounds
+      let allInBounds = true;
+      let minSeen = 99, maxSeen = 0;
+      for (let i = 0; i < 20; i++) {
+        const m = window.SimEngine.generateMysteryLens();
+        if (m.fTrue < 8.0 || m.fTrue > 22.0) allInBounds = false;
+        minSeen = Math.min(minSeen, m.fTrue);
+        maxSeen = Math.max(maxSeen, m.fTrue);
+      }
+      pushTest(
+        "test_mystery_lens_bounds",
+        "6. Kiểm tra biên tiêu cự ngẫu nhiên Thấu kính bí ẩn (20 lần gọi ∈ [8,0; 22,0] cm)",
+        allInBounds,
+        `20/20 mẫu hợp lệ trong [8,0; 22,0] cm (Min quan sát: ${minSeen.toFixed(1)} cm, Max: ${maxSeen.toFixed(1)} cm)`
+      );
+
+      return results;
+    }
+  };
+</script>
+
+<!-- =========================================================================
+     BLOCK 4: sim-ui (HiDPI Canvas 2D, Pointer Drag & Drop, Real-Time DOM Sync)
+     ========================================================================= -->
+<script id="sim-ui">
+  window.SimUI = {
+    state: {
+      mode: "silbermann", // 'silbermann' | 'distant' | 'error' | 'mystery'
+      lensKey: "TK2",
+      sourceShape: "letterF", // 'letterF' | 'candle'
+      showFoci: true,
+
+      // Mode 1 coordinates (0.0 to 100.0 cm)
+      m1: { xObj: 10.0, xLens: 40.0, xScr: 70.0 },
+
+      // Mode 2 distant object state
+      m2Source: "tree", // 'tree' (d=500 cm) | 'sun' (d=1e6 cm)
+      m2ScreenDist: 15.0,
+
+      // Mode 3 defocus & uncertainty state
+      m3Offset: 0.0,
+      m3DeltaFdc: 0.1,
+
+      // Mode 4 mystery lens state
+      mysteryLens: window.SimEngine.generateMysteryLens(),
+      m4: { xObj: 10.0, xLens: 38.0, xScr: 66.0 },
+      m4GradeMsg: null,
+
+      // Recorded SGK 3-trial list
+      trials: [],
+
+      // Drag state
+      draggingRole: null,
+      railGeom: { startX: 0, endX: 0, objX: 0, lensX: 0, scrX: 0 }
+    },
+
+    fmt(val, dec = 1) {
+      if (!Number.isFinite(val)) return "∞";
+      return Number(val).toFixed(dec).replace(".", ",");
+    },
+
+    toggleAudio() {
+      window.HPEduBridge.audioEnabled = !window.HPEduBridge.audioEnabled;
+      const btn = document.getElementById("btn-audio");
+      btn.classList.toggle("active", window.HPEduBridge.audioEnabled);
+      btn.textContent = window.HPEduBridge.audioEnabled ? "🔊 Âm thanh: BẬT" : "🔇 Âm thanh: TẮT";
+      if (window.HPEduBridge.audioEnabled) {
+        window.HPEduBridge.initAudio();
+        window.HPEduBridge.playBeep(720, 0.06, "sine");
+      }
+    },
+
+    switchMode(modeKey) {
+      const modes = ["silbermann", "distant", "error", "mystery"];
+      if (!modes.includes(modeKey)) return;
+      this.state.mode = modeKey;
+      window.HPEduBridge.playBeep(540, 0.07, "triangle");
+      modes.forEach(m => {
+        document.getElementById(`tab-${m}`).classList.toggle("active", m === modeKey);
+        document.getElementById(`ctrl-${m}`).style.display = m === modeKey ? "flex" : "none";
+      });
+      this.syncUI();
+      window.HPEduBridge.logTelemetry("MODE_CHANGED", { mode: modeKey });
+    },
+
+    selectLens(key) {
+      if (!window.SimEngine.LENSES[key]) return;
+      this.state.lensKey = key;
+      ["TK1", "TK2", "TK3"].forEach(k => {
+        document.getElementById(`btn-m1-${k}`).classList.toggle("active", k === key);
+      });
+      const f = window.SimEngine.LENSES[key].fTrue;
+      const clamped = window.SimEngine.clampBenchPositions(10.0, 10.0 + 2 * f, 10.0 + 4 * f, "lens");
+      this.state.m1 = clamped;
+      this.syncSliders("m1");
+      window.HPEduBridge.playBeep(780, 0.08, "sine");
+      this.syncUI();
+    },
+
+    snapSymmetric() {
+      const f = window.SimEngine.LENSES[this.state.lensKey].fTrue;
+      const xObj = 10.0;
+      const clamped = window.SimEngine.clampBenchPositions(xObj, xObj + 2 * f, xObj + 4 * f, "lens");
+      this.state.m1 = clamped;
+      this.syncSliders("m1");
+      window.HPEduBridge.playBeep(880, 0.09, "sine");
+      this.syncUI();
+    },
+
+    toggleSourceShape() {
+      this.state.sourceShape = this.state.sourceShape === "letterF" ? "candle" : "letterF";
+      const btn = document.getElementById("btn-m1-source");
+      btn.textContent = this.state.sourceShape === "letterF" ? "💡 Nguồn: Đèn chữ F" : "🕯️ Nguồn: Ngọn nến";
+      window.HPEduBridge.playBeep(640, 0.06, "sine");
+      this.syncUI();
+    },
+
+    toggleFociMarkers() {
+      this.state.showFoci = !this.state.showFoci;
+      document.getElementById("btn-m1-foci").classList.toggle("active", this.state.showFoci);
+      window.HPEduBridge.playBeep(640, 0.06, "sine");
+      this.syncUI();
+    },
+
+    syncSliders(prefix) {
+      const obj = this.state[prefix];
+      document.getElementById(`sl-${prefix}-xObj`).value = obj.xObj;
+      document.getElementById(`sl-${prefix}-xLens`).value = obj.xLens;
+      document.getElementById(`sl-${prefix}-xScr`).value = obj.xScr;
+    },
+
+    onSliderChange(prefix) {
+      const rawObj = Number(document.getElementById(`sl-${prefix}-xObj`).value);
+      const rawLens = Number(document.getElementById(`sl-${prefix}-xLens`).value);
+      const rawScr = Number(document.getElementById(`sl-${prefix}-xScr`).value);
+      const prev = this.state[prefix];
+      let moved = "lens";
+      if (Math.abs(rawObj - prev.xObj) > 1e-4) moved = "obj";
+      else if (Math.abs(rawScr - prev.xScr) > 1e-4) moved = "scr";
+
+      this.state[prefix] = window.SimEngine.clampBenchPositions(rawObj, rawLens, rawScr, moved);
+      this.syncSliders(prefix);
+      this.syncUI();
+    },
+
+    stepPos(prefix, role, delta) {
+      const cur = { ...this.state[prefix] };
+      if (role === "obj") cur.xObj += delta;
+      else if (role === "lens") cur.xLens += delta;
+      else cur.xScr += delta;
+
+      this.state[prefix] = window.SimEngine.clampBenchPositions(cur.xObj, cur.xLens, cur.xScr, role);
+      this.syncSliders(prefix);
+      window.HPEduBridge.playBeep(620, 0.04, "sine");
+      this.syncUI();
+    },
+
+    selectDistantSource(src) {
+      this.state.m2Source = src === "sun" ? "sun" : "tree";
+      document.getElementById("btn-m2-tree").classList.toggle("active", this.state.m2Source === "tree");
+      document.getElementById("btn-m2-sun").classList.toggle("active", this.state.m2Source === "sun");
+      window.HPEduBridge.playBeep(660, 0.06, "sine");
+      this.syncUI();
+    },
+
+    onDistantSlider() {
+      this.state.m2ScreenDist = Number(document.getElementById("sl-m2-dprime").value);
+      this.syncUI();
+    },
+
+    stepDistant(delta) {
+      this.state.m2ScreenDist = Number(Math.max(5.0, Math.min(32.0, this.state.m2ScreenDist + delta)).toFixed(1));
+      document.getElementById("sl-m2-dprime").value = this.state.m2ScreenDist;
+      window.HPEduBridge.playBeep(620, 0.04, "sine");
+      this.syncUI();
+    },
+
+    onErrorSlider() {
+      this.state.m3Offset = Number(document.getElementById("sl-m3-offset").value);
+      this.state.m3DeltaFdc = Number(document.getElementById("sl-m3-inst").value);
+      this.renderTrialsTable();
+      this.syncUI();
+    },
+
+    stepErrorOffset(delta) {
+      this.state.m3Offset = Number(Math.max(-10.0, Math.min(10.0, this.state.m3Offset + delta)).toFixed(1));
+      document.getElementById("sl-m3-offset").value = this.state.m3Offset;
+      window.HPEduBridge.playBeep(620, 0.04, "sine");
+      this.syncUI();
+    },
+
+    newMysteryLens() {
+      this.state.mysteryLens = window.SimEngine.generateMysteryLens();
+      this.state.m4GradeMsg = null;
+      this.state.trials = [];
+      document.getElementById("inp-mystery-f").value = "";
+      this.renderTrialsTable();
+      window.HPEduBridge.playBeep(520, 0.08, "triangle");
+      this.syncUI();
+    },
+
+    recordTrial() {
+      const isMystery = this.state.mode === "mystery";
+      const cfg = isMystery ? this.state.m4 : this.state.m1;
+      const lens = isMystery ? this.state.mysteryLens : window.SimEngine.LENSES[this.state.lensKey];
+      const d = cfg.xLens - cfg.xObj;
+      const dPrime = cfg.xScr - cfg.xLens;
+      const res = window.SimEngine.evaluateOptics({
+        fTrue: lens.fTrue,
+        d,
+        dPrime,
+        aperture: lens.aperture,
+        hObj: window.SimEngine.OBJECT_HEIGHT_CM
+      });
+
+      if (this.state.trials.length >= 3) this.state.trials.shift();
+      this.state.trials.push({
+        d: res.d,
+        dPrime: res.dPrime,
+        hPrime: res.isRealImage ? res.hPrime : 0,
+        L: res.L,
+        fMeasured: res.fSilbermann
+      });
+
+      if (res.sharpness >= 85) {
+        window.HPEduBridge.playBeep(880, 0.11, "triangle");
+      } else {
+        window.HPEduBridge.playBeep(440, 0.09, "sine");
+      }
+
+      this.renderTrialsTable();
+      this.syncUI();
+      window.HPEduBridge.logTelemetry("TRIAL_RECORDED", { count: this.state.trials.length, fMeasured: res.fSilbermann });
+    },
+
+    recordDistantTrial() {
+      const dStr = this.state.m2Source === "sun" ? "∞" : "500";
+      const dPrime = this.state.m2ScreenDist;
+      if (this.state.trials.length >= 3) this.state.trials.shift();
+      this.state.trials.push({
+        d: dStr,
+        dPrime,
+        hPrime: 0.05,
+        L: "—",
+        fMeasured: dPrime
+      });
+      window.HPEduBridge.playBeep(880, 0.1, "triangle");
+      this.renderTrialsTable();
+      this.syncUI();
+    },
+
+    clearTrials() {
+      this.state.trials = [];
+      this.renderTrialsTable();
+      this.syncUI();
+    },
+
+    checkMysteryAnswer() {
+      const raw = Number(document.getElementById("inp-mystery-f").value);
+      if (!Number.isFinite(raw) || raw <= 0) {
+        this.state.m4GradeMsg = { ok: false, text: "Vui lòng nhập giá trị tiêu cự f_kết luận (cm) trước khi kiểm tra đáp án!" };
+        this.syncUI();
+        return;
+      }
+      const fHidden = this.state.mysteryLens.fTrue;
+      const diff = Math.abs(raw - fHidden);
+      if (diff <= 0.3) {
+        window.HPEduBridge.playBeep(987.77, 0.14, "triangle");
+        this.state.m4GradeMsg = {
+          ok: true,
+          text: `🏆 XẾP LOẠI: XUẤT SẮC! Bạn đo được f_kết luận = ${this.fmt(raw, 2)} cm (Đáp án f_ẩn = ${this.fmt(fHidden, 1)} cm, sai lệch ${this.fmt(diff, 2)} cm ≤ 0,30 cm).`
+        };
+      } else if (diff <= 0.6) {
+        window.HPEduBridge.playBeep(784, 0.12, "triangle");
+        this.state.m4GradeMsg = {
+          ok: true,
+          text: `✔ XẾP LOẠI: ĐẠT YÊU CẦU! Bạn đo được f_kết luận = ${this.fmt(raw, 2)} cm (Đáp án f_ẩn = ${this.fmt(fHidden, 1)} cm, sai lệch ${this.fmt(diff, 2)} cm ≤ 0,60 cm).`
+        };
+      } else {
+        window.HPEduBridge.playBeep(330, 0.12, "sine");
+        this.state.m4GradeMsg = {
+          ok: false,
+          text: `Chưa đạt yêu cầu (Bạn nhập ${this.fmt(raw, 2)} cm, lệch ${this.fmt(diff, 2)} cm > 0,60 cm). Hãy điều chỉnh d = d' sao cho ảnh chữ F trên màn sắc nét (S ≥ 95%) và cao bằng vật (h' = 3,00 cm).`
+        };
+      }
+      this.syncUI();
+    },
+
+    renderTrialsTable() {
+      const tbody = document.getElementById("trials-table-body");
+      const stats = window.SimEngine.analyzeTrials(this.state.trials, this.state.m3DeltaFdc);
+
+      const rows = [0, 1, 2].map(i => {
+        const t = this.state.trials[i];
+        if (!t) return `<tr><td>Lần ${i + 1}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>`;
+        const dTxt = typeof t.d === "number" ? this.fmt(t.d, 1) : t.d;
+        const lTxt = typeof t.L === "number" ? this.fmt(t.L, 1) : t.L;
+        return `<tr><td>Lần ${i + 1}</td><td>${dTxt}</td><td>${this.fmt(t.dPrime, 1)}</td><td>${this.fmt(t.hPrime, 2)}</td><td>${lTxt}</td><td><strong>${this.fmt(t.fMeasured, 2)}</strong></td></tr>`;
+      }).join("");
+
+      const summary = stats.count === 0
+        ? `f̄ = — · Δf̄ = — · Δf_dc = ${this.fmt(stats.instErr, 2)} cm · Kết quả: Chưa ghi số liệu`
+        : `f̄ = ${this.fmt(stats.fMean, 2)} cm · Δf̄ = ${this.fmt(stats.randomErr, 2)} cm · Δf = ${this.fmt(stats.totalErr, 2)} cm (δf = ${this.fmt(stats.relErrPct, 2)}%) ⇒ f = ${this.fmt(stats.fMean, 2)} ± ${this.fmt(stats.totalErr, 2)} cm`;
+
+      tbody.innerHTML = `${rows}<tr class="summary-row"><td colspan="6">${summary}</td></tr>`;
+    },
+
+    resetLab() {
+      window.HPEduBridge.playBeep(500, 0.08, "triangle");
+      this.state.lensKey = "TK2";
+      this.state.sourceShape = "letterF";
+      this.state.showFoci = true;
+      this.state.m1 = { xObj: 10.0, xLens: 40.0, xScr: 70.0 };
+      this.state.m2Source = "tree";
+      this.state.m2ScreenDist = 15.0;
+      this.state.m3Offset = 0.0;
+      this.state.m3DeltaFdc = 0.1;
+      this.state.mysteryLens = window.SimEngine.generateMysteryLens();
+      this.state.m4 = { xObj: 10.0, xLens: 38.0, xScr: 66.0 };
+      this.state.m4GradeMsg = null;
+      this.state.trials = [];
+
+      document.getElementById("btn-m1-source").textContent = "💡 Nguồn: Đèn chữ F";
+      document.getElementById("btn-m1-foci").classList.add("active");
+      document.getElementById("sl-m2-dprime").value = 15.0;
+      document.getElementById("sl-m3-offset").value = 0.0;
+      document.getElementById("sl-m3-inst").value = 0.1;
+      document.getElementById("inp-mystery-f").value = "";
+
+      this.syncSliders("m1");
+      this.syncSliders("m4");
+      this.renderTrialsTable();
+      this.selectLens("TK2");
+      this.switchMode("silbermann");
+      this.resizeCanvas();
+    },
+
+    syncUI() {
+      const title = document.getElementById("stage-title");
+      const chip = document.getElementById("stage-chip");
+      const obs = document.getElementById("observation-log");
+      obs.classList.remove("alert");
+
+      const tL = [1, 2, 3, 4].map(i => document.getElementById(`tele-lbl-${i}`));
+      const tV = [1, 2, 3, 4].map(i => document.getElementById(`tele-val-${i}`));
+
+      if (this.state.mode === "silbermann") {
+        const lens = window.SimEngine.LENSES[this.state.lensKey];
+        const d = this.state.m1.xLens - this.state.m1.xObj;
+        const dPrime = this.state.m1.xScr - this.state.m1.xLens;
+        const res = window.SimEngine.evaluateOptics({
+          fTrue: lens.fTrue,
+          d,
+          dPrime,
+          aperture: lens.aperture,
+          hObj: window.SimEngine.OBJECT_HEIGHT_CM
+        });
+
+        title.textContent = "Chế độ 1: Phương pháp đối xứng (d = d' = 2f) trên Giá quang học 0,0–100,0 cm";
+        chip.textContent = `d = ${this.fmt(res.d, 1)} cm · d' = ${this.fmt(res.dPrime, 1)} cm · h' = ${this.fmt(res.hPrime, 2)} cm · Độ nét S = ${this.fmt(res.sharpness, 1)}%`;
+        document.getElementById("m1-lens-pill").textContent = `${lens.id} (f = ${this.fmt(lens.fTrue, 1)} cm)`;
+        document.getElementById("lbl-m1-xObj").textContent = `${this.fmt(this.state.m1.xObj, 1)} cm`;
+        document.getElementById("lbl-m1-xLens").textContent = `${this.fmt(this.state.m1.xLens, 1)} cm`;
+        document.getElementById("lbl-m1-xScr").textContent = `${this.fmt(this.state.m1.xScr, 1)} cm`;
+
+        tL[0].textContent = "Vật–TK (d) & TK–Màn (d')";
+        tV[0].textContent = `d = ${this.fmt(res.d, 1)} cm · d' = ${this.fmt(res.dPrime, 1)} cm`;
+        tL[1].textContent = "Chiều cao ảnh h' (h = 3,0 cm)";
+        tV[1].textContent = res.isRealImage ? `h' = ${this.fmt(res.hPrime, 2)} cm (k = ${this.fmt(res.k, 2)})` : "Ảnh ảo (Không hứng trên màn)";
+        tL[2].textContent = "Vệt nhòe (b) & Độ nét (S)";
+        tV[2].textContent = `b = ${this.fmt(res.blurDiameter, 2)} cm · S = ${this.fmt(res.sharpness, 1)}%`;
+        tL[3].textContent = "Tiêu cự đo f = (d + d')/4";
+        tV[3].textContent = `f_đo = ${this.fmt(res.fSilbermann, 2)} cm ${res.isSymmetricSharp ? "(Đạt đối xứng!)" : ""}`;
+
+        obs.innerHTML = res.isSymmetricSharp
+          ? `<strong>Ghi nhận thực nghiệm:</strong> Đạt điều kiện đối xứng d = ${this.fmt(res.d, 1)} cm, d' = ${this.fmt(res.dPrime, 1)} cm (b = ${this.fmt(res.blurDiameter, 2)} cm ≤ 0,08 cm), ảnh chữ F ngược chiều cao bằng vật (h' = ${this.fmt(res.hPrime, 2)} cm) ⇒ f_đo = ${this.fmt(res.fSilbermann, 2)} cm.`
+          : `<strong>Hướng dẫn thao tác:</strong> Kéo thả Vật sáng, Thấu kính hoặc Màn hứng trên băng quang học sao cho |d − d'| ≤ 0,3 cm và vệt nhòe b ≤ 0,08 cm (ảnh ngược chiều rõ nét cao bằng vật h' = 3,00 cm).`;
+        if (!res.isSymmetricSharp) obs.classList.add("alert");
+      } else if (this.state.mode === "distant") {
+        const dObj = this.state.m2Source === "sun" ? 1e6 : 500.0;
+        const res = window.SimEngine.evaluateOptics({
+          fTrue: 15.0,
+          d: dObj,
+          dPrime: this.state.m2ScreenDist,
+          aperture: 4.0,
+          hObj: 3.0
+        });
+        title.textContent = "Chế độ 2: Phương pháp vật ở rất xa (d >> f ⇒ d' ≈ f)";
+        chip.textContent = `d = ${this.state.m2Source === "sun" ? "∞" : "500 cm"} · Màn d' = ${this.fmt(res.dPrime, 1)} cm · b = ${this.fmt(res.blurDiameter, 2)} cm · S = ${this.fmt(res.sharpness, 1)}%`;
+        document.getElementById("m2-src-pill").textContent = this.state.m2Source === "sun" ? "Ánh sáng Mặt Trời (d → ∞)" : "Cây xanh ngoài sân trường (d = 500 cm)";
+        document.getElementById("lbl-m2-dprime").textContent = `${this.fmt(this.state.m2ScreenDist, 1)} cm`;
+
+        tL[0].textContent = "Khoảng cách vật (d)";
+        tV[0].textContent = this.state.m2Source === "sun" ? "d → ∞ (Chùm song song)" : "d = 500,0 cm (d >> f)";
+        tL[1].textContent = "Vị trí tiêu diện ảnh (d'_0)";
+        tV[1].textContent = `d'_0 = ${this.fmt(res.d0, 2)} cm (f = 15,0 cm)`;
+        tL[2].textContent = "Đường kính vệt nhòe (b)";
+        tV[2].textContent = `b = ${this.fmt(res.blurDiameter, 2)} cm · S = ${this.fmt(res.sharpness, 1)}%`;
+        tL[3].textContent = "Tiêu cự ước lượng f ≈ d'";
+        tV[3].textContent = `f ≈ ${this.fmt(res.dPrime, 1)} cm`;
+
+        obs.innerHTML = res.sharpness >= 85
+          ? `<strong>Ghi nhận thực nghiệm:</strong> Chùm tia tới gần như song song hội tụ sắc nét trên màn tại d' = ${this.fmt(res.dPrime, 1)} cm (vệt nhòe b = ${this.fmt(res.blurDiameter, 2)} cm) ⇒ Tiêu cự thấu kính f ≈ ${this.fmt(res.dPrime, 1)} cm.`
+          : `<strong>Ghi nhận thực nghiệm:</strong> Vệt sáng trên màn đang bị nhòe (b = ${this.fmt(res.blurDiameter, 2)} cm); hãy dịch chuyển màn hứng tới gần d'_0 = ${this.fmt(res.d0, 2)} cm.`;
+        if (res.sharpness < 85) obs.classList.add("alert");
+      } else if (this.state.mode === "error") {
+        const dPrime = 30.0 + this.state.m3Offset;
+        const res = window.SimEngine.evaluateOptics({
+          fTrue: 15.0,
+          d: 30.0,
+          dPrime,
+          aperture: 4.0,
+          hObj: 3.0
+        });
+        const stats = window.SimEngine.analyzeTrials(this.state.trials, this.state.m3DeltaFdc);
+
+        title.textContent = "Chế độ 3: Phân tích vệt nhòe b(Δd') & Độ sâu trường ảnh (f = 15,0 cm, d = 2f)";
+        chip.textContent = `Δd' = ${this.state.m3Offset >= 0 ? "+" : ""}${this.fmt(this.state.m3Offset, 1)} cm · b = ${this.fmt(res.blurDiameter, 2)} cm · S = ${this.fmt(res.sharpness, 1)}%`;
+        document.getElementById("lbl-m3-offset").textContent = `Δd' = ${this.state.m3Offset >= 0 ? "+" : ""}${this.fmt(this.state.m3Offset, 1)} cm (b = ${this.fmt(res.blurDiameter, 2)} cm)`;
+        document.getElementById("lbl-m3-inst").textContent = `${this.fmt(this.state.m3DeltaFdc, 2)} cm`;
+
+        tL[0].textContent = "Độ lệch màn (Δd' = d' − d'_0)";
+        tV[0].textContent = `${this.state.m3Offset >= 0 ? "+" : ""}${this.fmt(this.state.m3Offset, 1)} cm (d'_0 = 30,0 cm)`;
+        tL[1].textContent = "Vệt nhòe b = D·|1 − d'/d'_0|";
+        tV[1].textContent = `b = ${this.fmt(res.blurDiameter, 3)} cm`;
+        tL[2].textContent = "Độ nét ảnh S = 100·e^(−2,8b)";
+        tV[2].textContent = `S = ${this.fmt(res.sharpness, 1)}%`;
+        tL[3].textContent = "Sai số tổng hợp (3 lần đo)";
+        tV[3].textContent = stats.count > 0 ? `${this.fmt(stats.fMean, 2)} ± ${this.fmt(stats.totalErr, 2)} cm` : `Δf_dc = ${this.fmt(this.state.m3DeltaFdc, 2)} cm`;
+
+        obs.innerHTML = `<strong>Phân tích độ sâu trường ảnh:</strong> Khi màn lệch Δd' = ${this.state.m3Offset >= 0 ? "+" : ""}${this.fmt(this.state.m3Offset, 1)} cm, đường kính vệt nhòe b = ${this.fmt(res.blurDiameter, 3)} cm (độ nét S = ${this.fmt(res.sharpness, 1)}%). Trong vùng b ≤ 0,08 cm (|Δd'| ≤ 0,6 cm), mắt người khó phân biệt độ nhòe nên gây ra sai số ngẫu nhiên Δf̄.`;
+        if (res.sharpness < 85) obs.classList.add("alert");
+      } else {
+        const d = this.state.m4.xLens - this.state.m4.xObj;
+        const dPrime = this.state.m4.xScr - this.state.m4.xLens;
+        const res = window.SimEngine.evaluateOptics({
+          fTrue: this.state.mysteryLens.fTrue,
+          d,
+          dPrime,
+          aperture: 4.0,
+          hObj: window.SimEngine.OBJECT_HEIGHT_CM
+        });
+
+        title.textContent = "Chế độ 4: Thử thách Thấu kính bí ẩn TK_MYSTERY (f_ẩn được bảo mật đến khi nộp bài)";
+        chip.textContent = `d = ${this.fmt(res.d, 1)} cm · d' = ${this.fmt(res.dPrime, 1)} cm · h' = ${this.fmt(res.hPrime, 2)} cm · S = ${this.fmt(res.sharpness, 1)}%`;
+        document.getElementById("lbl-m4-xObj").textContent = `${this.fmt(this.state.m4.xObj, 1)} cm`;
+        document.getElementById("lbl-m4-xLens").textContent = `${this.fmt(this.state.m4.xLens, 1)} cm`;
+        document.getElementById("lbl-m4-xScr").textContent = `${this.fmt(this.state.m4.xScr, 1)} cm`;
+
+        tL[0].textContent = "Khoảng cách d & d'";
+        tV[0].textContent = `d = ${this.fmt(res.d, 1)} cm · d' = ${this.fmt(res.dPrime, 1)} cm`;
+        tL[1].textContent = "Chiều cao ảnh h' (h = 3,0 cm)";
+        tV[1].textContent = res.isRealImage ? `h' = ${this.fmt(res.hPrime, 2)} cm` : "Ảnh ảo";
+        tL[2].textContent = "Vệt nhòe (b) & Độ nét (S)";
+        tV[2].textContent = `b = ${this.fmt(res.blurDiameter, 2)} cm · S = ${this.fmt(res.sharpness, 1)}%`;
+        tL[3].textContent = "Ước lượng f = (d + d')/4";
+        tV[3].textContent = res.isSymmetricSharp ? `≈ ${this.fmt(res.fSilbermann, 2)} cm` : "Chưa đạt đối xứng";
+
+        if (this.state.m4GradeMsg) {
+          obs.innerHTML = this.state.m4GradeMsg.text;
+          if (!this.state.m4GradeMsg.ok) obs.classList.add("alert");
+        } else {
+          obs.innerHTML = `<strong>Nhiệm vụ thử thách:</strong> Hãy dùng phương pháp đối xứng (d = d', h' = 3,00 cm, độ nét S ≥ 95%) để đo tiêu cự Thấu kính bí ẩn TK_MYSTERY qua 3 lần đo, sau đó nhập kết quả và nhấn <em>Kiểm tra đáp án</em>.`;
+        }
+      }
+    },
+
+    // Canvas Rendering Helpers
+    rBox(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    },
+
+    drawObjectSymbol(ctx, cx, baseY, heightPx, inverted, color, blurPx = 0, alpha = 1) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      if (blurPx > 0.25 && typeof ctx.filter !== "undefined") {
+        ctx.filter = `blur(${Math.min(12, blurPx).toFixed(1)}px)`;
+      }
+      const dir = inverted ? 1 : -1;
+      if (this.state.sourceShape === "candle") {
+        const bodyH = heightPx * 0.68;
+        ctx.fillStyle = "#F8FAFC";
+        ctx.fillRect(cx - 4, inverted ? baseY : baseY - bodyH, 8, bodyH);
+        ctx.fillStyle = "#F59E0B";
+        ctx.beginPath();
+        ctx.ellipse(cx, baseY + dir * (bodyH + heightPx * 0.16), 4.5, heightPx * 0.16, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = "round";
+        const tipY = baseY + dir * heightPx;
+        const midY = baseY + dir * (heightPx * 0.52);
+        const barW = heightPx * 0.56;
+        ctx.beginPath();
+        ctx.moveTo(cx, baseY);
+        ctx.lineTo(cx, tipY);
+        ctx.lineTo(cx + barW, tipY);
+        ctx.moveTo(cx, midY);
+        ctx.lineTo(cx + barW * 0.78, midY);
+        ctx.stroke();
+      }
+      ctx.restore();
+    },
+
+    drawOpticalBench(ctx, W, H, fTrue, xObjCm, xLensCm, xScrCm, hideTrueF = false) {
+      const startX = W * 0.06;
+      const endX = W * 0.94;
+      const railW = endX - startX;
+      const railY = H * 0.81;
+      const axisY = H * 0.45;
+      const halfH = Math.min(H * 0.27, 108);
+
+      const objX = startX + (xObjCm / 100.0) * railW;
+      const lensX = startX + (xLensCm / 100.0) * railW;
+      const scrX = startX + (xScrCm / 100.0) * railW;
+      this.state.railGeom = { startX, endX, objX, lensX, scrX };
+
+      // 1. Optical Rail with Ticks every 1 cm and Labels every 10 cm
+      ctx.fillStyle = "#334155";
+      ctx.strokeStyle = "#64748B";
+      ctx.lineWidth = 1.5;
+      this.rBox(ctx, startX - 12, railY, railW + 24, 22, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = "700 8.5px sans-serif";
+      for (let cm = 0; cm <= 100; cm += 1) {
+        const tx = startX + (cm / 100.0) * railW;
+        const is10 = cm % 10 === 0;
+        const is5 = cm % 5 === 0;
+        ctx.strokeStyle = is10 ? "#FFFFFF" : (is5 ? "#CBD5E1" : "rgba(203, 213, 225, 0.45)");
+        ctx.lineWidth = is10 ? 1.5 : 1;
+        ctx.beginPath();
+        ctx.moveTo(tx, railY);
+        ctx.lineTo(tx, railY + (is10 ? 10 : (is5 ? 7 : 4)));
+        ctx.stroke();
+        if (is10) {
+          ctx.fillStyle = "#E2E8F0";
+          ctx.fillText(String(cm), tx - (cm === 100 ? 8 : (cm >= 10 ? 5 : 3)), railY + 19);
+        }
+      }
+
+      // 2. Principal Optical Axis
+      ctx.strokeStyle = "rgba(226, 232, 240, 0.45)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(startX - 8, axisY);
+      ctx.lineTo(endX + 8, axisY);
+      ctx.stroke();
+
+      const d = xLensCm - xObjCm;
+      const dPrime = xScrCm - xLensCm;
+      const res = window.SimEngine.evaluateOptics({
+        fTrue,
+        d,
+        dPrime,
+        aperture: 4.0,
+        hObj: window.SimEngine.OBJECT_HEIGHT_CM
+      });
+
+      // 3. Light Source Carriage at xObj
+      ctx.fillStyle = "#1E293B";
+      ctx.strokeStyle = "#FF6036";
+      ctx.lineWidth = 2;
+      this.rBox(ctx, objX - 16, axisY - 40, 22, 52, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#475569";
+      ctx.fillRect(objX - 8, axisY + 12, 6, railY - (axisY + 12));
+      const objPx = 30;
+      this.drawObjectSymbol(ctx, objX - 2, axisY, objPx, false, "#FF6036", 0, 1);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 9px sans-serif";
+      ctx.fillText(`Vật (${this.fmt(xObjCm, 1)} cm)`, objX - 28, axisY - 48);
+
+      // 4. Biconvex Lens Carriage at xLens
+      ctx.fillStyle = "#475569";
+      ctx.fillRect(lensX - 4, axisY + halfH, 8, railY - (axisY + halfH));
+      ctx.fillStyle = "rgba(56, 189, 248, 0.25)";
+      ctx.strokeStyle = "#38BDF8";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(lensX, axisY - halfH);
+      ctx.quadraticCurveTo(lensX + 15, axisY, lensX, axisY + halfH);
+      ctx.quadraticCurveTo(lensX - 15, axisY, lensX, axisY - halfH);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#38BDF8";
+      ctx.fillText(hideTrueF ? `TK_MYSTERY (${this.fmt(xLensCm, 1)} cm)` : `TK (f=${this.fmt(fTrue, 1)} cm)`, lensX - 34, axisY - halfH - 9);
+
+      // Focal markers F, F', 2F, 2F'
+      const fPx = (fTrue / 100.0) * railW;
+      if (this.state.showFoci && !hideTrueF) {
+        [
+          { x: lensX - fPx, lbl: "F" },
+          { x: lensX + fPx, lbl: "F'" },
+          { x: lensX - 2 * fPx, lbl: "2F" },
+          { x: lensX + 2 * fPx, lbl: "2F'" }
+        ].forEach(m => {
+          if (m.x > startX && m.x < endX) {
+            ctx.fillStyle = "#FACC15";
+            ctx.beginPath();
+            ctx.arc(m.x, axisY, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.font = "800 8.5px sans-serif";
+            ctx.fillText(m.lbl, m.x - 6, axisY + 13);
+          }
+        });
+      }
+
+      // 5. Screen Carriage at xScr
+      ctx.fillStyle = "#475569";
+      ctx.fillRect(scrX - 4, axisY + halfH * 0.88, 8, railY - (axisY + halfH * 0.88));
+      ctx.fillStyle = res.sharpness >= 85 ? "rgba(16, 185, 129, 0.24)" : "rgba(226, 232, 240, 0.16)";
+      ctx.strokeStyle = res.sharpness >= 85 ? "#10B981" : "#CBD5E1";
+      ctx.lineWidth = 2.6;
+      this.rBox(ctx, scrX - 5, axisY - halfH * 0.88, 10, halfH * 1.76, 3);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(`Màn (${this.fmt(xScrCm, 1)} cm)`, scrX - 28, axisY - halfH * 0.88 - 9);
+
+      // 6. 3 Principal Rays & Translucent Light Cone Shading
+      const tipY = axisY - objPx;
+      if (res.isRealImage) {
+        const imgX = startX + ((xLensCm + res.d0) / 100.0) * railW;
+        const imgTipY = axisY + objPx * Math.abs(res.k);
+
+        const slopeTop = (imgTipY - tipY) / Math.max(1, imgX - lensX);
+        const slopeCen = (imgTipY - axisY) / Math.max(1, imgX - lensX);
+        const scrTopY = tipY + slopeTop * (scrX - lensX);
+        const scrBotY = axisY + slopeCen * (scrX - lensX);
+
+        // Translucent green/amber light cone
+        ctx.save();
+        ctx.fillStyle = res.sharpness >= 85 ? "rgba(16, 185, 129, 0.12)" : "rgba(245, 158, 11, 0.11)";
+        ctx.beginPath();
+        ctx.moveTo(objX, tipY);
+        ctx.lineTo(lensX, tipY);
+        ctx.lineTo(scrX, scrTopY);
+        ctx.lineTo(scrX, scrBotY);
+        ctx.lineTo(lensX, axisY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Ray 1: Parallel to axis -> F'
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.9)";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(objX, tipY);
+        ctx.lineTo(lensX, tipY);
+        ctx.lineTo(scrX, scrTopY);
+        ctx.stroke();
+
+        // Ray 2: Through optical center O
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.9)";
+        ctx.beginPath();
+        ctx.moveTo(objX, tipY);
+        ctx.lineTo(lensX, axisY);
+        ctx.lineTo(scrX, scrBotY);
+        ctx.stroke();
+
+        // Ray 3: Through F -> Parallel to axis
+        const frontFX = lensX - fPx;
+        if (Math.abs(frontFX - objX) > 3) {
+          const slopeF = (axisY - tipY) / (frontFX - objX);
+          const hitY = tipY + slopeF * (lensX - objX);
+          if (Math.abs(hitY - axisY) <= halfH * 1.1) {
+            ctx.strokeStyle = "rgba(255, 96, 54, 0.85)";
+            ctx.beginPath();
+            ctx.moveTo(objX, tipY);
+            ctx.lineTo(lensX, hitY);
+            ctx.lineTo(scrX, hitY);
+            ctx.stroke();
+          }
+        }
+      } else {
+        // Virtual image diverging cone
+        ctx.save();
+        ctx.fillStyle = "rgba(244, 63, 94, 0.12)";
+        ctx.beginPath();
+        ctx.moveTo(objX, tipY);
+        ctx.lineTo(lensX, tipY);
+        ctx.lineTo(scrX, tipY - 28);
+        ctx.lineTo(scrX, axisY + 24);
+        ctx.lineTo(lensX, axisY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 7. Dimension brackets d and d'
+      const dimY = railY - 13;
+      ctx.strokeStyle = "#38BDF8";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(objX, dimY);
+      ctx.lineTo(lensX, dimY);
+      ctx.stroke();
+      ctx.fillStyle = "#38BDF8";
+      ctx.fillText(`d = ${this.fmt(d, 1)} cm`, (objX + lensX) * 0.5 - 24, dimY - 4);
+
+      ctx.strokeStyle = "#F59E0B";
+      ctx.beginPath();
+      ctx.moveTo(lensX, dimY);
+      ctx.lineTo(scrX, dimY);
+      ctx.stroke();
+      ctx.fillStyle = "#FDE047";
+      ctx.fillText(`d' = ${this.fmt(dPrime, 1)} cm`, (lensX + scrX) * 0.5 - 24, dimY - 4);
+
+      // 8. Live Screen Inset Box
+      this.drawScreenInset(ctx, W, res, objPx);
+    },
+
+    drawScreenInset(ctx, W, res, objPx) {
+      const boxW = 156, boxH = 116;
+      const bx = W - boxW - 14, by = 14;
+      ctx.fillStyle = "rgba(15, 23, 42, 0.94)";
+      ctx.strokeStyle = res.sharpness >= 85 ? "#10B981" : "#F59E0B";
+      ctx.lineWidth = 1.8;
+      this.rBox(ctx, bx, by, boxW, boxH, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#CBD5E1";
+      ctx.font = "800 8.3px sans-serif";
+      ctx.fillText(`ẢNH QUAN SÁT TRÊN MÀN HỨNG`, bx + 9, by + 15);
+
+      const centerY = by + 44;
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(bx + 12, centerY);
+      ctx.lineTo(bx + boxW - 12, centerY);
+      ctx.moveTo(bx + 12, centerY + objPx);
+      ctx.lineTo(bx + boxW - 12, centerY + objPx);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "700 7.5px sans-serif";
+      ctx.fillText("h = 3cm", bx + boxW - 38, centerY + objPx - 2);
+
+      if (res.isRealImage) {
+        const dispH = Math.min(54, Math.max(10, objPx * Math.abs(res.k)));
+        const blurPx = res.blurDiameter * 8.0;
+        const alpha = Math.max(0.25, res.sharpness / 100.0);
+        const col = res.sharpness >= 85 ? "#10B981" : "#FF6036";
+        this.drawObjectSymbol(ctx, bx + boxW * 0.42, centerY, dispH, true, col, blurPx, alpha);
+      } else {
+        ctx.fillStyle = "#FCA5A5";
+        ctx.font = "700 8.5px sans-serif";
+        ctx.fillText("Vùng sáng phân kì (d ≤ f)", bx + 18, by + 68);
+      }
+    },
+
+    drawDistantScene(ctx, W, H) {
+      const dObj = this.state.m2Source === "sun" ? 1e6 : 500.0;
+      const dScr = this.state.m2ScreenDist;
+      const res = window.SimEngine.evaluateOptics({ fTrue: 15.0, d: dObj, dPrime: dScr, aperture: 4.0, hObj: 3.0 });
+
+      const lensX = W * 0.44;
+      const axisY = H * 0.50;
+      const halfH = Math.min(H * 0.32, 120);
+      const pxPerCm = (W * 0.44) / 34.0;
+      const focusX = lensX + res.d0 * pxPerCm;
+      const scrX = lensX + dScr * pxPerCm;
+
+      // Parallel incident rays
+      [-0.72, -0.36, 0, 0.36, 0.72].forEach(frac => {
+        const yRay = axisY + frac * halfH;
+        ctx.strokeStyle = "#FACC15";
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        ctx.moveTo(22, yRay);
+        ctx.lineTo(lensX, yRay);
+        ctx.stroke();
+
+        const slope = (axisY - yRay) / Math.max(1, focusX - lensX);
+        ctx.strokeStyle = "#38BDF8";
+        ctx.beginPath();
+        ctx.moveTo(lensX, yRay);
+        ctx.lineTo(scrX, yRay + slope * (scrX - lensX));
+        ctx.stroke();
+      });
+
+      // Lens
+      ctx.fillStyle = "rgba(56, 189, 248, 0.25)";
+      ctx.strokeStyle = "#38BDF8";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(lensX, axisY - halfH);
+      ctx.quadraticCurveTo(lensX + 16, axisY, lensX, axisY + halfH);
+      ctx.quadraticCurveTo(lensX - 16, axisY, lensX, axisY - halfH);
+      ctx.fill();
+      ctx.stroke();
+
+      // F' marker
+      const fPx = 15.0 * pxPerCm;
+      ctx.fillStyle = "#FACC15";
+      ctx.beginPath();
+      ctx.arc(lensX + fPx, axisY, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = "800 9.5px sans-serif";
+      ctx.fillText("F' (f = 15,0 cm)", lensX + fPx - 28, axisY + 18);
+
+      // Screen & focal spot
+      ctx.strokeStyle = res.sharpness >= 85 ? "#10B981" : "#CBD5E1";
+      ctx.lineWidth = 3;
+      this.rBox(ctx, scrX - 5, axisY - halfH * 0.85, 10, halfH * 1.7, 3);
+      ctx.stroke();
+      ctx.fillStyle = "#FDE047";
+      ctx.beginPath();
+      ctx.ellipse(scrX, axisY, 4.5, Math.max(3, res.blurDiameter * 14), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#6EE7B7";
+      ctx.fillText(`Màn: d' = ${this.fmt(dScr, 1)} cm (b = ${this.fmt(res.blurDiameter, 2)} cm)`, scrX - 48, axisY - halfH * 0.85 - 9);
+
+      this.drawScreenInset(ctx, W, { ...res, k: -0.35 }, 42);
+    },
+
+    drawErrorPlotScene(ctx, W, H) {
+      const padL = 56, padR = 26, padT = 36, padB = 46;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // Axes
+      ctx.strokeStyle = "#94A3B8";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + plotH);
+      ctx.lineTo(padL + plotW, padT + plotH);
+      ctx.stroke();
+
+      ctx.fillStyle = "#E2E8F0";
+      ctx.font = "800 10px sans-serif";
+      ctx.fillText("Đồ thị b(Δd') & Độ nét S(Δd') quanh tiêu diện d'_0 = 30,0 cm", padL + 10, padT - 12);
+      ctx.fillText("Δd' (cm): −10 → +10 cm", padL + plotW * 0.42, H - 12);
+
+      // Plot Sharpness S(Δd') curve (Emerald)
+      ctx.strokeStyle = "#10B981";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const off = -10 + (20 * i) / 100;
+        const r = window.SimEngine.evaluateOptics({ fTrue: 15.0, d: 30.0, dPrime: 30.0 + off, aperture: 4.0, hObj: 3.0 });
+        const px = padL + (i / 100) * plotW;
+        const py = padT + plotH - (r.sharpness / 100.0) * plotH;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Plot Blur Diameter b(Δd') curve (Coral, scaled to max 1.5 cm)
+      ctx.strokeStyle = "#FF6036";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const off = -10 + (20 * i) / 100;
+        const r = window.SimEngine.evaluateOptics({ fTrue: 15.0, d: 30.0, dPrime: 30.0 + off, aperture: 4.0, hObj: 3.0 });
+        const px = padL + (i / 100) * plotW;
+        const py = padT + plotH - Math.min(1, r.blurDiameter / 1.5) * plotH;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Current marker
+      const curR = window.SimEngine.evaluateOptics({ fTrue: 15.0, d: 30.0, dPrime: 30.0 + this.state.m3Offset, aperture: 4.0, hObj: 3.0 });
+      const curX = padL + ((this.state.m3Offset + 10) / 20) * plotW;
+      const curYS = padT + plotH - (curR.sharpness / 100.0) * plotH;
+      const curYB = padT + plotH - Math.min(1, curR.blurDiameter / 1.5) * plotH;
+
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.7)";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(curX, padT);
+      ctx.lineTo(curX, padT + plotH);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#10B981";
+      ctx.beginPath();
+      ctx.arc(curX, curYS, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillText(`S = ${this.fmt(curR.sharpness, 1)}%`, curX + 8, curYS - 4);
+
+      ctx.fillStyle = "#FF6036";
+      ctx.beginPath();
+      ctx.arc(curX, curYB, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillText(`b = ${this.fmt(curR.blurDiameter, 2)} cm`, curX + 8, curYB + 12);
+    },
+
+    renderCanvas() {
+      const canvas = document.getElementById("lab-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 2;
+      const W = canvas.width / dpr;
+      const H = canvas.height / dpr;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, W, H);
+
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 36) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, H);
+        ctx.stroke();
+      }
+      for (let y = 0; y < H; y += 36) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
+
+      if (this.state.mode === "silbermann") {
+        const lens = window.SimEngine.LENSES[this.state.lensKey];
+        this.drawOpticalBench(ctx, W, H, lens.fTrue, this.state.m1.xObj, this.state.m1.xLens, this.state.m1.xScr, false);
+      } else if (this.state.mode === "distant") {
+        this.drawDistantScene(ctx, W, H);
+      } else if (this.state.mode === "error") {
+        this.drawErrorPlotScene(ctx, W, H);
+      } else {
+        this.drawOpticalBench(ctx, W, H, this.state.mysteryLens.fTrue, this.state.m4.xObj, this.state.m4.xLens, this.state.m4.xScr, true);
+      }
+
+      ctx.restore();
+    },
+
+    openTestModal() {
+      const list = document.getElementById("test-list");
+      const results = window.SimTests.runAll();
+      list.innerHTML = results.map(r => `
+        <div class="test-row ${r.pass ? "pass" : "fail"}">
+          <strong>${r.pass ? "✔ PASS" : "✘ FAIL"}</strong> · ${r.title}
+          <div style="font-size:11px; opacity:0.88; margin-top:2px;">${r.detail}</div>
+        </div>
+      `).join("");
+      document.getElementById("test-modal").classList.add("open");
+    },
+
+    closeTestModal() {
+      document.getElementById("test-modal").classList.remove("open");
+    },
+
+    resizeCanvas() {
+      const canvas = document.getElementById("lab-canvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 2;
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+    },
+
+    bindEvents() {
+      const canvas = document.getElementById("lab-canvas");
+      canvas.addEventListener("pointerdown", (e) => {
+        if (this.state.mode !== "silbermann" && this.state.mode !== "mystery") return;
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const g = this.state.railGeom;
+        const candidates = [
+          { role: "obj", dist: Math.abs(mx - g.objX) },
+          { role: "lens", dist: Math.abs(mx - g.lensX) },
+          { role: "scr", dist: Math.abs(mx - g.scrX) }
+        ].sort((a, b) => a.dist - b.dist);
+
+        if (candidates[0].dist < 34) {
+          this.state.draggingRole = candidates[0].role;
+          this.handleCanvasDrag(mx);
+        }
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!this.state.draggingRole) return;
+        const rect = canvas.getBoundingClientRect();
+        this.handleCanvasDrag(e.clientX - rect.left);
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (this.state.draggingRole) {
+          this.state.draggingRole = null;
+          window.HPEduBridge.playBeep(620, 0.04, "sine");
+        }
+      });
+
+      if (typeof ResizeObserver !== "undefined") {
+        const frame = document.querySelector(".canvas-frame");
+        if (frame) new ResizeObserver(() => this.resizeCanvas()).observe(frame);
+      }
+    },
+
+    handleCanvasDrag(mx) {
+      const g = this.state.railGeom;
+      const railW = Math.max(10, g.endX - g.startX);
+      const rawCm = Math.round(((mx - g.startX) / railW) * 1000) / 10;
+      const prefix = this.state.mode === "mystery" ? "m4" : "m1";
+      const cur = { ...this.state[prefix] };
+      const role = this.state.draggingRole;
+      if (role === "obj") cur.xObj = rawCm;
+      else if (role === "lens") cur.xLens = rawCm;
+      else cur.xScr = rawCm;
+
+      this.state[prefix] = window.SimEngine.clampBenchPositions(cur.xObj, cur.xLens, cur.xScr, role);
+      this.syncSliders(prefix);
+      this.syncUI();
+    },
+
+    init() {
+      this.bindEvents();
+      this.resizeCanvas();
+      this.renderTrialsTable();
+      this.syncUI();
+      const loop = () => {
+        this.renderCanvas();
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+  };
+
+  window.SimUI.init();
+</script>
+</body>
+</html>

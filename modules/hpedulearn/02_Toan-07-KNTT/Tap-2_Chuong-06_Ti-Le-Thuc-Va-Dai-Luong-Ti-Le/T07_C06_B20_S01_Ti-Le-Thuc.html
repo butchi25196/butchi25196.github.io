@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toán 7 KNTT - Bài 20: Tỉ lệ thức | HPEduVerse MathLab</title>
+  <style>
+    :root {
+      --brand-navy: #0B2B4D;
+      --brand-coral: #FF6036;
+      --brand-white: #FFFFFF;
+      --bg-workspace: #F3F6FA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --border-line: #CBD5E1;
+      --border-strong: #94A3B8;
+      --math-cobalt: #1D4ED8;
+      --math-cobalt-soft: #EFF6FF;
+      --math-amber: #D97706;
+      --math-amber-soft: #FFFBEB;
+      --math-teal: #059669;
+      --math-teal-soft: #ECFDF5;
+      --math-rose: #E11D48;
+      --math-rose-soft: #FFF1F2;
+      --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Consolas", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-workspace);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: 60px 1fr;
+      overflow: hidden;
+    }
+
+    /* TOP NAVIGATION BAR - FLAT GEOMETRIC MINIMALIST */
+    .top-nav {
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 3px solid var(--brand-coral);
+      height: 60px;
+      overflow: hidden;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-safe-badge {
+      background-color: var(--brand-white);
+      width: 42px;
+      height: 42px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--brand-navy);
+      flex-shrink: 0;
+    }
+
+    .logo-safe-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-coral);
+    }
+
+    .brand-lesson {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+    }
+
+    .tab-btn {
+      background-color: transparent;
+      color: #E2E8F0;
+      border: 1px solid #1E4976;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      background-color: #153E6B;
+      color: var(--brand-white);
+    }
+
+    .tab-btn.active {
+      background-color: var(--brand-coral);
+      color: var(--brand-white);
+      border-color: var(--brand-coral);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+    }
+
+    .tab-btn.active .tab-num {
+      background-color: var(--brand-white);
+      color: var(--brand-navy);
+    }
+
+    /* WORKSPACE LAYOUT */
+    .workspace {
+      width: 100%;
+      height: calc(100dvh - 60px);
+      overflow: hidden;
+      padding: 12px 16px;
+      display: none;
+    }
+
+    .workspace.active {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-line);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1px solid currentColor;
+      text-transform: uppercase;
+    }
+
+    .badge-cobalt {
+      color: var(--math-cobalt);
+      background-color: var(--math-cobalt-soft);
+    }
+
+    .badge-amber {
+      color: var(--math-amber);
+      background-color: var(--math-amber-soft);
+    }
+
+    .badge-teal {
+      color: var(--math-teal);
+      background-color: var(--math-teal-soft);
+    }
+
+    .badge-rose {
+      color: var(--math-rose);
+      background-color: var(--math-rose-soft);
+    }
+
+    .panel-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .canvas-stage {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-line);
+      flex: 1;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canvas-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .control-section {
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-subtle);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .preset-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 7px 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--math-cobalt);
+      background-color: var(--math-cobalt-soft);
+    }
+
+    .preset-btn.active {
+      background-color: var(--math-cobalt);
+      color: var(--brand-white);
+      border-color: var(--math-cobalt);
+    }
+
+    .preset-btn.trap-btn.active {
+      background-color: var(--math-rose);
+      border-color: var(--math-rose);
+      color: var(--brand-white);
+    }
+
+    .preset-sub {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 72px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--math-cobalt);
+      cursor: pointer;
+    }
+
+    .val-pill {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      padding: 3px 6px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--math-cobalt);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background-color: var(--bg-card);
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-line);
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .data-table th {
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border-line);
+      border-left: 4px solid var(--math-cobalt);
+      background-color: var(--bg-card);
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .step-card.step-amber {
+      border-left-color: var(--math-amber);
+      background-color: var(--math-amber-soft);
+    }
+
+    .step-card.step-teal {
+      border-left-color: var(--math-teal);
+      background-color: var(--math-teal-soft);
+    }
+
+    .step-card.step-rose {
+      border-left-color: var(--math-rose);
+      background-color: var(--math-rose-soft);
+    }
+
+    .step-head {
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .formula-bar {
+      background-color: var(--bg-card);
+      border: 2px solid var(--brand-navy);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace.active {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR WITH LOCKED HP_Symbol_Navy_Coral LOGO -->
+    <header class="top-nav">
+      <div class="brand-group">
+        <div class="logo-safe-badge" title="HPEduVerse Brand Identity v1.3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 516" width="430" height="516" role="img" aria-label="HPEduVerse">
+            <path fill="#0B2B4D" fill-rule="evenodd" d="M116,150 L75,174 L76,357 L116,381 L116,319 L117,318 L166,318 L168,320 L168,414 L208,438 L208,252 L207,251 L207,247 L208,246 L207,243 L208,241 L192,231 L180,225 L175,221 L167,218 L167,275 L166,276 L117,276 L116,275 Z M290,137 L214,177 L214,221 L259,196 L261,194 L270,190 L279,184 L288,180 L290,178 Z M7,139 L7,382 L22,392 L40,402 L45,406 L78,425 L83,429 L101,439 L106,443 L129,456 L134,460 L214,508 L224,503 L229,499 L252,486 L304,453 L422,382 L422,139 L375,111 L368,106 L362,107 L360,109 L332,123 L358,140 L379,152 L387,158 L387,363 L314,409 L298,418 L293,422 L216,468 L212,467 L187,452 L182,448 L149,429 L144,425 L126,415 L121,411 L108,404 L103,400 L90,393 L85,389 L72,382 L42,363 L42,158 L47,154 L103,121 L103,120 L68,102 Z M80,86 L83,89 L212,156 L215,156 L226,149 L241,142 L243,140 L312,104 L313,105 L313,142 L309,147 L307,176 L331,176 L328,147 L325,143 L325,100 L328,97 L330,97 L349,87 L349,86 L327,74 L315,66 L298,57 L276,43 L271,41 L259,33 L254,31 L214,7 Z"/>
+            <path fill="#FF6036" fill-rule="evenodd" d="M318,184 L291,198 L275,208 L261,215 L254,220 L231,232 L224,237 L224,244 L225,245 L225,248 L224,249 L224,257 L225,258 L225,438 L267,414 L267,355 L266,354 L266,345 L268,338 L329,338 L359,315 L359,209 Z M318,229 L319,230 L319,296 L318,297 L267,297 L266,296 L266,255 L268,253 L300,237 L302,237 L312,231 Z M139,137 L139,179 L141,181 L148,184 L164,194 L171,197 L173,199 L213,221 L213,177 L204,173 L202,171 L186,163 L179,158 L168,153 L150,142 Z"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-kicker">HPEduVerse MathLab · Toán 7 Tập 2 – Kết nối tri thức (Chương VI · Trang 4–7)</span>
+          <h1 class="brand-lesson">Bài 20: Tỉ lệ thức</h1>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng bài học">
+        <button type="button" class="tab-btn active" data-tab="tab1">
+          <span class="tab-num">1</span>
+          <span>Định nghĩa Tỉ lệ thức (Tr.4–6)</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab2">
+          <span class="tab-num">2</span>
+          <span>Tính chất Tích chéo &amp; 4 Tỉ lệ thức (Tr.6–7)</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab3">
+          <span class="tab-num">3</span>
+          <span>Tìm x &amp; Toán thực tế (Bài 6.3, 6.5, 6.6)</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==========================================
+         TAB 1: ĐỊNH NGHĨA TỈ LỆ THỨC (TRANG 4-6 & BÀI 6.1, 6.2)
+         ========================================== -->
+    <section id="tab1" class="workspace active">
+      <!-- LEFT: PROPORTIONAL RECTANGLES & RATIO BARS SVG -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Mô hình trực quan Hai tỉ số bằng nhau (Mục 1 – SGK Trang 4–6)</div>
+          <span id="t1-badge" class="badge badge-teal">Lập được tỉ lệ thức: a/b = c/d</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t1-svg" viewBox="0 0 680 390" aria-label="Mô hình trực quan tỉ lệ thức">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Title Header -->
+              <rect x="16" y="10" width="648" height="30" fill="#0B2B4D"/>
+              <text id="t1-svg-title" x="340" y="29" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">HĐ1 (TRANG 5): LÁ QUỐC KÌ TRÊN ĐỈNH CỘT CỜ LŨNG CÚ VÀ TẠI NHÀ BẠN LINH</text>
+
+              <!-- Left Visual Frame: Homothetic / Proportional Rectangles -->
+              <rect x="16" y="46" width="380" height="252" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <text x="28" y="66" fill="#0B2B4D" font-size="11.5" font-weight="800">ĐỐI CHIẾU TỈ LỆ HÌNH HỌC / ĐỘ DÀI ĐẠI LƯỢNG:</text>
+              <g id="t1-geom-group"></g>
+
+              <!-- Right Visual Frame: Anatomy of Proportion (Ngoại tỉ & Trung tỉ) -->
+              <rect x="406" y="46" width="258" height="252" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="1.5"/>
+              <rect x="406" y="46" width="258" height="26" fill="#0B2B4D"/>
+              <text x="418" y="63" fill="#FFFFFF" font-size="11.5" font-weight="800">CẤU TẠO TỈ LỆ THỨC (TRANG 5)</text>
+              <g id="t1-anatomy-group"></g>
+
+              <!-- Bottom Verdict Banner -->
+              <rect x="16" y="306" width="648" height="72" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t1-verdict-head" x="28" y="328" fill="#0B2B4D" font-size="12" font-weight="800">KIỂM TRA ĐẲNG THỨC HAI TỈ SỐ:</text>
+              <text id="t1-verdict-line1" x="28" y="348" fill="#1D4ED8" font-size="12.5" font-weight="700"></text>
+              <text id="t1-verdict-line2" x="28" y="367" fill="#059669" font-size="12" font-weight="800"></text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t1-formula-left">Định nghĩa: Tỉ lệ thức là đẳng thức của hai tỉ số a/b = c/d (hoặc a : b = c : d)</span>
+            <span id="t1-formula-right" style="color: var(--math-teal);">Ngoại tỉ: a, d · Trung tỉ: b, c</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SGK PRESETS, SLIDERS & STEP CARDS -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Tình huống SGK (HĐ1, LT1, Vận dụng 1, Bài 6.1–6.2)</div>
+          <span class="badge badge-cobalt">Trang 5–7</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn bài toán trong SGK Toán 7 Tập 2 (Trang 5–7)</div>
+            <div class="preset-grid-3">
+              <button type="button" class="preset-btn active" data-t1-preset="hd1">
+                <span>HĐ1 (Trang 5)</span>
+                <span class="preset-sub">Quốc kì Lũng Cú 6:9 &amp; 0,8:1,2</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="vd1">
+                <span>Vận dụng 1 (Trang 6)</span>
+                <span class="preset-sub">Sân Mỹ Đình 68:105 &amp; 13,6:21</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="lt1">
+                <span>Luyện tập 1 (Trang 5)</span>
+                <span class="preset-sub">0,5 : 1,25 và (3/5) : (3/2)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="b61a">
+                <span>Bài 6.1a (Trang 7)</span>
+                <span class="preset-sub">Đưa 1,5 : 2,16 về số nguyên</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="b62">
+                <span>Bài 6.2 (Trang 7)</span>
+                <span class="preset-sub">(-3) : 4 và 12 : (-16)</span>
+              </button>
+              <button type="button" class="preset-btn trap-btn" data-t1-preset="trap_neq">
+                <span>Bẫy: Hai tỉ số khác nhau</span>
+                <span class="preset-sub">4 : 20 (1/5) ≠ 0,5 : 1,25 (2/5)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Tuỳ chỉnh 4 số hạng a, b, c, d để thử nghiệm</div>
+            <div class="slider-row">
+              <span>Số hạng a (Tử 1):</span>
+              <input type="range" id="t1-sl-a" min="-15" max="30" step="1" value="6">
+              <span id="t1-val-a" class="val-pill">a = 6</span>
+            </div>
+            <div class="slider-row">
+              <span>Số hạng b (Mẫu 1 ≠ 0):</span>
+              <input type="range" id="t1-sl-b" min="1" max="36" step="1" value="9">
+              <span id="t1-val-b" class="val-pill">b = 9</span>
+            </div>
+            <div class="slider-row">
+              <span>Số hạng c (Tử 2):</span>
+              <input type="range" id="t1-sl-c" min="-15" max="30" step="1" value="8">
+              <span id="t1-val-c" class="val-pill">c = 0,8</span>
+            </div>
+            <div class="slider-row">
+              <span>Số hạng d (Mẫu 2 ≠ 0):</span>
+              <input type="range" id="t1-sl-d" min="1" max="36" step="1" value="12">
+              <span id="t1-val-d" class="val-pill">d = 1,2</span>
+            </div>
+          </div>
+
+          <div class="step-list" id="t1-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 2: TÍNH CHẤT CỦA TỈ LỆ THỨC & LẬP 4 TỈ LỆ THỨC (TRANG 6-7)
+         ========================================== -->
+    <section id="tab2" class="workspace">
+      <!-- LEFT: CROSS-MULTIPLICATION & 4 DERIVED PROPORTIONS SVG -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Tính chất Tích chéo &amp; 4 Tỉ lệ thức suy ra (Mục 2 – Trang 6)</div>
+          <span id="t2-badge" class="badge badge-teal">Đẳng thức đúng: a · d = b · c</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t2-svg" viewBox="0 0 680 390" aria-label="Sơ đồ tích chéo và 4 tỉ lệ thức">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Header -->
+              <rect x="16" y="10" width="648" height="30" fill="#0B2B4D"/>
+              <text id="t2-svg-title" x="340" y="29" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">TÍNH CHẤT TỈ LỆ THỨC: NẾU a/b = c/d THÌ a · d = b · c</text>
+
+              <!-- Left: Cross Multiplication Diagram -->
+              <rect x="16" y="46" width="290" height="252" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="1.5"/>
+              <rect x="16" y="46" width="290" height="26" fill="#0B2B4D"/>
+              <text x="28" y="63" fill="#FFFFFF" font-size="11.5" font-weight="800">1. SƠ ĐỒ NHÂN CHÉO (NGOẠI TỈ &amp; TRUNG TỈ)</text>
+              <g id="t2-cross-group"></g>
+
+              <!-- Right: 4 Derived Proportions Grid -->
+              <rect x="316" y="46" width="348" height="252" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="1.5"/>
+              <rect x="316" y="46" width="348" height="26" fill="#0B2B4D"/>
+              <text x="328" y="63" fill="#FFFFFF" font-size="11.5" font-weight="800">2. BỐN TỈ LỆ THỨC LẬP TỪ a · d = b · c</text>
+              <g id="t2-four-group"></g>
+
+              <!-- Bottom Strip -->
+              <rect x="16" y="306" width="648" height="72" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t2-status-head" x="28" y="328" fill="#0B2B4D" font-size="12" font-weight="800">KIỂM ĐỊNH ĐẲNG THỨC TÍCH CHÉO:</text>
+              <text id="t2-status-line1" x="28" y="348" fill="#1D4ED8" font-size="12.5" font-weight="700"></text>
+              <text id="t2-status-line2" x="28" y="367" fill="#059669" font-size="12" font-weight="800"></text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t2-formula-left">Tính chất 1: a/b = c/d ⇒ a · d = b · c</span>
+            <span id="t2-formula-right" style="color: var(--math-teal);">Tính chất 2: a · d = b · c ⇒ 4 tỉ lệ thức</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SGK PRESETS (LT2, BÀI 6.4) & SLIDERS -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Lập 4 tỉ lệ thức từ đẳng thức tích (LT2 &amp; Bài 6.4)</div>
+          <span class="badge badge-amber">Trang 6–7</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn bài tập lập tỉ lệ thức trong SGK Toán 7 Tập 2</div>
+            <div class="preset-grid-2">
+              <button type="button" class="preset-btn active" data-t2-preset="lt2">
+                <span>Luyện tập 2 (Trang 6)</span>
+                <span class="preset-sub">Từ đẳng thức: 0,2 · 4,5 = 0,6 · 1,5 (= 0,9)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="b64">
+                <span>Bài 6.4 (Trang 7)</span>
+                <span class="preset-sub">Từ đẳng thức: 14 · (-15) = (-10) · 21 (= -210)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="vd3">
+                <span>Ví dụ / HĐ3–4 (Trang 6)</span>
+                <span class="preset-sub">Từ đẳng thức: 6 · 1,2 = 9 · 0,8 (= 7,2)</span>
+              </button>
+              <button type="button" class="preset-btn trap-btn" data-t2-preset="trap_pos">
+                <span>Bẫy: Đặt sai vị trí chéo</span>
+                <span class="preset-sub">Viết nhầm a/c = d/b ⇒ Tích chéo a·b ≠ c·d</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Chọn xem chi tiết từng tỉ lệ thức trong 4 tỉ lệ thức</div>
+            <div class="slider-row">
+              <span>Tỉ lệ thức đang tô sáng:</span>
+              <input type="range" id="t2-card-slider" min="0" max="3" step="1" value="0">
+              <span id="t2-card-val" class="val-pill">Mẫu #1</span>
+            </div>
+          </div>
+
+          <table class="data-table" aria-label="Bảng 4 tỉ lệ thức suy ra từ đẳng thức">
+            <thead>
+              <tr>
+                <th>Thứ tự</th>
+                <th>Tỉ lệ thức</th>
+                <th>Ngoại tỉ</th>
+                <th>Trung tỉ</th>
+                <th>Giá trị tỉ số</th>
+              </tr>
+            </thead>
+            <tbody id="t2-table-body"></tbody>
+          </table>
+
+          <div class="step-list" id="t2-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: TÌM X & GIẢI TOÁN THỰC TẾ (VẬN DỤNG 2, BÀI 6.3, 6.5, 6.6 TRANG 7)
+         ========================================== -->
+    <section id="tab3" class="workspace">
+      <!-- LEFT: SOLVING FOR X & REAL-WORLD QUANTITY SCALING SVG -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Tìm số hạng chưa biết x &amp; Toán thực tế (SGK Trang 7)</div>
+          <span id="t3-badge" class="badge badge-cobalt">Bài 6.5 · Pha nước muối sinh lí</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t3-svg" viewBox="0 0 680 390" aria-label="Giải toán tìm x trong tỉ lệ thức">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Title -->
+              <rect x="16" y="10" width="648" height="30" fill="#0B2B4D"/>
+              <text id="t3-svg-title" x="340" y="29" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">BÀI 6.5 (TRANG 7): TÍNH LƯỢNG NƯỚC TINH KHIẾT PHA NƯỚC MUỐI SINH LÍ</text>
+
+              <!-- Left: Proportion Equation Box with X -->
+              <rect x="16" y="46" width="290" height="252" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="1.5"/>
+              <rect x="16" y="46" width="290" height="26" fill="#0B2B4D"/>
+              <text x="28" y="63" fill="#FFFFFF" font-size="11.5" font-weight="800">1. SƠ ĐỒ TÌM x BẰNG TÍCH CHÉO</text>
+              <g id="t3-eq-group"></g>
+
+              <!-- Right: Visual Quantity Comparison Bars -->
+              <rect x="316" y="46" width="348" height="252" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="1.5"/>
+              <rect x="316" y="46" width="348" height="26" fill="#0B2B4D"/>
+              <text id="t3-vis-head" x="328" y="63" fill="#FFFFFF" font-size="11.5" font-weight="800">2. MÔ HÌNH ĐỐI CHIẾU ĐẠI LƯỢNG THỰC TẾ</text>
+              <g id="t3-vis-group"></g>
+
+              <!-- Bottom Answer Banner -->
+              <rect x="16" y="306" width="648" height="72" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t3-ans-head" x="28" y="328" fill="#0B2B4D" font-size="12" font-weight="800">KẾT QUẢ GIẢI TỈ LỆ THỨC:</text>
+              <text id="t3-ans-line1" x="28" y="348" fill="#1D4ED8" font-size="12.5" font-weight="700"></text>
+              <text id="t3-ans-line2" x="28" y="367" fill="#059669" font-size="12.5" font-weight="800"></text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t3-formula-left">Quy tắc: Muốn tìm một số hạng, lấy tích hai số chéo đã biết chia cho số đối diện</span>
+            <span id="t3-formula-right" style="color: var(--math-teal);">x = (b · c) : a</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SGK EXERCISES (VẬN DỤNG 2, BÀI 6.3, 6.5, 6.6) & PARAMETER SLIDER -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Bài tập vận dụng SGK (Trang 7)</div>
+          <span class="badge badge-teal">Lời giải 3 bước</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn bài tập trong SGK Toán 7 Tập 2 (Trang 7)</div>
+            <div class="preset-grid-3">
+              <button type="button" class="preset-btn active" data-t3-preset="b65">
+                <span>Bài 6.5 (Trang 7)</span>
+                <span class="preset-sub">Pha nước muối sinh lí (3 L / 27 g)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t3-preset="vd2">
+                <span>Vận dụng 2 (Trang 7)</span>
+                <span class="preset-sub">Gói bánh chưng (10 bánh / 5 kg)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t3-preset="b66">
+                <span>Bài 6.6 (Trang 7)</span>
+                <span class="preset-sub">Máy cày cánh đồng (14 ngày, 18 máy)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t3-preset="b63a">
+                <span>Bài 6.3a (Trang 7)</span>
+                <span class="preset-sub">Tìm x: x / (-5) = (-2) / 3</span>
+              </button>
+              <button type="button" class="preset-btn" data-t3-preset="b63b">
+                <span>Bài 6.3b (Trang 7)</span>
+                <span class="preset-sub">Tìm x: 1,2 : x = 0,3 : 2,5</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Thay đổi đại lượng đề bài để xem x tự động cập nhật</div>
+            <div class="slider-row">
+              <span id="t3-sl-label">Khối lượng muối (g):</span>
+              <input type="range" id="t3-param-slider" min="9" max="90" step="9" value="45">
+              <span id="t3-param-val" class="val-pill">45 g</span>
+            </div>
+          </div>
+
+          <div class="step-list" id="t3-steps"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function fmtVN(num, decimals) {
+        const n = Number(num);
+        if (Math.abs(n - Math.round(n)) < 1e-9 && decimals === undefined) {
+          return String(Math.round(n));
+        }
+        const d = decimals !== undefined ? decimals : (Math.abs(n * 10 - Math.round(n * 10)) < 1e-6 ? 1 : 2);
+        return n.toFixed(d).replace(/\.?0+$/, "").replace(".", ",");
+      }
+
+      function gcd(x, y) {
+        let a = Math.round(Math.abs(x));
+        let b = Math.round(Math.abs(y));
+        while (b !== 0) {
+          const t = b;
+          b = a % b;
+          a = t;
+        }
+        return a || 1;
+      }
+
+      function simplifyRatio(num, den) {
+        const p = Math.round(num * 100);
+        const q = Math.round(den * 100);
+        const g = gcd(p, q);
+        let sn = p / g;
+        let sd = q / g;
+        if (sd < 0) {
+          sn = -sn;
+          sd = -sd;
+        }
+        return { n: sn, d: sd, str: sn + "/" + sd };
+      }
+
+      /* =====================================================
+         TAB NAVIGATION
+         ===================================================== */
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const workspaces = document.querySelectorAll(".workspace");
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-tab");
+          tabButtons.forEach(function (b) { b.classList.remove("active"); });
+          workspaces.forEach(function (w) { w.classList.remove("active"); });
+          btn.classList.add("active");
+          const pane = document.getElementById(target);
+          if (pane) pane.classList.add("active");
+        });
+      });
+
+      /* =====================================================
+         TAB 1: ĐỊNH NGHĨA TỈ LỆ THỨC
+         ===================================================== */
+      const t1Presets = {
+        hd1: {
+          title: "HĐ1 (TRANG 5): LÁ QUỐC KÌ CỘT CỜ LŨNG CÚ (6 m × 9 m) VÀ NHÀ BẠN LINH (0,8 m × 1,2 m)",
+          a: 6, b: 9, c: 0.8, d: 1.2,
+          scaleCD: 0.1,
+          slA: 6, slB: 9, slC: 8, slD: 12,
+          obj1: "Cờ Lũng Cú (6 m × 9 m)",
+          obj2: "Cờ nhà Linh (0,8 m × 1,2 m)",
+          note: "Hai lá quốc kì có cùng tỉ số chiều rộng và chiều dài bằng 2/3."
+        },
+        vd1: {
+          title: "VẬN DỤNG 1 (TRANG 6): MẶT SÂN CỎ MỸ ĐÌNH (68 m × 105 m) & BẢN VẼ CỦA NAM (13,6 cm × 21 cm)",
+          a: 68, b: 105, c: 13.6, d: 21,
+          scaleCD: 1,
+          fixedMode: true,
+          obj1: "Sân Mỹ Đình (68 m × 105 m)",
+          obj2: "Bản vẽ của Nam (13,6 cm × 21 cm)",
+          note: "Vì 68/105 = 13,6/21 nên bạn Nam đã vẽ mô phỏng mặt sân cỏ đúng tỉ lệ thực tế."
+        },
+        lt1: {
+          title: "LUYỆN TẬP 1 (TRANG 5): SO SÁNH HAI TỈ SỐ 0,5 : 1,25 VÀ (3/5) : (3/2)",
+          a: 0.5, b: 1.25, c: 0.6, d: 1.5,
+          scaleCD: 1,
+          fixedMode: true,
+          obj1: "Tỉ số 1: 0,5 : 1,25 = 2/5",
+          obj2: "Tỉ số 2: (3/5) : (3/2) = 2/5",
+          note: "Trong 3 tỉ số 4:20 (=1/5), 0,5:1,25 (=2/5) và (3/5):(3/2) (=2/5), hai tỉ số sau bằng nhau."
+        },
+        b61a: {
+          title: "BÀI 6.1a (TRANG 7): THAY TỈ SỐ 1,5 : 2,16 BẰNG TỈ SỐ GIỮA CÁC SỐ NGUYÊN (25 : 36)",
+          a: 1.5, b: 2.16, c: 25, d: 36,
+          scaleCD: 1,
+          fixedMode: true,
+          obj1: "Tỉ số thập phân 1,5 : 2,16",
+          obj2: "Tỉ số nguyên tối giản 25 : 36",
+          note: "1,5 : 2,16 = 150/216 = (150 : 6)/(216 : 6) = 25/36."
+        },
+        b62: {
+          title: "BÀI 6.2 (TRANG 7): LẬP TỈ LỆ THỨC TỪ HAI TỈ SỐ BẰNG NHAU (-3) : 4 VÀ 12 : (-16)",
+          a: -3, b: 4, c: 12, d: -16,
+          scaleCD: 1,
+          fixedMode: true,
+          obj1: "Tỉ số (-3) : 4 = -3/4",
+          obj2: "Tỉ số 12 : (-16) = -3/4",
+          note: "Hai tỉ số cùng bằng -3/4 nên ta lập được tỉ lệ thức (-3) : 4 = 12 : (-16)."
+        },
+        trap_neq: {
+          title: "BẪY SAI LẦM (LUYỆN TẬP 1 TRANG 5): HAI TỈ SỐ 4 : 20 VÀ 0,5 : 1,25 KHÔNG BẰNG NHAU",
+          a: 4, b: 20, c: 0.5, d: 1.25,
+          scaleCD: 1,
+          fixedMode: true,
+          obj1: "Tỉ số 4 : 20 = 1/5 = 0,2",
+          obj2: "Tỉ số 0,5 : 1,25 = 2/5 = 0,4",
+          note: "Vì 1/5 ≠ 2/5 nên hai tỉ số này KHÔNG lập thành một tỉ lệ thức!"
+        }
+      };
+
+      let currentT1Key = "hd1";
+      let customT1 = false;
+      const slA = document.getElementById("t1-sl-a");
+      const slB = document.getElementById("t1-sl-b");
+      const slC = document.getElementById("t1-sl-c");
+      const slD = document.getElementById("t1-sl-d");
+
+      function renderTab1() {
+        const cfg = t1Presets[currentT1Key];
+        let a, b, c, d;
+
+        if (!customT1 && cfg.fixedMode) {
+          a = cfg.a;
+          b = cfg.b;
+          c = cfg.c;
+          d = cfg.d;
+        } else if (!customT1 && currentT1Key === "hd1") {
+          a = parseInt(slA.value, 10);
+          b = parseInt(slB.value, 10);
+          c = parseInt(slC.value, 10) * 0.1;
+          d = parseInt(slD.value, 10) * 0.1;
+        } else {
+          a = parseInt(slA.value, 10);
+          b = parseInt(slB.value, 10);
+          c = parseInt(slC.value, 10);
+          d = parseInt(slD.value, 10);
+        }
+
+        document.getElementById("t1-val-a").textContent = "a = " + fmtVN(a);
+        document.getElementById("t1-val-b").textContent = "b = " + fmtVN(b);
+        document.getElementById("t1-val-c").textContent = "c = " + fmtVN(c);
+        document.getElementById("t1-val-d").textContent = "d = " + fmtVN(d);
+        document.getElementById("t1-svg-title").textContent = customT1
+          ? "THỬ NGHIỆM TỰ DO: KIỂM TRA HAI TỈ SỐ a/b VÀ c/d CÓ LẬP THÀNH TỈ LỆ THỨC KHÔNG"
+          : cfg.title;
+
+        const r1 = simplifyRatio(a, b);
+        const r2 = simplifyRatio(c, d);
+        const isEqual = Math.abs(a * d - b * c) < 1e-6;
+
+        const badge = document.getElementById("t1-badge");
+        badge.textContent = isEqual ? "Lập được tỉ lệ thức: a/b = c/d" : "Không lập được tỉ lệ thức (a/b ≠ c/d)";
+        badge.className = "badge " + (isEqual ? "badge-teal" : "badge-rose");
+
+        // Draw Geometric Proportional Rectangles in Left SVG Panel
+        const geomGroup = document.getElementById("t1-geom-group");
+        geomGroup.innerHTML = "";
+
+        const ox = 42;
+        const oy = 264;
+        const maxW = 280;
+        const maxH = 165;
+
+        // Normalize rectangle 1 and rectangle 2 dimensions for visual display
+        const absA = Math.max(1, Math.abs(a));
+        const absB = Math.max(1, Math.abs(b));
+        const absC = Math.max(1, Math.abs(c));
+        const absD = Math.max(1, Math.abs(d));
+
+        const w1 = Math.min(maxW, Math.max(70, (absB / Math.max(absB, absD)) * 250));
+        const ratio1 = Math.min(1.4, Math.max(0.2, absA / absB));
+        const h1 = Math.min(maxH, w1 * ratio1 * 0.85);
+
+        const w2 = Math.min(maxW * 0.72, Math.max(48, w1 * 0.58));
+        const ratio2 = Math.min(1.4, Math.max(0.2, absC / absD));
+        const h2 = Math.min(maxH, w2 * ratio2 * 0.85);
+
+        // Outer Rectangle 1 (a : b)
+        const rect1 = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect1.setAttribute("x", String(ox));
+        rect1.setAttribute("y", (oy - h1).toFixed(1));
+        rect1.setAttribute("width", w1.toFixed(1));
+        rect1.setAttribute("height", h1.toFixed(1));
+        rect1.setAttribute("fill", "#EFF6FF");
+        rect1.setAttribute("stroke", "#1D4ED8");
+        rect1.setAttribute("stroke-width", "2.5");
+        geomGroup.appendChild(rect1);
+
+        // Inner Rectangle 2 (c : d)
+        const rect2 = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect2.setAttribute("x", String(ox));
+        rect2.setAttribute("y", (oy - h2).toFixed(1));
+        rect2.setAttribute("width", w2.toFixed(1));
+        rect2.setAttribute("height", h2.toFixed(1));
+        rect2.setAttribute("fill", isEqual ? "#ECFDF5" : "#FFF1F2");
+        rect2.setAttribute("stroke", isEqual ? "#059669" : "#E11D48");
+        rect2.setAttribute("stroke-width", "2.5");
+        geomGroup.appendChild(rect2);
+
+        // Diagonal ray from origin through top-right of Rect 1
+        const diag1 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        diag1.setAttribute("x1", String(ox));
+        diag1.setAttribute("y1", String(oy));
+        diag1.setAttribute("x2", (ox + w1).toFixed(1));
+        diag1.setAttribute("y2", (oy - h1).toFixed(1));
+        diag1.setAttribute("stroke", isEqual ? "#059669" : "#1D4ED8");
+        diag1.setAttribute("stroke-width", "2");
+        diag1.setAttribute("stroke-dasharray", "5 3");
+        geomGroup.appendChild(diag1);
+
+        // Corner points
+        const p1 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        p1.setAttribute("cx", (ox + w1).toFixed(1));
+        p1.setAttribute("cy", (oy - h1).toFixed(1));
+        p1.setAttribute("r", "5");
+        p1.setAttribute("fill", "#1D4ED8");
+        geomGroup.appendChild(p1);
+
+        const p2 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        p2.setAttribute("cx", (ox + w2).toFixed(1));
+        p2.setAttribute("cy", (oy - h2).toFixed(1));
+        p2.setAttribute("r", "5");
+        p2.setAttribute("fill", isEqual ? "#059669" : "#E11D48");
+        geomGroup.appendChild(p2);
+
+        // Labels for rectangles
+        const lbl1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        lbl1.setAttribute("x", (ox + w1 + 8).toFixed(1));
+        lbl1.setAttribute("y", (oy - h1 + 14).toFixed(1));
+        lbl1.setAttribute("fill", "#1D4ED8");
+        lbl1.setAttribute("font-size", "11.5");
+        lbl1.setAttribute("font-weight", "800");
+        lbl1.textContent = "Tỉ số 1: " + fmtVN(a) + "/" + fmtVN(b) + " = " + r1.str;
+        geomGroup.appendChild(lbl1);
+
+        const lbl2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        lbl2.setAttribute("x", (ox + w2 + 8).toFixed(1));
+        lbl2.setAttribute("y", (oy - h2 + 14).toFixed(1));
+        lbl2.setAttribute("fill", isEqual ? "#059669" : "#E11D48");
+        lbl2.setAttribute("font-size", "11.5");
+        lbl2.setAttribute("font-weight", "800");
+        lbl2.textContent = "Tỉ số 2: " + fmtVN(c) + "/" + fmtVN(d) + " = " + r2.str;
+        geomGroup.appendChild(lbl2);
+
+        const rayNote = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        rayNote.setAttribute("x", String(ox));
+        rayNote.setAttribute("y", "286");
+        rayNote.setAttribute("fill", isEqual ? "#059669" : "#E11D48");
+        rayNote.setAttribute("font-size", "11");
+        rayNote.setAttribute("font-weight", "700");
+        rayNote.textContent = isEqual
+          ? "Hai đỉnh nằm trên cùng một tia đường chéo → Đồng dạng đúng tỉ lệ!"
+          : "Hai đỉnh lệch khỏi đường chéo → Khác tỉ lệ (" + r1.str + " ≠ " + r2.str + ")";
+        geomGroup.appendChild(rayNote);
+
+        // Right Panel: Anatomy of a : b = c : d (Ngoại tỉ & Trung tỉ)
+        const anat = document.getElementById("t1-anatomy-group");
+        anat.innerHTML =
+          "<rect x='418' y='84' width='234' height='46' fill='#F8FAFC' stroke='#CBD5E1' stroke-width='1.5'/>" +
+          "<text x='535' y='103' text-anchor='middle' fill='#64748B' font-size='10.5' font-weight='800'>CÁCH VIẾT DẠNG PHÂN SỐ:</text>" +
+          "<text x='535' y='122' text-anchor='middle' fill='#0F172A' font-size='14' font-weight='800'>" +
+            fmtVN(a) + " / " + fmtVN(b) + (isEqual ? "  =  " : "  ≠  ") + fmtVN(c) + " / " + fmtVN(d) +
+          "</text>" +
+
+          "<rect x='418' y='140' width='234' height='58' fill='#F8FAFC' stroke='#CBD5E1' stroke-width='1.5'/>" +
+          "<text x='535' y='158' text-anchor='middle' fill='#64748B' font-size='10.5' font-weight='800'>CÁCH VIẾT DẠNG PHÉP CHIA:</text>" +
+          "<text x='535' y='182' text-anchor='middle' fill='#0F172A' font-size='14' font-weight='800'>" +
+            "<tspan fill='#1D4ED8'>" + fmtVN(a) + "</tspan> : <tspan fill='#D97706'>" + fmtVN(b) + "</tspan>" +
+            (isEqual ? " = " : " ≠ ") +
+            "<tspan fill='#D97706'>" + fmtVN(c) + "</tspan> : <tspan fill='#1D4ED8'>" + fmtVN(d) + "</tspan>" +
+          "</text>" +
+
+          "<rect x='418' y='208' width='113' height='76' fill='#EFF6FF' stroke='#1D4ED8' stroke-width='1.5'/>" +
+          "<text x='474' y='228' text-anchor='middle' fill='#1D4ED8' font-size='11' font-weight='800'>SỐ HẠNG NGOÀI</text>" +
+          "<text x='474' y='244' text-anchor='middle' fill='#1D4ED8' font-size='10.5' font-weight='700'>(Ngoại tỉ: a, d)</text>" +
+          "<text x='474' y='268' text-anchor='middle' fill='#0F172A' font-size='13' font-weight='800'>" + fmtVN(a) + " và " + fmtVN(d) + "</text>" +
+
+          "<rect x='539' y='208' width='113' height='76' fill='#FFFBEB' stroke='#D97706' stroke-width='1.5'/>" +
+          "<text x='595' y='228' text-anchor='middle' fill='#D97706' font-size='11' font-weight='800'>SỐ HẠNG TRONG</text>" +
+          "<text x='595' y='244' text-anchor='middle' fill='#D97706' font-size='10.5' font-weight='700'>(Trung tỉ: b, c)</text>" +
+          "<text x='595' y='268' text-anchor='middle' fill='#0F172A' font-size='13' font-weight='800'>" + fmtVN(b) + " và " + fmtVN(c) + "</text>";
+
+        // Bottom Verdict
+        const v1 = document.getElementById("t1-verdict-line1");
+        const v2 = document.getElementById("t1-verdict-line2");
+        v1.textContent = "Rút gọn tỉ số thứ nhất: " + fmtVN(a) + " : " + fmtVN(b) + " = " + r1.str +
+          "  |  Rút gọn tỉ số thứ hai: " + fmtVN(c) + " : " + fmtVN(d) + " = " + r2.str + ".";
+        if (isEqual) {
+          v2.textContent = "Vì hai tỉ số cùng bằng " + r1.str + " nên lập được tỉ lệ thức: " +
+            fmtVN(a) + "/" + fmtVN(b) + " = " + fmtVN(c) + "/" + fmtVN(d) + ".";
+          v2.setAttribute("fill", "#059669");
+        } else {
+          v2.textContent = "Vì " + r1.str + " ≠ " + r2.str + " nên hai tỉ số này KHÔNG lập thành một tỉ lệ thức.";
+          v2.setAttribute("fill", "#E11D48");
+        }
+
+        document.getElementById("t1-formula-right").textContent =
+          "Ngoại tỉ: " + fmtVN(a) + ", " + fmtVN(d) + " · Trung tỉ: " + fmtVN(b) + ", " + fmtVN(c);
+
+        // Steps
+        document.getElementById("t1-steps").innerHTML =
+          "<div class='step-card'>" +
+            "<div class='step-head'><span>Bước 1 · Rút gọn từng tỉ số về phân số tối giản</span><span>SGK Tr.5</span></div>" +
+            "<div>Tỉ số thứ nhất: " + fmtVN(a) + " : " + fmtVN(b) + " = <strong>" + r1.str + "</strong>.<br>Tỉ số thứ hai: " + fmtVN(c) + " : " + fmtVN(d) + " = <strong>" + r2.str + "</strong>.</div>" +
+          "</div>" +
+          "<div class='step-card step-amber'>" +
+            "<div class='step-head'><span>Bước 2 · So sánh hai tỉ số vừa rút gọn</span><span>So sánh</span></div>" +
+            "<div>Ta thấy " + r1.str + (isEqual ? " = " : " ≠ ") + r2.str + ". " + (customT1 ? "" : cfg.note) + "</div>" +
+          "</div>" +
+          "<div class='step-card " + (isEqual ? "step-teal" : "step-rose") + "'>" +
+            "<div class='step-head'><span>Bước 3 · Kết luận tỉ lệ thức</span><span>" + (isEqual ? "Hợp lệ" : "Không bằng nhau") + "</span></div>" +
+            "<div>" + (isEqual
+              ? "Vậy ta lập được tỉ lệ thức: <strong>" + fmtVN(a) + " : " + fmtVN(b) + " = " + fmtVN(c) + " : " + fmtVN(d) + "</strong> (hay " + fmtVN(a) + "/" + fmtVN(b) + " = " + fmtVN(c) + "/" + fmtVN(d) + ")."
+              : "Hai tỉ số không bằng nhau nên không lập được tỉ lệ thức.") + "</div>" +
+          "</div>";
+      }
+
+      document.querySelectorAll("[data-t1-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t1-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT1Key = btn.getAttribute("data-t1-preset");
+          customT1 = false;
+          if (currentT1Key === "hd1") {
+            slA.value = "6"; slB.value = "9"; slC.value = "8"; slD.value = "12";
+          } else if (currentT1Key === "b62") {
+            slA.value = "-3"; slB.value = "4"; slC.value = "12"; slD.value = "16";
+          }
+          renderTab1();
+        });
+      });
+
+      [slA, slB, slC, slD].forEach(function (sl) {
+        sl.addEventListener("input", function () {
+          customT1 = currentT1Key !== "hd1";
+          renderTab1();
+        });
+      });
+
+      /* =====================================================
+         TAB 2: TÍNH CHẤT TÍCH CHÉO & LẬP 4 TỈ LỆ THỨC
+         ===================================================== */
+      const t2Presets = {
+        lt2: {
+          title: "LUYỆN TẬP 2 (TRANG 6): LẬP 4 TỈ LỆ THỨC TỪ ĐẲNG THỨC 0,2 · 4,5 = 0,6 · 1,5",
+          a: 0.2, d: 4.5, b: 0.6, c: 1.5,
+          isTrap: false,
+          explain: "Luyện tập 2 (Trang 6): Từ đẳng thức 0,2 · 4,5 = 0,6 · 1,5 (cùng bằng 0,9), giữ một cặp tích làm ngoại tỉ và cặp kia làm trung tỉ để lập 4 tỉ lệ thức."
+        },
+        b64: {
+          title: "BÀI 6.4 (TRANG 7): LẬP 4 TỈ LỆ THỨC TỪ ĐẲNG THỨC 14 · (-15) = (-10) · 21",
+          a: 14, d: -15, b: -10, c: 21,
+          isTrap: false,
+          explain: "Bài 6.4 (Trang 7): Từ đẳng thức 14 · (-15) = (-10) · 21 (cùng bằng -210), ta chia hai vế để thu được đúng 4 tỉ lệ thức."
+        },
+        vd3: {
+          title: "HĐ3 – HĐ4 (TRANG 6): TỪ ĐẲNG THỨC 6 · 1,2 = 9 · 0,8 (= 7,2) SUY RA 4 TỈ LỆ THỨC",
+          a: 6, d: 1.2, b: 9, c: 0.8,
+          isTrap: false,
+          explain: "HĐ3–4 (Trang 6): Tích hai ngoại tỉ 6 · 1,2 = 7,2 bằng tích hai trung tỉ 9 · 0,8 = 7,2."
+        },
+        trap_pos: {
+          title: "CẢNH BÁO BẪY: ĐẶT HAI THỪA SỐ CÙNG VẾ (14 VÀ -15) CÙNG Ở TỬ SỐ HOẶC MẪU SỐ",
+          a: 14, d: -15, b: -10, c: 21,
+          isTrap: true,
+          explain: "Bẫy sai lầm: Từ 14 · (-15) = (-10) · 21, nếu viết nhầm 14/(-10) = (-15)/21 thì tích chéo trở thành 14 · 21 = 294 ≠ (-10) · (-15) = 150!"
+        }
+      };
+
+      let currentT2Key = "lt2";
+      const t2CardSlider = document.getElementById("t2-card-slider");
+
+      function renderTab2() {
+        const cfg = t2Presets[currentT2Key];
+        const selCard = parseInt(t2CardSlider.value, 10);
+        document.getElementById("t2-card-val").textContent = "Mẫu #" + (selCard + 1);
+        document.getElementById("t2-svg-title").textContent = cfg.title;
+
+        const a = cfg.a;
+        const b = cfg.b;
+        const c = cfg.c;
+        const d = cfg.d;
+
+        const fourList = [
+          { num1: a, den1: b, num2: c, den2: d, label: "(1) a/b = c/d" },
+          { num1: a, den1: c, num2: b, den2: d, label: "(2) a/c = b/d" },
+          { num1: d, den1: b, num2: c, den2: a, label: "(3) d/b = c/a" },
+          { num1: d, den1: c, num2: b, den2: a, label: "(4) d/c = b/a" }
+        ];
+
+        const activeProp = cfg.isTrap
+          ? { num1: a, den1: b, num2: d, den2: c, label: "SAI: a/b = d/c" }
+          : fourList[selCard];
+
+        const prodExt = activeProp.num1 * activeProp.den2;
+        const prodMid = activeProp.den1 * activeProp.num2;
+        const isOk = Math.abs(prodExt - prodMid) < 1e-6;
+
+        const badge = document.getElementById("t2-badge");
+        badge.textContent = isOk
+          ? "Tích chéo khớp: " + fmtVN(prodExt) + " = " + fmtVN(prodMid)
+          : "SAI TÍCH CHÉO: " + fmtVN(prodExt) + " ≠ " + fmtVN(prodMid);
+        badge.className = "badge " + (isOk ? "badge-teal" : "badge-rose");
+
+        // Left Cross-Multiplication SVG
+        const crossGroup = document.getElementById("t2-cross-group");
+        crossGroup.innerHTML =
+          // Diagonal Arrows
+          "<line x1='88' y1='124' x2='232' y2='212' stroke='#1D4ED8' stroke-width='3'/>" +
+          "<line x1='88' y1='212' x2='232' y2='124' stroke='#D97706' stroke-width='3'/>" +
+          // Fraction bars & equal sign
+          "<line x1='52' y1='168' x2='124' y2='168' stroke='#0B2B4D' stroke-width='3'/>" +
+          "<line x1='196' y1='168' x2='268' y2='168' stroke='#0B2B4D' stroke-width='3'/>" +
+          "<text x='160' y='175' text-anchor='middle' fill='" + (isOk ? "#059669" : "#E11D48") + "' font-size='22' font-weight='800'>" + (isOk ? "=" : "≠") + "</text>" +
+
+          // 4 Term Boxes
+          "<rect x='56' y='98' width='64' height='36' fill='#EFF6FF' stroke='#1D4ED8' stroke-width='2'/>" +
+          "<text x='88' y='121' text-anchor='middle' fill='#1D4ED8' font-size='14' font-weight='800'>" + fmtVN(activeProp.num1) + "</text>" +
+
+          "<rect x='56' y='198' width='64' height='36' fill='#FFFBEB' stroke='#D97706' stroke-width='2'/>" +
+          "<text x='88' y='221' text-anchor='middle' fill='#D97706' font-size='14' font-weight='800'>" + fmtVN(activeProp.den1) + "</text>" +
+
+          "<rect x='200' y='98' width='64' height='36' fill='#FFFBEB' stroke='#D97706' stroke-width='2'/>" +
+          "<text x='232' y='121' text-anchor='middle' fill='#D97706' font-size='14' font-weight='800'>" + fmtVN(activeProp.num2) + "</text>" +
+
+          "<rect x='200' y='198' width='64' height='36' fill='#EFF6FF' stroke='#1D4ED8' stroke-width='2'/>" +
+          "<text x='232' y='221' text-anchor='middle' fill='#1D4ED8' font-size='14' font-weight='800'>" + fmtVN(activeProp.den2) + "</text>" +
+
+          // Bottom Cross Product summary inside box
+          "<rect x='28' y='248' width='266' height='38' fill='" + (isOk ? "#ECFDF5" : "#FFF1F2") + "' stroke='" + (isOk ? "#059669" : "#E11D48") + "' stroke-width='1.5'/>" +
+          "<text x='161' y='271' text-anchor='middle' fill='" + (isOk ? "#059669" : "#E11D48") + "' font-size='11.5' font-weight='800'>" +
+            fmtVN(activeProp.num1) + " · " + fmtVN(activeProp.den2) + " (" + fmtVN(prodExt) + ") " +
+            (isOk ? "=" : "≠") + " " +
+            fmtVN(activeProp.den1) + " · " + fmtVN(activeProp.num2) + " (" + fmtVN(prodMid) + ")" +
+          "</text>";
+
+        // Right 4 Proportions Grid
+        const fourGroup = document.getElementById("t2-four-group");
+        fourGroup.innerHTML = "";
+        fourList.forEach(function (item, idx) {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const x = 328 + col * 166;
+          const y = 84 + row * 102;
+          const isSel = !cfg.isTrap && idx === selCard;
+
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.style.cursor = "pointer";
+          g.addEventListener("click", function () {
+            t2CardSlider.value = String(idx);
+            renderTab2();
+          });
+
+          const box = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          box.setAttribute("x", String(x));
+          box.setAttribute("y", String(y));
+          box.setAttribute("width", "156");
+          box.setAttribute("height", "90");
+          box.setAttribute("fill", isSel ? "#EFF6FF" : "#F8FAFC");
+          box.setAttribute("stroke", isSel ? "#1D4ED8" : "#CBD5E1");
+          box.setAttribute("stroke-width", isSel ? "2.5" : "1.5");
+          g.appendChild(box);
+
+          const head = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          head.setAttribute("x", String(x + 78));
+          head.setAttribute("y", String(y + 19));
+          head.setAttribute("text-anchor", "middle");
+          head.setAttribute("fill", isSel ? "#1D4ED8" : "#64748B");
+          head.setAttribute("font-size", "11");
+          head.setAttribute("font-weight", "800");
+          head.textContent = "Tỉ lệ thức " + item.label;
+          g.appendChild(head);
+
+          const eq = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          eq.setAttribute("x", String(x + 78));
+          eq.setAttribute("y", String(y + 48));
+          eq.setAttribute("text-anchor", "middle");
+          eq.setAttribute("fill", "#0F172A");
+          eq.setAttribute("font-size", "14");
+          eq.setAttribute("font-weight", "800");
+          eq.textContent = fmtVN(item.num1) + "/" + fmtVN(item.den1) + " = " + fmtVN(item.num2) + "/" + fmtVN(item.den2);
+          g.appendChild(eq);
+
+          const ratioVal = simplifyRatio(item.num1, item.den1).str;
+          const sub = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          sub.setAttribute("x", String(x + 78));
+          sub.setAttribute("y", String(y + 73));
+          sub.setAttribute("text-anchor", "middle");
+          sub.setAttribute("fill", "#059669");
+          sub.setAttribute("font-size", "11");
+          sub.setAttribute("font-weight", "700");
+          sub.textContent = "Cùng giá trị = " + ratioVal;
+          g.appendChild(sub);
+
+          fourGroup.appendChild(g);
+        });
+
+        // Bottom Status Banner
+        document.getElementById("t2-status-line1").textContent =
+          "Đẳng thức tích gốc: (" + fmtVN(a) + ") · (" + fmtVN(d) + ") = (" + fmtVN(b) + ") · (" + fmtVN(c) + ") = " + fmtVN(a * d) + ".";
+        const st2 = document.getElementById("t2-status-line2");
+        st2.textContent = cfg.explain;
+        st2.setAttribute("fill", cfg.isTrap ? "#E11D48" : "#059669");
+
+        // Table Update
+        const tbody = document.getElementById("t2-table-body");
+        let rowsHtml = "";
+        fourList.forEach(function (it, idx) {
+          const isSel = !cfg.isTrap && idx === selCard;
+          const st = isSel ? "background-color:#EFF6FF;font-weight:800;" : "";
+          rowsHtml += "<tr style='" + st + "'>" +
+            "<td>#" + (idx + 1) + "</td>" +
+            "<td><strong>" + fmtVN(it.num1) + " / " + fmtVN(it.den1) + " = " + fmtVN(it.num2) + " / " + fmtVN(it.den2) + "</strong></td>" +
+            "<td style='color:#1D4ED8;'>" + fmtVN(it.num1) + " và " + fmtVN(it.den2) + "</td>" +
+            "<td style='color:#D97706;'>" + fmtVN(it.den1) + " và " + fmtVN(it.num2) + "</td>" +
+            "<td style='color:#059669;font-weight:700;'>" + simplifyRatio(it.num1, it.den1).str + "</td>" +
+            "</tr>";
+        });
+        tbody.innerHTML = rowsHtml;
+
+        // Steps
+        document.getElementById("t2-steps").innerHTML =
+          "<div class='step-card'>" +
+            "<div class='step-head'><span>Bước 1 · Kiểm tra đẳng thức tích a · d = b · c</span><span>SGK Tr.6</span></div>" +
+            "<div>Ta có: " + fmtVN(a) + " · (" + fmtVN(d) + ") = <strong>" + fmtVN(a * d) + "</strong> và (" + fmtVN(b) + ") · (" + fmtVN(c) + ") = <strong>" + fmtVN(b * c) + "</strong>.</div>" +
+          "</div>" +
+          "<div class='step-card " + (cfg.isTrap ? "step-rose" : "step-teal") + "'>" +
+            "<div class='step-head'><span>Bước 2 · Quy tắc đặt chéo khi lập 4 tỉ lệ thức</span><span>Quy tắc</span></div>" +
+            "<div>Hai thừa số thuộc cùng một tích (" + fmtVN(a) + " và " + fmtVN(d) + ", hoặc " + fmtVN(b) + " và " + fmtVN(c) + ") luôn phải đứng ở <strong>hai vị trí chéo nhau</strong> (cùng là ngoại tỉ hoặc cùng là trung tỉ).</div>" +
+          "</div>";
+      }
+
+      document.querySelectorAll("[data-t2-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t2-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT2Key = btn.getAttribute("data-t2-preset");
+          t2CardSlider.value = "0";
+          renderTab2();
+        });
+      });
+
+      t2CardSlider.addEventListener("input", renderTab2);
+
+      /* =====================================================
+         TAB 3: TÌM X & GIẢI TOÁN THỰC TẾ (TRANG 7)
+         ===================================================== */
+      const t3Presets = {
+        b65: {
+          badge: "Bài 6.5 (Trang 7) · Nước muối sinh lí",
+          title: "BÀI 6.5 (TRANG 7): TÍNH SỐ LÍT NƯỚC TINH KHIẾT PHA NƯỚC MUỐI SINH LÍ",
+          slLabel: "Lượng muối cần pha (g):",
+          slMin: 9, slMax: 90, slStep: 9, slDefault: 45,
+          slUnit: " g"
+        },
+        vd2: {
+          badge: "Vận dụng 2 (Trang 7) · Gói bánh chưng",
+          title: "VẬN DỤNG 2 (TRANG 7): TÍNH SỐ KILÔGAM GẠO NẾP GÓI BÁNH CHƯNG GỬI VÙNG LŨ",
+          slLabel: "Số bánh chưng cần gói:",
+          slMin: 10, slMax: 90, slStep: 5, slDefault: 45,
+          slUnit: " chiếc"
+        },
+        b66: {
+          badge: "Bài 6.6 (Trang 7) · Máy cày cánh đồng",
+          title: "BÀI 6.6 (TRANG 7): TÍNH SỐ MÁY CÀY CẦN DÙNG ĐỂ CÀY XONG CÁNH ĐỒNG",
+          slLabel: "Số ngày muốn hoàn thành:",
+          slMin: 6, slMax: 21, slStep: 3, slDefault: 12,
+          slUnit: " ngày"
+        },
+        b63a: {
+          badge: "Bài 6.3a (Trang 7) · Tìm x",
+          title: "BÀI 6.3a (TRANG 7): TÌM x TRONG TỈ LỆ THỨC x / (-5) = (-2) / 3",
+          slLabel: "Tử số vế phải c:",
+          slMin: -6, slMax: 6, slStep: 1, slDefault: -2,
+          slUnit: ""
+        },
+        b63b: {
+          badge: "Bài 6.3b (Trang 7) · Tìm x",
+          title: "BÀI 6.3b (TRANG 7): TÌM x TRONG TỈ LỆ THỨC 1,2 : x = 0,3 : 2,5",
+          slLabel: "Số hạng cuối d:",
+          slMin: 1, slMax: 5, slStep: 0.5, slDefault: 2.5,
+          slUnit: ""
+        }
+      };
+
+      let currentT3Key = "b65";
+      const t3Slider = document.getElementById("t3-param-slider");
+
+      function renderTab3() {
+        const cfg = t3Presets[currentT3Key];
+        const param = parseFloat(t3Slider.value);
+
+        document.getElementById("t3-badge").textContent = cfg.badge;
+        document.getElementById("t3-svg-title").textContent = cfg.title;
+        document.getElementById("t3-sl-label").textContent = cfg.slLabel;
+        document.getElementById("t3-param-val").textContent = fmtVN(param) + cfg.slUnit;
+
+        const eqGroup = document.getElementById("t3-eq-group");
+        const visGroup = document.getElementById("t3-vis-group");
+        const stepsEl = document.getElementById("t3-steps");
+        const ans1 = document.getElementById("t3-ans-line1");
+        const ans2 = document.getElementById("t3-ans-line2");
+
+        let n1, d1, n2, d2, xVal, xStr, crossFormulaStr;
+
+        if (currentT3Key === "b65") {
+          // 3 / 27 = x / param
+          const salt = param;
+          xVal = (3 * salt) / 27;
+          xStr = fmtVN(xVal);
+          n1 = "3"; d1 = "27"; n2 = "x"; d2 = fmtVN(salt);
+          crossFormulaStr = "x = (3 · " + fmtVN(salt) + ") : 27 = " + xStr + " (lít)";
+
+          visGroup.innerHTML =
+            "<rect x='330' y='88' width='320' height='84' fill='#F8FAFC' stroke='#1D4ED8' stroke-width='1.5'/>" +
+            "<text x='342' y='110' fill='#1D4ED8' font-size='12' font-weight='800'>Mức chuẩn: 27 g muối ↔ 3 lít nước tinh khiết</text>" +
+            "<rect x='342' y='124' width='120' height='24' fill='#1D4ED8'/>" +
+            "<text x='470' y='141' fill='#0F172A' font-size='11.5' font-weight='700'>Tỉ lệ: 3/27 = 1/9 (lít/gam)</text>" +
+
+            "<rect x='330' y='188' width='320' height='92' fill='#ECFDF5' stroke='#059669' stroke-width='2'/>" +
+            "<text x='342' y='210' fill='#059669' font-size='12' font-weight='800'>Cần pha: " + fmtVN(salt) + " g muối ↔ x = " + xStr + " lít nước</text>" +
+            "<rect x='342' y='224' width='" + Math.min(280, Math.round(xVal * 32)) + "' height='26' fill='#059669'/>" +
+            "<text x='342' y='268' fill='#0F172A' font-size='11.5' font-weight='700'>Kiểm tra tỉ lệ: " + xStr + " / " + fmtVN(salt) + " = 1/9 (Đúng nồng độ nước muối sinh lí)</text>";
+
+          ans1.textContent = "Tỉ lệ thức lập được: 3 / 27 = x / " + fmtVN(salt) + "  ⇒  27 · x = 3 · " + fmtVN(salt) + " = " + fmtVN(3 * salt) + ".";
+          ans2.textContent = "Đáp số Bài 6.5: Cần pha " + fmtVN(salt) + " g muối với x = " + xStr + " lít nước tinh khiết.";
+
+          stepsEl.innerHTML =
+            "<div class='step-card'>" +
+              "<div class='step-head'><span>Bước 1 · Gọi ẩn và lập tỉ lệ thức (Bài 6.5 Tr.7)</span><span>Lập tỉ lệ thức</span></div>" +
+              "<div>Gọi số lít nước tinh khiết cần dùng là <em>x</em> (lít, <em>x</em> &gt; 0). Vì tỉ lệ nước và muối không đổi nên ta có tỉ lệ thức: <strong>3 / 27 = x / " + fmtVN(salt) + "</strong>.</div>" +
+            "</div>" +
+            "<div class='step-card step-amber'>" +
+              "<div class='step-head'><span>Bước 2 · Áp dụng tính chất tích chéo</span><span>27 · x = 3 · " + fmtVN(salt) + "</span></div>" +
+              "<div>Suy ra: 27 · <em>x</em> = 3 · " + fmtVN(salt) + " = " + fmtVN(3 * salt) + " ⇒ <em>x</em> = " + fmtVN(3 * salt) + " : 27 = <strong>" + xStr + "</strong>.</div>" +
+            "</div>" +
+            "<div class='step-card step-teal'>" +
+              "<div class='step-head'><span>Bước 3 · Kết luận bài toán</span><span>Hoàn tất</span></div>" +
+              "<div>Vậy để pha " + fmtVN(salt) + " g muối thành nước muối sinh lí, cần dùng <strong>" + xStr + " lít</strong> nước tinh khiết.</div>" +
+            "</div>";
+        } else if (currentT3Key === "vd2") {
+          // 10 / 5 = param / x
+          const cakes = param;
+          xVal = (5 * cakes) / 10;
+          xStr = fmtVN(xVal);
+          n1 = "10"; d1 = "5"; n2 = fmtVN(cakes); d2 = "x";
+          crossFormulaStr = "x = (5 · " + fmtVN(cakes) + ") : 10 = " + xStr + " (kg)";
+
+          visGroup.innerHTML =
+            "<rect x='330' y='88' width='320' height='84' fill='#F8FAFC' stroke='#1D4ED8' stroke-width='1.5'/>" +
+            "<text x='342' y='110' fill='#1D4ED8' font-size='12' font-weight='800'>Mẫu chuẩn: 10 chiếc bánh chưng ↔ 5 kg gạo nếp</text>" +
+            "<rect x='342' y='124' width='60' height='24' fill='#1D4ED8'/>" +
+            "<text x='412' y='141' fill='#0F172A' font-size='11.5' font-weight='700'>Mỗi chiếc bánh cần: 5 : 10 = 0,5 kg gạo nếp</text>" +
+
+            "<rect x='330' y='188' width='320' height='92' fill='#ECFDF5' stroke='#059669' stroke-width='2'/>" +
+            "<text x='342' y='210' fill='#059669' font-size='12' font-weight='800'>Gói gửi vùng lũ: " + fmtVN(cakes) + " chiếc bánh ↔ x = " + xStr + " kg gạo</text>" +
+            "<rect x='342' y='224' width='" + Math.min(280, Math.round(xVal * 6)) + "' height='26' fill='#059669'/>" +
+            "<text x='342' y='268' fill='#0F172A' font-size='11.5' font-weight='700'>Tỉ lệ thức: 10 / 5 = " + fmtVN(cakes) + " / " + xStr + " (= 2)</text>";
+
+          ans1.textContent = "Tỉ lệ thức: 10 / 5 = " + fmtVN(cakes) + " / x  ⇒  10 · x = 5 · " + fmtVN(cakes) + " = " + fmtVN(5 * cakes) + ".";
+          ans2.textContent = "Đáp số Vận dụng 2 (Trang 7): Bà Nam cần x = " + xStr + " kg gạo nếp để gói " + fmtVN(cakes) + " chiếc bánh chưng.";
+
+          stepsEl.innerHTML =
+            "<div class='step-card'>" +
+              "<div class='step-head'><span>Bước 1 · Lập tỉ lệ thức (Vận dụng 2 Tr.7)</span><span>Tỉ lệ thức</span></div>" +
+              "<div>Gọi số kg gạo nếp cần dùng là <em>x</em> (<em>x</em> &gt; 0). Ta có tỉ lệ thức: <strong>10 / 5 = " + fmtVN(cakes) + " / x</strong>.</div>" +
+            "</div>" +
+            "<div class='step-card step-amber'>" +
+              "<div class='step-head'><span>Bước 2 · Nhân chéo tìm x</span><span>10 · x = 5 · " + fmtVN(cakes) + "</span></div>" +
+              "<div>Suy ra: 10 · <em>x</em> = 5 · " + fmtVN(cakes) + " = " + fmtVN(5 * cakes) + " ⇒ <em>x</em> = " + fmtVN(5 * cakes) + " : 10 = <strong>" + xStr + " (kg)</strong>.</div>" +
+            "</div>";
+        } else if (currentT3Key === "b66") {
+          // 12 * x = 14 * 18 => 12 / 14 = 18 / x
+          const days = param;
+          xVal = (14 * 18) / days;
+          xStr = fmtVN(xVal);
+          n1 = fmtVN(days); d1 = "14"; n2 = "18"; d2 = "x";
+          crossFormulaStr = "x = (14 · 18) : " + fmtVN(days) + " = " + xStr + " (máy cày)";
+
+          visGroup.innerHTML =
+            "<rect x='330' y='88' width='320' height='84' fill='#F8FAFC' stroke='#1D4ED8' stroke-width='1.5'/>" +
+            "<text x='342' y='110' fill='#1D4ED8' font-size='12' font-weight='800'>Ban đầu: 14 ngày × 18 máy cày = 252 (ngày-máy)</text>" +
+            "<rect x='342' y='124' width='180' height='24' fill='#1D4ED8'/>" +
+            "<text x='342' y='162' fill='#334155' font-size='11' font-weight='700'>Khối lượng công việc cánh đồng không đổi = 252</text>" +
+
+            "<rect x='330' y='188' width='320' height='92' fill='#ECFDF5' stroke='#059669' stroke-width='2'/>" +
+            "<text x='342' y='210' fill='#059669' font-size='12' font-weight='800'>Rút ngắn còn " + fmtVN(days) + " ngày → Cần x = " + xStr + " máy cày</text>" +
+            "<rect x='342' y='224' width='" + Math.min(280, Math.round(xVal * 8)) + "' height='26' fill='#059669'/>" +
+            "<text x='342' y='268' fill='#0F172A' font-size='11.5' font-weight='700'>Đẳng thức tích: " + fmtVN(days) + " · x = 14 · 18 = 252</text>";
+
+          ans1.textContent = "Đẳng thức khối lượng công việc: " + fmtVN(days) + " · x = 14 · 18 = 252  (hay " + fmtVN(days) + "/14 = 18/x).";
+          ans2.textContent = "Đáp số Bài 6.6 (Trang 7): Muốn cày xong trong " + fmtVN(days) + " ngày phải sử dụng x = " + xStr + " máy cày.";
+
+          stepsEl.innerHTML =
+            "<div class='step-card'>" +
+              "<div class='step-head'><span>Bước 1 · Lập đẳng thức công việc (Bài 6.6 Tr.7)</span><span>14 · 18 = " + fmtVN(days) + " · x</span></div>" +
+              "<div>Gọi số máy cày cần dùng là <em>x</em>. Vì năng suất các máy như nhau nên tích số ngày và số máy không đổi: <strong>" + fmtVN(days) + " · x = 14 · 18</strong> (tương ứng tỉ lệ thức " + fmtVN(days) + "/14 = 18/x).</div>" +
+            "</div>" +
+            "<div class='step-card step-teal'>" +
+              "<div class='step-head'><span>Bước 2 · Tính số máy cày x</span><span>Kết luận</span></div>" +
+              "<div>Ta có: " + fmtVN(days) + " · <em>x</em> = 252 ⇒ <em>x</em> = 252 : " + fmtVN(days) + " = <strong>" + xStr + " (máy cày)</strong>.</div>" +
+            "</div>";
+        } else if (currentT3Key === "b63a") {
+          // x / (-5) = c / 3
+          const cVal = param;
+          const numProd = -5 * cVal;
+          const simp = simplifyRatio(numProd, 3);
+          xStr = simp.d === 1 ? String(simp.n) : (simp.n + "/" + simp.d);
+          n1 = "x"; d1 = "-5"; n2 = fmtVN(cVal); d2 = "3";
+          crossFormulaStr = "x = ((-5) · (" + fmtVN(cVal) + ")) : 3 = " + xStr;
+
+          visGroup.innerHTML =
+            "<rect x='330' y='88' width='320' height='190' fill='#F8FAFC' stroke='#1D4ED8' stroke-width='1.5'/>" +
+            "<text x='346' y='118' fill='#0B2B4D' font-size='13' font-weight='800'>TRÌNH BÀY BÀI 6.3a (TRANG 7):</text>" +
+            "<text x='346' y='150' fill='#0F172A' font-size='13' font-weight='700'>Ta có:  x / (-5) = " + fmtVN(cVal) + " / 3</text>" +
+            "<text x='346' y='180' fill='#1D4ED8' font-size='13' font-weight='700'>⇒  3 · x = (-5) · (" + fmtVN(cVal) + ")</text>" +
+            "<text x='346' y='210' fill='#1D4ED8' font-size='13' font-weight='700'>⇒  3 · x = " + fmtVN(numProd) + "</text>" +
+            "<text x='346' y='244' fill='#059669' font-size='14' font-weight='800'>⇒  x = " + xStr + "</text>";
+
+          ans1.textContent = "Áp dụng tính chất tỉ lệ thức: 3 · x = (-5) · (" + fmtVN(cVal) + ") = " + fmtVN(numProd) + ".";
+          ans2.textContent = "Đáp số Bài 6.3a: Vậy x = " + xStr + ".";
+
+          stepsEl.innerHTML =
+            "<div class='step-card'>" +
+              "<div class='step-head'><span>Bước 1 · Nhân chéo hai vế của tỉ lệ thức</span><span>Bài 6.3a Tr.7</span></div>" +
+              "<div>Từ <em>x</em> / (-5) = " + fmtVN(cVal) + " / 3 suy ra: <strong>3 · x = (-5) · (" + fmtVN(cVal) + ") = " + fmtVN(numProd) + "</strong>.</div>" +
+            "</div>" +
+            "<div class='step-card step-teal'>" +
+              "<div class='step-head'><span>Bước 2 · Chia hai vế cho 3 để tìm x</span><span>Kết quả</span></div>" +
+              "<div>Suy ra: <em>x</em> = " + fmtVN(numProd) + " : 3 = <strong>" + xStr + "</strong>.</div>" +
+            "</div>";
+        } else {
+          // 1,2 : x = 0,3 : dVal => 1,2 / x = 0,3 / dVal
+          const dVal = param;
+          xVal = (1.2 * dVal) / 0.3;
+          xStr = fmtVN(xVal);
+          n1 = "1,2"; d1 = "x"; n2 = "0,3"; d2 = fmtVN(dVal);
+          crossFormulaStr = "x = (1,2 · " + fmtVN(dVal) + ") : 0,3 = " + xStr;
+
+          visGroup.innerHTML =
+            "<rect x='330' y='88' width='320' height='190' fill='#F8FAFC' stroke='#1D4ED8' stroke-width='1.5'/>" +
+            "<text x='346' y='118' fill='#0B2B4D' font-size='13' font-weight='800'>TRÌNH BÀY BÀI 6.3b (TRANG 7):</text>" +
+            "<text x='346' y='150' fill='#0F172A' font-size='13' font-weight='700'>Ta có:  1,2 : x = 0,3 : " + fmtVN(dVal) + "  (hay 1,2/x = 0,3/" + fmtVN(dVal) + ")</text>" +
+            "<text x='346' y='180' fill='#1D4ED8' font-size='13' font-weight='700'>⇒  0,3 · x = 1,2 · " + fmtVN(dVal) + "</text>" +
+            "<text x='346' y='210' fill='#1D4ED8' font-size='13' font-weight='700'>⇒  0,3 · x = " + fmtVN(1.2 * dVal) + "</text>" +
+            "<text x='346' y='244' fill='#059669' font-size='14' font-weight='800'>⇒  x = " + fmtVN(1.2 * dVal) + " : 0,3 = " + xStr + "</text>";
+
+          ans1.textContent = "Đưa về dạng phân số: 1,2 / x = 0,3 / " + fmtVN(dVal) + "  ⇒  0,3 · x = 1,2 · " + fmtVN(dVal) + " = " + fmtVN(1.2 * dVal) + ".";
+          ans2.textContent = "Đáp số Bài 6.3b: Vậy x = " + xStr + ".";
+
+          stepsEl.innerHTML =
+            "<div class='step-card'>" +
+              "<div class='step-head'><span>Bước 1 · Viết tỉ lệ thức dưới dạng phân số</span><span>Bài 6.3b Tr.7</span></div>" +
+              "<div>Từ 1,2 : <em>x</em> = 0,3 : " + fmtVN(dVal) + " viết thành <strong>1,2 / x = 0,3 / " + fmtVN(dVal) + "</strong>.</div>" +
+            "</div>" +
+            "<div class='step-card step-teal'>" +
+              "<div class='step-head'><span>Bước 2 · Áp dụng tích chéo tìm x</span><span>Kết quả</span></div>" +
+              "<div>Ta có: 0,3 · <em>x</em> = 1,2 · " + fmtVN(dVal) + " = " + fmtVN(1.2 * dVal) + " ⇒ <em>x</em> = " + fmtVN(1.2 * dVal) + " : 0,3 = <strong>" + xStr + "</strong>.</div>" +
+            "</div>";
+        }
+
+        // Draw Left Equation Diagram
+        const isX1 = n1 === "x";
+        const isX2 = d1 === "x";
+        const isX3 = n2 === "x";
+        const isX4 = d2 === "x";
+
+        eqGroup.innerHTML =
+          "<line x1='88' y1='124' x2='232' y2='212' stroke='#1D4ED8' stroke-width='2.5' stroke-dasharray='4 3'/>" +
+          "<line x1='88' y1='212' x2='232' y2='124' stroke='#D97706' stroke-width='2.5' stroke-dasharray='4 3'/>" +
+          "<line x1='52' y1='168' x2='124' y2='168' stroke='#0B2B4D' stroke-width='3'/>" +
+          "<line x1='196' y1='168' x2='268' y2='168' stroke='#0B2B4D' stroke-width='3'/>" +
+          "<text x='160' y='175' text-anchor='middle' fill='#0B2B4D' font-size='22' font-weight='800'>=</text>" +
+
+          "<rect x='56' y='98' width='64' height='36' fill='" + (isX1 ? "#FFFBEB" : "#EFF6FF") + "' stroke='" + (isX1 ? "#D97706" : "#1D4ED8") + "' stroke-width='2'/>" +
+          "<text x='88' y='121' text-anchor='middle' fill='" + (isX1 ? "#D97706" : "#1D4ED8") + "' font-size='14' font-weight='800'>" + n1 + "</text>" +
+
+          "<rect x='56' y='198' width='64' height='36' fill='" + (isX2 ? "#FFFBEB" : "#EFF6FF") + "' stroke='" + (isX2 ? "#D97706" : "#1D4ED8") + "' stroke-width='2'/>" +
+          "<text x='88' y='221' text-anchor='middle' fill='" + (isX2 ? "#D97706" : "#1D4ED8") + "' font-size='14' font-weight='800'>" + d1 + "</text>" +
+
+          "<rect x='200' y='98' width='64' height='36' fill='" + (isX3 ? "#FFFBEB" : "#EFF6FF") + "' stroke='" + (isX3 ? "#D97706" : "#1D4ED8") + "' stroke-width='2'/>" +
+          "<text x='232' y='121' text-anchor='middle' fill='" + (isX3 ? "#D97706" : "#1D4ED8") + "' font-size='14' font-weight='800'>" + n2 + "</text>" +
+
+          "<rect x='200' y='198' width='64' height='36' fill='" + (isX4 ? "#FFFBEB" : "#EFF6FF") + "' stroke='" + (isX4 ? "#D97706" : "#1D4ED8") + "' stroke-width='2'/>" +
+          "<text x='232' y='221' text-anchor='middle' fill='" + (isX4 ? "#D97706" : "#1D4ED8") + "' font-size='14' font-weight='800'>" + d2 + "</text>" +
+
+          "<rect x='28' y='248' width='266' height='38' fill='#ECFDF5' stroke='#059669' stroke-width='1.5'/>" +
+          "<text x='161' y='271' text-anchor='middle' fill='#059669' font-size='12' font-weight='800'>" + crossFormulaStr + "</text>";
+
+        document.getElementById("t3-formula-right").textContent = crossFormulaStr;
+      }
+
+      document.querySelectorAll("[data-t3-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t3-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT3Key = btn.getAttribute("data-t3-preset");
+          const cfg = t3Presets[currentT3Key];
+          t3Slider.min = String(cfg.slMin);
+          t3Slider.max = String(cfg.slMax);
+          t3Slider.step = String(cfg.slStep);
+          t3Slider.value = String(cfg.slDefault);
+          renderTab3();
+        });
+      });
+
+      t3Slider.addEventListener("input", renderTab3);
+
+      // Initialize all 3 tabs
+      renderTab1();
+      renderTab2();
+      renderTab3();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toán 7 KNTT - Bài 17: Thu thập và phân loại dữ liệu | HPEduVerse MathLab</title>
+  <style>
+    :root {
+      --brand-navy: #0B2B4D;
+      --brand-coral: #FF6036;
+      --brand-white: #FFFFFF;
+      --bg-workspace: #F3F6FA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --border-line: #CBD5E1;
+      --border-strong: #94A3B8;
+      --math-cobalt: #1D4ED8;
+      --math-cobalt-Soft: #EFF6FF;
+      --math-amber: #D97706;
+      --math-amber-Soft: #FFFBEB;
+      --math-teal: #059669;
+      --math-teal-Soft: #ECFDF5;
+      --math-rose: #E11D48;
+      --math-rose-Soft: #FFF1F2;
+      --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Consolas", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-workspace);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: 60px 1fr;
+      overflow: hidden;
+    }
+
+    /* TOP NAVIGATION BAR - FLAT GEOMETRIC MINIMALIST */
+    .top-nav {
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 3px solid var(--brand-coral);
+      height: 60px;
+      overflow: hidden;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-safe-badge {
+      background-color: var(--brand-white);
+      width: 42px;
+      height: 42px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--brand-navy);
+      flex-shrink: 0;
+    }
+
+    .logo-safe-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-coral);
+    }
+
+    .brand-lesson {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+    }
+
+    .tab-btn {
+      background-color: transparent;
+      color: #E2E8F0;
+      border: 1px solid #1E4976;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      background-color: #153E6B;
+      color: var(--brand-white);
+    }
+
+    .tab-btn.active {
+      background-color: var(--brand-coral);
+      color: var(--brand-white);
+      border-color: var(--brand-coral);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+    }
+
+    .tab-btn.active .tab-num {
+      background-color: var(--brand-white);
+      color: var(--brand-navy);
+    }
+
+    /* WORKSPACE LAYOUT */
+    .workspace {
+      width: 100%;
+      height: calc(100dvh - 60px);
+      overflow: hidden;
+      padding: 12px 16px;
+      display: none;
+    }
+
+    .workspace.active {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-line);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1px solid currentColor;
+      text-transform: uppercase;
+    }
+
+    .badge-cobalt {
+      color: var(--math-cobalt);
+      background-color: var(--math-cobalt-Soft);
+    }
+
+    .badge-amber {
+      color: var(--math-amber);
+      background-color: var(--math-amber-Soft);
+    }
+
+    .badge-teal {
+      color: var(--math-teal);
+      background-color: var(--math-teal-Soft);
+    }
+
+    .badge-rose {
+      color: var(--math-rose);
+      background-color: var(--math-rose-Soft);
+    }
+
+    .panel-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .canvas-stage {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-line);
+      flex: 1;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canvas-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* CONTROLS & PRESET BUTTONS */
+    .control-section {
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-subtle);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 7px 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--math-cobalt);
+      background-color: var(--math-cobalt-Soft);
+    }
+
+    .preset-btn.active {
+      background-color: var(--math-cobalt);
+      color: var(--brand-white);
+      border-color: var(--math-cobalt);
+    }
+
+    .preset-btn.trap-btn.active {
+      background-color: var(--math-rose);
+      border-color: var(--math-rose);
+      color: var(--brand-white);
+    }
+
+    .preset-sub {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 68px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--math-cobalt);
+      cursor: pointer;
+    }
+
+    .val-pill {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      padding: 3px 6px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--math-cobalt);
+    }
+
+    /* TABLES & STEP CARDS */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background-color: var(--bg-card);
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-line);
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background-color: var(--brand-navy);
+      color: var(--brand-white);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border-line);
+      border-left: 4px solid var(--math-cobalt);
+      background-color: var(--bg-card);
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .step-card.step-amber {
+      border-left-color: var(--math-amber);
+      background-color: var(--math-amber-Soft);
+    }
+
+    .step-card.step-teal {
+      border-left-color: var(--math-teal);
+      background-color: var(--math-teal-Soft);
+    }
+
+    .step-card.step-rose {
+      border-left-color: var(--math-rose);
+      background-color: var(--math-rose-Soft);
+    }
+
+    .step-head {
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .formula-bar {
+      background-color: var(--bg-card);
+      border: 2px solid var(--brand-navy);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .survey-box {
+      border: 2px solid var(--brand-navy);
+      background-color: var(--bg-card);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .survey-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--brand-navy);
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border-line);
+      padding-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .check-pill {
+      display: inline-block;
+      border: 1px solid var(--brand-navy);
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 6px;
+      background-color: var(--bg-subtle);
+    }
+
+    .check-pill.checked {
+      background-color: var(--math-cobalt);
+      color: var(--brand-white);
+      border-color: var(--math-cobalt);
+    }
+
+    @media (max-width: 1024px) {
+      .workspace.active {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR WITH LOCKED HP_Symbol_Navy_Coral LOGO -->
+    <header class="top-nav">
+      <div class="brand-group">
+        <div class="logo-safe-badge" title="HPEduVerse Brand Identity v1.3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 516" width="430" height="516" role="img" aria-label="HPEduVerse">
+            <path fill="#0B2B4D" fill-rule="evenodd" d="M116,150 L75,174 L76,357 L116,381 L116,319 L117,318 L166,318 L168,320 L168,414 L208,438 L208,252 L207,251 L207,247 L208,246 L207,243 L208,241 L192,231 L180,225 L175,221 L167,218 L167,275 L166,276 L117,276 L116,275 Z M290,137 L214,177 L214,221 L259,196 L261,194 L270,190 L279,184 L288,180 L290,178 Z M7,139 L7,382 L22,392 L40,402 L45,406 L78,425 L83,429 L101,439 L106,443 L129,456 L134,460 L214,508 L224,503 L229,499 L252,486 L304,453 L422,382 L422,139 L375,111 L368,106 L362,107 L360,109 L332,123 L358,140 L379,152 L387,158 L387,363 L314,409 L298,418 L293,422 L216,468 L212,467 L187,452 L182,448 L149,429 L144,425 L126,415 L121,411 L108,404 L103,400 L90,393 L85,389 L72,382 L42,363 L42,158 L47,154 L103,121 L103,120 L68,102 Z M80,86 L83,89 L212,156 L215,156 L226,149 L241,142 L243,140 L312,104 L313,105 L313,142 L309,147 L307,176 L331,176 L328,147 L325,143 L325,100 L328,97 L330,97 L349,87 L349,86 L327,74 L315,66 L298,57 L276,43 L271,41 L259,33 L254,31 L214,7 Z"/>
+            <path fill="#FF6036" fill-rule="evenodd" d="M318,184 L291,198 L275,208 L261,215 L254,220 L231,232 L224,237 L224,244 L225,245 L225,248 L224,249 L224,257 L225,258 L225,438 L267,414 L267,355 L266,354 L266,345 L268,338 L329,338 L359,315 L359,209 Z M318,229 L319,230 L319,296 L318,297 L267,297 L266,296 L266,255 L268,253 L300,237 L302,237 L312,231 Z M139,137 L139,179 L141,181 L148,184 L164,194 L171,197 L173,199 L213,221 L213,177 L204,173 L202,171 L186,163 L179,158 L168,153 L150,142 Z"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-kicker">HPEduVerse MathLab · Toán 7 Tập 1 – Kết nối tri thức (Chương V · Trang 88–92)</span>
+          <h1 class="brand-lesson">Bài 17: Thu thập và phân loại dữ liệu</h1>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng bài học">
+        <button type="button" class="tab-btn active" data-tab="tab1">
+          <span class="tab-num">1</span>
+          <span>Thu thập &amp; Phân loại dữ liệu</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab2">
+          <span class="tab-num">2</span>
+          <span>Tính đại diện của dữ liệu</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab3">
+          <span class="tab-num">3</span>
+          <span>Thiết kế Phiếu khảo sát (Bài 5.2–5.3)</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==========================================
+         TAB 1: THU THẬP & PHÂN LOẠI DỮ LIỆU (TRANG 88-90, BÀI 5.1)
+         ========================================== -->
+    <section id="tab1" class="workspace active">
+      <!-- LEFT: SVG CLASSIFICATION TREE & DATA STREAM -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Sơ đồ phân loại dữ liệu (Hình 5.2 – SGK Trang 90)</div>
+          <span id="t1-badge-type" class="badge badge-cobalt">Dữ liệu là số (Số liệu)</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t1-svg" viewBox="0 0 680 390" aria-label="Sơ đồ phân loại dữ liệu">
+              <!-- Grid background lines -->
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <line x1="0" y1="78" x2="680" y2="78" stroke="#E2E8F0" stroke-width="1"/>
+              <line x1="0" y1="185" x2="680" y2="185" stroke="#E2E8F0" stroke-width="1"/>
+              <line x1="0" y1="295" x2="680" y2="295" stroke="#E2E8F0" stroke-width="1"/>
+
+              <!-- Connector Lines -->
+              <!-- Root to Level 1 -->
+              <path id="t1-line-num" d="M 340 58 L 340 82 L 160 82 L 160 110" fill="none" stroke="#94A3B8" stroke-width="3"/>
+              <path id="t1-line-nonnum" d="M 340 58 L 340 82 L 495 82 L 495 110" fill="none" stroke="#94A3B8" stroke-width="3"/>
+
+              <!-- Non-num to Level 2 -->
+              <path id="t1-line-ord" d="M 495 162 L 495 190 L 390 190 L 390 218" fill="none" stroke="#94A3B8" stroke-width="3"/>
+              <path id="t1-line-nom" d="M 495 162 L 495 190 L 585 190 L 585 218" fill="none" stroke="#94A3B8" stroke-width="3"/>
+
+              <!-- Quantitative direct down to leaf -->
+              <path id="t1-line-num-leaf" d="M 160 162 L 160 218" fill="none" stroke="#94A3B8" stroke-width="3"/>
+
+              <!-- ROOT NODE -->
+              <g id="t1-node-root">
+                <rect x="250" y="14" width="180" height="44" fill="#0B2B4D" stroke="#0B2B4D" stroke-width="2"/>
+                <text x="340" y="34" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">DỮ LIỆU THU THẬP</text>
+                <text id="t1-root-sub" x="340" y="50" text-anchor="middle" fill="#FF6036" font-size="10.5" font-weight="700">SGK Toán 7 KNTT - Trang 89-90</text>
+              </g>
+
+              <!-- LEVEL 1 LEFT: DỮ LIỆU LÀ SỐ -->
+              <g id="t1-node-num">
+                <rect id="t1-rect-num" x="50" y="110" width="220" height="52" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+                <text x="160" y="132" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800">DỮ LIỆU LÀ SỐ</text>
+                <text x="160" y="150" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">(Số liệu / Dữ liệu định lượng)</text>
+              </g>
+
+              <!-- LEVEL 1 RIGHT: DỮ LIỆU KHÔNG LÀ SỐ -->
+              <g id="t1-node-nonnum">
+                <rect id="t1-rect-nonnum" x="385" y="110" width="220" height="52" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+                <text x="495" y="132" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800">DỮ LIỆU KHÔNG LÀ SỐ</text>
+                <text x="495" y="150" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">(Dữ liệu định tính)</text>
+              </g>
+
+              <!-- LEVEL 2 LEAF 1: SỐ LIỆU ĐO ĐẾM -->
+              <g id="t1-leaf-num">
+                <rect id="t1-leaf-rect-num" x="35" y="218" width="250" height="66" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+                <text x="160" y="240" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800">CÓ THỂ SẮP XẾP &amp; TÍNH TOÁN</text>
+                <text x="160" y="258" text-anchor="middle" fill="#334155" font-size="11">Sắp xếp tăng/giảm, cộng, trừ,</text>
+                <text x="160" y="274" text-anchor="middle" fill="#334155" font-size="11">tính trung bình cộng (giờ, kg, cm...)</text>
+              </g>
+
+              <!-- LEVEL 2 LEAF 2: ĐỊNH TÍNH CÓ THỨ TỰ -->
+              <g id="t1-leaf-ord">
+                <rect id="t1-leaf-rect-ord" x="300" y="218" width="180" height="66" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+                <text x="390" y="240" text-anchor="middle" fill="#D97706" font-size="12" font-weight="800">CÓ THỂ XẾP THỨ TỰ</text>
+                <text x="390" y="258" text-anchor="middle" fill="#334155" font-size="11">Có bậc thang mức độ</text>
+                <text x="390" y="274" text-anchor="middle" fill="#334155" font-size="11">(Kém → Khá → Tốt...)</text>
+              </g>
+
+              <!-- LEVEL 2 LEAF 3: ĐỊNH TÍNH KHÔNG THỨ TỰ -->
+              <g id="t1-leaf-nom">
+                <rect id="t1-leaf-rect-nom" x="495" y="218" width="170" height="66" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+                <text x="580" y="240" text-anchor="middle" fill="#059669" font-size="12" font-weight="800">KHÔNG XẾP THỨ TỰ</text>
+                <text x="580" y="258" text-anchor="middle" fill="#334155" font-size="11">Tên gọi, danh mục độc lập</text>
+                <text x="580" y="274" text-anchor="middle" fill="#334155" font-size="11">(Tỉnh, ca sĩ, vật nuôi...)</text>
+              </g>
+
+              <!-- BOTTOM ACTIVE DATA CARDS (DYNAMIC) -->
+              <rect x="20" y="302" width="640" height="76" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t1-svg-data-title" x="34" y="323" fill="#0B2B4D" font-size="12" font-weight="800">DÃY DỮ LIỆU THU ĐƯỢC:</text>
+              <g id="t1-svg-chips"></g>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t1-summary-left">Phân loại chuẩn SGK: Dữ liệu là số (Số liệu)</span>
+            <span id="t1-summary-right" style="color: var(--math-cobalt);">Xếp thứ tự: CÓ · Tính trung bình: CÓ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: CONTROLS, SGK PRESETS & STEP-BY-STEP EXPLANATION -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Bộ tình huống SGK &amp; Phân tích từng bước</div>
+          <span class="badge badge-teal">Trang 89–92</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn tình huống trong SGK Toán 7 Tập 1 (Trang 89–92)</div>
+            <div class="preset-grid">
+              <button type="button" class="preset-btn active" data-t1-preset="hd1_c1">
+                <span>HĐ1–3 · Câu 1 (Tr.89)</span>
+                <span class="preset-sub">Số giờ xem TV mỗi ngày</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="hd1_c2">
+                <span>HĐ1–3 · Câu 2 (Tr.89)</span>
+                <span class="preset-sub">Chương trình TV yêu thích</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="hd1_c3">
+                <span>HĐ1–3 · Câu 3 (Tr.89)</span>
+                <span class="preset-sub">Đánh giá độ hấp dẫn TV</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="vd1_1">
+                <span>Ví dụ 1a (Trang 89)</span>
+                <span class="preset-sub">Cân nặng (kg) của 5 bạn</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="vd1_2">
+                <span>Ví dụ 1b (Trang 89)</span>
+                <span class="preset-sub">Tỉnh ĐB sông Hồng</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="vd1_3">
+                <span>Ví dụ 1c (Trang 89)</span>
+                <span class="preset-sub">Đánh giá bài giảng Toán</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="lt1">
+                <span>Luyện tập 1 (Tr.90)</span>
+                <span class="preset-sub">Vật nuôi &amp; Giờ thể thao</span>
+              </button>
+              <button type="button" class="preset-btn" data-t1-preset="b51">
+                <span>Bài 5.1a, b (Trang 92)</span>
+                <span class="preset-sub">Đọc sách &amp; Ca sĩ yêu thích</span>
+              </button>
+              <button type="button" class="preset-btn trap-btn" data-t1-preset="trap_phone">
+                <span>Bẫy: Mã số / SĐT</span>
+                <span class="preset-sub">Chữ số nhưng không là số liệu</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Tuỳ chỉnh cỡ mẫu thu thập &amp; Sắp xếp thứ tự</div>
+            <div class="slider-row">
+              <span>Số phiếu khảo sát (n):</span>
+              <input type="range" id="t1-sample-slider" min="4" max="8" step="1" value="5">
+              <span id="t1-sample-val" class="val-pill">n = 5</span>
+            </div>
+            <div class="slider-row">
+              <span>Chế độ sắp xếp dãy:</span>
+              <input type="range" id="t1-sort-slider" min="0" max="1" step="1" value="0">
+              <span id="t1-sort-val" class="val-pill">Gốc</span>
+            </div>
+          </div>
+
+          <!-- BẢNG THỐNG KÊ (HĐ2 TRANG 89) -->
+          <table class="data-table" aria-label="Bảng thống kê dữ liệu thu thập">
+            <thead>
+              <tr>
+                <th style="width: 28%;">Câu hỏi / Tiêu chí</th>
+                <th style="width: 44%;">Dãy dữ liệu thu được</th>
+                <th style="width: 28%;">Loại dữ liệu</th>
+              </tr>
+            </thead>
+            <tbody id="t1-table-body"></tbody>
+          </table>
+
+          <!-- STEP BY STEP -->
+          <div class="step-list" id="t1-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 2: TÍNH ĐẠI DIỆN CỦA DỮ LIỆU (TRANG 90-92)
+         ========================================== -->
+    <section id="tab2" class="workspace">
+      <!-- LEFT: POPULATION VS SAMPLE VISUALIZER -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Mô hình Tổng thể &amp; Mẫu khảo sát (Mục 2 – SGK Trang 90–91)</div>
+          <span id="t2-rep-badge" class="badge badge-rose">Không đảm bảo tính đại diện</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t2-svg" viewBox="0 0 680 390" aria-label="Mô phỏng tính đại diện của dữ liệu">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Left Box: Population -->
+              <rect x="16" y="14" width="380" height="276" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <rect x="16" y="14" width="380" height="28" fill="#0B2B4D"/>
+              <text id="t2-pop-title" x="26" y="33" fill="#FFFFFF" font-size="12" font-weight="800">TỔNG THỂ CẦN NGHIÊN CỨU (60 ĐỐI TƯỢNG)</text>
+
+              <!-- Group Legend inside Population -->
+              <rect x="28" y="50" width="12" height="12" fill="#1D4ED8"/>
+              <text id="t2-leg-a" x="45" y="60" fill="#0F172A" font-size="11" font-weight="700">Nhóm A</text>
+              <rect x="210" y="50" width="12" height="12" fill="#059669"/>
+              <text id="t2-leg-b" x="227" y="60" fill="#0F172A" font-size="11" font-weight="700">Nhóm B</text>
+
+              <!-- Divider between Subgroups in Population -->
+              <line x1="26" y1="158" x2="386" y2="158" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+              <g id="t2-pop-dots"></g>
+
+              <!-- Right Box: Comparison Bars -->
+              <rect x="410" y="14" width="254" height="276" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <rect x="410" y="14" width="254" height="28" fill="#0B2B4D"/>
+              <text x="420" y="33" fill="#FFFFFF" font-size="12" font-weight="800">SO SÁNH MẪU KHẢO SÁT &amp; TỔNG THỂ</text>
+
+              <!-- Bar 1: Composition of Sample -->
+              <text x="422" y="64" fill="#334155" font-size="11" font-weight="800">1. Cơ cấu trong Tổng thể chuẩn:</text>
+              <rect id="t2-bar-pop-a" x="422" y="72" width="115" height="20" fill="#1D4ED8"/>
+              <rect id="t2-bar-pop-b" x="537" y="72" width="115" height="20" fill="#059669"/>
+              <text id="t2-txt-pop-split" x="537" y="105" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700">Nhóm A: 50% | Nhóm B: 50%</text>
+
+              <!-- Bar 2: Composition of Chosen Sample -->
+              <text x="422" y="128" fill="#334155" font-size="11" font-weight="800">2. Cơ cấu trong Mẫu được hỏi:</text>
+              <rect id="t2-bar-samp-a" x="422" y="136" width="230" height="20" fill="#1D4ED8"/>
+              <rect id="t2-bar-samp-b" x="652" y="136" width="0" height="20" fill="#059669"/>
+              <text id="t2-txt-samp-split" x="537" y="169" text-anchor="middle" fill="#E11D48" font-size="10.5" font-weight="700">Nhóm A: 100% | Nhóm B: 0%</text>
+
+              <!-- Metric comparison: Estimated vs True Rate -->
+              <line x1="422" y1="182" x2="652" y2="182" stroke="#CBD5E1" stroke-width="1"/>
+              <text id="t2-metric-label" x="422" y="200" fill="#0F172A" font-size="11" font-weight="800">Kết quả chỉ số khảo sát:</text>
+              
+              <text x="422" y="220" fill="#334155" font-size="11">Thực tế toàn tổng thể:</text>
+              <text id="t2-true-val" x="652" y="220" text-anchor="end" fill="#059669" font-size="12" font-weight="800">42,0%</text>
+
+              <text x="422" y="242" fill="#334155" font-size="11">Kết quả từ mẫu đã hỏi:</text>
+              <text id="t2-est-val" x="652" y="242" text-anchor="end" fill="#E11D48" font-size="12" font-weight="800">85,0%</text>
+
+              <rect id="t2-verdict-box" x="422" y="254" width="230" height="26" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5"/>
+              <text id="t2-verdict-txt" x="537" y="271" text-anchor="middle" fill="#E11D48" font-size="11" font-weight="800">SAI LỆCH LỚN (+43,0%) → THIÊN LỆCH</text>
+
+              <!-- Bottom Strip: Explanation Banner -->
+              <rect x="16" y="302" width="648" height="74" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t2-banner-title" x="28" y="324" fill="#0B2B4D" font-size="12" font-weight="800">PHÂN TÍCH TÍNH ĐẠI DIỆN:</text>
+              <text id="t2-banner-line1" x="28" y="344" fill="#334155" font-size="11.5">Đối tượng khảo sát cần đại diện cho toàn bộ tổng thể.</text>
+              <text id="t2-banner-line2" x="28" y="363" fill="#1D4ED8" font-size="11.5" font-weight="700">Nguyên tắc: Lấy mẫu ngẫu nhiên, bao phủ đầy đủ các nhóm đối tượng trong tổng thể.</text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t2-formula-left">Độ lệch mẫu = |Kết quả mẫu − Thực tế tổng thể|</span>
+            <span id="t2-formula-right" style="color: var(--math-rose);">Kết luận: KHÔNG ĐẢM BẢO TÍNH ĐẠI DIỆN</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SGK SCENARIOS & SAMPLING SLIDER -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Tình huống SGK (HĐ4, Ví dụ 2, LT2, Bài 5.4–5.5)</div>
+          <span class="badge badge-amber">Kiểm định mẫu</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn bài toán kiểm tra tính đại diện trong SGK (Trang 90–92)</div>
+            <div class="preset-grid-2">
+              <button type="button" class="preset-btn active" data-t2-preset="hd4">
+                <span>HĐ4 (Trang 90–91): Đọc sách thư viện</span>
+                <span class="preset-sub">Tròn (hỏi CLB Sách) vs Vuông (hỏi 1 lớp 7)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="vd2">
+                <span>Ví dụ 2 (Trang 91): Hãng hàng không</span>
+                <span class="preset-sub">Cách 1 (Hạng thương gia) vs Cách 2 (Ngẫu nhiên)</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="lt2">
+                <span>Luyện tập 2 (Trang 91): Đề thi thử Toán</span>
+                <span class="preset-sub">Chỉ khảo sát CLB Toán học của trường</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="b54a">
+                <span>Bài 5.4a (Trang 92): Số ti vi của 5 000 hộ</span>
+                <span class="preset-sub">Chỉ hỏi 20 hộ đầu tiên mang số 1, 2, ..., 20</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="b54b">
+                <span>Bài 5.4b (Trang 92): Bầu Chủ tịch CLB Sách</span>
+                <span class="preset-sub">An chỉ hỏi ý kiến 30 bạn thân cùng nhóm</span>
+              </button>
+              <button type="button" class="preset-btn" data-t2-preset="b55">
+                <span>Bài 5.5 (Trang 92): Bình hỏi 50 bạn nam</span>
+                <span class="preset-sub">30/50 bạn nam thích bóng đá → Kết luận toàn trường</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="section-label">2. Thử nghiệm phương án lấy mẫu (Thiên lệch vs. Đại diện ngẫu nhiên)</div>
+            <div class="slider-row">
+              <span>Phương án chọn mẫu:</span>
+              <input type="range" id="t2-mode-slider" min="0" max="1" step="1" value="0">
+              <span id="t2-mode-val" class="val-pill">Thiên lệch</span>
+            </div>
+            <div class="slider-row">
+              <span>Tỉ lệ Nhóm A trong mẫu:</span>
+              <input type="range" id="t2-ratio-slider" min="0" max="100" step="10" value="100">
+              <span id="t2-ratio-val" class="val-pill">100%</span>
+            </div>
+          </div>
+
+          <div class="step-list" id="t2-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: THIẾT KẾ PHIẾU KHẢO SÁT (BÀI 5.2 & 5.3 TRANG 92)
+         ========================================== -->
+    <section id="tab3" class="workspace">
+      <!-- LEFT: SURVEY CARD & BAR VISUALIZATION -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Phiếu khảo sát &amp; Tổng hợp dữ liệu (Bài 5.2 &amp; 5.3 – Trang 92)</div>
+          <span id="t3-badge" class="badge badge-cobalt">Bài 5.2 · Khảo sát tay thuận</span>
+        </div>
+        <div class="panel-body">
+          <div class="canvas-stage">
+            <svg id="t3-svg" viewBox="0 0 680 390" aria-label="Biểu đồ tổng hợp kết quả phiếu khảo sát">
+              <rect x="0" y="0" width="680" height="390" fill="#F8FAFC"/>
+              <!-- Header inside SVG -->
+              <rect x="16" y="14" width="648" height="32" fill="#0B2B4D"/>
+              <text id="t3-svg-title" x="28" y="35" fill="#FFFFFF" font-size="12.5" font-weight="800">KẾT QUẢ TỔNG HỢP PHIẾU KHẢO SÁT ĐẠI DIỆN TOÀN TRƯỜNG</text>
+
+              <!-- Dynamic Bars Group -->
+              <g id="t3-bars-group"></g>
+
+              <!-- Bottom Summary Box -->
+              <rect x="16" y="294" width="648" height="82" fill="#FFFFFF" stroke="#0B2B4D" stroke-width="2"/>
+              <text id="t3-concl-head" x="28" y="316" fill="#0B2B4D" font-size="12" font-weight="800">KẾT LUẬN KIỂM TRA NHẬN ĐỊNH:</text>
+              <text id="t3-concl-line1" x="28" y="338" fill="#334155" font-size="12">Tổng số phiếu hợp lệ thu về từ mẫu đại diện các khối lớp.</text>
+              <text id="t3-concl-line2" x="28" y="360" fill="#059669" font-size="12" font-weight="800">Đảm bảo tính đại diện vì khảo sát ngẫu nhiên ở cả 4 khối 6, 7, 8, 9.</text>
+            </svg>
+          </div>
+
+          <div class="formula-bar">
+            <span id="t3-formula-left">Tổng cỡ mẫu khảo sát: N = 120 học sinh</span>
+            <span id="t3-formula-right" style="color: var(--math-teal);">Phương án: Phiếu hỏi ngẫu nhiên đại diện</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: QUESTIONNAIRE BUILDER & SLIDERS -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Xưởng lập bảng hỏi &amp; Thu thập dữ liệu (Trang 92)</div>
+          <span class="badge badge-teal">Thực hành SGK</span>
+        </div>
+        <div class="panel-body">
+          <div class="control-section">
+            <div class="section-label">1. Chọn nhiệm vụ thiết kế khảo sát (SGK Trang 92)</div>
+            <div class="preset-grid-2">
+              <button type="button" class="preset-btn active" data-t3-preset="b52">
+                <span>Bài 5.2 (Trang 92): Giúp Vuông khảo sát tay thuận</span>
+                <span class="preset-sub">Kiểm tra tỉ lệ học sinh thuận tay phải / tay trái trong trường</span>
+              </button>
+              <button type="button" class="preset-btn" data-t3-preset="b53">
+                <span>Bài 5.3 (Trang 92): Giúp Vân khảo sát yêu thích thể thao</span>
+                <span class="preset-sub">Kiểm tra: "Nam thích chương trình thể thao hơn Nữ"</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- MẪU PHIẾU HỎI CHUẨN -->
+          <div class="survey-box" id="t3-survey-card"></div>
+
+          <!-- SLIDERS FOR SIMULATING COLLECTION -->
+          <div class="control-section">
+            <div class="section-label">2. Điều chỉnh số liệu thu thập từ phiếu khảo sát</div>
+            <div class="slider-row">
+              <span id="t3-sl1-label">Số HS mỗi khối (4 khối):</span>
+              <input type="range" id="t3-sl1" min="10" max="60" step="5" value="30">
+              <span id="t3-sl1-val" class="val-pill">30 HS</span>
+            </div>
+            <div class="slider-row">
+              <span id="t3-sl2-label">Tỉ lệ nhóm 1 (%):</span>
+              <input type="range" id="t3-sl2" min="10" max="95" step="1" value="88">
+              <span id="t3-sl2-val" class="val-pill">88%</span>
+            </div>
+            <div class="slider-row" id="t3-sl3-row">
+              <span id="t3-sl3-label">Tỉ lệ nhóm 2 (%):</span>
+              <input type="range" id="t3-sl3" min="5" max="90" step="1" value="45">
+              <span id="t3-sl3-val" class="val-pill">45%</span>
+            </div>
+          </div>
+
+          <div class="step-list" id="t3-steps"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function fmtNum(val, digits) {
+        return Number(val).toFixed(digits).replace(".", ",");
+      }
+
+      /* =====================================================
+         TAB NAVIGATION
+         ===================================================== */
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const workspaces = document.querySelectorAll(".workspace");
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-tab");
+          tabButtons.forEach(function (b) { b.classList.remove("active"); });
+          workspaces.forEach(function (w) { w.classList.remove("active"); });
+          btn.classList.add("active");
+          const pane = document.getElementById(target);
+          if (pane) pane.classList.add("active");
+        });
+      });
+
+      /* =====================================================
+         TAB 1: THU THẬP & PHÂN LOẠI DỮ LIỆU
+         ===================================================== */
+      const t1Presets = {
+        hd1_c1: {
+          title: "HĐ1–3 · Câu hỏi 1 (SGK trang 89): Số giờ xem ti vi mỗi ngày",
+          question: "Trung bình mỗi ngày bạn dành bao nhiêu giờ để xem ti vi?",
+          category: "num",
+          badgeText: "Dữ liệu là số (Số liệu)",
+          badgeClass: "badge-cobalt",
+          rawItems: ["1,5", "1,0", "2,0", "0,5", "2,5", "1,0", "1,5", "3,0"],
+          sortedItems: ["0,5", "1,0", "1,0", "1,5", "1,5", "2,0", "2,5", "3,0"],
+          unit: " giờ",
+          canOrder: true,
+          canCalc: true,
+          step1: "Phương pháp thu thập: Phỏng vấn trực tiếp các bạn trong tổ theo câu hỏi (1) của Đài truyền hình (HĐ1 trang 89).",
+          step2: "Nhận diện bản chất: Các giá trị thu được (0,5; 1,0; 1,5; 2,0... giờ) đều là các con số đo lường thời gian → Thuộc loại Dữ liệu là số (còn gọi là Số liệu hay Dữ liệu định lượng).",
+          step3: "Thao tác toán học: Có thể sắp xếp theo thứ tự tăng/giảm và tính được thời gian xem ti vi trung bình của cả tổ."
+        },
+        hd1_c2: {
+          title: "HĐ1–3 · Câu hỏi 2 (SGK trang 89): Chương trình ti vi yêu thích",
+          question: "Các chương trình ti vi bạn xem là gì?",
+          category: "nom",
+          badgeText: "Không là số · Không xếp thứ tự",
+          badgeClass: "badge-teal",
+          rawItems: ["Hoạt hình", "Thể thao", "Ca nhạc", "Khoa học", "Thời sự", "Phim truyện", "Thể thao", "Hoạt hình"],
+          sortedItems: ["Hoạt hình", "Thể thao", "Ca nhạc", "Khoa học", "Thời sự", "Phim truyện", "Thể thao", "Hoạt hình"],
+          unit: "",
+          canOrder: false,
+          canCalc: false,
+          step1: "Phương pháp thu thập: Phỏng vấn các bạn trong tổ bằng câu hỏi mở (2) trong HĐ1 trang 89.",
+          step2: "Nhận diện bản chất: Kết quả thu được là tên các chương trình (Hoạt hình, Thể thao, Ca nhạc...) → Thuộc loại Dữ liệu không là số (Dữ liệu định tính).",
+          step3: "Khả năng sắp xếp: Các tên chương trình là danh mục độc lập, KHÔNG THỂ sắp xếp theo thứ tự lớn nhỏ hay cao thấp."
+        },
+        hd1_c3: {
+          title: "HĐ1–3 · Câu hỏi 3 (SGK trang 89): Đánh giá độ hấp dẫn của chương trình TV",
+          question: "Bạn có cho rằng các chương trình ti vi hiện nay rất hấp dẫn không?",
+          category: "ord",
+          badgeText: "Không là số · Có thể xếp thứ tự",
+          badgeClass: "badge-amber",
+          rawItems: ["Đồng ý", "Rất đồng ý", "Không đồng ý", "Đồng ý", "Rất không đồng ý", "Đồng ý", "Rất đồng ý", "Không đồng ý"],
+          sortedItems: ["Rất không đồng ý", "Không đồng ý", "Không đồng ý", "Đồng ý", "Đồng ý", "Đồng ý", "Rất đồng ý", "Rất đồng ý"],
+          unit: "",
+          canOrder: true,
+          canCalc: false,
+          step1: "Phương pháp thu thập: Lập phiếu hỏi trắc nghiệm 4 mức độ ý kiến (HĐ1 câu 3 trang 89).",
+          step2: "Nhận diện bản chất: Dữ liệu thu được bằng chữ (không phải số liệu), nhưng biểu thị mức độ đồng tình rõ rệt.",
+          step3: "Khả năng sắp xếp: CÓ THỂ sắp xếp theo thứ tự từ thấp đến cao: Rất không đồng ý → Không đồng ý → Đồng ý → Rất đồng ý."
+        },
+        vd1_1: {
+          title: "Ví dụ 1a (SGK trang 89): Cân nặng (kg) của học sinh trong lớp",
+          question: "Cân nặng (đơn vị: kilôgam) của các bạn học sinh trong lớp:",
+          category: "num",
+          badgeText: "Dữ liệu là số (Số liệu)",
+          badgeClass: "badge-cobalt",
+          rawItems: ["43", "41", "48", "45", "52", "44", "49", "46"],
+          sortedItems: ["41", "43", "44", "45", "46", "48", "49", "52"],
+          unit: " kg",
+          canOrder: true,
+          canCalc: true,
+          step1: "Ví dụ 1 (dãy 1 - SGK trang 89): Bình ghi lại cân nặng của các bạn: 43; 41; 48; 45; 52 (kg).",
+          step2: "Phân loại: Đây là Dữ liệu là số (Số liệu / Dữ liệu định lượng) vì biểu thị đại lượng cân nặng đo được.",
+          step3: "Thao tác: Sắp xếp tăng dần 41 kg → 43 kg → 45 kg → 48 kg → 52 kg; trung bình cộng 5 bạn đầu là (43+41+48+45+52) : 5 = 45,8 kg."
+        },
+        vd1_2: {
+          title: "Ví dụ 1b (SGK trang 89): Tên tỉnh thuộc đồng bằng sông Hồng",
+          question: "Kể tên một số tỉnh thuộc vùng đồng bằng sông Hồng:",
+          category: "nom",
+          badgeText: "Không là số · Không xếp thứ tự",
+          badgeClass: "badge-teal",
+          rawItems: ["Nam Định", "Thái Bình", "Hưng Yên", "Bắc Ninh", "Hải Dương", "Hà Nam", "Vĩnh Phúc", "Ninh Bình"],
+          sortedItems: ["Nam Định", "Thái Bình", "Hưng Yên", "Bắc Ninh", "Hải Dương", "Hà Nam", "Vĩnh Phúc", "Ninh Bình"],
+          unit: "",
+          canOrder: false,
+          canCalc: false,
+          step1: "Ví dụ 1 (dãy 2 - SGK trang 89): Dãy tên tỉnh: Nam Định, Thái Bình, Hưng Yên, Bắc Ninh...",
+          step2: "Phân loại: Dữ liệu không phải là số (dữ liệu định tính).",
+          step3: "Khả năng sắp xếp: Không có thứ tự hơn kém giữa tên các tỉnh nên thuộc nhánh Không thể sắp xếp thứ tự."
+        },
+        vd1_3: {
+          title: "Ví dụ 1c (SGK trang 89): Đánh giá chất lượng bài giảng môn Toán",
+          question: "Đánh giá của học sinh về chất lượng bài giảng môn Toán:",
+          category: "ord",
+          badgeText: "Không là số · Có thể xếp thứ tự",
+          badgeClass: "badge-amber",
+          rawItems: ["Tốt", "Xuất sắc", "Khá", "Trung bình", "Tốt", "Khá", "Xuất sắc", "Tốt"],
+          sortedItems: ["Trung bình", "Khá", "Khá", "Tốt", "Tốt", "Tốt", "Xuất sắc", "Xuất sắc"],
+          unit: "",
+          canOrder: true,
+          canCalc: false,
+          step1: "Ví dụ 1 (dãy 3 - SGK trang 89): Các mức đánh giá thu được là Tốt, Xuất sắc, Khá, Trung bình.",
+          step2: "Phân loại: Dữ liệu không phải là số (dữ liệu định tính).",
+          step3: "Khả năng sắp xếp: Có thể sắp xếp theo mức độ tăng dần: Trung bình → Khá → Tốt → Xuất sắc."
+        },
+        lt1: {
+          title: "Luyện tập 1 (SGK trang 90): Vật nuôi yêu thích & Giờ tập thể thao",
+          question: "(1) Vật nuôi yêu thích nhất? | (2) Số giờ tập thể thao mỗi ngày?",
+          category: "num",
+          badgeText: "Đối chiếu 2 loại dữ liệu (LT1)",
+          badgeClass: "badge-cobalt",
+          rawItems: ["1,0", "0,5", "1,5", "2,0", "0,5", "1,0", "1,5", "2,5"],
+          sortedItems: ["0,5", "0,5", "1,0", "1,0", "1,5", "1,5", "2,0", "2,5"],
+          unit: " giờ",
+          canOrder: true,
+          canCalc: true,
+          extraRow: {
+            q: "(1) Vật nuôi yêu thích của bạn là gì?",
+            vals: ["Chó", "Mèo", "Chim", "Cá cảnh", "Mèo", "Chó", "Thỏ", "Chó"],
+            type: "Không là số (Không xếp thứ tự)"
+          },
+          step1: "Luyện tập 1a (Trang 90): Đặt 2 câu hỏi phỏng vấn: (1) 'Vật nuôi yêu thích nhất của bạn là gì?' và (2) 'Mỗi ngày bạn dành bao nhiêu giờ cho hoạt động thể thao?'.",
+          step2: "Luyện tập 1b - Dãy (1): Tên vật nuôi (Chó, Mèo, Chim, Cá cảnh...) là dữ liệu không phải là số, không thể sắp xếp theo thứ tự.",
+          step3: "Luyện tập 1b - Dãy (2): Thời gian thể thao (1,0 giờ; 0,5 giờ; 1,5 giờ...) là dữ liệu số (số liệu), sắp xếp tăng/giảm được."
+        },
+        b51: {
+          title: "Bài tập 5.1a, b (SGK trang 92): Thói quen đọc sách & Ca sĩ yêu thích",
+          question: "a) Đọc sách là thói quen tốt? | b) Ca sĩ Việt Nam nào bạn thích nhất?",
+          category: "ord",
+          badgeText: "Bài 5.1 · Định tính có & không thứ tự",
+          badgeClass: "badge-amber",
+          rawItems: ["Rất đồng ý", "Đồng ý", "Không đồng ý", "Rất đồng ý", "Đồng ý", "Rất không đồng ý", "Đồng ý", "Rất đồng ý"],
+          sortedItems: ["Rất không đồng ý", "Không đồng ý", "Đồng ý", "Đồng ý", "Đồng ý", "Rất đồng ý", "Rất đồng ý", "Rất đồng ý"],
+          unit: "",
+          canOrder: true,
+          canCalc: false,
+          extraRow: {
+            q: "5.1b) Ca sĩ Việt Nam nào bạn thích nhất?",
+            vals: ["Mỹ Tâm", "Đen Vâu", "Hà Anh Tuấn", "Sơn Tùng", "Hòa Minzy", "Mỹ Tâm", "Đen Vâu", "Noo Phước Thịnh"],
+            type: "Không là số (Không xếp thứ tự)"
+          },
+          step1: "Bài 5.1a (Trang 92): Câu hỏi 'Bạn có cho rằng đọc sách là một thói quen tốt?' với 4 phương án A. Rất đồng ý, B. Đồng ý, C. Không đồng ý, D. Rất không đồng ý → Dữ liệu không phải là số, CÓ THỂ sắp xếp theo thứ tự.",
+          step2: "Bài 5.1b (Trang 92): Câu hỏi 'Ca sĩ Việt Nam nào bạn thích nhất?' → Dữ liệu thu được là tên ca sĩ, thuộc loại dữ liệu không phải là số và KHÔNG THỂ sắp xếp theo thứ tự.",
+          step3: "Điểm mấu chốt: Cùng là dữ liệu không phải số, nhưng câu 5.1a có thang đo mức độ còn câu 5.1b chỉ là danh mục tên riêng."
+        },
+        trap_phone: {
+          title: "Bẫy phân loại thường gặp: Biển số xe / Số điện thoại / Mã định danh",
+          question: "Ký hiệu viết bằng chữ số (SĐT, mã lớp 7A1, biển số) có phải là số liệu không?",
+          category: "nom",
+          badgeText: "CẢNH BÁO BẪY: Không phải số liệu!",
+          badgeClass: "badge-rose",
+          rawItems: ["0912...", "0988...", "0903...", "0975...", "0944...", "0936...", "0961...", "0918..."],
+          sortedItems: ["0912...", "0988...", "0903...", "0975...", "0944...", "0936...", "0961...", "0918..."],
+          unit: "",
+          canOrder: false,
+          canCalc: false,
+          isTrap: true,
+          step1: "Bẫy sai lầm: Học sinh thấy số điện thoại hoặc biển số xe gồm các chữ số 0–9 nên vội kết luận là 'Dữ liệu là số (Số liệu)'.",
+          step2: "Bản chất toán học: Các chữ số trong số điện thoại hay biển số xe chỉ đóng vai trò là nhãn định danh (tên gọi), không biểu thị độ lớn đo đếm và không có ý nghĩa khi cộng trừ hay tính trung bình cộng.",
+          step3: "Kết luận đúng: Đây vẫn là Dữ liệu không phải là số (Định tính) và không sắp xếp thứ tự lớn nhỏ."
+        }
+      };
+
+      let currentT1Key = "hd1_c1";
+      const t1SampleSlider = document.getElementById("t1-sample-slider");
+      const t1SortSlider = document.getElementById("t1-sort-slider");
+
+      function renderTab1() {
+        const cfg = t1Presets[currentT1Key];
+        const n = parseInt(t1SampleSlider.value, 10);
+        const isSorted = parseInt(t1SortSlider.value, 10) === 1;
+
+        document.getElementById("t1-sample-val").textContent = "n = " + n;
+        document.getElementById("t1-sort-val").textContent = isSorted ? "Đã xếp" : "Gốc";
+
+        const badge = document.getElementById("t1-badge-type");
+        badge.textContent = cfg.badgeText;
+        badge.className = "badge " + cfg.badgeClass;
+
+        // Reset node highlights
+        const rectNum = document.getElementById("t1-rect-num");
+        const rectNon = document.getElementById("t1-rect-nonnum");
+        const leafNum = document.getElementById("t1-leaf-rect-num");
+        const leafOrd = document.getElementById("t1-leaf-rect-ord");
+        const leafNom = document.getElementById("t1-leaf-rect-nom");
+
+        const lineNum = document.getElementById("t1-line-num");
+        const lineNon = document.getElementById("t1-line-nonnum");
+        const lineNumLeaf = document.getElementById("t1-line-num-leaf");
+        const lineOrd = document.getElementById("t1-line-ord");
+        const lineNom = document.getElementById("t1-line-nom");
+
+        [rectNum, rectNon, leafNum, leafOrd, leafNom].forEach(function (el) {
+          el.setAttribute("fill", "#FFFFFF");
+          el.setAttribute("stroke", "#94A3B8");
+          el.setAttribute("stroke-width", "2");
+        });
+        [lineNum, lineNon, lineNumLeaf, lineOrd, lineNom].forEach(function (el) {
+          el.setAttribute("stroke", "#94A3B8");
+          el.setAttribute("stroke-width", "3");
+        });
+
+        if (cfg.category === "num") {
+          rectNum.setAttribute("fill", "#EFF6FF");
+          rectNum.setAttribute("stroke", "#1D4ED8");
+          rectNum.setAttribute("stroke-width", "3");
+          leafNum.setAttribute("fill", "#EFF6FF");
+          leafNum.setAttribute("stroke", "#1D4ED8");
+          leafNum.setAttribute("stroke-width", "3");
+          lineNum.setAttribute("stroke", "#1D4ED8");
+          lineNum.setAttribute("stroke-width", "4");
+          lineNumLeaf.setAttribute("stroke", "#1D4ED8");
+          lineNumLeaf.setAttribute("stroke-width", "4");
+        } else if (cfg.category === "ord") {
+          rectNon.setAttribute("fill", "#FFFBEB");
+          rectNon.setAttribute("stroke", "#D97706");
+          rectNon.setAttribute("stroke-width", "3");
+          leafOrd.setAttribute("fill", "#FFFBEB");
+          leafOrd.setAttribute("stroke", "#D97706");
+          leafOrd.setAttribute("stroke-width", "3");
+          lineNon.setAttribute("stroke", "#D97706");
+          lineNon.setAttribute("stroke-width", "4");
+          lineOrd.setAttribute("stroke", "#D97706");
+          lineOrd.setAttribute("stroke-width", "4");
+        } else {
+          const strokeCol = cfg.isTrap ? "#E11D48" : "#059669";
+          const fillCol = cfg.isTrap ? "#FFF1F2" : "#ECFDF5";
+          rectNon.setAttribute("fill", fillCol);
+          rectNon.setAttribute("stroke", strokeCol);
+          rectNon.setAttribute("stroke-width", "3");
+          leafNom.setAttribute("fill", fillCol);
+          leafNom.setAttribute("stroke", strokeCol);
+          leafNom.setAttribute("stroke-width", "3");
+          lineNon.setAttribute("stroke", strokeCol);
+          lineNon.setAttribute("stroke-width", "4");
+          lineNom.setAttribute("stroke", strokeCol);
+          lineNom.setAttribute("stroke-width", "4");
+        }
+
+        // Slice data items
+        const rawSlice = cfg.rawItems.slice(0, n);
+        let displaySlice = rawSlice.slice();
+        if (isSorted && cfg.canOrder) {
+          if (cfg.category === "num") {
+            displaySlice.sort(function (a, b) {
+              return parseFloat(a.replace(",", ".")) - parseFloat(b.replace(",", "."));
+            });
+          } else {
+            const rankMap = {
+              "Rất không đồng ý": 1,
+              "Không đồng ý": 2,
+              "Đồng ý": 3,
+              "Rất đồng ý": 4,
+              "Trung bình": 1,
+              "Khá": 2,
+              "Tốt": 3,
+              "Xuất sắc": 4
+            };
+            displaySlice.sort(function (a, b) {
+              return (rankMap[a] || 0) - (rankMap[b] || 0);
+            });
+          }
+        }
+
+        // Draw SVG Chips
+        const chipsGroup = document.getElementById("t1-svg-chips");
+        chipsGroup.innerHTML = "";
+        const svgTitle = document.getElementById("t1-svg-data-title");
+        svgTitle.textContent = cfg.title.toUpperCase() + (isSorted ? (cfg.canOrder ? " [ĐÃ SẮP XẾP THỨ TỰ]" : " [KHÔNG THỂ XẾP THỨ TỰ LỚN NHỎ]") : " [DÃY THU THẬP GỐC]");
+
+        const chipW = Math.floor(600 / n) - 6;
+        displaySlice.forEach(function (item, idx) {
+          const x = 32 + idx * (chipW + 6);
+          const y = 334;
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+          const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          r.setAttribute("x", String(x));
+          r.setAttribute("y", String(y));
+          r.setAttribute("width", String(chipW));
+          r.setAttribute("height", "34");
+          const cStroke = cfg.category === "num" ? "#1D4ED8" : (cfg.category === "ord" ? "#D97706" : (cfg.isTrap ? "#E11D48" : "#059669"));
+          const cFill = cfg.category === "num" ? "#EFF6FF" : (cfg.category === "ord" ? "#FFFBEB" : (cfg.isTrap ? "#FFF1F2" : "#ECFDF5"));
+          r.setAttribute("fill", cFill);
+          r.setAttribute("stroke", cStroke);
+          r.setAttribute("stroke-width", "1.5");
+
+          const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          t.setAttribute("x", String(x + chipW / 2));
+          t.setAttribute("y", String(y + 21));
+          t.setAttribute("text-anchor", "middle");
+          t.setAttribute("fill", "#0F172A");
+          t.setAttribute("font-size", "11");
+          t.setAttribute("font-weight", "700");
+          t.textContent = item + cfg.unit;
+
+          g.appendChild(r);
+          g.appendChild(t);
+          chipsGroup.appendChild(g);
+        });
+
+        // Update Table
+        const tbody = document.getElementById("t1-table-body");
+        let rowsHtml = "";
+        if (cfg.extraRow) {
+          const exVals = cfg.extraRow.vals.slice(0, n).join("; ");
+          rowsHtml += "<tr>" +
+            "<td><strong>" + cfg.extraRow.q + "</strong></td>" +
+            "<td>" + exVals + "</td>" +
+            "<td><span class='badge badge-teal'>" + cfg.extraRow.type + "</span></td>" +
+            "</tr>";
+        }
+        const mainTypeLabel = cfg.category === "num"
+          ? "Dữ liệu là số (Số liệu)"
+          : (cfg.category === "ord" ? "Không là số (Có thứ tự)" : "Không là số (Không thứ tự)");
+        rowsHtml += "<tr>" +
+          "<td><strong>" + cfg.question + "</strong></td>" +
+          "<td>" + displaySlice.map(function (v) { return v + cfg.unit; }).join("; ") + "</td>" +
+          "<td><span class='badge " + cfg.badgeClass + "'>" + mainTypeLabel + "</span></td>" +
+          "</tr>";
+        tbody.innerHTML = rowsHtml;
+
+        // Formula bar summary
+        const sumLeft = document.getElementById("t1-summary-left");
+        const sumRight = document.getElementById("t1-summary-right");
+        sumLeft.textContent = "Phân loại chuẩn SGK: " + mainTypeLabel;
+
+        if (cfg.category === "num") {
+          let sum = 0;
+          displaySlice.forEach(function (v) { sum += parseFloat(v.replace(",", ".")); });
+          const avg = sum / displaySlice.length;
+          sumRight.textContent = "Xếp thứ tự: CÓ · Trung bình mẫu = " + fmtNum(avg, 2) + cfg.unit;
+          sumRight.style.color = "var(--math-cobalt)";
+        } else if (cfg.category === "ord") {
+          sumRight.textContent = "Xếp thứ tự mức độ: CÓ · Tính trung bình cộng: KHÔNG";
+          sumRight.style.color = "var(--math-amber)";
+        } else {
+          sumRight.textContent = "Xếp thứ tự lớn nhỏ: KHÔNG · Tính toán số học: KHÔNG";
+          sumRight.style.color = cfg.isTrap ? "var(--math-rose)" : "var(--math-teal)";
+        }
+
+        // Steps
+        const stepsContainer = document.getElementById("t1-steps");
+        const stepClass3 = cfg.isTrap ? "step-rose" : (cfg.category === "ord" ? "step-amber" : "step-teal");
+        stepsContainer.innerHTML =
+          "<div class='step-card'>" +
+            "<div class='step-head'><span>Bước 1 · Thu thập dữ liệu (Lập bảng / Phỏng vấn)</span><span>SGK Tr.89</span></div>" +
+            "<div>" + cfg.step1 + "</div>" +
+          "</div>" +
+          "<div class='step-card step-amber'>" +
+            "<div class='step-head'><span>Bước 2 · Kiểm tra dữ liệu là số hay không là số</span><span>Sơ đồ Hình 5.2</span></div>" +
+            "<div>" + cfg.step2 + "</div>" +
+          "</div>" +
+          "<div class='step-card " + stepClass3 + "'>" +
+            "<div class='step-head'><span>Bước 3 · Kiểm tra khả năng sắp xếp thứ tự &amp; Kết luận</span><span>Kết luận</span></div>" +
+            "<div>" + cfg.step3 + "</div>" +
+          "</div>";
+      }
+
+      document.querySelectorAll("[data-t1-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t1-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT1Key = btn.getAttribute("data-t1-preset");
+          renderTab1();
+        });
+      });
+
+      t1SampleSlider.addEventListener("input", renderTab1);
+      t1SortSlider.addEventListener("input", renderTab1);
+
+      /* =====================================================
+         TAB 2: TÍNH ĐẠI DIỆN CỦA DỮ LIỆU
+         ===================================================== */
+      const t2Presets = {
+        hd4: {
+          title: "HĐ4 (Trang 90–91): Tìm hiểu mức độ đọc sách ở thư viện của HS khối 7",
+          popLabel: "TỔNG THỂ: TOÀN BỘ HỌC SINH KHỐI LỚP 7",
+          groupALabel: "Nhóm A: HS trong CLB Sách (Rất hay đọc: 90%)",
+          groupBLabel: "Nhóm B: HS các lớp 7 khác (Đọc thường xuyên: 35%)",
+          popSplitA: 0.2,
+          rateA: 90,
+          rateB: 35,
+          metricName: "Tỉ lệ đọc sách thư viện thường xuyên:",
+          biasedRatioA: 100,
+          fairRatioA: 20,
+          biasedWho: "Cách của Tròn (Chỉ hỏi CLB Sách)",
+          fairWho: "Cách của Vuông (Hỏi ngẫu nhiên 1 lớp 7)",
+          s1: "Tổng thể cần nghiên cứu: Toàn bộ học sinh khối lớp 7 của trường.",
+          s2Biased: "Phân tích cách của Tròn: Tròn chỉ khảo sát các bạn trong Câu lạc bộ Sách (100% mẫu thuộc Nhóm A). Vì các bạn trong CLB Sách vốn đã rất yêu thích đọc sách nên kết quả (90%) cao hơn hẳn mức chung của khối 7 (46%) → KHÔNG đảm bảo tính đại diện.",
+          s2Fair: "Phân tích cách của Vuông: Vuông khảo sát ngẫu nhiên học sinh ở một lớp 7 (bao gồm cả bạn trong CLB Sách và các bạn bình thường theo đúng cơ cấu khối 7) → Kết quả phản ánh sát thực tế toàn khối (46%).",
+          s3: "Kết luận HĐ4 (Trang 91): Cách làm của bạn Vuông hợp lí hơn vì đảm bảo được tính đại diện của dữ liệu."
+        },
+        vd2: {
+          title: "Ví dụ 2 (Trang 91): Khảo sát mức độ hài lòng trên chuyến bay",
+          popLabel: "TỔNG THỂ: TOÀN BỘ HÀNH KHÁCH TRÊN CHUYẾN BAY",
+          groupALabel: "Nhóm A: Khoang thương gia (Hài lòng: 95%)",
+          groupBLabel: "Nhóm B: Khoang phổ thông (Hài lòng: 70%)",
+          popSplitA: 0.2,
+          rateA: 95,
+          rateB: 70,
+          metricName: "Tỉ lệ hành khách đánh giá Rất hài lòng:",
+          biasedRatioA: 100,
+          fairRatioA: 20,
+          biasedWho: "Cách 1 (Chỉ hỏi 20 khách hạng thương gia)",
+          fairWho: "Cách 2 (Hỏi ngẫu nhiên 20 khách cả 2 khoang)",
+          s1: "Ví dụ 2a (Trang 91): Đối tượng hãng hàng không cần lấy ý kiến là toàn bộ hành khách trên chuyến bay đó.",
+          s2Biased: "Phân tích Cách 1: Chỉ lấy ý kiến 20 hành khách ở khoang hạng thương gia. Vì khoang thương gia có dịch vụ cao cấp riêng nên tỉ lệ hài lòng (95%) không phản ánh được trải nghiệm của đa số hành khách khoang phổ thông → KHÔNG đại diện.",
+          s2Fair: "Phân tích Cách 2: Lấy ý kiến ngẫu nhiên 20 hành khách từ cả khoang thương gia và khoang phổ thông → Phản ánh khách quan mức độ hài lòng chung của chuyến bay (75%).",
+          s3: "Kết luận Ví dụ 2b (Trang 91): Cách 2 hợp lí hơn vì mẫu khảo sát đại diện cho toàn bộ hành khách."
+        },
+        lt2: {
+          title: "Luyện tập 2 (Trang 91): Đánh giá mức độ phù hợp của đề thi thử Toán",
+          popLabel: "TỔNG THỂ: TOÀN BỘ HỌC SINH TRONG TRƯỜNG",
+          groupALabel: "Nhóm A: CLB Toán học (Làm tốt đề: 92%)",
+          groupBLabel: "Nhóm B: HS đại trà toàn trường (Làm tốt: 50%)",
+          popSplitA: 0.15,
+          rateA: 92,
+          rateB: 50,
+          metricName: "Tỉ lệ học sinh hoàn thành tốt đề thi thử:",
+          biasedRatioA: 100,
+          fairRatioA: 15,
+          biasedWho: "Khảo sát riêng CLB Toán học",
+          fairWho: "Khảo sát ngẫu nhiên học sinh các lớp",
+          s1: "Mục tiêu khảo sát: Đánh giá mức độ phù hợp của đề thi thử môn Toán đối với học sinh toàn trường.",
+          s2Biased: "Nhận xét cách làm trong đề bài: Nhà trường chỉ cho các bạn trong Câu lạc bộ Toán học làm bài. Các bạn này có năng lực Toán vượt trội (92% làm tốt), không phản ánh được sức học trung bình của toàn trường (56,3%).",
+          s2Fair: "Cách khắc phục chuẩn: Chọn ngẫu nhiên học sinh từ nhiều lớp khác nhau với đầy đủ các mức học lực (Giỏi, Khá, Trung bình...).",
+          s3: "Kết luận Luyện tập 2 (Trang 91): Cách khảo sát chỉ trong CLB Toán học KHÔNG đảm bảo được tính đại diện."
+        },
+        b54a: {
+          title: "Bài 5.4a (Trang 92): Khảo sát số ti vi trung bình của 5 000 hộ dân cư",
+          popLabel: "TỔNG THỂ: 5 000 HỘ GIA ĐÌNH TRONG KHU DÂN CƯ",
+          groupALabel: "Nhóm A: 20 hộ đầu phố số 1..20 (Có >=2 TV: 85%)",
+          groupBLabel: "Nhóm B: Các khu vực khác4 980 hộ (Có >=2 TV: 45%)",
+          popSplitA: 0.2,
+          rateA: 85,
+          rateB: 45,
+          metricName: "Tỉ lệ hộ gia đình có từ 2 ti vi trở lên:",
+          biasedRatioA: 100,
+          fairRatioA: 20,
+          biasedWho: "Chỉ hỏi 20 hộ mang số 1, 2, ..., 20",
+          fairWho: "Chọn ngẫu nhiên các hộ rải đều từ 1 đến 5 000",
+          s1: "Bài 5.4a (Trang 92): Tổng thể gồm 5 000 hộ gia đình trong khu dân cư được đánh số từ 1 đến 5 000.",
+          s2Biased: "Phân tích lỗi mẫu: Nhóm nghiên cứu chỉ ghi số ti vi của 20 hộ đầu tiên (số 1 đến số 20). Các hộ liền kề này thường nằm cùng một dãy phố mặt tiền có điều kiện kinh tế tương đồng, không đại diện cho 5 000 hộ toàn khu.",
+          s2Fair: "Phương án đúng: Chọn ngẫu nhiên các hộ gia đình rải đều khắp danh sách từ 1 đến 5 000 (ví dụ cách đều mỗi 100 hộ chọn 1 hộ).",
+          s3: "Kết luận Bài 5.4a: Dữ liệu thu thập chỉ từ hộ số 1 đến 20 KHÔNG đảm bảo tính đại diện."
+        },
+        b54b: {
+          title: "Bài 5.4b (Trang 92): Dự đoán bầu cử Chủ tịch Câu lạc bộ Sách",
+          popLabel: "TỔNG THỂ: TOÀN BỘ THÀNH VIÊN THAM GIA BẦU CỬ",
+          groupALabel: "Nhóm A: 30 bạn thân cùng nhóm An (Ủng hộ: 88%)",
+          groupBLabel: "Nhóm B: Các cử tri khác toàn trường (Ủng hộ: 40%)",
+          popSplitA: 0.2,
+          rateA: 88,
+          rateB: 40,
+          metricName: "Tỉ lệ phiếu bầu cho ứng cử viên X:",
+          biasedRatioA: 100,
+          fairRatioA: 20,
+          biasedWho: "An chỉ hỏi 30 bạn thân chơi cùng nhóm",
+          fairWho: "Hỏi ngẫu nhiên cử tri ở nhiều khối lớp",
+          s1: "Bài 5.4b (Trang 92): Mục tiêu là dự đoán kết quả bầu cử 'Chủ tịch câu lạc bộ Sách của nhà trường'.",
+          s2Biased: "Phân tích lỗi mẫu: Bạn An chỉ hỏi ý kiến của 30 bạn thân chơi cùng nhóm. Nhóm bạn thân thường có cùng suy nghĩ và thiên vị ứng viên quen biết (88%), dẫn tới dự đoán sai lệch so với toàn trường (49,6%).",
+          s2Fair: "Phương án đúng: Lấy ý kiến ngẫu nhiên của các học sinh thuộc nhiều lớp, nhiều khối khác nhau tham gia bầu cử.",
+          s3: "Kết luận Bài 5.4b: Khảo sát 30 bạn thân cùng nhóm KHÔNG đảm bảo tính đại diện."
+        },
+        b55: {
+          title: "Bài 5.5 (Trang 92): Bình phỏng vấn 50 bạn nam về môn bóng đá",
+          popLabel: "TỔNG THỂ: TOÀN BỘ HỌC SINH (CẢ NAM VÀ NỮ) TRONG TRƯỜNG",
+          groupALabel: "Nhóm A: Học sinh Nam (Thích bóng đá: 60% = 30/50)",
+          groupBLabel: "Nhóm B: Học sinh Nữ (Thích bóng đá: 20%)",
+          popSplitA: 0.5,
+          rateA: 60,
+          rateB: 20,
+          metricName: "Tỉ lệ học sinh yêu thích môn bóng đá:",
+          biasedRatioA: 100,
+          fairRatioA: 50,
+          biasedWho: "Bình chỉ hỏi 50 bạn nam (100% Nam, 0% Nữ)",
+          fairWho: "Khảo sát ngẫu nhiên cả Nam (50%) và Nữ (50%)",
+          s1: "Bài 5.5 (Trang 92): Bình phỏng vấn 50 bạn nam thấy 30 bạn thích bóng đá (60%), rồi kết luận 'Đa phần các bạn học sinh trong trường thích bóng đá'.",
+          s2Biased: "Vì sao kết luận của Bình KHÔNG HỢP LÍ? Vì Bình chỉ phỏng vấn các bạn nam (100% mẫu là Nam) mà bỏ qua hoàn toàn các bạn nữ. Môn bóng đá thường được nam giới yêu thích hơn nữ giới, nên mẫu này bị thiên lệch giới tính.",
+          s2Fair: "Khi khảo sát đại diện cả Nam và Nữ (50% Nam, 50% Nữ): Tỉ lệ thích bóng đá chung của toàn trường chỉ khoảng (60% + 20%) : 2 = 40% (< 50%).",
+          s3: "Kết luận Bài 5.5: Kết luận của Bình là KHÔNG HỢP LÍ vì mẫu khảo sát không có tính đại diện cho học sinh toàn trường."
+        }
+      };
+
+      let currentT2Key = "hd4";
+      const t2ModeSlider = document.getElementById("t2-mode-slider");
+      const t2RatioSlider = document.getElementById("t2-ratio-slider");
+
+      function renderTab2() {
+        const cfg = t2Presets[currentT2Key];
+        const ratioA = parseInt(t2RatioSlider.value, 10) / 100;
+        const ratioB = 1 - ratioA;
+
+        const truePopRate = cfg.popSplitA * cfg.rateA + (1 - cfg.popSplitA) * cfg.rateB;
+        const sampleEstRate = ratioA * cfg.rateA + ratioB * cfg.rateB;
+        const diff = sampleEstRate - truePopRate;
+        const absDiff = Math.abs(diff);
+        const isRepresentative = absDiff <= 6.0;
+
+        document.getElementById("t2-mode-val").textContent = isRepresentative ? "Đại diện" : "Thiên lệch";
+        document.getElementById("t2-ratio-val").textContent = Math.round(ratioA * 100) + "%";
+
+        const badge = document.getElementById("t2-rep-badge");
+        badge.textContent = isRepresentative ? "Đảm bảo tính đại diện" : "Không đảm bảo tính đại diện";
+        badge.className = "badge " + (isRepresentative ? "badge-teal" : "badge-rose");
+
+        document.getElementById("t2-pop-title").textContent = cfg.popLabel;
+        document.getElementById("t2-leg-a").textContent = cfg.groupALabel;
+        document.getElementById("t2-leg-b").textContent = cfg.groupBLabel;
+
+        // Draw 60 population nodes (10 cols x 6 rows) and highlight 12 sampled units
+        const dotsGroup = document.getElementById("t2-pop-dots");
+        dotsGroup.innerHTML = "";
+        const totalDots = 40; // 10 cols x 4 rows
+        const countA = Math.round(totalDots * cfg.popSplitA);
+        const sampleSize = 10;
+        const sampleCountA = Math.min(countA, Math.round(sampleSize * ratioA));
+        const sampleCountB = Math.min(totalDots - countA, sampleSize - sampleCountA);
+
+        for (let i = 0; i < totalDots; i++) {
+          const col = i % 10;
+          const row = Math.floor(i / 10);
+          const cx = 42 + col * 35;
+          const cy = 92 + row * 50;
+          const isGroupA = i < countA;
+          const isSampled = isGroupA ? (i < sampleCountA) : ((i - countA) < sampleCountB);
+
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+          if (isSampled) {
+            const halo = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            halo.setAttribute("x", String(cx - 14));
+            halo.setAttribute("y", String(cy - 14));
+            halo.setAttribute("width", "28");
+            halo.setAttribute("height", "28");
+            halo.setAttribute("fill", isRepresentative ? "#ECFDF5" : "#FFF1F2");
+            halo.setAttribute("stroke", isRepresentative ? "#059669" : "#E11D48");
+            halo.setAttribute("stroke-width", "2");
+            g.appendChild(halo);
+          }
+
+          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          circle.setAttribute("cx", String(cx));
+          circle.setAttribute("cy", String(cy));
+          circle.setAttribute("r", "9");
+          circle.setAttribute("fill", isGroupA ? "#1D4ED8" : "#059669");
+          g.appendChild(circle);
+
+          const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          label.setAttribute("x", String(cx));
+          label.setAttribute("y", String(cy + 3.5));
+          label.setAttribute("text-anchor", "middle");
+          label.setAttribute("fill", "#FFFFFF");
+          label.setAttribute("font-size", "9");
+          label.setAttribute("font-weight", "800");
+          label.textContent = isGroupA ? "A" : "B";
+          g.appendChild(label);
+
+          dotsGroup.appendChild(g);
+        }
+
+        // Update comparison bars (total width = 230)
+        const popW_A = Math.round(230 * cfg.popSplitA);
+        const popW_B = 230 - popW_A;
+        document.getElementById("t2-bar-pop-a").setAttribute("width", String(popW_A));
+        document.getElementById("t2-bar-pop-b").setAttribute("x", String(422 + popW_A));
+        document.getElementById("t2-bar-pop-b").setAttribute("width", String(popW_B));
+        document.getElementById("t2-txt-pop-split").textContent =
+          "Tổng thể: Nhóm A " + Math.round(cfg.popSplitA * 100) + "% | Nhóm B " + Math.round((1 - cfg.popSplitA) * 100) + "%";
+
+        const sampW_A = Math.round(230 * ratioA);
+        const sampW_B = 230 - sampW_A;
+        document.getElementById("t2-bar-samp-a").setAttribute("width", String(sampW_A));
+        document.getElementById("t2-bar-samp-b").setAttribute("x", String(422 + sampW_A));
+        document.getElementById("t2-bar-samp-b").setAttribute("width", String(sampW_B));
+        const sampTxt = document.getElementById("t2-txt-samp-split");
+        sampTxt.textContent = "Mẫu hỏi: Nhóm A " + Math.round(ratioA * 100) + "% | Nhóm B " + Math.round(ratioB * 100) + "%";
+        sampTxt.setAttribute("fill", isRepresentative ? "#059669" : "#E11D48");
+
+        document.getElementById("t2-metric-label").textContent = cfg.metricName;
+        document.getElementById("t2-true-val").textContent = fmtNum(truePopRate, 1) + "%";
+        const estEl = document.getElementById("t2-est-val");
+        estEl.textContent = fmtNum(sampleEstRate, 1) + "%";
+        estEl.setAttribute("fill", isRepresentative ? "#059669" : "#E11D48");
+
+        const vBox = document.getElementById("t2-verdict-box");
+        const vTxt = document.getElementById("t2-verdict-txt");
+        if (isRepresentative) {
+          vBox.setAttribute("fill", "#ECFDF5");
+          vBox.setAttribute("stroke", "#059669");
+          vTxt.setAttribute("fill", "#059669");
+          vTxt.textContent = "SAI LỆCH NHỎ (" + fmtNum(absDiff, 1) + "%) → ĐẢM BẢO ĐẠI DIỆN";
+        } else {
+          vBox.setAttribute("fill", "#FFF1F2");
+          vBox.setAttribute("stroke", "#E11D48");
+          vTxt.setAttribute("fill", "#E11D48");
+          vTxt.textContent = "LỆCH " + (diff >= 0 ? "+" : "") + fmtNum(diff, 1) + "% → MẪU THIÊN LỆCH";
+        }
+
+        document.getElementById("t2-banner-title").textContent = cfg.title.toUpperCase();
+        document.getElementById("t2-banner-line1").textContent =
+          "Đang áp dụng: " + (isRepresentative ? cfg.fairWho : cfg.biasedWho) + " (Các ô viền màu trên sơ đồ là đối tượng được chọn hỏi).";
+
+        const fLeft = document.getElementById("t2-formula-left");
+        const fRight = document.getElementById("t2-formula-right");
+        fLeft.textContent = "Độ lệch = |" + fmtNum(sampleEstRate, 1) + "% − " + fmtNum(truePopRate, 1) + "%| = " + fmtNum(absDiff, 1) + "%";
+        if (isRepresentative) {
+          fRight.textContent = "Kết luận: ĐẢM BẢO TÍNH ĐẠI DIỆN";
+          fRight.style.color = "var(--math-teal)";
+        } else {
+          fRight.textContent = "Kết luận: KHÔNG ĐẢM BẢO TÍNH ĐẠI DIỆN";
+          fRight.style.color = "var(--math-rose)";
+        }
+
+        // Steps
+        const stepsEl = document.getElementById("t2-steps");
+        stepsEl.innerHTML =
+          "<div class='step-card'>" +
+            "<div class='step-head'><span>Bước 1 · Xác định Tổng thể dữ liệu cần nghiên cứu</span><span>SGK Tr.90–91</span></div>" +
+            "<div>" + cfg.s1 + "</div>" +
+          "</div>" +
+          "<div class='step-card " + (isRepresentative ? "step-teal" : "step-rose") + "'>" +
+            "<div class='step-head'><span>Bước 2 · Kiểm tra tính đại diện của mẫu khảo sát</span><span>" + (isRepresentative ? "Mẫu hợp lí" : "Mẫu thiên lệch") + "</span></div>" +
+            "<div>" + (isRepresentative ? cfg.s2Fair : cfg.s2Biased) + "</div>" +
+          "</div>" +
+          "<div class='step-card step-amber'>" +
+            "<div class='step-head'><span>Bước 3 · Kết luận chuẩn SGK &amp; Cách lấy mẫu đúng</span><span>Kết luận</span></div>" +
+            "<div>" + cfg.s3 + "</div>" +
+          "</div>";
+      }
+
+      document.querySelectorAll("[data-t2-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t2-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT2Key = btn.getAttribute("data-t2-preset");
+          const cfg = t2Presets[currentT2Key];
+          t2ModeSlider.value = "0";
+          t2RatioSlider.value = String(cfg.biasedRatioA);
+          renderTab2();
+        });
+      });
+
+      t2ModeSlider.addEventListener("input", function () {
+        const cfg = t2Presets[currentT2Key];
+        const mode = parseInt(t2ModeSlider.value, 10);
+        t2RatioSlider.value = String(mode === 1 ? cfg.fairRatioA : cfg.biasedRatioA);
+        renderTab2();
+      });
+
+      t2RatioSlider.addEventListener("input", function () {
+        const cfg = t2Presets[currentT2Key];
+        const currentR = parseInt(t2RatioSlider.value, 10);
+        const isFair = Math.abs(currentR - cfg.fairRatioA) <= 10;
+        t2ModeSlider.value = isFair ? "1" : "0";
+        renderTab2();
+      });
+
+      /* =====================================================
+         TAB 3: THIẾT KẾ PHIẾU KHẢO SÁT (BÀI 5.2 & 5.3 TRANG 92)
+         ===================================================== */
+      let currentT3Key = "b52";
+      const t3Sl1 = document.getElementById("t3-sl1");
+      const t3Sl2 = document.getElementById("t3-sl2");
+      const t3Sl3 = document.getElementById("t3-sl3");
+      const t3Sl3Row = document.getElementById("t3-sl3-row");
+
+      function renderTab3() {
+        const badge = document.getElementById("t3-badge");
+        const surveyCard = document.getElementById("t3-survey-card");
+        const barsGroup = document.getElementById("t3-bars-group");
+        const stepsEl = document.getElementById("t3-steps");
+
+        if (currentT3Key === "b52") {
+          badge.textContent = "Bài 5.2 · Khảo sát tay thuận (Trang 92)";
+          t3Sl3Row.style.display = "none";
+
+          document.getElementById("t3-sl1-label").textContent = "Số HS khảo sát mỗi khối (4 khối):";
+          document.getElementById("t3-sl2-label").textContent = "Tỉ lệ HS thuận tay phải (%):";
+
+          const perGrade = parseInt(t3Sl1.value, 10);
+          const totalN = perGrade * 4;
+          const rightPct = parseInt(t3Sl2.value, 10);
+          const rightCount = Math.round(totalN * rightPct / 100);
+          const leftCount = totalN - rightCount;
+          const leftPct = 100 - rightPct;
+
+          document.getElementById("t3-sl1-val").textContent = perGrade + " HS";
+          document.getElementById("t3-sl2-val").textContent = rightPct + "%";
+
+          surveyCard.innerHTML =
+            "<div class='survey-title'><span>PHIẾU KHẢO SÁT TAY THUẬN HỌC SINH (BÀI 5.2)</span><span>Mẫu đại diện 4 khối</span></div>" +
+            "<div style='font-size:12px;'><strong>Câu hỏi:</strong> Bạn thuận tay nào khi viết bài và sinh hoạt hằng ngày?</div>" +
+            "<div>" +
+              "<span class='check-pill checked'>[ x ] Thuận tay phải (" + rightCount + " phiếu)</span>" +
+              "<span class='check-pill'>[ &nbsp; ] Thuận tay trái (" + leftCount + " phiếu)</span>" +
+            "</div>";
+
+          document.getElementById("t3-svg-title").textContent =
+            "BÀI 5.2 (TRANG 92): TỔNG HỢP TAY THUẬN CỦA N = " + totalN + " HỌC SINH (4 KHỐI 6, 7, 8, 9)";
+
+          const maxBarW = 420;
+          const wRight = Math.max(8, Math.round(maxBarW * rightPct / 100));
+          const wLeft = Math.max(8, Math.round(maxBarW * leftPct / 100));
+
+          barsGroup.innerHTML =
+            "<rect x='24' y='64' width='632' height='92' fill='#FFFFFF' stroke='#CBD5E1' stroke-width='1.5'/>" +
+            "<text x='40' y='92' fill='#0F172A' font-size='13' font-weight='800'>1. Học sinh thuận tay phải</text>" +
+            "<rect x='40' y='104' width='" + wRight + "' height='28' fill='#1D4ED8'/>" +
+            "<text x='" + (48 + wRight) + "' y='123' fill='#1D4ED8' font-size='13' font-weight='800'>" + rightCount + " HS (" + fmtNum(rightPct, 1) + "%)</text>" +
+
+            "<rect x='24' y='172' width='632' height='92' fill='#FFFFFF' stroke='#CBD5E1' stroke-width='1.5'/>" +
+            "<text x='40' y='200' fill='#0F172A' font-size='13' font-weight='800'>2. Học sinh thuận tay trái</text>" +
+            "<rect x='40' y='212' width='" + wLeft + "' height='28' fill='#D97706'/>" +
+            "<text x='" + (48 + wLeft) + "' y='231' fill='#D97706' font-size='13' font-weight='800'>" + leftCount + " HS (" + fmtNum(leftPct, 1) + "%)</text>";
+
+          document.getElementById("t3-concl-head").textContent =
+            "PHƯƠNG ÁN GIÚP VUÔNG KIỂM TRA Ý KIẾN (BÀI 5.2 TRANG 92):";
+          document.getElementById("t3-concl-line1").textContent =
+            "Khảo sát ngẫu nhiên " + perGrade + " HS/khối × 4 khối (6, 7, 8, 9) = " + totalN + " HS. Thu được: " + rightCount + " HS thuận tay phải (" + rightPct + "%) và " + leftCount + " HS thuận tay trái (" + leftPct + "%).";
+          document.getElementById("t3-concl-line2").textContent =
+            "Dữ liệu thu được là dữ liệu không phải số (Thuận tay phải / Thuận tay trái), đảm bảo tính đại diện cho toàn trường.";
+
+          document.getElementById("t3-formula-left").textContent = "Cỡ mẫu đại diện: N = 4 × " + perGrade + " = " + totalN + " học sinh";
+          document.getElementById("t3-formula-right").textContent = "Đa số HS thuận tay phải (" + rightPct + "%)";
+
+          stepsEl.innerHTML =
+            "<div class='step-card'>" +
+              "<div class='step-head'><span>Bước 1 · Lập phiếu khảo sát ngắn gọn</span><span>Bài 5.2 Tr.92</span></div>" +
+              "<div>Tạo phiếu hỏi với câu hỏi rõ ràng: <em>\"Bạn thuận tay trái hay tay phải?\"</em>.</div>" +
+            "</div>" +
+            "<div class='step-card step-amber'>" +
+              "<div class='step-head'><span>Bước 2 · Chọn mẫu đảm bảo tính đại diện</span><span>4 khối lớp</span></div>" +
+              "<div>Phát phiếu ngẫu nhiên cho " + perGrade + " bạn ở mỗi khối 6, 7, 8, 9 (tổng cộng " + totalN + " học sinh cả nam và nữ), tránh chỉ hỏi một lớp hoặc một nhóm bạn.</div>" +
+            "</div>" +
+            "<div class='step-card step-teal'>" +
+              "<div class='step-head'><span>Bước 3 · Tổng hợp bảng thống kê &amp; Kết luận</span><span>Hoàn tất</span></div>" +
+              "<div>Kiểm đếm số phiếu từng loại (" + rightCount + " tay phải; " + leftCount + " tay trái) để giúp Vuông kiểm chứng nhận định khách quan.</div>" +
+            "</div>";
+        } else {
+          badge.textContent = "Bài 5.3 · Nam & Nữ yêu thích thể thao (Trang 92)";
+          t3Sl3Row.style.display = "grid";
+
+          document.getElementById("t3-sl1-label").textContent = "Số HS khảo sát mỗi giới (Nam/Nữ):";
+          document.getElementById("t3-sl2-label").textContent = "Tỉ lệ Nam thích thể thao (%):";
+          document.getElementById("t3-sl3-label").textContent = "Tỉ lệ Nữ thích thể thao (%):";
+
+          const perGender = parseInt(t3Sl1.value, 10);
+          const totalN = perGender * 2;
+          const malePct = parseInt(t3Sl2.value, 10);
+          const femalePct = parseInt(t3Sl3.value, 10);
+
+          const maleYes = Math.round(perGender * malePct / 100);
+          const femaleYes = Math.round(perGender * femalePct / 100);
+          const maleActualPct = (maleYes / perGender) * 100;
+          const femaleActualPct = (femaleYes / perGender) * 100;
+          const claimHolds = maleYes > femaleYes;
+
+          document.getElementById("t3-sl1-val").textContent = perGender + " HS";
+          document.getElementById("t3-sl2-val").textContent = malePct + "%";
+          document.getElementById("t3-sl3-val").textContent = femalePct + "%";
+
+          surveyCard.innerHTML =
+            "<div class='survey-title'><span>PHIẾU KHẢO SÁT Ý KIẾN (BÀI 5.3 – GIÚP BẠN VÂN)</span><span>Mẫu cân bằng Nam – Nữ</span></div>" +
+            "<div style='font-size:12px;'><strong>1. Giới tính của bạn:</strong> <span class='check-pill checked'>Nam (" + perGender + ")</span> <span class='check-pill checked'>Nữ (" + perGender + ")</span></div>" +
+            "<div style='font-size:12px;'><strong>2. Bạn có yêu thích các chương trình thể thao không?</strong> <span class='check-pill checked'>Có</span> <span class='check-pill'>Không</span></div>";
+
+          document.getElementById("t3-svg-title").textContent =
+            "BÀI 5.3 (TRANG 92): SO SÁNH TỈ LỆ YÊU THÍCH THỂ THAO GIỮA NAM (" + perGender + " HS) VÀ NỮ (" + perGender + " HS)";
+
+          const maxBarW = 400;
+          const wMale = Math.max(8, Math.round(maxBarW * maleActualPct / 100));
+          const wFemale = Math.max(8, Math.round(maxBarW * femaleActualPct / 100));
+
+          barsGroup.innerHTML =
+            "<rect x='24' y='64' width='632' height='92' fill='#FFFFFF' stroke='#CBD5E1' stroke-width='1.5'/>" +
+            "<text x='40' y='92' fill='#0F172A' font-size='13' font-weight='800'>1. Học sinh Nam trả lời \"Có yêu thích thể thao\"</text>" +
+            "<rect x='40' y='104' width='" + wMale + "' height='28' fill='#1D4ED8'/>" +
+            "<text x='" + (48 + wMale) + "' y='123' fill='#1D4ED8' font-size='13' font-weight='800'>" + maleYes + "/" + perGender + " bạn (" + fmtNum(maleActualPct, 1) + "%)</text>" +
+
+            "<rect x='24' y='172' width='632' height='92' fill='#FFFFFF' stroke='#CBD5E1' stroke-width='1.5'/>" +
+            "<text x='40' y='200' fill='#0F172A' font-size='13' font-weight='800'>2. Học sinh Nữ trả lời \"Có yêu thích thể thao\"</text>" +
+            "<rect x='40' y='212' width='" + wFemale + "' height='28' fill='#059669'/>" +
+            "<text x='" + (48 + wFemale) + "' y='231' fill='#059669' font-size='13' font-weight='800'>" + femaleYes + "/" + perGender + " bạn (" + fmtNum(femaleActualPct, 1) + "%)</text>";
+
+          document.getElementById("t3-concl-head").textContent =
+            "KIỂM ĐỊNH NHẬN ĐỊNH CỦA VÂN (BÀI 5.3 TRANG 92):";
+          document.getElementById("t3-concl-line1").textContent =
+            "Khảo sát " + perGender + " bạn nam và " + perGender + " bạn nữ: Có " + maleYes + " bạn nam (" + fmtNum(maleActualPct, 1) + "%) và " + femaleYes + " bạn nữ (" + fmtNum(femaleActualPct, 1) + "%) yêu thích chương trình thể thao.";
+          const concl2 = document.getElementById("t3-concl-line2");
+          if (claimHolds) {
+            concl2.textContent = "Kết quả: Tỉ lệ nam yêu thích thể thao cao hơn nữ (" + fmtNum(maleActualPct, 1) + "% > " + fmtNum(femaleActualPct, 1) + "%) → Nhận định của Vân PHÙ HỢP với dữ liệu.";
+            concl2.setAttribute("fill", "#059669");
+          } else {
+            concl2.textContent = "Kết quả: Tỉ lệ nam (" + fmtNum(maleActualPct, 1) + "%) không cao hơn nữ (" + fmtNum(femaleActualPct, 1) + "%) → Nhận định của Vân CHƯA PHÙ HỢP với mẫu này.";
+            concl2.setAttribute("fill", "#E11D48");
+          }
+
+          document.getElementById("t3-formula-left").textContent = "Tổng số phiếu: N = " + perGender + " Nam + " + perGender + " Nữ = " + totalN + " phiếu";
+          document.getElementById("t3-formula-right").textContent = claimHolds ? "Nam thích thể thao hơn Nữ: ĐÚNG" : "Nam thích thể thao hơn Nữ: SAI";
+          document.getElementById("t3-formula-right").style.color = claimHolds ? "var(--math-teal)" : "var(--math-rose)";
+
+          stepsEl.innerHTML =
+            "<div class='step-card'>" +
+              "<div class='step-head'><span>Bước 1 · Thiết kế Phiếu hỏi 2 câu (Bài 5.3 Tr.92)</span><span>Bảng hỏi</span></div>" +
+              "<div>Phiếu khảo sát cần có đủ 2 thông tin: (1) <em>Giới tính: Nam / Nữ</em> và (2) <em>Bạn có yêu thích các chương trình thể thao không? Có / Không</em>.</div>" +
+            "</div>" +
+            "<div class='step-card step-amber'>" +
+              "<div class='step-head'><span>Bước 2 · Phát phiếu ngẫu nhiên cho cả Nam và Nữ</span><span>Tính đại diện</span></div>" +
+              "<div>Khảo sát ngẫu nhiên số lượng cân bằng (" + perGender + " bạn nam và " + perGender + " bạn nữ) từ các lớp trong trường để tránh thiên lệch như Bài 5.5.</div>" +
+            "</div>" +
+            "<div class='step-card " + (claimHolds ? "step-teal" : "step-rose") + "'>" +
+              "<div class='step-head'><span>Bước 3 · So sánh tỉ lệ và kiểm tra nhận định</span><span>Kết luận</span></div>" +
+              "<div>So sánh tỉ lệ trả lời 'Có' của Nam (" + fmtNum(maleActualPct, 1) + "%) và Nữ (" + fmtNum(femaleActualPct, 1) + "%) để kết luận về nhận định của Vân.</div>" +
+            "</div>";
+        }
+      }
+
+      document.querySelectorAll("[data-t3-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t3-preset]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentT3Key = btn.getAttribute("data-t3-preset");
+          if (currentT3Key === "b52") {
+            t3Sl1.value = "30";
+            t3Sl2.value = "88";
+          } else {
+            t3Sl1.value = "40";
+            t3Sl2.value = "75";
+            t3Sl3.value = "40";
+          }
+          renderTab3();
+        });
+      });
+
+      [t3Sl1, t3Sl2, t3Sl3].forEach(function (sl) {
+        sl.addEventListener("input", renderTab3);
+      });
+
+      // Initialize all 3 tabs
+      renderTab1();
+      renderTab2();
+      renderTab3();
+    })();
+  </script>
+</body>
+</html>

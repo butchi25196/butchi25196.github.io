@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HPEduVerse · ScienceLab · KHTN 6 · Bài 37: Lực hấp dẫn và trọng lượng</title>
+<style>
+  :root {
+    --nav-navy: #0B2B4D;
+    --nav-coral: #FF6036;
+    --ws-bg: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --primary: #059669;
+    --primary-hover: #047857;
+    --primary-light: #ECFDF5;
+    --cyan: #0284C7;
+    --cyan-light: #F0F9FF;
+    --amber: #D97706;
+    --amber-light: #FFFBEB;
+    --crimson: #DC2626;
+    --crimson-light: #FEF2F2;
+    --text-main: #0F172A;
+    --text-sub: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background-color: var(--ws-bg);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 1. TOP NAVIGATION (.top-nav, height 48px, Deep Navy #0B2B4D & Coral #FF6036) */
+  .top-nav {
+    height: 48px;
+    background-color: var(--nav-navy);
+    color: #FFFFFF;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #071D36;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .logo-badge {
+    width: 28px;
+    height: 32px;
+    background: #FFFFFF;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .brand-text .hp { color: #FFFFFF; }
+  .brand-text .verse { color: var(--nav-coral); }
+
+  .nav-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.22);
+    flex-shrink: 0;
+  }
+
+  .ct-pill {
+    background: rgba(255, 96, 54, 0.22);
+    border: 1px solid rgba(255, 96, 54, 0.55);
+    color: #FFD8CC;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 100%;
+    flex-shrink: 0;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 9px;
+    height: 100%;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-tab.active {
+    color: #FFFFFF;
+    border-bottom-color: var(--nav-coral);
+    background: rgba(255, 96, 54, 0.15);
+  }
+
+  .nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .nav-tool-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 6px;
+    padding: 4px 8px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+
+  .nav-tool-btn:hover { background: rgba(255, 255, 255, 0.2); }
+  .nav-tool-btn.active {
+    background: rgba(255, 96, 54, 0.25);
+    border-color: var(--nav-coral);
+  }
+
+  /* 2. FULLSCREEN LIGHT LABORATORY WORKSPACE */
+  .workspace {
+    height: calc(100vh - 48px);
+    width: 100%;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 12px;
+    background-color: var(--ws-bg);
+    background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  @media (max-width: 920px) {
+    html, body { height: auto; overflow-y: auto; }
+    .workspace { height: auto; grid-template-columns: 1fr; }
+    .stage-wrap { min-height: 510px; }
+  }
+
+  /* LEFT CONTROL DOCK (.dock, 320px) */
+  .dock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 3px;
+  }
+
+  .dock::-webkit-scrollbar { width: 5px; }
+  .dock::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+
+  .ctrl-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .ctrl-header {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #A7F3D0;
+  }
+
+  .pill.cyan { background: var(--cyan-light); color: var(--cyan); border-color: #BAE6FD; }
+  .pill.amber { background: var(--amber-light); color: var(--amber); border-color: #FDE68A; }
+  .pill.crimson { background: var(--crimson-light); color: var(--crimson); border-color: #FECACA; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+
+  .opt-btn {
+    padding: 6px 5px;
+    border: 1px solid var(--border-strong);
+    background: #F8FAFC;
+    color: var(--text-sub);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 10.6px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.24;
+    transition: all 0.15s;
+  }
+
+  .opt-btn:hover { border-color: var(--primary); color: var(--text-main); }
+  .opt-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+  .opt-btn.cyan.active {
+    background: var(--cyan-light);
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px var(--cyan);
+  }
+  .opt-btn.amber.active {
+    background: var(--amber-light);
+    border-color: var(--amber);
+    color: var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5.5px 9px;
+    font-size: 10.6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toggle-row:hover { border-color: var(--primary); }
+
+  .switch-tag {
+    font-size: 9.4px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: #E2E8F0;
+    color: var(--text-sub);
+    flex-shrink: 0;
+  }
+  .switch-tag.on { background: var(--primary); color: #FFFFFF; }
+
+  .slider-wrap { display: flex; flex-direction: column; gap: 3px; }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.6px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 11.4px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .btn-cyan {
+    width: 100%;
+    background: var(--cyan);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 6.5px 10px;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-cyan:hover { background: #0369A1; }
+
+  .btn-secondary {
+    width: 100%;
+    background: #FFFFFF;
+    color: var(--text-main);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: #F1F5F9; }
+
+  .note-box {
+    font-size: 10.8px;
+    line-height: 1.42;
+    color: var(--text-sub);
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+  }
+
+  /* RIGHT HiDPI STAGE (.stage-wrap) */
+  .stage-wrap {
+    background: var(--ws-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+
+  #labCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #F8FAFC;
+  }
+
+  /* TOP-LEFT HUD BAR */
+  .top-hud {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    max-width: min(565px, calc(100% - 296px));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--primary);
+    border-radius: 9px;
+    padding: 8px 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 6;
+    pointer-events: none;
+  }
+  .top-hud.amber { border-left-color: var(--amber); }
+  .top-hud.crimson { border-left-color: var(--crimson); }
+
+  .hud-metrics { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+  .hud-tag {
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .top-hud.amber .hud-tag { background: var(--amber); }
+  .top-hud.crimson .hud-tag { background: var(--crimson); }
+
+  .metric-chip {
+    background: #F1F5F9;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5px 6px;
+    font-size: 10.4px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .hud-desc { font-size: 11.6px; line-height: 1.38; color: var(--text-main); }
+
+  /* TOP-RIGHT FLOATING .micro-lens (270x195px) */
+  .micro-lens {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 270px;
+    height: 195px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--cyan);
+    border-radius: 10px;
+    padding: 8px 10px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+    z-index: 6;
+  }
+
+  .micro-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.4px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+
+  .micro-canvas-box {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #FFFFFF;
+    overflow: hidden;
+  }
+
+  #microCanvas { width: 100%; height: 100%; display: block; }
+  .micro-foot { font-size: 9.6px; font-weight: 600; color: var(--text-sub); line-height: 1.25; }
+
+  /* 1) UNIT TEST MODAL */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 580px;
+    padding: 16px 18px;
+    box-shadow: 0 20px 35px rgba(15, 23, 42, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .modal-head h3 { font-size: 14.5px; font-weight: 800; color: var(--text-main); }
+  .modal-close {
+    background: #F1F5F9;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .test-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 330px;
+    overflow-y: auto;
+    font-size: 12px;
+  }
+  .test-item { padding: 8px 10px; border-radius: 7px; border: 1px solid var(--border); }
+  .test-item.pass { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+  .test-item.fail { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+</style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION (.top-nav, height 48px) -->
+  <header class="top-nav">
+    <div class="brand-area">
+      <div class="logo-badge" title="HPEduVerse">
+        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="25" viewBox="0 0 468 545" role="img" aria-label="HPEduVerse"><g transform="translate(20,20)" shape-rendering="geometricPrecision"><polygon points="121,156 82,179 83,360 122,383 122,323 176,322 177,417 216,439 216,245 177,223 177,279 123,280" fill="#0B2B4D"/><polygon points="296,143 223,181 223,224 296,183" fill="#0B2B4D"/><polygon points="15,142 76,106 112,125 50,161 50,366 216,472 398,366 398,161 340,127 376,110 427,140 427,388 216,505 15,385" fill="#0B2B4D"/><polygon points="88,90 221,10 358,90 333,103 333,145 337,154 339,180 316,180 317,152 322,145 320,109 220,160" fill="#0B2B4D"/><polygon points="148,141 148,183 222,225 222,181" fill="#FF6036"/><path d="M 336,191 L 224,245 L 224,439 L 264,415 L 264,346 L 337,346 L 368,318 L 368,211 Z M 326,236 L 327,304 L 276,305 L 274,264 Z" fill="#FF6036" fill-rule="evenodd"/></g></svg>
+      </div>
+      <div class="brand-text"><span class="hp">HPEdu</span><span class="verse">Verse</span></div>
+      <div class="nav-divider"></div>
+      <span class="ct-pill">KHTN6.C7.37 · LỰC HẤP DẪN &amp; TRỌNG LƯỢNG</span>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" id="tab-btn-1" onclick="switchTab(1)">1. Lực hấp dẫn giữa các vật (H.37.1–37.2)</button>
+      <button class="nav-tab" id="tab-btn-2" onclick="switchTab(2)">2. Trọng lực &amp; Khối lượng vs Trọng lượng</button>
+      <button class="nav-tab" id="tab-btn-3" onclick="switchTab(3)">3. Thí nghiệm thả rơi &amp; Ứng dụng thực tế</button>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="nav-tool-btn active" id="btn-sound" onclick="toggleSound()" title="Bật/tắt âm thanh vật lí thuần túy">
+        <span id="sound-icon">🔊</span> <span id="sound-text">Âm thanh</span>
+      </button>
+      <button class="nav-tool-btn" onclick="openUnitTestModal()" title="Kiểm thử tự động V5.1">
+        🧪 Unit Test
+      </button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE -->
+  <main class="workspace">
+
+    <!-- LEFT CONTROL DOCK (.dock, 320px) -->
+    <aside class="dock">
+
+      <!-- TAB 1: LỰC HẤP DẪN GIỮA CÁC VẬT -->
+      <div id="dock-1" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Chọn cặp vật tương tác (H.37.1–37.2)</span>
+            <span class="pill cyan" id="pill-t1-preset">Hai quả táo</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-p1-apples" onclick="selectGravPreset('apples')">🍎 Hai quả táo<br><small>0,2 kg &amp; 0,2 kg</small></button>
+            <button class="opt-btn cyan" id="btn-p1-earth_apple" onclick="selectGravPreset('earth_apple')">🌍 Trái Đất &amp; Táo<br><small>5,97×10²⁴ kg &amp; 0,2 kg</small></button>
+            <button class="opt-btn amber" id="btn-p1-earth_moon" onclick="selectGravPreset('earth_moon')">🌙 Trái Đất &amp; Mặt Trăng<br><small>Quỹ đạo quay quanh</small></button>
+            <button class="opt-btn amber" id="btn-p1-sun_earth" onclick="selectGravPreset('sun_earth')">☀️ Mặt Trời &amp; Trái Đất<br><small>Hệ Mặt Trời</small></button>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>2. Điều chỉnh Khối lượng &amp; Khoảng cách</span>
+            <span class="pill" id="pill-t1-ratio">1.0× r₀</span>
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-head">
+              <span>Hệ số khối lượng vật 1 (m₁)</span>
+              <span id="lbl-m1-mult">1,0×</span>
+            </div>
+            <input type="range" id="slider-m1" min="1" max="5" step="0.5" value="1" oninput="setMassMult1(Number(this.value))">
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-head">
+              <span>Hệ số khối lượng vật 2 (m₂)</span>
+              <span id="lbl-m2-mult">1,0×</span>
+            </div>
+            <input type="range" id="slider-m2" min="1" max="5" step="0.5" value="1" oninput="setMassMult2(Number(this.value))">
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-head">
+              <span>Khoảng cách tâm hai vật (r)</span>
+              <span id="lbl-r-mult">1,0× r₀</span>
+            </div>
+            <input type="range" id="slider-r" min="0.5" max="3.0" step="0.25" value="1" oninput="setDistMult(Number(this.value))">
+          </div>
+          <button class="btn-secondary" onclick="resetTab1()">↺ Đặt lại khoảng cách &amp; khối lượng chuẩn</button>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-header"><span>Ghi nhớ Lực hấp dẫn (SGK Tr.126)</span></div>
+          <div class="note-box" id="box-t1-note">
+            Mọi vật có khối lượng đều hút nhau một lực gọi là <strong>lực hấp dẫn</strong>. Lực hấp dẫn càng lớn khi khối lượng các vật càng lớn và khoảng cách giữa chúng càng nhỏ.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TRỌNG LỰC & PHÂN BIỆT KHỐI LƯỢNG vs TRỌNG LƯỢNG -->
+      <div id="dock-2" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Chọn 5 môi trường thiên thể</span>
+            <span class="pill cyan" id="pill-t2-planet">Trái Đất</span>
+          </div>
+          <div class="grid-3">
+            <button class="opt-btn active" id="btn-pl-earth" onclick="selectPlanet('earth')">🌍 Trái Đất<br><small>g = 9,8 N/kg</small></button>
+            <button class="opt-btn cyan" id="btn-pl-moon" onclick="selectPlanet('moon')">🌙 Mặt Trăng<br><small>g = 1,62 N/kg</small></button>
+            <button class="opt-btn amber" id="btn-pl-mars" onclick="selectPlanet('mars')">🔴 Sao Hỏa<br><small>g = 3,72 N/kg</small></button>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn amber" id="btn-pl-jupiter" onclick="selectPlanet('jupiter')">🟠 Sao Mộc<br><small>g = 24,8 N/kg</small></button>
+            <button class="opt-btn cyan" id="btn-pl-iss" onclick="selectPlanet('iss')">🛰️ Trạm ISS<br><small>Vi trọng lực ≈ 0</small></button>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>2. Treo vật lên Lực kế lò xo &amp; Cân điện tử</span>
+            <span class="pill" id="pill-t2-mass">m = 1,0 kg</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn" id="btn-ob-apple" onclick="selectHangObject('apple')">🍎 Quả táo<br><small>200 g = 0,2 kg</small></button>
+            <button class="opt-btn active" id="btn-ob-sugar" onclick="selectHangObject('sugar')">📦 Túi đường<br><small>1,0 kg</small></button>
+            <button class="opt-btn amber" id="btn-ob-weight" onclick="selectHangObject('weight')">🏋️ Quả tạ gang<br><small>5,0 kg</small></button>
+            <button class="opt-btn cyan" id="btn-ob-astro" onclick="selectHangObject('astro')">🧑‍🚀 Phi hành gia<br><small>60,0 kg</small></button>
+          </div>
+          <div class="toggle-row" onclick="toggleHookState()">
+            <span>🪝 Trạng thái treo vật vào móc lực kế</span>
+            <span class="switch-tag on" id="tag-hook">ĐANG TREO VẬT</span>
+          </div>
+          <div class="note-box" id="box-t2-compare">
+            <strong>Điểm khác biệt cốt lõi:</strong><br>
+            • <strong>Khối lượng (m = 1,0 kg):</strong> Chỉ lượng chất tạo nên vật, <strong>không thay đổi</strong> ở mọi nơi.<br>
+            • <strong>Trọng lượng (P = 9,8 N):</strong> Độ lớn của trọng lực hút vật, <strong>thay đổi</strong> theo thiên thể!
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: THÍ NGHIỆM THẢ RƠI & ỨNG DỤNG THỰC TẾ -->
+      <div id="dock-3" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Chọn thí nghiệm &amp; Ứng dụng thực tiễn</span>
+            <span class="pill" id="pill-t3-mode">Tháp thả rơi</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-m3-drop" onclick="setTab3Mode('drop')">🗼 Tháp thả rơi<br><small>Không khí vs Chân không</small></button>
+            <button class="opt-btn cyan" id="btn-m3-plumb" onclick="setTab3Mode('plumb')">📐 Dây dọi thợ xây<br><small>Phương thẳng đứng</small></button>
+            <button class="opt-btn" id="btn-m3-orbit" onclick="setTab3Mode('orbit')">🛰️ Vệ tinh VINASAT<br><small>Quỹ đạo quanh TĐ</small></button>
+            <button class="opt-btn amber" id="btn-m3-tide" onclick="setTab3Mode('tide')">🌊 Hiện tượng Thủy triều<br><small>Triều cường &amp; Triều kém</small></button>
+          </div>
+        </div>
+
+        <!-- Mode A: Drop Tower Controls -->
+        <div class="ctrl-card" id="card-m3-drop">
+          <div class="ctrl-header">
+            <span>2. Điều khiển Tháp thả rơi (h = 20 m)</span>
+            <span class="pill cyan" id="pill-t3-env">Không khí</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-env-air" onclick="setDropEnv('air')">🌬️ Không khí thường<br><small>(Có lực cản không khí)</small></button>
+            <button class="opt-btn cyan" id="btn-env-vac" onclick="setDropEnv('vacuum')">🧪 Buồng chân không<br><small>(Không lực cản KK)</small></button>
+          </div>
+          <div class="grid-3">
+            <button class="opt-btn active" id="btn-dp-ball" onclick="selectDropPair('ball_feather')">⚽ + 🪶<br><small>Bóng &amp; Lông</small></button>
+            <button class="opt-btn amber" id="btn-dp-hammer" onclick="selectDropPair('hammer_feather')">🔨 + 🪶<br><small>Búa &amp; Lông</small></button>
+            <button class="opt-btn cyan" id="btn-dp-both" onclick="selectDropPair('hammer_ball')">🔨 + ⚽<br><small>Búa &amp; Bóng</small></button>
+          </div>
+          <div class="grid-2">
+            <button class="btn-primary" onclick="startFreeFall()">▶ Thả rơi đồng thời</button>
+            <button class="btn-secondary" onclick="resetFreeFall()">↺ Đưa lên đỉnh tháp</button>
+          </div>
+        </div>
+
+        <!-- Mode B/C/D: Real-world Phenomenon Controls -->
+        <div class="ctrl-card" id="card-m3-real" style="display:none;">
+          <div class="ctrl-header">
+            <span>2. Tham số hiện tượng thực tế</span>
+            <span class="pill amber" id="pill-t3-sub">Phương thẳng đứng</span>
+          </div>
+          <div id="ctrl-plumb" style="display:none;" class="slider-wrap">
+            <div class="slider-head">
+              <span>Độ nghiêng của bức tường xây</span>
+              <span id="lbl-wall-tilt">6° (Nghiêng)</span>
+            </div>
+            <input type="range" id="slider-tilt" min="-12" max="12" step="1" value="6" oninput="setWallTilt(Number(this.value))">
+          </div>
+          <div id="ctrl-orbit" style="display:none;" class="grid-2">
+            <button class="opt-btn cyan active" id="btn-orb-vinasat" onclick="setOrbitBody('vinasat')">🛰️ Vệ tinh VINASAT-1</button>
+            <button class="opt-btn amber" id="btn-orb-moon" onclick="setOrbitBody('moon')">🌙 Mặt Trăng quay</button>
+          </div>
+          <div id="ctrl-tide" style="display:none;" class="grid-2">
+            <button class="opt-btn amber active" id="btn-td-spring" onclick="setTideType('spring')">🌕 Triều cường<br><small>(Thẳng hàng MT–TĐ–MTr)</small></button>
+            <button class="opt-btn cyan" id="btn-td-neap" onclick="setTideType('neap')">🌗 Triều kém<br><small>(Vuông góc 90°)</small></button>
+          </div>
+          <div class="note-box" id="box-t3-real-note">
+            Dây dọi luôn nằm theo <strong>phương thẳng đứng</strong> (phương của trọng lực hướng về tâm Trái Đất), giúp thợ xây kiểm tra tường xây có thẳng đứng hay không.
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT HiDPI STAGE (.stage-wrap) -->
+    <section class="stage-wrap">
+      <!-- TOP-LEFT HUD BAR -->
+      <div class="top-hud" id="topHud">
+        <div class="hud-metrics" id="hudMetrics"></div>
+        <div class="hud-desc" id="hudDesc"></div>
+      </div>
+
+      <!-- MAIN HiDPI CANVAS -->
+      <canvas id="labCanvas"></canvas>
+
+      <!-- TOP-RIGHT FLOATING .micro-lens (270x195px) -->
+      <div class="micro-lens">
+        <div class="micro-head">
+          <span id="lens-title">📈 Đồ thị F_hd theo khoảng cách r</span>
+          <span id="lens-sub" style="color:var(--primary);">Tỉ lệ nghịch r²</span>
+        </div>
+        <div class="micro-canvas-box">
+          <canvas id="microCanvas"></canvas>
+        </div>
+        <div class="micro-foot" id="lens-foot">
+          Khi khoảng cách r tăng gấp đôi (2r), lực hấp dẫn giảm đi 4 lần (F/4)
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 1) UNIT TEST MODAL -->
+  <div id="unitTestModal" class="modal-backdrop" onclick="if(event.target===this) closeUnitTestModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🧪 Kiểm thử tự động · KHTN6.C7.37 · Lực hấp dẫn &amp; Trọng lượng</h3>
+        <button class="modal-close" onclick="closeUnitTestModal()">Đóng ✕</button>
+      </div>
+      <div class="test-list" id="unitTestResults"></div>
+    </div>
+  </div>
+
+  <!-- 2) SIM-CORE -->
+  <script id="sim-core">
+    const HPEDU_META = {
+      platform: 'HPEduVerse',
+      lab: 'ScienceLab',
+      grade: 6,
+      subject: 'KHTN',
+      book: 'Kết nối tri thức với cuộc sống',
+      lessonCode: 'khtn6_bai37',
+      lessonTitle: 'Bài 37: Lực hấp dẫn và trọng lượng',
+      ctgdpt2018: ['KHTN6.C7.37'],
+      version: 'V5.1'
+    };
+
+    const G_CONST = 6.674e-11;
+
+    const GRAV_PRESETS = {
+      apples: {
+        id: 'apples', name: 'Hai quả táo đặt cạnh nhau', shortName: 'Hai quả táo',
+        obj1: 'Quả táo 1', obj2: 'Quả táo 2',
+        m1Base: 0.2, m2Base: 0.2, rBase: 0.5, rLabel: '0,5 m',
+        desc: 'Hai quả táo (mỗi quả 200 g = 0,2 kg) đặt cách nhau 0,5 m hút nhau một lực hấp dẫn rất nhỏ (~1,07 × 10⁻¹¹ N) nên ta không cảm nhận thấy chúng tiến lại gần nhau.'
+      },
+      earth_apple: {
+        id: 'earth_apple', name: 'Trái Đất & Quả táo rơi', shortName: 'Trái Đất & Táo',
+        obj1: 'Trái Đất', obj2: 'Quả táo chín',
+        m1Base: 5.97e24, m2Base: 0.2, rBase: 6.371e6, rLabel: '6.371 km',
+        desc: 'Trái Đất có khối lượng khổng lồ (5,97 × 10²⁴ kg) nên hút quả táo 0,2 kg một lực hấp dẫn đáng kể khoảng 1,96 N (trọng lực) kéo quả táo rơi thẳng đứng xuống mặt đất.'
+      },
+      earth_moon: {
+        id: 'earth_moon', name: 'Trái Đất & Mặt Trăng', shortName: 'Trái Đất & MT',
+        obj1: 'Trái Đất', obj2: 'Mặt Trăng',
+        m1Base: 5.97e24, m2Base: 7.35e22, rBase: 3.844e8, rLabel: '384.400 km',
+        desc: 'Lực hấp dẫn giữa Trái Đất và Mặt Trăng đóng vai trò giữ cho Mặt Trăng chuyển động tròn quanh Trái Đất và gây ra hiện tượng thủy triều trên đại dương.'
+      },
+      sun_earth: {
+        id: 'sun_earth', name: 'Mặt Trời & Trái Đất', shortName: 'Mặt Trời & TĐ',
+        obj1: 'Mặt Trời', obj2: 'Trái Đất',
+        m1Base: 1.989e30, m2Base: 5.97e24, rBase: 1.496e11, rLabel: '149,6 triệu km',
+        desc: 'Lực hấp dẫn khổng lồ (~3,54 × 10²² N) giữa Mặt Trời và Trái Đất giữ Trái Đất quay ổn định trên quỹ đạo quanh Mặt Trời.'
+      }
+    };
+
+    const PLANETS_DATA = {
+      earth:   { id: 'earth',   name: 'Trái Đất',        g: 9.8,  col: '#059669', desc: 'Trên bề mặt Trái Đất, mỗi 1 kg khối lượng chịu trọng lực khoảng 9,8 N (thường làm tròn 10 N/kg).' },
+      moon:    { id: 'moon',    name: 'Mặt Trăng',       g: 1.62, col: '#0284C7', desc: 'Khối lượng Mặt Trăng nhỏ hơn Trái Đất nên trọng lực chỉ bằng khoảng 1/6 trên Trái Đất (g ≈ 1,62 N/kg), giúp phi hành gia bật nhảy rất cao.' },
+      mars:    { id: 'mars',    name: 'Sao Hỏa',         g: 3.72, col: '#D97706', desc: 'Trên Sao Hỏa, trọng lượng của vật bằng khoảng 38% so với trên Trái Đất (g ≈ 3,72 N/kg), trong khi khối lượng (kg) vẫn giữ nguyên.' },
+      jupiter: { id: 'jupiter', name: 'Sao Mộc',         g: 24.8, col: '#DC2626', desc: 'Sao Mộc là hành tinh lớn nhất Hệ Mặt Trời nên trọng lực mạnh gấp ~2,53 lần Trái Đất (g ≈ 24,8 N/kg).' },
+      iss:     { id: 'iss',     name: 'Trạm vũ trụ ISS', g: 0.0,  col: '#4F46E5', desc: 'Trong trạng thái rơi tự do trên quỹ đạo (vi trọng lực), trọng lượng biểu kiến của vật bằng 0 N nhưng khối lượng (kg) vẫn không hề mất đi.' }
+    };
+
+    const HANG_OBJECTS = {
+      apple:  { id: 'apple',  name: 'Quả táo (200 g)',    massKg: 0.2 },
+      sugar:  { id: 'sugar',  name: 'Túi đường (1 kg)',   massKg: 1.0 },
+      weight: { id: 'weight', name: 'Quả tạ gang (5 kg)', massKg: 5.0 },
+      astro:  { id: 'astro',  name: 'Phi hành gia (60 kg)', massKg: 60.0 }
+    };
+
+    function calcUniversalGravitation(m1Kg, m2Kg, distM) {
+      const m1 = Math.max(0, Number(m1Kg) || 0);
+      const m2 = Math.max(0, Number(m2Kg) || 0);
+      const r = Math.max(1e-6, Number(distM) || 1);
+      return (G_CONST * m1 * m2) / (r * r);
+    }
+
+    function formatScientificVN(val) {
+      if (!val || val === 0) return '0 N';
+      if (val >= 0.01 && val < 10000) return `${val.toFixed(2).replace('.', ',')} N`;
+      const exp = Math.floor(Math.log10(Math.abs(val)));
+      const mant = val / Math.pow(10, exp);
+      return `${mant.toFixed(2).replace('.', ',')} × 10^${exp} N`;
+    }
+
+    function calcWeightOnPlanet(massKg, planetId) {
+      const p = PLANETS_DATA[planetId] || PLANETS_DATA.earth;
+      const m = Math.max(0, Number(massKg) || 0);
+      const weightN = Number((m * p.g).toFixed(2));
+      return { massKg: m, weightN, g: p.g, planetName: p.name };
+    }
+
+    function calcSpringExtensionCm(weightN, maxScaleN) {
+      const w = Math.max(0, Number(weightN) || 0);
+      const maxN = Math.max(1, Number(maxScaleN) || 10);
+      // 10 cm full scale length, clamped safely at mechanical stop
+      const clampedW = Math.min(w, maxN);
+      const extCm = Number(((clampedW / maxN) * 10).toFixed(2));
+      return { extCm, overloaded: w > maxN };
+    }
+
+    const SimState = {
+      tab: 1,
+      soundOn: true,
+
+      // Tab 1: Universal Gravitation
+      gravPreset: 'apples', // 'apples' | 'earth_apple' | 'earth_moon' | 'sun_earth'
+      m1Mult: 1.0,
+      m2Mult: 1.0,
+      distMult: 1.0,
+
+      // Tab 2: Mass vs Weight & Spring Scale
+      planetId: 'earth',    // 'earth' | 'moon' | 'mars' | 'jupiter' | 'iss'
+      hangObjId: 'sugar',   // 'apple' | 'sugar' | 'weight' | 'astro'
+      hooked: true,
+
+      // Tab 3: Drop Tower & Real-World Phenomena
+      tab3Mode: 'drop',     // 'drop' | 'plumb' | 'orbit' | 'tide'
+      dropEnv: 'air',       // 'air' | 'vacuum'
+      dropPair: 'ball_feather',
+      dropping: false,
+      dropTimeSec: 0,
+      obj1Y: 0,             // 0..1 normalized drop progress
+      obj2Y: 0,
+      landed1: false,
+      landed2: false,
+
+      wallTiltDeg: 6,
+      orbitBody: 'vinasat', // 'vinasat' | 'moon'
+      tideType: 'spring',   // 'spring' | 'neap'
+
+      hitRegions: []
+    };
+
+    // Pure Physical & Cosmic Web Audio Engine (Zero UI Click/Beep Sounds)
+    let audioCtx = null;
+    let cosmicHumGain = null;
+    let cosmicHumOsc = null;
+
+    function getAudioCtx() {
+      if (!SimState.soundOn) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+
+        // Deep subtle cosmic gravitational hum
+        cosmicHumOsc = audioCtx.createOscillator();
+        cosmicHumOsc.type = 'sine';
+        cosmicHumOsc.frequency.value = 64;
+        cosmicHumGain = audioCtx.createGain();
+        cosmicHumGain.gain.value = 0;
+        cosmicHumOsc.connect(cosmicHumGain);
+        cosmicHumGain.connect(audioCtx.destination);
+        cosmicHumOsc.start();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    ['pointerdown', 'keydown'].forEach(ev => {
+      window.addEventListener(ev, () => { if (SimState.soundOn) getAudioCtx(); }, { once: true });
+    });
+
+    function playSpringStretchOscillation(weightN) {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const osc = ctxA.createOscillator(), g = ctxA.createGain();
+      osc.type = 'triangle';
+      const baseF = 160 + Math.min(260, weightN * 2.5);
+      osc.frequency.setValueAtTime(baseF * 0.85, now);
+      osc.frequency.exponentialRampToValueAtTime(baseF * 1.25, now + 0.08);
+      osc.frequency.exponentialRampToValueAtTime(baseF * 0.95, now + 0.18);
+      g.gain.setValueAtTime(0.065, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.connect(g); g.connect(ctxA.destination);
+      osc.start(now); osc.stop(now + 0.21);
+    }
+
+    function playAirWhooshDrop() {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const dur = 0.42;
+      const buf = ctxA.createBuffer(1, Math.floor(ctxA.sampleRate * dur), ctxA.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / d.length) * Math.PI);
+      const src = ctxA.createBufferSource(); src.buffer = buf;
+      const flt = ctxA.createBiquadFilter(); flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(620, now);
+      flt.frequency.exponentialRampToValueAtTime(220, now + dur);
+      flt.Q.value = 1.4;
+      const g = ctxA.createGain();
+      g.gain.setValueAtTime(0.06, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(flt); flt.connect(g); g.connect(ctxA.destination);
+      src.start(now);
+    }
+
+    function playLandingMetallicThud(heavy) {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const osc = ctxA.createOscillator(), g = ctxA.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(heavy ? 125 : 185, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+      g.gain.setValueAtTime(heavy ? 0.14 : 0.06, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.connect(g); g.connect(ctxA.destination);
+      osc.start(now); osc.stop(now + 0.16);
+    }
+
+    function updateCosmicGravityHum() {
+      if (!audioCtx || !cosmicHumGain) return;
+      const isCosmic = SimState.soundOn && (
+        (SimState.tab === 1 && (SimState.gravPreset === 'earth_moon' || SimState.gravPreset === 'sun_earth')) ||
+        (SimState.tab === 3 && (SimState.tab3Mode === 'orbit' || SimState.tab3Mode === 'tide'))
+      );
+      cosmicHumGain.gain.setTargetAtTime(isCosmic ? 0.024 : 0, audioCtx.currentTime, 0.16);
+    }
+
+    // --- HiDPI CANVAS 2D ENGINE ---
+    const canvas = document.getElementById('labCanvas');
+    const ctx = canvas.getContext('2d');
+    const microCanvas = document.getElementById('microCanvas');
+    const mctx = microCanvas.getContext('2d');
+    let W = 820, H = 480, mW = 248, mH = 132;
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.lineTo(x + w - rad, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + rad);
+      c.lineTo(x + w, y + h - rad);
+      c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      c.lineTo(x + rad, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - rad);
+      c.lineTo(x, y + rad);
+      c.quadraticCurveTo(x, y, x + rad, y);
+      c.closePath();
+    }
+
+    function drawForceVector(c, x1, y1, x2, y2, color, label) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 8) return;
+      const ang = Math.atan2(dy, dx);
+      c.save();
+      c.fillStyle = color;
+      c.beginPath(); c.arc(x1, y1, 4.2, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = color; c.lineWidth = 3.2; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - Math.cos(ang) * 10, y2 - Math.sin(ang) * 10); c.stroke();
+      c.beginPath();
+      c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(ang - 0.36) * 13, y2 - Math.sin(ang - 0.36) * 13);
+      c.lineTo(x2 - Math.cos(ang + 0.36) * 13, y2 - Math.sin(ang + 0.36) * 13);
+      c.closePath(); c.fill();
+
+      if (label) {
+        const mx = (x1 + x2) / 2 - Math.sin(ang) * 15;
+        const my = (y1 + y2) / 2 + Math.cos(ang) * 15;
+        c.font = '800 10px Inter, sans-serif';
+        const tw = c.measureText(label).width + 10;
+        c.fillStyle = 'rgba(255,255,255,0.95)';
+        drawRoundRect(c, mx - tw / 2, my - 9, tw, 18, 4); c.fill();
+        c.strokeStyle = color; c.lineWidth = 1.1; c.stroke();
+        c.fillStyle = color; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(label, mx, my);
+      }
+      c.restore();
+    }
+
+    function drawApple(c, x, y, r) {
+      c.save();
+      const g = c.createRadialGradient(x - r * 0.3, y - r * 0.3, 2, x, y, r);
+      g.addColorStop(0, '#FCA5A5'); g.addColorStop(0.5, '#EF4444'); g.addColorStop(1, '#991B1B');
+      c.fillStyle = g; c.strokeStyle = '#7F1D1D'; c.lineWidth = 1.6;
+      c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.strokeStyle = '#78350F'; c.lineWidth = 2.4;
+      c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + 3, y - r - 7); c.stroke();
+      c.fillStyle = '#16A34A';
+      c.beginPath(); c.ellipse(x + 7, y - r - 5, 6, 3, -0.3, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+
+    function drawPlanetSphere(c, x, y, r, type) {
+      c.save();
+      const g = c.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+      if (type === 'earth') {
+        g.addColorStop(0, '#7DD3FC'); g.addColorStop(0.55, '#0284C7'); g.addColorStop(1, '#0C4A6E');
+      } else if (type === 'moon') {
+        g.addColorStop(0, '#F8FAFC'); g.addColorStop(0.6, '#CBD5E1'); g.addColorStop(1, '#64748B');
+      } else if (type === 'sun') {
+        g.addColorStop(0, '#FEF08A'); g.addColorStop(0.55, '#F59E0B'); g.addColorStop(1, '#EA580C');
+      } else if (type === 'mars') {
+        g.addColorStop(0, '#FDBA74'); g.addColorStop(0.6, '#EA580C'); g.addColorStop(1, '#7C2D12');
+      } else {
+        g.addColorStop(0, '#FEF3C7'); g.addColorStop(0.55, '#D97706'); g.addColorStop(1, '#78350F');
+      }
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+      if (type === 'earth') {
+        c.fillStyle = '#16A34A';
+        c.beginPath(); c.ellipse(x - r * 0.25, y - r * 0.15, r * 0.35, r * 0.22, 0.3, 0, Math.PI * 2);
+        c.ellipse(x + r * 0.28, y + r * 0.2, r * 0.28, r * 0.18, -0.2, 0, Math.PI * 2); c.fill();
+      }
+      c.restore();
+    }
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r1 = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : null;
+      W = (r1 && r1.width > 120) ? r1.width : 820;
+      H = (r1 && r1.height > 120) ? r1.height : 480;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const r2 = microCanvas.parentElement ? microCanvas.parentElement.getBoundingClientRect() : null;
+      mW = (r2 && r2.width > 60) ? r2.width : 248;
+      mH = (r2 && r2.height > 40) ? r2.height : 132;
+      microCanvas.width = Math.round(mW * dpr);
+      microCanvas.height = Math.round(mH * dpr);
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (W / rect.width);
+      const my = (e.clientY - rect.top) * (H / rect.height);
+      for (let i = SimState.hitRegions.length - 1; i >= 0; i--) {
+        const r = SimState.hitRegions[i];
+        if (mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h) {
+          r.onClick();
+          return;
+        }
+      }
+    });
+
+    // TAB 1 RENDERER: MUTUAL UNIVERSAL GRAVITATION (HÌNH 37.1 - 37.2)
+    function renderTab1(tSec) {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const areaW = W - 296;
+      const cx = 18 + areaW * 0.5, cy = H * 0.58;
+      const pr = GRAV_PRESETS[SimState.gravPreset];
+      const fVal = calcUniversalGravitation(pr.m1Base * SimState.m1Mult, pr.m2Base * SimState.m2Mult, pr.rBase * SimState.distMult);
+      const fStr = formatScientificVN(fVal);
+
+      // Subtle concentric gravitational field rings
+      const sepPx = Math.min(areaW * 0.36, 72 + SimState.distMult * 58);
+      const arrowLen = Math.min(72, Math.max(22, (46 * (SimState.m1Mult * SimState.m2Mult)) / (SimState.distMult * SimState.distMult)));
+
+      if (pr.id === 'earth_moon' || pr.id === 'sun_earth') {
+        // Orbiting System
+        const ang = tSec * 0.65;
+        const ox = cx + Math.cos(ang) * sepPx;
+        const oy = cy + Math.sin(ang) * (sepPx * 0.55);
+
+        ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.ellipse(cx, cy, sepPx, sepPx * 0.55, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        drawPlanetSphere(ctx, cx, cy, pr.id === 'sun_earth' ? 42 : 38, pr.id === 'sun_earth' ? 'sun' : 'earth');
+        drawPlanetSphere(ctx, ox, oy, pr.id === 'sun_earth' ? 18 : 15, pr.id === 'sun_earth' ? 'earth' : 'moon');
+
+        // Equal & opposite gravitational pull arrows along center-to-center line
+        const uX = (cx - ox) / Math.hypot(cx - ox, cy - oy);
+        const uY = (cy - oy) / Math.hypot(cx - ox, cy - oy);
+        drawForceVector(ctx, ox, oy, ox + uX * arrowLen, oy + uY * arrowLen, '#DC2626', `F_hd = ${fStr}`);
+        drawForceVector(ctx, cx, cy, cx - uX * (arrowLen * 0.7), cy - uY * (arrowLen * 0.7), '#0284C7', 'F_hd');
+      } else if (pr.id === 'earth_apple') {
+        // Earth below & Apple falling/pulled vertically toward Earth's center
+        const earthY = cy + 68;
+        const appleY = cy - 45 - (SimState.distMult - 1) * 32;
+        drawPlanetSphere(ctx, cx, earthY, 64, 'earth');
+        drawApple(ctx, cx, appleY, 15 + SimState.m2Mult * 2.2);
+
+        ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(cx, appleY); ctx.lineTo(cx, earthY); ctx.stroke();
+        ctx.setLineDash([]);
+
+        drawForceVector(ctx, cx, appleY, cx, appleY + arrowLen, '#DC2626', `F_hd (Trọng lực) = ${fStr}`);
+      } else {
+        // Two Apples on Laboratory Bench
+        const x1 = cx - sepPx * 0.65, x2 = cx + sepPx * 0.65;
+        ctx.fillStyle = '#E2E8F0'; ctx.fillRect(30, cy + 32, areaW - 24, 14);
+        drawApple(ctx, x1, cy + 8, 16 + SimState.m1Mult * 2.5);
+        drawApple(ctx, x2, cy + 8, 16 + SimState.m2Mult * 2.5);
+
+        ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(x1, cy + 8); ctx.lineTo(x2, cy + 8); ctx.stroke();
+        ctx.setLineDash([]);
+
+        drawForceVector(ctx, x1, cy - 16, x1 + arrowLen, cy - 16, '#DC2626', `F_hd = ${fStr}`);
+        drawForceVector(ctx, x2, cy - 16, x2 - arrowLen, cy - 16, '#0284C7', `F_hd = ${fStr}`);
+      }
+    }
+
+    // TAB 2 RENDERER: SPRING DYNAMOMETER (LỰC KẾ LÒ XO) & DIGITAL BALANCE (CÂN ĐIỆN TỬ)
+    function renderTab2() {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const areaW = W - 296;
+      const obj = HANG_OBJECTS[SimState.hangObjId];
+      const pl = PLANETS_DATA[SimState.planetId];
+      const res = calcWeightOnPlanet(obj.massKg, SimState.planetId);
+      const maxScaleN = obj.massKg >= 50 ? 1600 : (obj.massKg >= 5 ? 150 : 15);
+      const spring = calcSpringExtensionCm(SimState.hooked ? res.weightN : 0, maxScaleN);
+
+      // Left Half: Vertical Spring Balance (Lực kế lò xo)
+      const sx = 18 + areaW * 0.30, topY = 98;
+      ctx.fillStyle = '#334155'; ctx.fillRect(sx - 55, topY, 110, 10);
+      ctx.fillRect(sx - 5, topY + 10, 10, 16);
+
+      // Transparent Acrylic Dynamometer Casing with N Scale
+      const bodyW = 68, bodyH = 165, bodyY = topY + 26;
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 2.2;
+      drawRoundRect(ctx, sx - bodyW / 2, bodyY, bodyW, bodyH, 8); ctx.fill(); ctx.stroke();
+
+      // N graduation ticks
+      ctx.fillStyle = '#0F172A'; ctx.font = '700 8.5px Inter, sans-serif'; ctx.textAlign = 'left';
+      for (let i = 0; i <= 5; i++) {
+        const ty = bodyY + 18 + (i / 5) * 115;
+        ctx.beginPath(); ctx.moveTo(sx + 6, ty); ctx.lineTo(sx + 16, ty); ctx.stroke();
+        ctx.fillText(`${Math.round((i / 5) * maxScaleN)}N`, sx + 18, ty + 3);
+      }
+
+      // Helical Spring inside casing extending proportional to Weight P = m * g
+      const extPx = (spring.extCm / 10) * 115;
+      const spTop = bodyY + 14;
+      const spBot = spTop + 22 + extPx;
+      ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      for (let i = 0; i <= 10; i++) {
+        const y = spTop + ((spBot - spTop) * i) / 10;
+        const x = sx - 10 + (i === 0 || i === 10 ? 0 : (i % 2 === 0 ? -9 : 9));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Red Pointer Marker
+      ctx.fillStyle = '#DC2626';
+      ctx.beginPath(); ctx.moveTo(sx + 4, spBot); ctx.lineTo(sx - 4, spBot - 5); ctx.lineTo(sx - 4, spBot + 5); ctx.closePath(); ctx.fill();
+
+      // Hook & Hanging Mass + Weight Vector P⃗ (Downward) vs Spring Elastic Force F_đh⃗ (Upward)
+      const hookY = bodyY + bodyH + extPx * 0.45;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(sx, bodyY + bodyH); ctx.lineTo(sx, hookY + 12); ctx.arc(sx, hookY + 17, 6, -Math.PI / 2, Math.PI); ctx.stroke();
+
+      if (SimState.hooked) {
+        const massY = hookY + 42;
+        ctx.fillStyle = pl.col; ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2;
+        drawRoundRect(ctx, sx - 26, massY - 18, 52, 36, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '800 10px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`${obj.massKg} kg`, sx, massY + 3);
+
+        if (res.weightN > 0) {
+          const pLen = 30 + (spring.extCm / 10) * 52;
+          drawForceVector(ctx, sx, massY, sx, massY + pLen, '#DC2626', `P⃗ = ${res.weightN} N`);
+          drawForceVector(ctx, sx, hookY + 16, sx, hookY + 16 - pLen * 0.75, '#059669', `F_đh⃗`);
+        } else {
+          ctx.fillStyle = '#4F46E5'; ctx.font = '800 10px Inter, sans-serif';
+          ctx.fillText('Lơ lửng vi trọng lực (P = 0 N)', sx, massY + 34);
+        }
+      }
+
+      // Right Half: Digital Electronic Balance measuring invariant Mass m (kg)
+      const bx = 18 + areaW * 0.72, by = topY + 165;
+      ctx.fillStyle = '#CBD5E1'; ctx.strokeStyle = '#64748B'; ctx.lineWidth = 2;
+      drawRoundRect(ctx, bx - 68, by, 136, 48, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#94A3B8'; ctx.fillRect(bx - 52, by - 8, 104, 8);
+
+      // Digital LCD Screen showing m (kg) CONSTANT across all planets
+      ctx.fillStyle = '#0F172A'; drawRoundRect(ctx, bx - 46, by + 10, 92, 28, 4); ctx.fill();
+      ctx.fillStyle = '#34D399'; ctx.font = '800 12px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`${obj.massKg.toFixed(1)} kg`, bx, by + 28);
+
+      // Object resting on electronic balance pan
+      ctx.fillStyle = pl.col; ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2;
+      drawRoundRect(ctx, bx - 26, by - 44, 52, 36, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '800 10px Inter, sans-serif';
+      ctx.fillText(`${obj.massKg} kg`, bx, by - 23);
+
+      ctx.fillStyle = '#0F172A'; ctx.font = '800 10.5px Inter, sans-serif';
+      ctx.fillText('Lực kế lò xo → Đo Trọng lượng P (N)', sx, H - 22);
+      ctx.fillText('Cân điện tử → Đo Khối lượng m (kg)', bx, H - 22);
+    }
+
+    // TAB 3 RENDERER: DROP TOWER (AIR VS VACUUM) & REAL-WORLD APPLICATIONS
+    function renderTab3(dt) {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const areaW = W - 296;
+      const cx = 18 + areaW * 0.5;
+
+      if (SimState.tab3Mode === 'drop') {
+        // Update Free-Fall Physics
+        if (SimState.dropping) {
+          SimState.dropTimeSec += dt;
+          const acc1 = 0.55; // Heavy object (hammer/ball)
+          const acc2 = SimState.dropEnv === 'vacuum' ? 0.55 : (SimState.dropPair === 'hammer_ball' ? 0.48 : 0.16);
+          if (!SimState.landed1) {
+            SimState.obj1Y = Math.min(1, SimState.obj1Y + acc1 * SimState.dropTimeSec * dt * 2.2);
+            if (SimState.obj1Y >= 1) { SimState.landed1 = true; playLandingMetallicThud(true); }
+          }
+          if (!SimState.landed2) {
+            SimState.obj2Y = Math.min(1, SimState.obj2Y + acc2 * SimState.dropTimeSec * dt * 2.2);
+            if (SimState.obj2Y >= 1) { SimState.landed2 = true; playLandingMetallicThud(SimState.dropPair === 'hammer_ball'); }
+          }
+          if (SimState.landed1 && SimState.landed2) {
+            SimState.dropping = false;
+            syncUI();
+          }
+        }
+
+        const topY = 102, botY = H - 36;
+        const spanY = botY - topY - 26;
+
+        // Vacuum / Air Chamber Glass Cylinder
+        ctx.fillStyle = SimState.dropEnv === 'vacuum' ? '#F0F9FF' : '#FFFFFF';
+        ctx.strokeStyle = SimState.dropEnv === 'vacuum' ? '#0284C7' : '#94A3B8';
+        ctx.lineWidth = 2.4;
+        drawRoundRect(ctx, cx - 125, topY - 8, 250, botY - topY + 14, 14); ctx.fill(); ctx.stroke();
+
+        // Height Ruler on Left
+        ctx.fillStyle = '#475569'; ctx.font = '700 9px Inter, sans-serif'; ctx.textAlign = 'right';
+        for (let m = 0; m <= 20; m += 5) {
+          const ry = topY + (m / 20) * spanY;
+          ctx.fillText(`${20 - m} m`, cx - 132, ry + 3);
+        }
+
+        const x1 = cx - 48, x2 = cx + 48;
+        const y1 = topY + 12 + SimState.obj1Y * spanY;
+        const y2 = topY + 12 + SimState.obj2Y * spanY;
+
+        // Object 1 (Hammer or Ball)
+        if (SimState.dropPair === 'ball_feather') {
+          ctx.fillStyle = '#0284C7'; ctx.beginPath(); ctx.arc(x1, y1, 15, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = '#334155'; ctx.fillRect(x1 - 14, y1 - 8, 28, 12);
+          ctx.fillStyle = '#B45309'; ctx.fillRect(x1 - 3, y1 + 4, 6, 16);
+        }
+        drawForceVector(ctx, x1, y1, x1, y1 + 36, '#DC2626', 'P₁⃗');
+
+        // Object 2 (Feather or Ball)
+        if (SimState.dropPair === 'hammer_ball') {
+          ctx.fillStyle = '#0284C7'; ctx.beginPath(); ctx.arc(x2, y2, 15, 0, Math.PI * 2); ctx.fill();
+        } else {
+          const sway = SimState.dropEnv === 'air' && SimState.dropping && !SimState.landed2 ? Math.sin(SimState.dropTimeSec * 8) * 12 : 0;
+          ctx.fillStyle = '#F59E0B';
+          ctx.beginPath(); ctx.ellipse(x2 + sway, y2, 16, 6, -0.3, 0, Math.PI * 2); ctx.fill();
+        }
+        drawForceVector(ctx, x2, y2, x2, y2 + 28, '#059669', 'P₂⃗');
+      } else if (SimState.tab3Mode === 'plumb') {
+        // Mason's Plumb Bob & Tilted Wall
+        const topY = 104, botY = H - 30;
+        ctx.fillStyle = '#CBD5E1'; ctx.fillRect(30, botY, areaW - 24, 14);
+
+        // Vertical Plumb Line (True Gravity Vertical)
+        const px = cx - 45;
+        ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(px, topY); ctx.lineTo(px, botY - 26); ctx.stroke();
+        // Brass conical plumb bob
+        ctx.fillStyle = '#F59E0B'; ctx.strokeStyle = '#92400E'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(px - 10, botY - 26); ctx.lineTo(px + 10, botY - 26); ctx.lineTo(px, botY - 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+        drawForceVector(ctx, px, botY - 18, px, botY + 12, '#DC2626', 'P⃗ thẳng đứng');
+
+        // Brick Wall tilted by SimState.wallTiltDeg
+        ctx.save();
+        ctx.translate(cx + 55, botY);
+        ctx.rotate((SimState.wallTiltDeg * Math.PI) / 180);
+        ctx.fillStyle = '#FCA5A5'; ctx.strokeStyle = '#991B1B'; ctx.lineWidth = 2;
+        ctx.fillRect(-20, -(botY - topY), 40, botY - topY);
+        ctx.strokeRect(-20, -(botY - topY), 40, botY - topY);
+        ctx.restore();
+      } else if (SimState.tab3Mode === 'orbit') {
+        // VINASAT-1 / Moon Orbiting Earth
+        const cy = H * 0.56;
+        const rOrb = 115;
+        const ang = performance.now() * 0.0008;
+        const sx = cx + Math.cos(ang) * rOrb, sy = cy + Math.sin(ang) * (rOrb * 0.65);
+
+        ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 1.6; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.ellipse(cx, cy, rOrb, rOrb * 0.65, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        drawPlanetSphere(ctx, cx, cy, 42, 'earth');
+        if (SimState.orbitBody === 'moon') {
+          drawPlanetSphere(ctx, sx, sy, 15, 'moon');
+        } else {
+          ctx.fillStyle = '#0F172A'; ctx.fillRect(sx - 8, sy - 6, 16, 12);
+          ctx.fillStyle = '#38BDF8'; ctx.fillRect(sx - 24, sy - 4, 14, 8); ctx.fillRect(sx + 10, sy - 4, 14, 8);
+        }
+        const uX = (cx - sx) / Math.hypot(cx - sx, cy - sy);
+        const uY = (cy - sy) / Math.hypot(cx - sx, cy - sy);
+        drawForceVector(ctx, sx, sy, sx + uX * 52, sy + uY * 52, '#DC2626', 'F_hd hướng tâm');
+      } else {
+        // Ocean Tides (Spring Tide vs Neap Tide)
+        const cy = H * 0.56;
+        const isSpring = SimState.tideType === 'spring';
+        // Tidal water bulge ellipse around Earth
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.35)'; ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, isSpring ? 78 : 58, isSpring ? 46 : 52, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+
+        drawPlanetSphere(ctx, cx, cy, 38, 'earth');
+        // Sun on far right
+        drawPlanetSphere(ctx, cx + 175, cy, 24, 'sun');
+        // Moon aligned (Spring) or 90 deg above (Neap)
+        const mx = isSpring ? cx + 115 : cx;
+        const my = isSpring ? cy : cy - 105;
+        drawPlanetSphere(ctx, mx, my, 13, 'moon');
+
+        ctx.fillStyle = '#0369A1'; ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(isSpring ? 'Triều cường: Mặt Trời – Mặt Trăng – Trái Đất thẳng hàng (Nước dâng cao nhất)' : 'Triều kém: Mặt Trăng vuông góc Mặt Trời (Biên độ triều nhỏ nhất)', cx, H - 24);
+      }
+    }
+
+    // TOP-RIGHT FLOATING .micro-lens (270x195px)
+    function updateMicroLens() {
+      mctx.clearRect(0, 0, mW, mH);
+      mctx.fillStyle = '#FFFFFF';
+      mctx.fillRect(0, 0, mW, mH);
+
+      if (SimState.tab === 1) {
+        // Inverse-Square Curve F_hd(r) ~ 1/r^2
+        mctx.strokeStyle = '#94A3B8'; mctx.lineWidth = 1.2;
+        mctx.beginPath(); mctx.moveTo(26, mH - 20); mctx.lineTo(mW - 14, mH - 20); mctx.moveTo(26, 14); mctx.lineTo(26, mH - 20); mctx.stroke();
+
+        mctx.strokeStyle = '#DC2626'; mctx.lineWidth = 2.2;
+        mctx.beginPath();
+        for (let i = 0; i <= 30; i++) {
+          const r = 0.5 + (i / 30) * 2.5;
+          const fNorm = Math.min(1, 0.25 / (r * r));
+          const gx = 26 + ((r - 0.5) / 2.5) * (mW - 44);
+          const gy = (mH - 20) - fNorm * (mH - 42);
+          if (i === 0) mctx.moveTo(gx, gy); else mctx.lineTo(gx, gy);
+        }
+        mctx.stroke();
+
+        const curR = SimState.distMult;
+        const curF = Math.min(1, 0.25 / (curR * curR));
+        const px = 26 + ((curR - 0.5) / 2.5) * (mW - 44);
+        const py = (mH - 20) - curF * (mH - 42);
+        mctx.fillStyle = '#0284C7'; mctx.beginPath(); mctx.arc(px, py, 4.5, 0, Math.PI * 2); mctx.fill();
+        mctx.fillStyle = '#0F172A'; mctx.font = '800 8.8px Inter, sans-serif'; mctx.textAlign = 'left';
+        mctx.fillText(`Đồ thị F_hd(r): r = ${curR}× r₀`, 34, 20);
+      } else if (SimState.tab === 2) {
+        // Bar chart comparing Weight P = m * g across Earth, Moon, Mars, Jupiter
+        const obj = HANG_OBJECTS[SimState.hangObjId];
+        const list = ['earth', 'moon', 'mars', 'jupiter'];
+        const maxW = obj.massKg * 24.8;
+        list.forEach((pid, idx) => {
+          const p = PLANETS_DATA[pid];
+          const w = obj.massKg * p.g;
+          const bw = Math.max(8, (w / Math.max(1, maxW)) * (mW - 95));
+          const by = 14 + idx * 26;
+          mctx.fillStyle = '#334155'; mctx.font = '700 8.5px Inter, sans-serif'; mctx.textAlign = 'left';
+          mctx.fillText(p.name, 10, by + 11);
+          mctx.fillStyle = pid === SimState.planetId ? '#DC2626' : p.col;
+          drawRoundRect(mctx, 64, by + 2, bw, 13, 3); mctx.fill();
+          mctx.fillStyle = '#0F172A';
+          mctx.fillText(`${w.toFixed(1)}N`, 68 + bw, by + 11);
+        });
+      } else {
+        mctx.fillStyle = '#ECFDF5'; drawRoundRect(mctx, 12, 12, mW - 24, mH - 24, 8); mctx.fill();
+        mctx.fillStyle = '#065F46'; mctx.font = '800 10px Inter, sans-serif'; mctx.textAlign = 'center';
+        mctx.fillText('Trọng lực hướng về tâm Trái Đất', mW / 2, 42);
+        mctx.fillStyle = '#0284C7'; mctx.font = '700 9px Inter, sans-serif';
+        mctx.fillText('• Trong chân không: Mọi vật rơi nhanh như nhau', mW / 2, 66);
+        mctx.fillText('• Giữ vệ tinh trên quỹ đạo & gây thủy triều', mW / 2, 86);
+      }
+    }
+
+    let lastTs = performance.now();
+    function animLoop(now) {
+      const dt = Math.min((now - lastTs) / 1000, 0.05);
+      lastTs = now;
+      const tSec = now * 0.001;
+      SimState.hitRegions = [];
+      updateCosmicGravityHum();
+
+      if (SimState.tab === 1) renderTab1(tSec);
+      else if (SimState.tab === 2) renderTab2();
+      else renderTab3(dt);
+
+      updateMicroLens();
+      requestAnimationFrame(animLoop);
+    }
+
+    window.HPEduSimAPI = {
+      getInfo: () => ({
+        ...HPEDU_META,
+        tab: SimState.tab,
+        gravPreset: SimState.gravPreset,
+        planetId: SimState.planetId,
+        hangObjId: SimState.hangObjId,
+        tab3Mode: SimState.tab3Mode,
+        dropEnv: SimState.dropEnv
+      }),
+      setTab: (id) => { if ([1, 2, 3].includes(Number(id))) switchTab(Number(id)); },
+      runTests: () => runSimUnitTests(),
+      reset: () => { resetTab1(); resetFreeFall(); }
+    };
+  </script>
+
+  <!-- 3) SIM-UI -->
+  <script id="sim-ui">
+    function toggleSound() {
+      SimState.soundOn = !SimState.soundOn;
+      document.getElementById('btn-sound').classList.toggle('active', SimState.soundOn);
+      document.getElementById('sound-icon').textContent = SimState.soundOn ? '🔊' : '🔇';
+      document.getElementById('sound-text').textContent = SimState.soundOn ? 'Âm thanh' : 'Tắt tiếng';
+      if (SimState.soundOn) getAudioCtx();
+    }
+
+    function switchTab(id) {
+      SimState.tab = id;
+      [1, 2, 3].forEach(t => {
+        document.getElementById(`tab-btn-${t}`).classList.toggle('active', t === id);
+        document.getElementById(`dock-${t}`).style.display = t === id ? 'flex' : 'none';
+      });
+      syncUI();
+    }
+
+    // Tab 1
+    function selectGravPreset(id) {
+      SimState.gravPreset = id;
+      SimState.m1Mult = 1.0; SimState.m2Mult = 1.0; SimState.distMult = 1.0;
+      ['apples', 'earth_apple', 'earth_moon', 'sun_earth'].forEach(k => document.getElementById(`btn-p1-${k}`).classList.toggle('active', k === id));
+      syncUI();
+    }
+
+    function setMassMult1(v) { SimState.m1Mult = v; syncUI(); }
+    function setMassMult2(v) { SimState.m2Mult = v; syncUI(); }
+    function setDistMult(v) { SimState.distMult = v; syncUI(); }
+    function resetTab1() { SimState.m1Mult = 1.0; SimState.m2Mult = 1.0; SimState.distMult = 1.0; syncUI(); }
+
+    // Tab 2
+    function selectPlanet(pid) {
+      SimState.planetId = pid;
+      ['earth', 'moon', 'mars', 'jupiter', 'iss'].forEach(k => document.getElementById(`btn-pl-${k}`).classList.toggle('active', k === pid));
+      const res = calcWeightOnPlanet(HANG_OBJECTS[SimState.hangObjId].massKg, pid);
+      if (SimState.hooked) playSpringStretchOscillation(res.weightN);
+      syncUI();
+    }
+
+    function selectHangObject(oid) {
+      SimState.hangObjId = oid;
+      SimState.hooked = true;
+      ['apple', 'sugar', 'weight', 'astro'].forEach(k => document.getElementById(`btn-ob-${k}`).classList.toggle('active', k === oid));
+      const res = calcWeightOnPlanet(HANG_OBJECTS[oid].massKg, SimState.planetId);
+      playSpringStretchOscillation(res.weightN);
+      syncUI();
+    }
+
+    function toggleHookState() {
+      SimState.hooked = !SimState.hooked;
+      const res = calcWeightOnPlanet(HANG_OBJECTS[SimState.hangObjId].massKg, SimState.planetId);
+      playSpringStretchOscillation(SimState.hooked ? res.weightN : 2);
+      syncUI();
+    }
+
+    // Tab 3
+    function setTab3Mode(m) {
+      SimState.tab3Mode = m;
+      ['drop', 'plumb', 'orbit', 'tide'].forEach(k => document.getElementById(`btn-m3-${k}`).classList.toggle('active', k === m));
+      document.getElementById('card-m3-drop').style.display = m === 'drop' ? 'flex' : 'none';
+      document.getElementById('card-m3-real').style.display = m !== 'drop' ? 'flex' : 'none';
+      document.getElementById('ctrl-plumb').style.display = m === 'plumb' ? 'flex' : 'none';
+      document.getElementById('ctrl-orbit').style.display = m === 'orbit' ? 'grid' : 'none';
+      document.getElementById('ctrl-tide').style.display = m === 'tide' ? 'grid' : 'none';
+      syncUI();
+    }
+
+    function setDropEnv(env) {
+      SimState.dropEnv = env;
+      document.getElementById('btn-env-air').classList.toggle('active', env === 'air');
+      document.getElementById('btn-env-vac').classList.toggle('active', env === 'vacuum');
+      resetFreeFall();
+    }
+
+    function selectDropPair(pair) {
+      SimState.dropPair = pair;
+      document.getElementById('btn-dp-ball').classList.toggle('active', pair === 'ball_feather');
+      document.getElementById('btn-dp-hammer').classList.toggle('active', pair === 'hammer_feather');
+      document.getElementById('btn-dp-both').classList.toggle('active', pair === 'hammer_ball');
+      resetFreeFall();
+    }
+
+    function startFreeFall() {
+      resetFreeFall();
+      SimState.dropping = true;
+      if (SimState.dropEnv === 'air') playAirWhooshDrop();
+      syncUI();
+    }
+
+    function resetFreeFall() {
+      SimState.dropping = false;
+      SimState.dropTimeSec = 0;
+      SimState.obj1Y = 0; SimState.obj2Y = 0;
+      SimState.landed1 = false; SimState.landed2 = false;
+      syncUI();
+    }
+
+    function setWallTilt(deg) { SimState.wallTiltDeg = deg; syncUI(); }
+    function setOrbitBody(b) {
+      SimState.orbitBody = b;
+      document.getElementById('btn-orb-vinasat').classList.toggle('active', b === 'vinasat');
+      document.getElementById('btn-orb-moon').classList.toggle('active', b === 'moon');
+      syncUI();
+    }
+    function setTideType(t) {
+      SimState.tideType = t;
+      document.getElementById('btn-td-spring').classList.toggle('active', t === 'spring');
+      document.getElementById('btn-td-neap').classList.toggle('active', t === 'neap');
+      syncUI();
+    }
+
+    function syncUI() {
+      const hud = document.getElementById('topHud');
+      const hudMetrics = document.getElementById('hudMetrics');
+      const hudDesc = document.getElementById('hudDesc');
+      hud.className = 'top-hud';
+
+      if (SimState.tab === 1) {
+        const pr = GRAV_PRESETS[SimState.gravPreset];
+        const fVal = calcUniversalGravitation(pr.m1Base * SimState.m1Mult, pr.m2Base * SimState.m2Mult, pr.rBase * SimState.distMult);
+        const fStr = formatScientificVN(fVal);
+
+        document.getElementById('pill-t1-preset').textContent = pr.shortName;
+        document.getElementById('pill-t1-ratio').textContent = `${SimState.distMult}× r₀`;
+        document.getElementById('lbl-m1-mult').textContent = `${SimState.m1Mult}×`;
+        document.getElementById('lbl-m2-mult').textContent = `${SimState.m2Mult}×`;
+        document.getElementById('lbl-r-mult').textContent = `${SimState.distMult}× r₀`;
+        document.getElementById('slider-m1').value = SimState.m1Mult;
+        document.getElementById('slider-m2').value = SimState.m2Mult;
+        document.getElementById('slider-r').value = SimState.distMult;
+        document.getElementById('box-t1-note').innerHTML = `<strong>${pr.name}:</strong> ${pr.desc}`;
+
+        document.getElementById('lens-title').textContent = '📈 Đồ thị F_hd theo khoảng cách r';
+        document.getElementById('lens-sub').textContent = 'Tỉ lệ nghịch r²';
+        document.getElementById('lens-foot').textContent = 'Khi khoảng cách r tăng gấp đôi (2r), lực hấp dẫn giảm đi 4 lần (F/4)';
+
+        hudMetrics.innerHTML = `
+          <span class="hud-tag">Hình 37.1–37.2 · Lực hấp dẫn</span>
+          <span class="metric-chip">${pr.name}</span>
+          <span class="metric-chip">F_hd = ${fStr}</span>
+        `;
+        hudDesc.innerHTML = `<strong>${pr.name}:</strong> ${pr.desc}`;
+      } else if (SimState.tab === 2) {
+        const pl = PLANETS_DATA[SimState.planetId];
+        const obj = HANG_OBJECTS[SimState.hangObjId];
+        const res = calcWeightOnPlanet(obj.massKg, SimState.planetId);
+
+        document.getElementById('pill-t2-planet').textContent = pl.name;
+        document.getElementById('pill-t2-mass').textContent = `m = ${obj.massKg} kg`;
+        const hkTag = document.getElementById('tag-hook');
+        hkTag.textContent = SimState.hooked ? 'ĐANG TREO VẬT' : 'ĐÃ THÁO VẬT';
+        hkTag.classList.toggle('on', SimState.hooked);
+
+        document.getElementById('box-t2-compare').innerHTML = `
+          <strong>So sánh tại ${pl.name} (g = ${pl.g} N/kg):</strong><br>
+          • <strong>Khối lượng m = ${obj.massKg} kg</strong> (Lượng chất không đổi ở mọi nơi).<br>
+          • <strong>Trọng lượng P = m × g = ${res.weightN} N</strong> (Thay đổi theo lực hút thiên thể).
+        `;
+
+        document.getElementById('lens-title').textContent = '📊 Trọng lượng P trên các hành tinh';
+        document.getElementById('lens-sub').textContent = `m = ${obj.massKg} kg`;
+        document.getElementById('lens-foot').textContent = 'Khối lượng m (kg) không đổi, trọng lượng P (N) tỉ lệ thuận với g';
+
+        hudMetrics.innerHTML = `
+          <span class="hud-tag">Trọng lực &amp; Trọng lượng</span>
+          <span class="metric-chip">${pl.name} (g = ${pl.g} N/kg)</span>
+          <span class="metric-chip">Khối lượng m = ${obj.massKg} kg</span>
+          <span class="metric-chip">Trọng lượng P = ${res.weightN} N</span>
+        `;
+        hudDesc.innerHTML = `<strong>Trọng lực là lực hút của Trái Đất (hoặc thiên thể) tác dụng lên vật:</strong> Có phương thẳng đứng, chiều hướng về tâm. ${pl.desc}`;
+      } else {
+        const mNames = { drop: 'Tháp thả rơi', plumb: 'Dây dọi thợ xây', orbit: 'Vệ tinh VINASAT', tide: 'Thủy triều' };
+        document.getElementById('pill-t3-mode').textContent = mNames[SimState.tab3Mode];
+        document.getElementById('pill-t3-env').textContent = SimState.dropEnv === 'vacuum' ? 'Chân không' : 'Không khí';
+
+        document.getElementById('lens-title').textContent = '🌍 Ứng dụng Trọng lực';
+        document.getElementById('lens-sub').textContent = mNames[SimState.tab3Mode];
+        document.getElementById('lens-foot').textContent = 'Trọng lực kéo mọi vật rơi thẳng đứng & giữ quỹ đạo thiên thể';
+
+        if (SimState.tab3Mode === 'drop') {
+          hudMetrics.innerHTML = `
+            <span class="hud-tag">Thí nghiệm thả rơi</span>
+            <span class="metric-chip">${SimState.dropEnv === 'vacuum' ? 'Buồng chân không' : 'Không khí thường'}</span>
+            <span class="metric-chip">Chiều cao h = 20 m</span>
+          `;
+          hudDesc.innerHTML = SimState.dropEnv === 'vacuum'
+            ? '<strong>Trong buồng chân không (loại bỏ lực cản không khí):</strong> Dưới tác dụng duy nhất của <strong>trọng lực</strong>, chiếc búa sắt nặng và chiếc lông chim nhẹ rơi nhanh như nhau và chạm đáy ống cùng một lúc!'
+            : '<strong>Trong không khí thường:</strong> Lực cản không khí tác dụng lên chiếc lông chim lớn đáng kể so với trọng lượng nhỏ của nó nên lông chim rơi chậm hơn quả bóng / chiếc búa.';
+        } else {
+          const subBadges = { plumb: `Nghiêng ${SimState.wallTiltDeg}°`, orbit: SimState.orbitBody === 'vinasat' ? 'VINASAT-1' : 'Mặt Trăng', tide: SimState.tideType === 'spring' ? 'Triều cường' : 'Triều kém' };
+          document.getElementById('pill-t3-sub').textContent = subBadges[SimState.tab3Mode];
+          document.getElementById('lbl-wall-tilt').textContent = `${SimState.wallTiltDeg}° (${SimState.wallTiltDeg === 0 ? 'Thẳng đứng' : 'Nghiêng'})`;
+
+          const realNotes = {
+            plumb: '<strong>Dây dọi của thợ xây:</strong> Quả nặng chịu tác dụng của trọng lực luôn kéo sợi dây căng theo <strong>phương thẳng đứng</strong> hướng về tâm Trái Đất, giúp kiểm tra độ thẳng đứng của tường và cột nhà.',
+            orbit: '<strong>Quỹ đạo vệ tinh &amp; Mặt Trăng:</strong> Lực hấp dẫn của Trái Đất đóng vai trò lực hướng tâm giữ cho vệ tinh viễn thông VINASAT-1 và Mặt Trăng chuyển động ổn định trên quỹ đạo quanh Trái Đất.',
+            tide:  '<strong>Hiện tượng thủy triều lên xuống:</strong> Lực hấp dẫn của Mặt Trăng và Mặt Trời hút khối nước đại dương trên Trái Đất dâng cao tạo nên triều cường (khi thẳng hàng) và triều kém (khi vuông góc).'
+          };
+          document.getElementById('box-t3-real-note').innerHTML = realNotes[SimState.tab3Mode];
+
+          hudMetrics.innerHTML = `<span class="hud-tag">Ứng dụng thực tế</span><span class="metric-chip">${mNames[SimState.tab3Mode]}</span>`;
+          hudDesc.innerHTML = realNotes[SimState.tab3Mode];
+        }
+      }
+    }
+
+    syncUI();
+    requestAnimationFrame(animLoop);
+  </script>
+
+  <!-- 4) SIM-TESTS -->
+  <script id="sim-tests">
+    function runSimUnitTests() {
+      const results = [];
+      const assert = (name, cond, detail) => results.push({ name, pass: Boolean(cond), detail });
+
+      assert(
+        'TC01: HiDPI Canvas 2D & Khung đo từ xa (.micro-lens) khởi tạo kích thước hợp lệ',
+        canvas.width > 0 && canvas.height > 0 && microCanvas.width > 0 && microCanvas.height > 0,
+        `Main=${canvas.width}x${canvas.height}, Lens=${microCanvas.width}x${microCanvas.height}`
+      );
+
+      const wEarth = calcWeightOnPlanet(10, 'earth');
+      const wMoon = calcWeightOnPlanet(10, 'moon');
+      const wMars = calcWeightOnPlanet(10, 'mars');
+      const wJup = calcWeightOnPlanet(10, 'jupiter');
+      assert(
+        'TC02: Khối lượng m (10 kg) bất biến trên mọi hành tinh trong khi Trọng lượng P = m × g thay đổi chính xác',
+        wEarth.massKg === 10 && wMoon.massKg === 10 && wMars.massKg === 10 && wJup.massKg === 10 &&
+        wEarth.weightN === 98 && wMoon.weightN === 16.2 && wMars.weightN === 37.2 && wJup.weightN === 248,
+        `m=10kg | P_Earth=${wEarth.weightN}N, P_Moon=${wMoon.weightN}N, P_Mars=${wMars.weightN}N, P_Jupiter=${wJup.weightN}N`
+      );
+
+      const f1 = calcUniversalGravitation(0.2, 0.2, 0.5);
+      const f2 = calcUniversalGravitation(0.2, 0.2, 1.0); // 2x distance -> 1/4 force
+      assert(
+        'TC03: Định luật Vạn vật hấp dẫn F = G·m₁·m₂/r²: Khi tăng gấp đôi khoảng cách (0,5m → 1,0m), lực giảm đúng 4 lần',
+        Math.abs(f1 / f2 - 4) < 0.001,
+        `F(0.5m)=${formatScientificVN(f1)}, F(1.0m)=${formatScientificVN(f2)}, ratio=${(f1 / f2).toFixed(2)}`
+      );
+
+      const spHalf = calcSpringExtensionCm(5, 10);
+      const spFull = calcSpringExtensionCm(10, 10);
+      assert(
+        'TC04: Độ dãn lực kế lò xo cân bằng với trọng lượng P (5 N → 5,0 cm; 10 N → 10,0 cm)',
+        spHalf.extCm === 5.0 && spFull.extCm === 10.0 && !spFull.overloaded,
+        `5N→${spHalf.extCm}cm, 10N→${spFull.extCm}cm`
+      );
+
+      switchTab(2);
+      const t2Ok = SimState.tab === 2;
+      switchTab(3);
+      const t3Ok = SimState.tab === 3;
+      switchTab(1);
+      assert(
+        'TC05: Chuyển đổi 3 Tab & API điều khiển trạng thái hoạt động ổn định',
+        t2Ok && t3Ok && SimState.tab === 1 && typeof window.HPEduSimAPI.getInfo === 'function',
+        'Tab 1 ↔ Tab 2 ↔ Tab 3 verified'
+      );
+
+      assert(
+        'TC06: Đủ 4 cặp vật tương tác Lực hấp dẫn (Hai quả táo, Trái Đất & Táo, Trái Đất & Mặt Trăng, Mặt Trời & Trái Đất)',
+        Object.keys(GRAV_PRESETS).length === 4,
+        Object.values(GRAV_PRESETS).map(p => p.shortName).join(' | ')
+      );
+
+      return results;
+    }
+
+    function openUnitTestModal() {
+      const modal = document.getElementById('unitTestModal');
+      const list = document.getElementById('unitTestResults');
+      const tests = runSimUnitTests();
+      list.innerHTML = tests.map(t => `
+        <div class="test-item ${t.pass ? 'pass' : 'fail'}">
+          <strong>${t.pass ? '✔ PASS' : '✘ FAIL'}</strong> · ${t.name}
+          <div style="font-size:11px; opacity:0.85; margin-top:2px;">${t.detail}</div>
+        </div>
+      `).join('');
+      modal.classList.add('open');
+    }
+
+    function closeUnitTestModal() {
+      document.getElementById('unitTestModal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

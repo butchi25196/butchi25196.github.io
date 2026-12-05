@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HPEduVerse · ScienceLab · KHTN 6 · Bài 27: Nguyên sinh vật</title>
+<style>
+  :root {
+    /* Brand Colors - STRICTLY FOR TOP NAVIGATION ONLY */
+    --nav-navy: #0B2B4D;
+    --nav-coral: #FF6036;
+
+    /* Clean Light Laboratory Palette */
+    --ws-bg: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+
+    --primary: #059669;       /* Lab Emerald */
+    --primary-hover: #047857;
+    --primary-light: #ECFDF5;
+    --cyan: #0284C7;          /* Bio-Cyan */
+    --cyan-light: #F0F9FF;
+    --amber: #D97706;         /* Solar Amber */
+    --amber-light: #FFFBEB;
+    --crimson: #DC2626;       /* Hazard Crimson */
+    --crimson-light: #FEF2F2;
+
+    --text-main: #0F172A;
+    --text-sub: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--ws-bg);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 1. TOP NAVIGATION (56px, #0B2B4D ONLY) */
+  .top-nav {
+    height: 56px;
+    background-color: var(--nav-navy);
+    color: #FFFFFF;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #071D36;
+    flex-shrink: 0;
+    gap: 10px;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .logo-badge {
+    width: 32px;
+    height: 36px;
+    background: #FFFFFF;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .brand-text .hp { color: #FFFFFF; }
+  .brand-text .verse { color: var(--nav-coral); }
+
+  .nav-divider {
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.22);
+    flex-shrink: 0;
+  }
+
+  .subject-badge {
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+
+  .ct-pill {
+    background: rgba(255, 96, 54, 0.22);
+    border: 1px solid rgba(255, 96, 54, 0.55);
+    color: #FFD8CC;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .lesson-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #F8FAFC;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 100%;
+    flex-shrink: 0;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    font-family: inherit;
+    font-size: 11.8px;
+    font-weight: 600;
+    padding: 0 11px;
+    height: 100%;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-tab.active {
+    color: #FFFFFF;
+    border-bottom-color: var(--nav-coral);
+    background: rgba(255, 96, 54, 0.15);
+  }
+
+  .nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .nav-tool-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 6px;
+    padding: 5px 9px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11.4px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+
+  .nav-tool-btn:hover { background: rgba(255, 255, 255, 0.2); }
+  .nav-tool-btn.active {
+    background: rgba(255, 96, 54, 0.25);
+    border-color: var(--nav-coral);
+  }
+
+  /* 2. FULLSCREEN WORKSPACE (100vh - 56px, Light #F8FAFC / #FFFFFF) */
+  .workspace {
+    height: calc(100vh - 56px);
+    width: 100%;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 12px;
+    background-color: var(--ws-bg);
+    background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* LEFT CONTROL DOCK (310px, Scrollable, Crisp White Cards) */
+  .control-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .ctrl-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .ctrl-header {
+    font-size: 11.4px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pill {
+    font-size: 10.2px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #A7F3D0;
+  }
+
+  .pill.cyan {
+    background: var(--cyan-light);
+    color: var(--cyan);
+    border-color: #BAE6FD;
+  }
+
+  .pill.amber {
+    background: var(--amber-light);
+    color: var(--amber);
+    border-color: #FDE68A;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .opt-btn {
+    padding: 6px 6px;
+    border: 1px solid var(--border-strong);
+    background: #F8FAFC;
+    color: var(--text-sub);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.24;
+    transition: all 0.15s;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--primary);
+    color: var(--text-main);
+  }
+
+  .opt-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+
+  .opt-btn.cyan.active {
+    background: var(--cyan-light);
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px var(--cyan);
+  }
+
+  .opt-btn.amber.active {
+    background: var(--amber-light);
+    border-color: var(--amber);
+    color: var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5.5px 9px;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle-row:hover { border-color: var(--primary); }
+
+  .switch-tag {
+    font-size: 9.8px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: #E2E8F0;
+    color: var(--text-sub);
+  }
+
+  .switch-tag.on {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .slider-lbl {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.2px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+    height: 6px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 11.4px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .btn-cyan {
+    width: 100%;
+    background: var(--cyan);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 6.5px 10px;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-cyan:hover { background: #0369A1; }
+
+  .btn-secondary {
+    width: 100%;
+    background: #FFFFFF;
+    color: var(--text-main);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover { background: #F1F5F9; }
+
+  .note-box {
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--text-sub);
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+  }
+
+  /* MAIN STAGE (Flex 1, #F8FAFC with HiDPI Canvas 2D) */
+  .main-stage {
+    background: var(--ws-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+
+  #labCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #F8FAFC;
+  }
+
+  /* TOP-RIGHT .micro-lens (230x195px, frosted white glass card) */
+  .micro-lens {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 230px;
+    height: 195px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--cyan);
+    border-radius: 10px;
+    padding: 8px 10px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+    z-index: 6;
+  }
+
+  .micro-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.6px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+
+  .micro-canvas-box {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #FFFFFF;
+    overflow: hidden;
+  }
+
+  #microCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .micro-foot {
+    font-size: 9.8px;
+    font-weight: 600;
+    color: var(--text-sub);
+    line-height: 1.25;
+  }
+
+  /* BOTTOM-LEFT FLOATING STATUS PILL (.status-hud) */
+  .status-hud {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    max-width: min(590px, calc(100% - 266px));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--primary);
+    border-radius: 9px;
+    padding: 8px 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 6;
+  }
+
+  .status-hud.amber { border-left-color: var(--amber); }
+  .status-hud.crimson { border-left-color: var(--crimson); }
+
+  .hud-metrics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hud-tag {
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .status-hud.amber .hud-tag { background: var(--amber); }
+  .status-hud.crimson .hud-tag { background: var(--crimson); }
+
+  .metric-chip {
+    background: #F1F5F9;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5px 6px;
+    font-size: 10.6px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .hud-desc {
+    font-size: 11.8px;
+    line-height: 1.38;
+    color: var(--text-main);
+  }
+
+  /* UNIT TEST MODAL */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 580px;
+    padding: 16px 18px;
+    box-shadow: 0 20px 35px rgba(15, 23, 42, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .modal-head h3 {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .modal-close {
+    background: #F1F5F9;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .test-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 330px;
+    overflow-y: auto;
+    font-size: 12px;
+  }
+
+  .test-item {
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+  }
+
+  .test-item.pass { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+  .test-item.fail { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+</style>
+</head>
+<body>
+
+  <!-- 1. TOP NAVIGATION (56px, #0B2B4D ONLY) -->
+  <header class="top-nav">
+    <div class="brand-area">
+      <div class="logo-badge" title="HPEduVerse">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="28" viewBox="0 0 468 545" role="img" aria-label="HPEduVerse"><g transform="translate(20,20)" shape-rendering="geometricPrecision"><polygon points="121,156 82,179 83,360 122,383 122,323 176,322 177,417 216,439 216,245 177,223 177,279 123,280" fill="#0B2B4D"/><polygon points="296,143 223,181 223,224 296,183" fill="#0B2B4D"/><polygon points="15,142 76,106 112,125 50,161 50,366 216,472 398,366 398,161 340,127 376,110 427,140 427,388 216,505 15,385" fill="#0B2B4D"/><polygon points="88,90 221,10 358,90 333,103 333,145 337,154 339,180 316,180 317,152 322,145 320,109 220,160" fill="#0B2B4D"/><polygon points="148,141 148,183 222,225 222,181" fill="#FF6036"/><path d="M 336,191 L 224,245 L 224,439 L 264,415 L 264,346 L 337,346 L 368,318 L 368,211 Z M 326,236 L 327,304 L 276,305 L 274,264 Z" fill="#FF6036" fill-rule="evenodd"/></g></svg>
+      </div>
+      <div class="brand-text"><span class="hp">HPEdu</span><span class="verse">Verse</span></div>
+      <div class="nav-divider"></div>
+      <span class="subject-badge">ScienceLab</span>
+      <span class="ct-pill">KHTN6.C6.27</span>
+      <span class="lesson-title">KHTN 6 · Bài 27: Nguyên sinh vật</span>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" id="tab-btn-1" onclick="switchTab(1)">1. Đa dạng &amp; Cấu tạo (Hình 27.1–27.2)</button>
+      <button class="nav-tab" id="tab-btn-2" onclick="switchTab(2)">2. Dinh dưỡng &amp; Sinh sản</button>
+      <button class="nav-tab" id="tab-btn-3" onclick="switchTab(3)">3. Vai trò, Bệnh &amp; Phòng chống (Hình 27.3–27.5)</button>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="nav-tool-btn active" id="btn-sound" onclick="toggleSound()" title="Bật/tắt âm thanh hiện tượng sinh học">
+        <span id="sound-icon">🔊</span> <span>Âm thanh</span>
+      </button>
+      <button class="nav-tool-btn" onclick="openUnitTestModal()" title="Kiểm thử tự động V5.1">
+        🧪 Unit Test
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. WORKSPACE -->
+  <main class="workspace">
+
+    <!-- LEFT CONTROL DOCK (310px) -->
+    <aside class="control-dock">
+
+      <!-- TAB 1 CONTROLS: ĐA DẠNG & CẤU TẠO (HÌNH 27.1 - 27.2) -->
+      <div id="dock-1" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Chọn đại diện (Hình 27.1)</span>
+            <span class="pill cyan" id="pill-t1-speed">80 µm/s</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-pr-euglena" onclick="selectProtist('euglena')">🌿 Trùng roi xanh<br><small>Euglena (~80 µm/s)</small></button>
+            <button class="opt-btn cyan" id="btn-pr-paramecium" onclick="selectProtist('paramecium')">🥿 Trùng giày<br><small>Paramecium (~120 µm/s)</small></button>
+            <button class="opt-btn amber" id="btn-pr-amoeba" onclick="selectProtist('amoeba')">🫧 Trùng biến hình<br><small>Amoeba (~12 µm/s)</small></button>
+            <button class="opt-btn" id="btn-pr-algae" onclick="selectProtist('algae')">🟢 Tảo lục &amp; Silic<br><small>Chlorella / Diatom</small></button>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>2. Bào quan (Bấm trực tiếp trên kính)</span>
+            <span class="pill" id="pill-t1-org">Nhân thực</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-org-nucleus" onclick="selectOrganelle('nucleus')">🟣 Nhân tế bào<br><small>(Có màng nhân)</small></button>
+            <button class="opt-btn cyan" id="btn-org-vacuole" onclick="selectOrganelle('vacuole')">💧 Không bào co bóp<br><small>(Điều hoà nước)</small></button>
+            <button class="opt-btn amber" id="btn-org-loco" onclick="selectOrganelle('loco')">🏊 Roi / Lông / Chân<br><small>(Di chuyển)</small></button>
+            <button class="opt-btn" id="btn-org-plastid" onclick="selectOrganelle('plastid')">🌿 Lục lạp / TB chất<br><small>(Quang hợp / Tiêu hoá)</small></button>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>3. Kính hiển vi quang học</span>
+            <span class="pill cyan" id="pill-t1-mag">400×</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn" id="btn-mag-10" onclick="setObjective(10)">Vật kính 10×<br><small>(100×)</small></button>
+            <button class="opt-btn active" id="btn-mag-40" onclick="setObjective(40)">Vật kính 40×<br><small>(400×)</small></button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-lbl"><span>Ốc vi cấp (Độ nét)</span><span id="lbl-t1-focus">100%</span></div>
+            <input type="range" id="slider-t1-focus" min="0" max="100" value="50" oninput="setFocusVal(Number(this.value))">
+          </div>
+          <div class="slider-row">
+            <div class="slider-lbl"><span>Cường độ đèn tụ quang</span><span id="lbl-t1-light">88%</span></div>
+            <input type="range" id="slider-t1-light" min="40" max="100" value="88" oninput="setLightVal(Number(this.value))">
+          </div>
+          <div class="grid-2">
+            <button class="btn-cyan" onclick="autoFocusT1()">🎯 Lấy nét chuẩn</button>
+            <button class="btn-secondary" onclick="resetSim()">↺ Làm lại</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2 CONTROLS: DINH DƯỠNG & SINH SẢN -->
+      <div id="dock-2" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Chọn hoạt động sống</span>
+            <span class="pill cyan" id="pill-t2-mode">Tự dưỡng</span>
+          </div>
+          <div class="grid-3">
+            <button class="opt-btn active" id="btn-m2-photo" onclick="setTab2Mode('photo')">☀️ Quang hợp<br><small>(Tự dưỡng)</small></button>
+            <button class="opt-btn amber" id="btn-m2-feed" onclick="setTab2Mode('feed')">🍽️ Bắt mồi<br><small>(Dị dưỡng)</small></button>
+            <button class="opt-btn cyan" id="btn-m2-fission" onclick="setTab2Mode('fission')">➗ Phân đôi<br><small>(Vô tính)</small></button>
+          </div>
+
+          <!-- Sub-panel Photo -->
+          <div id="sub2-photo" style="display:flex; flex-direction:column; gap:6px;">
+            <div class="slider-row">
+              <div class="slider-lbl"><span>Cường độ ánh sáng chiếu vào</span><span id="lbl-t2-sun">80%</span></div>
+              <input type="range" id="slider-t2-sun" min="0" max="100" value="80" oninput="setSunLight(Number(this.value))">
+            </div>
+            <div class="note-box">
+              Khi có ánh sáng, <strong>Trùng roi xanh</strong> và <strong>Tảo lục</strong> dùng lục lạp tổng hợp chất hữu cơ (tự dưỡng) và giải phóng khí <strong>O₂</strong>.
+            </div>
+          </div>
+
+          <!-- Sub-panel Feeding -->
+          <div id="sub2-feed" style="display:none; flex-direction:column; gap:6px;">
+            <div class="grid-2">
+              <button class="opt-btn amber active" id="btn-fd-amoeba" onclick="setFeedOrg('amoeba')">🫧 Trùng biến hình<br><small>(Thực bào chân giả)</small></button>
+              <button class="opt-btn cyan" id="btn-fd-para" onclick="setFeedOrg('paramecium')">🥿 Trùng giày<br><small>(Cuốn vào rãnh miệng)</small></button>
+            </div>
+            <button class="btn-primary" onclick="dropFoodPrey()">🫧 Thả vi khuẩn / tảo nhỏ làm mồi</button>
+          </div>
+
+          <!-- Sub-panel Fission -->
+          <div id="sub2-fission" style="display:none; flex-direction:column; gap:6px;">
+            <div class="grid-2">
+              <button class="opt-btn active" id="btn-fv-euglena" onclick="setFissionOrg('euglena')">🌿 Trùng roi xanh<br><small>(Phân đôi dọc)</small></button>
+              <button class="opt-btn cyan" id="btn-fv-para" onclick="setFissionOrg('paramecium')">🥿 Trùng giày<br><small>(Phân đôi ngang)</small></button>
+            </div>
+            <div class="slider-row">
+              <div class="slider-lbl"><span>Tiến trình phân đôi (0% → 100%)</span><span id="lbl-t2-div">0%</span></div>
+              <input type="range" id="slider-t2-div" min="0" max="100" value="0" oninput="setFissionPct(Number(this.value))">
+            </div>
+            <button class="btn-cyan" id="btn-fv-play" onclick="toggleFissionAnim()">▶ Chạy phân đôi (1 → 2 cơ thể)</button>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-header"><span>Ghi nhớ sinh học</span></div>
+          <div class="note-box">
+            • <strong>Tế bào nhân thực:</strong> Nguyên sinh vật đã có nhân hoàn chỉnh (có màng nhân), khác hẳn vi khuẩn nhân sơ.<br>
+            • Đa số đơn bào nhưng một số tảo (tảo lục đa bào, tảo đỏ) là cơ thể đa bào.
+          </div>
+          <button class="btn-secondary" onclick="resetSim()">↺ Làm lại mặc định</button>
+        </div>
+      </div>
+
+      <!-- TAB 3 CONTROLS: VAI TRÒ, BỆNH & PHÒNG CHỐNG (HÌNH 27.3 - 27.5) -->
+      <div id="dock-3" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Vai trò &amp; Tác hại (Hình 27.3–27.5)</span>
+            <span class="pill" id="pill-t3-mode">Lợi ích</span>
+          </div>
+          <div class="grid-3">
+            <button class="opt-btn active" id="btn-m3-benefit" onclick="setTab3Mode('benefit')">🌊 Lợi ích<br><small>(Hình 27.3)</small></button>
+            <button class="opt-btn amber" id="btn-m3-disease" onclick="setTab3Mode('disease')">🦟 Gây bệnh<br><small>(Hình 27.4)</small></button>
+            <button class="opt-btn cyan" id="btn-m3-shield" onclick="setTab3Mode('shield')">🛡️ Phòng chống<br><small>(4 Lá chắn)</small></button>
+          </div>
+
+          <!-- Sub3 Benefit -->
+          <div id="sub3-benefit" class="grid-2">
+            <button class="opt-btn active" id="btn-bn-chain" onclick="selectBenefit('chain')">🐟 Chuỗi thức ăn nước<br><small>Tảo → Giáp xác → Cá</small></button>
+            <button class="opt-btn cyan" id="btn-bn-o2" onclick="selectBenefit('o2')">🫧 Cung cấp O₂ &amp; Sạch<br><small>Quang hợp &amp; ăn vi khuẩn</small></button>
+          </div>
+
+          <!-- Sub3 Disease -->
+          <div id="sub3-disease" class="grid-2" style="display:none;">
+            <button class="opt-btn amber active" id="btn-ds-malaria" onclick="selectDisease('malaria')">🦟 Bệnh sốt rét<br><small>Trùng sốt rét + Muỗi</small></button>
+            <button class="opt-btn amber" id="btn-ds-dysentery" onclick="selectDisease('dysentery')">🤢 Bệnh kiết lị<br><small>Trùng kiết lị (Đường ăn)</small></button>
+          </div>
+
+          <!-- Sub3 4 Shields -->
+          <div id="sub3-shield" style="display:none; flex-direction:column; gap:5px;">
+            <div class="toggle-row" onclick="toggleShield(0)">
+              <span>1. Mắc màn ngủ &amp; diệt muỗi/bọ gậy</span>
+              <span class="switch-tag on" id="sh-tag-0">ĐANG BẬT</span>
+            </div>
+            <div class="toggle-row" onclick="toggleShield(1)">
+              <span>2. Ăn chín, uống sôi, đậy kín thức ăn</span>
+              <span class="switch-tag on" id="sh-tag-1">ĐANG BẬT</span>
+            </div>
+            <div class="toggle-row" onclick="toggleShield(2)">
+              <span>3. Rửa tay xà phòng trước khi ăn</span>
+              <span class="switch-tag on" id="sh-tag-2">ĐANG BẬT</span>
+            </div>
+            <div class="toggle-row" onclick="toggleShield(3)">
+              <span>4. Vệ sinh môi trường, khơi thông cống</span>
+              <span class="switch-tag on" id="sh-tag-3">ĐANG BẬT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-header"><span>Tóm tắt phòng bệnh SGK Tr. 97</span></div>
+          <div class="note-box">
+            • <strong>Sốt rét:</strong> Do <em>Trùng sốt rét</em> kí sinh trong máu người, truyền qua muỗi <em>Anopheles</em> cái.<br>
+            • <strong>Kiết lị:</strong> Do <em>Trùng kiết lị</em> xâm nhập thành ruột qua thức ăn, nước uống nhiễm bào xác.
+          </div>
+          <button class="btn-secondary" onclick="resetSim()">↺ Đặt lại thí nghiệm</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN STAGE -->
+    <section class="main-stage">
+      <!-- TOP-RIGHT .micro-lens (230x195px, frosted white glass card) -->
+      <div class="micro-lens">
+        <div class="micro-head">
+          <span id="lens-title">🔬 Soi chi tiết bào quan</span>
+          <span id="lens-sub" style="color:var(--primary);">Nhân thực</span>
+        </div>
+        <div class="micro-canvas-box">
+          <canvas id="microCanvas"></canvas>
+        </div>
+        <div class="micro-foot" id="lens-foot">
+          Đã có màng nhân bao bọc vật chất di truyền (Tế bào nhân thực)
+        </div>
+      </div>
+
+      <!-- MAIN HiDPI CANVAS -->
+      <canvas id="labCanvas"></canvas>
+
+      <!-- BOTTOM-LEFT FLOATING STATUS PILL (.status-hud) -->
+      <div class="status-hud" id="statusHud">
+        <div class="hud-metrics" id="hudMetrics"></div>
+        <div class="hud-desc" id="hudDesc"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- UNIT TEST MODAL -->
+  <div id="unitTestModal" class="modal-backdrop" onclick="if(event.target===this) closeUnitTestModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🧪 Kiểm thử tự động · KHTN6.C6.27 · Nguyên sinh vật</h3>
+        <button class="modal-close" onclick="closeUnitTestModal()">Đóng ✕</button>
+      </div>
+      <div class="test-list" id="unitTestResults"></div>
+    </div>
+  </div>
+
+  <!-- BLOCK 1: SIM-CORE -->
+  <script id="sim-core">
+    const HPEDU_META = {
+      platform: 'HPEduVerse',
+      lab: 'ScienceLab',
+      grade: 6,
+      subject: 'KHTN',
+      book: 'Kết nối tri thức với cuộc sống',
+      lessonCode: 'khtn6_bai27',
+      lessonTitle: 'Bài 27: Nguyên sinh vật',
+      ctgdpt2018: ['KHTN6.C6.27'],
+      version: 'V5.1'
+    };
+
+    const PROTISTS_DATA = {
+      euglena: {
+        id: 'euglena', name: 'Trùng roi xanh', sci: 'Euglena viridis',
+        speedUm: 80, sizeStr: '~50 µm', nutrition: 'Vừa tự dưỡng (quang hợp) vừa dị dưỡng',
+        organelles: {
+          nucleus: 'Nhân tế bào: Nằm ở giữa thân, có màng nhân hoàn chỉnh điều khiển mọi hoạt động sống.',
+          vacuole: 'Không bào co bóp & Điểm mắt: Điểm mắt đỏ cảm nhận ánh sáng; không bào co bóp thải nước thừa.',
+          loco:    'Roi bơi phía trước: Dài, uốn sóng hình sin như roi quất kéo cơ thể tiến về phía ánh sáng (~80 µm/s).',
+          plastid: 'Hạt lục lạp xanh lục: Chứa diệp lục giúp trùng roi xanh quang hợp tự tổng hợp chất hữu cơ.'
+        }
+      },
+      paramecium: {
+        id: 'paramecium', name: 'Trùng giày', sci: 'Paramecium caudatum',
+        speedUm: 120, sizeStr: '~200 µm', nutrition: 'Dị dưỡng (ăn vi khuẩn & vụn hữu cơ)',
+        organelles: {
+          nucleus: 'Nhân lớn & Nhân nhỏ: Nhân lớn điều khiển trao đổi chất; nhân nhỏ tham gia sinh sản.',
+          vacuole: '2 Không bào co bóp hình hoa thị: Co bóp luân phiên ở hai đầu để bơm nước thừa ra ngoài.',
+          loco:    'Lông bơi quanh thân: Hàng nghìn lông bơi rung động nhịp nhàng giúp bơi nhanh (~120 µm/s) và xoay tròn.',
+          plastid: 'Rãnh miệng & Không bào tiêu hoá: Lông ở rãnh miệng cuốn thức ăn vào tạo không bào tiêu hoá.'
+        }
+      },
+      amoeba: {
+        id: 'amoeba', name: 'Trùng biến hình', sci: 'Amoeba proteus',
+        speedUm: 12, sizeStr: '~300 µm', nutrition: 'Dị dưỡng (thực bào bằng chân giả)',
+        organelles: {
+          nucleus: 'Nhân tế bào: Hình đĩa nằm trong nội chất, có màng nhân bao bọc.',
+          vacuole: 'Không bào co bóp & Không bào tiêu hoá: Điều hoà nước và tiêu hoá mồi đã thực bào.',
+          loco:    'Chân giả (Pseudopodia): Dòng tế bào chất dồn về một phía làm cơ thể biến đổi hình dạng và bò chậm (~12 µm/s).',
+          plastid: 'Tế bào chất (Ngoại chất & Nội chất): Ngoại chất trong suốt bao ngoài nội chất lấm tấm hạt.'
+        }
+      },
+      algae: {
+        id: 'algae', name: 'Tảo lục đơn bào & Tảo silic', sci: 'Chlorella / Chlamydomonas / Diatom',
+        speedUm: 45, sizeStr: '10–40 µm', nutrition: 'Tự dưỡng quang hợp',
+        organelles: {
+          nucleus: 'Nhân tế bào: Tế bào nhân thực có màng nhân rõ rệt.',
+          vacuole: 'Không bào & Điểm mắt (ở Chlamydomonas): Cảm nhận ánh sáng và điều hoà áp suất thẩm thấu.',
+          loco:    '2 Roi bơi (Chlamydomonas) hoặc trôi nổi (Chlorella / Tảo silic): Thích nghi đời sống phù du trong nước.',
+          plastid: 'Lục lạp hình chén lớn: Chứa diệp lục quang hợp mạnh, giải phóng O₂ cho thuỷ vực.'
+        }
+      }
+    };
+
+    function calcFocusBlur(focusVal) {
+      const diff = Math.abs(Number(focusVal) - 50);
+      if (diff <= 2) return { blurPx: 0, sharpnessPct: 100 };
+      const blurPx = Number(Math.min(8.5, (diff - 2) * 0.18).toFixed(2));
+      return { blurPx, sharpnessPct: Math.max(10, Math.round(100 - blurPx * 11)) };
+    }
+
+    function evaluatePreventionShields(shields) {
+      const activeCount = Array.isArray(shields) ? shields.filter(Boolean).length : 0;
+      const protectionPct = Math.round((activeCount / 4) * 100);
+      return { activeCount, protectionPct };
+    }
+
+    const SimState = {
+      tab: 1,
+      soundOn: true,
+
+      // Tab 1
+      protist: 'euglena',
+      organelle: 'nucleus',
+      objMag: 40,
+      focusVal: 50,
+      lightVal: 88,
+      orgX: 0,
+      orgY: 0,
+      orgAngle: -0.25,
+
+      // Tab 2
+      mode2: 'photo',        // 'photo' | 'feed' | 'fission'
+      sunLight: 80,
+      feedOrg: 'amoeba',     // 'amoeba' | 'paramecium'
+      preyList: [],
+      fissionOrg: 'euglena', // 'euglena' | 'paramecium'
+      fissionPct: 0,
+      fissionPlaying: false,
+
+      // Tab 3
+      mode3: 'benefit',      // 'benefit' | 'disease' | 'shield'
+      benefitId: 'chain',    // 'chain' | 'o2'
+      diseaseId: 'malaria',  // 'malaria' | 'dysentery'
+      shields: [true, true, true, true],
+
+      hitRegions: []
+    };
+
+    function seedPrey() {
+      SimState.preyList = Array.from({ length: 5 }, (_, i) => ({
+        x: -95 + i * 48,
+        y: -48 + (i % 2) * 86,
+        eaten: false
+      }));
+    }
+
+    // Pure Biological Web Audio Engine (Zero UI Click/Beep)
+    let audioCtx = null;
+    let lastVacuolePulseSec = 0;
+
+    function getAudioCtx() {
+      if (!SimState.soundOn) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    ['pointerdown', 'keydown'].forEach(ev => {
+      window.addEventListener(ev, () => { if (SimState.soundOn) getAudioCtx(); }, { once: true });
+    });
+
+    function playVacuolePumpSound() {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const osc = ctxA.createOscillator(), g = ctxA.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(680, now + 0.055);
+      g.gain.setValueAtTime(0.045, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.connect(g); g.connect(ctxA.destination);
+      osc.start(now); osc.stop(now + 0.075);
+    }
+
+    function playSplitPopSound() {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const osc = ctxA.createOscillator(), g = ctxA.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(280, now);
+      osc.frequency.exponentialRampToValueAtTime(640, now + 0.08);
+      g.gain.setValueAtTime(0.085, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+      osc.connect(g); g.connect(ctxA.destination);
+      osc.start(now); osc.stop(now + 0.1);
+    }
+
+    function playMosquitoBuzzSound() {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const osc = ctxA.createOscillator(), g = ctxA.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(490, now);
+      osc.frequency.linearRampToValueAtTime(545, now + 0.18);
+      osc.frequency.linearRampToValueAtTime(470, now + 0.36);
+      const flt = ctxA.createBiquadFilter();
+      flt.type = 'bandpass'; flt.frequency.value = 520; flt.Q.value = 3.0;
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.035, now + 0.08);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.connect(flt); flt.connect(g); g.connect(ctxA.destination);
+      osc.start(now); osc.stop(now + 0.4);
+    }
+  </script>
+
+  <!-- 3) SIM-UI: CONTROLS & HiDPI LIGHT LAB CANVAS RENDERING -->
+  <script id="sim-ui">
+    const canvas = document.getElementById('labCanvas');
+    const ctx = canvas.getContext('2d');
+    const microCanvas = document.getElementById('microCanvas');
+    const mctx = microCanvas.getContext('2d');
+    let W = 820, H = 480, mW = 210, mH = 135;
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.lineTo(x + w - rad, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + rad);
+      c.lineTo(x + w, y + h - rad);
+      c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      c.lineTo(x + rad, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - rad);
+      c.lineTo(x, y + rad);
+      c.quadraticCurveTo(x, y, x + rad, y);
+      c.closePath();
+    }
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r1 = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : null;
+      W = (r1 && r1.width > 120) ? r1.width : 820;
+      H = (r1 && r1.height > 120) ? r1.height : 480;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const r2 = microCanvas.parentElement ? microCanvas.parentElement.getBoundingClientRect() : null;
+      mW = (r2 && r2.width > 60) ? r2.width : 210;
+      mH = (r2 && r2.height > 40) ? r2.height : 135;
+      microCanvas.width = Math.round(mW * dpr);
+      microCanvas.height = Math.round(mH * dpr);
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (W / rect.width);
+      const my = (e.clientY - rect.top) * (H / rect.height);
+      for (let i = SimState.hitRegions.length - 1; i >= 0; i--) {
+        const r = SimState.hitRegions[i];
+        if (mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h) {
+          r.onClick();
+          return;
+        }
+      }
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (W / rect.width);
+      const my = (e.clientY - rect.top) * (H / rect.height);
+      const hit = SimState.hitRegions.some(r => mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h);
+      canvas.style.cursor = hit ? 'pointer' : 'default';
+    });
+
+    // --- CONTROLS (ZERO UI BEEP/CLICK) ---
+    function toggleSound() {
+      SimState.soundOn = !SimState.soundOn;
+      document.getElementById('btn-sound').classList.toggle('active', SimState.soundOn);
+      document.getElementById('sound-icon').textContent = SimState.soundOn ? '🔊' : '🔇';
+      if (SimState.soundOn) getAudioCtx();
+    }
+
+    function switchTab(id) {
+      SimState.tab = id;
+      SimState.fissionPlaying = false;
+      [1, 2, 3].forEach(t => {
+        document.getElementById(`tab-btn-${t}`).classList.toggle('active', t === id);
+        document.getElementById(`dock-${t}`).style.display = t === id ? 'flex' : 'none';
+      });
+      syncUI();
+    }
+
+    // Tab 1
+    function selectProtist(id) {
+      SimState.protist = id;
+      SimState.orgX = 0; SimState.orgY = 0;
+      ['euglena', 'paramecium', 'amoeba', 'algae'].forEach(k => {
+        document.getElementById(`btn-pr-${k}`).classList.toggle('active', k === id);
+      });
+      syncUI();
+    }
+
+    function selectOrganelle(org) {
+      SimState.organelle = org;
+      if (org === 'vacuole') playVacuolePumpSound();
+      ['nucleus', 'vacuole', 'loco', 'plastid'].forEach(k => {
+        document.getElementById(`btn-org-${k}`).classList.toggle('active', k === org);
+      });
+      syncUI();
+    }
+
+    function setObjective(mag) {
+      SimState.objMag = mag;
+      document.getElementById('btn-mag-10').classList.toggle('active', mag === 10);
+      document.getElementById('btn-mag-40').classList.toggle('active', mag === 40);
+      syncUI();
+    }
+
+    function setFocusVal(v) { SimState.focusVal = v; syncUI(); }
+    function setLightVal(v) { SimState.lightVal = v; syncUI(); }
+    function autoFocusT1() { SimState.focusVal = 50; syncUI(); }
+
+    // Tab 2
+    function setTab2Mode(m) {
+      SimState.mode2 = m;
+      SimState.fissionPlaying = false;
+      ['photo', 'feed', 'fission'].forEach(k => document.getElementById(`btn-m2-${k}`).classList.toggle('active', k === m));
+      document.getElementById('sub2-photo').style.display = m === 'photo' ? 'flex' : 'none';
+      document.getElementById('sub2-feed').style.display = m === 'feed' ? 'flex' : 'none';
+      document.getElementById('sub2-fission').style.display = m === 'fission' ? 'flex' : 'none';
+      if (m === 'feed') seedPrey();
+      syncUI();
+    }
+
+    function setSunLight(v) { SimState.sunLight = v; syncUI(); }
+    function setFeedOrg(org) {
+      SimState.feedOrg = org;
+      document.getElementById('btn-fd-amoeba').classList.toggle('active', org === 'amoeba');
+      document.getElementById('btn-fd-para').classList.toggle('active', org === 'paramecium');
+      seedPrey();
+      syncUI();
+    }
+    function dropFoodPrey() { seedPrey(); playVacuolePumpSound(); syncUI(); }
+
+    function setFissionOrg(org) {
+      SimState.fissionOrg = org;
+      SimState.fissionPct = 0;
+      SimState.fissionPlaying = false;
+      document.getElementById('btn-fv-euglena').classList.toggle('active', org === 'euglena');
+      document.getElementById('btn-fv-para').classList.toggle('active', org === 'paramecium');
+      syncUI();
+    }
+
+    function setFissionPct(v) {
+      const prev = SimState.fissionPct;
+      SimState.fissionPct = v;
+      if (prev < 100 && v >= 100) playSplitPopSound();
+      syncUI();
+    }
+
+    function toggleFissionAnim() {
+      if (SimState.fissionPct >= 100) SimState.fissionPct = 0;
+      SimState.fissionPlaying = !SimState.fissionPlaying;
+      syncUI();
+    }
+
+    // Tab 3
+    function setTab3Mode(m) {
+      SimState.mode3 = m;
+      ['benefit', 'disease', 'shield'].forEach(k => document.getElementById(`btn-m3-${k}`).classList.toggle('active', k === m));
+      document.getElementById('sub3-benefit').style.display = m === 'benefit' ? 'grid' : 'none';
+      document.getElementById('sub3-disease').style.display = m === 'disease' ? 'grid' : 'none';
+      document.getElementById('sub3-shield').style.display = m === 'shield' ? 'flex' : 'none';
+      if (m === 'disease' && SimState.diseaseId === 'malaria') playMosquitoBuzzSound();
+      syncUI();
+    }
+
+    function selectBenefit(id) {
+      SimState.benefitId = id;
+      document.getElementById('btn-bn-chain').classList.toggle('active', id === 'chain');
+      document.getElementById('btn-bn-o2').classList.toggle('active', id === 'o2');
+      syncUI();
+    }
+
+    function selectDisease(id) {
+      SimState.diseaseId = id;
+      document.getElementById('btn-ds-malaria').classList.toggle('active', id === 'malaria');
+      document.getElementById('btn-ds-dysentery').classList.toggle('active', id === 'dysentery');
+      if (id === 'malaria') playMosquitoBuzzSound();
+      syncUI();
+    }
+
+    function toggleShield(idx) {
+      SimState.shields[idx] = !SimState.shields[idx];
+      const tag = document.getElementById(`sh-tag-${idx}`);
+      tag.textContent = SimState.shields[idx] ? 'ĐANG BẬT' : 'ĐANG TẮT';
+      tag.classList.toggle('on', SimState.shields[idx]);
+      syncUI();
+    }
+
+    function resetSim() {
+      if (SimState.tab === 1) {
+        SimState.focusVal = 50; SimState.lightVal = 88;
+        setObjective(40); selectOrganelle('nucleus'); selectProtist('euglena');
+      } else if (SimState.tab === 2) {
+        SimState.sunLight = 80; SimState.fissionPct = 0; SimState.fissionPlaying = false;
+        setTab2Mode('photo');
+      } else {
+        SimState.shields = [true, true, true, true];
+        [0, 1, 2, 3].forEach(i => {
+          const t = document.getElementById(`sh-tag-${i}`);
+          t.textContent = 'ĐANG BẬT'; t.classList.add('on');
+        });
+        setTab3Mode('benefit');
+      }
+    }
+
+    function syncUI() {
+      const hud = document.getElementById('statusHud');
+      const hudMetrics = document.getElementById('hudMetrics');
+      const hudDesc = document.getElementById('hudDesc');
+      hud.className = 'status-hud';
+
+      if (SimState.tab === 1) {
+        const pr = PROTISTS_DATA[SimState.protist];
+        const foc = calcFocusBlur(SimState.focusVal);
+        document.getElementById('pill-t1-speed').textContent = `${pr.speedUm} µm/s`;
+        document.getElementById('pill-t1-mag').textContent = `${SimState.objMag * 10}×`;
+        document.getElementById('lbl-t1-focus').textContent = `${foc.sharpnessPct}%`;
+        document.getElementById('lbl-t1-light').textContent = `${SimState.lightVal}%`;
+        document.getElementById('slider-t1-focus').value = SimState.focusVal;
+        document.getElementById('slider-t1-light').value = SimState.lightVal;
+
+        document.getElementById('lens-title').textContent = `🔬 Bào quan: ${pr.name}`;
+        document.getElementById('lens-sub').textContent = pr.sizeStr;
+        document.getElementById('lens-foot').textContent = 'Tế bào nhân thực (đã có màng nhân bao bọc nhân)';
+
+        if (foc.blurPx > 0) hud.classList.add('amber');
+        hudMetrics.innerHTML = `
+          <span class="hud-tag">Hình 27.1 · ${pr.name}</span>
+          <span class="metric-chip">${pr.sci}</span>
+          <span class="metric-chip">Tốc độ: ${pr.speedUm} µm/s</span>
+          <span class="metric-chip">Phóng đại: ${SimState.objMag * 10}×</span>
+        `;
+        hudDesc.innerHTML = `<strong>${pr.name} (${pr.nutrition}):</strong> ${pr.organelles[SimState.organelle]}`;
+      } else if (SimState.tab === 2) {
+        const mNames = { photo: 'Tự dưỡng', feed: 'Dị dưỡng', fission: 'Phân đôi' };
+        document.getElementById('pill-t2-mode').textContent = mNames[SimState.mode2];
+        document.getElementById('lbl-t2-sun').textContent = `${SimState.sunLight}%`;
+        document.getElementById('lbl-t2-div').textContent = `${Math.round(SimState.fissionPct)}%`;
+        document.getElementById('slider-t2-div').value = Math.round(SimState.fissionPct);
+        document.getElementById('btn-fv-play').textContent = SimState.fissionPlaying ? '⏸ Tạm dừng' : '▶ Chạy phân đôi (1 → 2 cơ thể)';
+
+        document.getElementById('lens-title').textContent = '📊 Chỉ số sinh lí tế bào';
+        document.getElementById('lens-sub').textContent = mNames[SimState.mode2];
+        document.getElementById('lens-foot').textContent = '1 tế bào nhân thực đảm nhận đầy đủ mọi hoạt động sống';
+
+        hudMetrics.innerHTML = `
+          <span class="hud-tag">Hoạt động sống · ${mNames[SimState.mode2]}</span>
+          <span class="metric-chip">Tổ chức: Cơ thể đơn bào nhân thực</span>
+        `;
+        if (SimState.mode2 === 'photo') {
+          hudDesc.innerHTML = `<strong>Quang hợp (Tự dưỡng · Ánh sáng ${SimState.sunLight}%):</strong> Trùng roi xanh và Tảo lục hấp thụ năng lượng ánh sáng nhờ lục lạp để tự tổng hợp chất hữu cơ và giải phóng bọt khí <strong>O₂</strong>.`;
+        } else if (SimState.mode2 === 'feed') {
+          hudDesc.innerHTML = SimState.feedOrg === 'amoeba'
+            ? '<strong>Thực bào ở Trùng biến hình:</strong> Dòng tế bào chất dồn tạo hai chân giả vươn ra bao lấy vi khuẩn/tảo nhỏ, khép kín thành <strong>không bào tiêu hoá</strong>.'
+            : '<strong>Lấy thức ăn ở Trùng giày:</strong> Hàng nghìn lông bơi quanh rãnh miệng cuốn các hạt thức ăn vào hầu và hình thành <strong>không bào tiêu hoá</strong> di chuyển vòng quanh tế bào.';
+        } else {
+          hudDesc.innerHTML = `<strong>Sinh sản vô tính bằng cách phân đôi (${Math.round(SimState.fissionPct)}%):</strong> Nhân phân chia trước, sau đó tế bào chất phân chia theo chiều ${SimState.fissionOrg === 'euglena' ? 'dọc (Trùng roi)' : 'ngang (Trùng giày)'} tạo thành <strong>2 cơ thể con</strong> giống hệt mẹ.`;
+        }
+      } else {
+        const mNames3 = { benefit: 'Lợi ích', disease: 'Gây bệnh', shield: '4 Lá chắn' };
+        document.getElementById('pill-t3-mode').textContent = mNames3[SimState.mode3];
+        document.getElementById('lens-title').textContent = '⚖️ Vai trò & Phòng chống';
+        document.getElementById('lens-sub').textContent = 'SGK Tr. 95–97';
+        document.getElementById('lens-foot').textContent = 'Bảo vệ hệ sinh thái nước & cắt đứt đường truyền bệnh';
+
+        if (SimState.mode3 === 'benefit') {
+          hudMetrics.innerHTML = `<span class="hud-tag">Hình 27.3 · Lợi ích</span><span class="metric-chip">Hệ sinh thái nước &amp; Đời sống</span>`;
+          hudDesc.innerHTML = SimState.benefitId === 'chain'
+            ? '<strong>Mắt xích đầu tiên của chuỗi thức ăn dưới nước:</strong> Tảo lục, tảo silic và trùng roi làm thức ăn cho giáp xác nhỏ (rận nước), giáp xác làm thức ăn cho cá và động vật thuỷ sinh.'
+            : '<strong>Cung cấp Oxygen &amp; Làm sạch môi trường nước:</strong> Quang hợp của tảo cung cấp phần lớn O₂ cho sinh vật dưới nước; trùng giày ăn vi khuẩn và vụn hữu cơ giúp làm sạch nguồn nước.';
+        } else if (SimState.mode3 === 'disease') {
+          hudCard.classList.add('crimson');
+          hudMetrics.innerHTML = `<span class="hud-tag">Hình 27.4 · Tác hại</span><span class="metric-chip">${SimState.diseaseId === 'malaria' ? 'Vector: Muỗi Anopheles' : 'Đường tiêu hoá'}</span>`;
+          hudDesc.innerHTML = SimState.diseaseId === 'malaria'
+            ? '<strong>Bệnh sốt rét (<em>Trùng sốt rét</em>):</strong> Muỗi <em>Anopheles</em> cái đốt truyền trùng sốt rét vào máu người; chúng chui vào <strong>hồng cầu</strong> sinh sản rồi phá vỡ hồng cầu gây những cơn sốt rét run định kì và thiếu máu.'
+            : '<strong>Bệnh kiết lị (<em>Trùng kiết lị</em>):</strong> Bào xác theo thức ăn, nước uống bẩn vào ruột người, chui ra nuốt hồng cầu ở niêm mạc ruột gây đau bụng, đi ngoài phân lẫn máu và chất nhầy.';
+        } else {
+          const ev = evaluatePreventionShields(SimState.shields);
+          if (ev.protectionPct < 100) hudCard.classList.add('amber');
+          hudMetrics.innerHTML = `
+            <span class="hud-tag">Phòng chống bệnh</span>
+            <span class="metric-chip">Hiệu quả bảo vệ: ${ev.protectionPct}% (${ev.activeCount}/4 lá chắn)</span>
+          `;
+          hudDesc.innerHTML = ev.protectionPct === 100
+            ? '<strong>Bảo vệ toàn diện 100%:</strong> Đã kích hoạt đủ 4 biện pháp (mắc màn diệt muỗi, ăn chín uống sôi, rửa tay xà phòng, vệ sinh môi trường) giúp ngăn chặn hoàn toàn bệnh sốt rét và kiết lị!'
+            : '<strong>Cảnh báo nguy cơ lây nhiễm:</strong> Vẫn còn lá chắn đang tắt! Hãy bật đủ cả 4 biện pháp phòng chống để cắt đứt hoàn toàn đường lây truyền bệnh do nguyên sinh vật.';
+        }
+      }
+    }
+
+    // --- HiDPI CANVAS RENDERING ---
+    function drawProtistSpecimen(c, type, cx, cy, scale, tSec, highlightOrg, divPct) {
+      c.save();
+      c.translate(cx, cy);
+      c.scale(scale, scale);
+
+      if (type === 'euglena') {
+        const wave = Math.sin(tSec * 9) * 11;
+        // Flagellum
+        c.strokeStyle = highlightOrg === 'loco' ? '#D97706' : '#0284C7';
+        c.lineWidth = highlightOrg === 'loco' ? 3.4 : 2.2;
+        c.beginPath(); c.moveTo(58, 0);
+        c.quadraticCurveTo(84, wave, 114, -wave * 0.75);
+        c.stroke();
+
+        // Spindle body
+        c.fillStyle = 'rgba(16, 185, 129, 0.24)';
+        c.strokeStyle = '#059669'; c.lineWidth = 2.4;
+        c.beginPath(); c.moveTo(-64, 0); c.quadraticCurveTo(0, -28, 58, 0); c.quadraticCurveTo(0, 28, -64, 0); c.fill(); c.stroke();
+
+        // Chloroplasts
+        const plastCol = highlightOrg === 'plastid' ? '#16A34A' : '#10B981';
+        [[-26, -7], [-22, 8], [8, -9], [12, 8], [-6, -12], [-4, 12]].forEach(p => {
+          c.fillStyle = plastCol;
+          c.beginPath(); c.ellipse(p[0], p[1], 9, 4.2, 0.2, 0, Math.PI * 2); c.fill();
+        });
+
+        // Nucleus
+        c.fillStyle = highlightOrg === 'nucleus' ? '#4F46E5' : '#6366F1';
+        c.strokeStyle = '#312E81'; c.lineWidth = 1.5;
+        c.beginPath(); c.arc(-6, 0, 10, 0, Math.PI * 2); c.fill(); c.stroke();
+
+        // Red eyespot + pulsating contractile vacuole
+        const vacR = 4.5 + Math.sin(tSec * 3.2) * 1.8;
+        c.fillStyle = highlightOrg === 'vacuole' ? '#0284C7' : '#38BDF8';
+        c.beginPath(); c.arc(34, 4, vacR, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#DC2626';
+        c.beginPath(); c.arc(36, -6, 4.2, 0, Math.PI * 2); c.fill();
+      } else if (type === 'paramecium') {
+        // Coordinated cilia wave
+        c.strokeStyle = highlightOrg === 'loco' ? '#D97706' : '#0284C7';
+        c.lineWidth = highlightOrg === 'loco' ? 1.8 : 1.1;
+        for (let i = 0; i < 36; i++) {
+          const a = (i / 36) * Math.PI * 2;
+          const x1 = Math.cos(a) * 68, y1 = Math.sin(a) * 26;
+          const x2 = Math.cos(a) * 76 + Math.sin(tSec * 14 + i) * 2.2;
+          const y2 = Math.sin(a) * 33 + Math.cos(tSec * 14 + i) * 2.2;
+          c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+        }
+
+        // Slipper body
+        c.fillStyle = 'rgba(224, 242, 254, 0.65)';
+        c.strokeStyle = '#0369A1'; c.lineWidth = 2.2;
+        c.beginPath(); c.ellipse(0, 0, 68, 26, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+
+        // Oral groove
+        c.strokeStyle = highlightOrg === 'plastid' ? '#D97706' : '#0284C7';
+        c.lineWidth = 2.4;
+        c.beginPath(); c.moveTo(26, -20); c.quadraticCurveTo(8, -4, -12, 2); c.stroke();
+
+        // 2 Alternating Star-shaped Contractile Vacuoles
+        [-38, 38].forEach((vx, idx) => {
+          const pulse = 0.6 + Math.max(0, Math.sin(tSec * 2.8 + idx * Math.PI)) * 0.65;
+          c.strokeStyle = highlightOrg === 'vacuole' ? '#0284C7' : '#0EA5E9';
+          c.lineWidth = 1.6;
+          for (let r = 0; r < 6; r++) {
+            const ra = (r / 6) * Math.PI * 2;
+            c.beginPath(); c.moveTo(vx, 0); c.lineTo(vx + Math.cos(ra) * 9 * pulse, Math.sin(ra) * 9 * pulse); c.stroke();
+          }
+          c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(vx, 0, 4 * pulse, 0, Math.PI * 2); c.fill();
+        });
+
+        // Macronucleus & Micronucleus
+        c.fillStyle = highlightOrg === 'nucleus' ? '#4F46E5' : '#6366F1';
+        c.beginPath(); c.ellipse(2, 8, 14, 7.5, 0.1, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#312E81'; c.beginPath(); c.arc(-4, 1, 3.5, 0, Math.PI * 2); c.fill();
+      } else if (type === 'amoeba') {
+        // Dynamic lobose pseudopods
+        c.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const a = (i / 40) * Math.PI * 2;
+          const r = 46 + Math.sin(a * 3 + tSec * 1.1) * 14 + Math.cos(a * 5 - tSec * 0.8) * 9;
+          const px = Math.cos(a) * r, py = Math.sin(a) * r;
+          if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+        }
+        c.closePath();
+        c.fillStyle = 'rgba(203, 213, 225, 0.45)';
+        c.strokeStyle = highlightOrg === 'loco' ? '#D97706' : '#475569';
+        c.lineWidth = highlightOrg === 'loco' ? 3.2 : 2.2;
+        c.fill(); c.stroke();
+
+        // Granular endoplasm
+        c.fillStyle = highlightOrg === 'plastid' ? '#059669' : '#64748B';
+        for (let g = 0; g < 18; g++) {
+          const ga = g * 1.7 + tSec * 0.3, gr = 10 + (g % 5) * 6;
+          c.beginPath(); c.arc(Math.cos(ga) * gr, Math.sin(ga) * gr, 2, 0, Math.PI * 2); c.fill();
+        }
+
+        // Nucleus & Contractile vacuole
+        c.fillStyle = highlightOrg === 'nucleus' ? '#4F46E5' : '#6366F1';
+        c.beginPath(); c.arc(-8, 2, 11, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = highlightOrg === 'vacuole' ? '#0284C7' : '#38BDF8';
+        c.lineWidth = 2.2;
+        c.beginPath(); c.arc(18, -10, 7 + Math.sin(tSec * 2.5) * 2, 0, Math.PI * 2); c.stroke();
+      } else {
+        // Chlorella / Chlamydomonas + Diatom frustule
+        c.save(); c.translate(-34, 0);
+        const wv = Math.sin(tSec * 11) * 6;
+        c.strokeStyle = highlightOrg === 'loco' ? '#D97706' : '#0284C7'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(26, -5); c.quadraticCurveTo(42, -18 + wv, 56, -12); c.stroke();
+        c.beginPath(); c.moveTo(26, 5); c.quadraticCurveTo(42, 18 - wv, 56, 12); c.stroke();
+        c.fillStyle = '#ECFDF5'; c.strokeStyle = '#059669'; c.lineWidth = 2.4;
+        c.beginPath(); c.arc(0, 0, 28, 0, Math.PI * 2); c.fill(); c.stroke();
+        // Cup-shaped chloroplast
+        c.fillStyle = highlightOrg === 'plastid' ? '#16A34A' : '#10B981';
+        c.beginPath(); c.arc(-4, 0, 19, 0.55, Math.PI * 2 - 0.55); c.fill();
+        c.fillStyle = highlightOrg === 'nucleus' ? '#4F46E5' : '#6366F1';
+        c.beginPath(); c.arc(6, 0, 6.5, 0, Math.PI * 2); c.fill();
+        c.restore();
+
+        // Diatom (Tảo silic) on right
+        c.save(); c.translate(46, 0);
+        c.fillStyle = '#FEF3C7'; c.strokeStyle = '#D97706'; c.lineWidth = 2.2;
+        drawRoundRect(c, -22, -32, 44, 64, 14); c.fill(); c.stroke();
+        c.strokeStyle = '#F59E0B'; c.lineWidth = 1.2;
+        for (let y = -20; y <= 20; y += 8) {
+          c.beginPath(); c.moveTo(-14, y); c.lineTo(14, y); c.stroke();
+        }
+        c.restore();
+      }
+
+      c.restore();
+    }
+
+    function renderTab1(tSec, dt) {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const cx = W * 0.40, cy = H * 0.45;
+      const R = Math.min(W * 0.33, H * 0.39);
+      const pr = PROTISTS_DATA[SimState.protist];
+      const foc = calcFocusBlur(SimState.focusVal);
+
+      // Update biologically accurate swimming speed (Amoeba 12 < Euglena 80 < Paramecium 120)
+      const pxSpeed = pr.speedUm * 0.28;
+      SimState.orgAngle += Math.sin(tSec * 1.1) * 0.45 * dt;
+      SimState.orgX += Math.cos(SimState.orgAngle) * pxSpeed * dt;
+      SimState.orgY += Math.sin(SimState.orgAngle) * pxSpeed * dt;
+      if (Math.hypot(SimState.orgX, SimState.orgY) > R * 0.45) {
+        SimState.orgAngle = Math.atan2(-SimState.orgY, -SimState.orgX) + 0.3;
+      }
+
+      // Brightfield microscope ring
+      ctx.save();
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.12)'; ctx.shadowBlur = 16;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+      const br = SimState.lightVal / 100;
+      const rad = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R);
+      rad.addColorStop(0, `rgba(255, 255, 255, ${br})`);
+      rad.addColorStop(0.8, `rgba(240, 249, 255, ${br * 0.95})`);
+      rad.addColorStop(1, '#CBD5E1');
+      ctx.fillStyle = rad; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+      if (foc.blurPx > 0) ctx.filter = `blur(${foc.blurPx}px)`;
+      const zoom = SimState.objMag === 10 ? 0.65 : 1.15;
+      const ox = cx + SimState.orgX, oy = cy + SimState.orgY;
+      ctx.save(); ctx.translate(ox, oy); ctx.rotate(SimState.orgAngle);
+      drawProtistSpecimen(ctx, SimState.protist, 0, 0, zoom, tSec, SimState.organelle, 0);
+      ctx.restore();
+      ctx.filter = 'none';
+
+      // Clickable organelle hit boxes centered on moving organism
+      SimState.hitRegions.push({ x: ox - 22, y: oy - 22, w: 44, h: 44, onClick: () => selectOrganelle('nucleus') });
+      SimState.hitRegions.push({ x: ox + 24, y: oy - 24, w: 36, h: 48, onClick: () => selectOrganelle('vacuole') });
+      SimState.hitRegions.push({ x: ox - 75, y: oy - 35, w: 45, h: 70, onClick: () => selectOrganelle('plastid') });
+
+      // Scale bar (50 µm)
+      ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(cx - 28, cy + R - 18); ctx.lineTo(cx + 28, cy + R - 18); ctx.stroke();
+      ctx.fillStyle = '#0F172A'; ctx.font = '800 10px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('50 µm', cx, cy + R - 24);
+      ctx.restore();
+
+      ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    function renderTab2(tSec, dt) {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const cx = W * 0.41, cy = H * 0.44;
+
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2;
+      drawRoundRect(ctx, cx - 225, cy - 128, 450, 256, 18); ctx.fill(); ctx.stroke();
+
+      if (SimState.mode2 === 'photo') {
+        const sunFrac = SimState.sunLight / 100;
+        // Sun rays from top-left
+        ctx.fillStyle = `rgba(250, 204, 21, ${(0.25 + sunFrac * 0.75).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(cx - 175, cy - 88, 22, 0, Math.PI * 2); ctx.fill();
+        if (sunFrac > 0.05) {
+          ctx.strokeStyle = `rgba(245, 158, 11, ${(sunFrac * 0.45).toFixed(2)})`;
+          ctx.lineWidth = 3;
+          for (let r = 0; r < 4; r++) {
+            ctx.beginPath(); ctx.moveTo(cx - 150, cy - 75 + r * 12); ctx.lineTo(cx - 30, cy - 20 + r * 14); ctx.stroke();
+          }
+        }
+
+        drawProtistSpecimen(ctx, 'euglena', cx + 10, cy + 8, 1.35, tSec, 'plastid', 0);
+
+        // Rising O2 bubbles proportional to sunlight
+        const bCount = Math.round(sunFrac * 10);
+        for (let i = 0; i < bCount; i++) {
+          const bx = cx - 35 + (i % 5) * 24;
+          const by = cy - 10 - ((tSec * 45 * sunFrac + i * 19) % 92);
+          ctx.fillStyle = 'rgba(2, 132, 199, 0.25)'; ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(bx, by, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+        ctx.fillStyle = '#065F46'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`Ánh sáng ${SimState.sunLight}% → Quang hợp tạo chất hữu cơ & khí O₂`, cx, cy + 108);
+      } else if (SimState.mode2 === 'feed') {
+        drawProtistSpecimen(ctx, SimState.feedOrg, cx, cy, 1.35, tSec, 'plastid', 0);
+        SimState.preyList.forEach(p => {
+          if (p.eaten) return;
+          p.x += (0 - p.x) * dt * 0.85;
+          p.y += (0 - p.y) * dt * 0.85;
+          if (Math.hypot(p.x, p.y) < 28) {
+            p.eaten = true;
+            playVacuolePumpSound();
+          }
+          ctx.fillStyle = '#D97706';
+          ctx.beginPath(); ctx.arc(cx + p.x, cy + p.y, 5.5, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = '#92400E'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(SimState.feedOrg === 'amoeba' ? 'Chân giả vươn bao lấy mồi tạo Không bào tiêu hoá' : 'Lông bơi cuốn mồi vào Rãnh miệng', cx, cy + 108);
+      } else {
+        // Binary fission (1 -> 2 cells)
+        const dp = SimState.fissionPct / 100;
+        const sep = dp * 78;
+        if (dp < 0.35) {
+          drawProtistSpecimen(ctx, SimState.fissionOrg, cx, cy, 1.2 + dp * 0.3, tSec, 'nucleus', dp);
+        } else {
+          drawProtistSpecimen(ctx, SimState.fissionOrg, cx - sep, cy, 1.0, tSec, 'nucleus', dp);
+          drawProtistSpecimen(ctx, SimState.fissionOrg, cx + sep, cy, 1.0, tSec, 'nucleus', dp);
+        }
+        ctx.fillStyle = '#0369A1'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`Tiến trình phân đôi: ${Math.round(SimState.fissionPct)}% (${dp >= 1 ? '2 cơ thể con độc lập' : 'Chia nhân → Chia tế bào chất'})`, cx, cy + 108);
+      }
+    }
+
+    function renderTab3(tSec) {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const cx = W * 0.41, cy = H * 0.44;
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = SimState.mode3 === 'disease' ? '#DC2626' : '#059669';
+      ctx.lineWidth = 2.2;
+      drawRoundRect(ctx, cx - 225, cy - 128, 450, 256, 18); ctx.fill(); ctx.stroke();
+
+      if (SimState.mode3 === 'benefit') {
+        if (SimState.benefitId === 'chain') {
+          // Aquatic food chain: Algae -> Daphnia (water flea) -> Fish
+          const stages = [
+            { x: cx - 140, title: '1. Tảo lục & Trùng roi', sub: 'Sinh vật sản xuất' },
+            { x: cx,       title: '2. Giáp xác nhỏ',        sub: 'Rận nước ăn tảo' },
+            { x: cx + 140, title: '3. Cá & Thuỷ sinh',      sub: 'Nguồn thực phẩm' }
+          ];
+          stages.forEach((st, idx) => {
+            ctx.fillStyle = '#ECFDF5'; ctx.strokeStyle = '#059669'; ctx.lineWidth = 1.6;
+            drawRoundRect(ctx, st.x - 56, cy - 48, 112, 86, 10); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#065F46'; ctx.font = '800 10.5px Inter, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(st.title, st.x, cy + 12);
+            ctx.fillStyle = '#475569'; ctx.font = '600 9.5px Inter, sans-serif';
+            ctx.fillText(st.sub, st.x, cy + 28);
+            if (idx < 2) {
+              ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 2.5;
+              ctx.beginPath(); ctx.moveTo(st.x + 58, cy - 5); ctx.lineTo(st.x + 82, cy - 5); ctx.stroke();
+            }
+          });
+          drawProtistSpecimen(ctx, 'algae', cx - 140, cy - 20, 0.42, tSec, 'plastid', 0);
+          ctx.fillStyle = '#0284C7'; ctx.beginPath(); ctx.ellipse(cx, cy - 20, 14, 10, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.ellipse(cx + 140, cy - 20, 22, 10, 0, 0, Math.PI * 2); ctx.fill();
+        } else {
+          drawProtistSpecimen(ctx, 'algae', cx - 70, cy, 1.0, tSec, 'plastid', 0);
+          drawProtistSpecimen(ctx, 'paramecium', cx + 85, cy, 0.9, tSec, 'loco', 0);
+          ctx.fillStyle = '#065F46'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Tảo tạo khí O₂ · Trùng giày ăn vi khuẩn làm sạch nguồn nước', cx, cy + 104);
+        }
+      } else if (SimState.mode3 === 'disease') {
+        if (SimState.diseaseId === 'malaria') {
+          // Plasmodium infecting & rupturing Red Blood Cells
+          [-110, 0, 110].forEach((dx, idx) => {
+            const rx = cx + dx, ry = cy - 10;
+            if (idx < 2) {
+              ctx.fillStyle = '#FEE2E2'; ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 2.4;
+              ctx.beginPath(); ctx.arc(rx, ry, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              const parasites = idx === 0 ? 1 : 5;
+              for (let p = 0; p < parasites; p++) {
+                const pa = (p / parasites) * Math.PI * 2 + tSec;
+                ctx.fillStyle = '#4F46E5';
+                ctx.beginPath(); ctx.arc(rx + Math.cos(pa) * 12, ry + Math.sin(pa) * 12, 4.5, 0, Math.PI * 2); ctx.fill();
+              }
+            } else {
+              // Ruptured RBC releasing merozoites -> fever chill
+              ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 2.4; ctx.setLineDash([7, 5]);
+              ctx.beginPath(); ctx.arc(rx, ry, 36, 0, Math.PI * 2); ctx.stroke();
+              ctx.setLineDash([]);
+              for (let p = 0; p < 7; p++) {
+                const pa = (p / 7) * Math.PI * 2 + tSec * 1.4;
+                const dist = 16 + ((tSec * 22 + p * 7) % 34);
+                ctx.fillStyle = '#4F46E5';
+                ctx.beginPath(); ctx.arc(rx + Math.cos(pa) * dist, ry + Math.sin(pa) * dist, 4.2, 0, Math.PI * 2); ctx.fill();
+              }
+            }
+          });
+          ctx.fillStyle = '#991B1B'; ctx.font = '800 11.5px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('1. Xâm nhập hồng cầu  →  2. Nhân lên  →  3. Phá vỡ hồng cầu (Cơn sốt rét)', cx, cy + 92);
+        } else {
+          // Entamoeba histolytica cysts -> trophozoite invading intestinal wall
+          ctx.fillStyle = '#FFF1F2'; ctx.strokeStyle = '#E11D48'; ctx.lineWidth = 2;
+          drawRoundRect(ctx, cx - 170, cy + 28, 340, 44, 10); ctx.fill(); ctx.stroke();
+          drawProtistSpecimen(ctx, 'amoeba', cx, cy - 22, 0.95, tSec, 'nucleus', 0);
+          ctx.fillStyle = '#991B1B'; ctx.font = '800 11.5px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Trùng kiết lị xâm nhập thành ruột & nuốt hồng cầu gây đi ngoài ra máu', cx, cy + 102);
+        }
+      } else {
+        // 4 Shields visualization
+        const labels = ['1. Mắc màn & Diệt muỗi', '2. Ăn chín, uống sôi', '3. Rửa tay xà phòng', '4. Vệ sinh môi trường'];
+        labels.forEach((lbl, i) => {
+          const sx = cx - 155 + (i % 2) * 165;
+          const sy = cy - 68 + Math.floor(i / 2) * 86;
+          const on = SimState.shields[i];
+          ctx.fillStyle = on ? '#ECFDF5' : '#FEF2F2';
+          ctx.strokeStyle = on ? '#059669' : '#DC2626';
+          ctx.lineWidth = 2;
+          drawRoundRect(ctx, sx, sy, 145, 68, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = on ? '#065F46' : '#991B1B';
+          ctx.font = '800 10.5px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(lbl, sx + 72.5, sy + 26);
+          ctx.font = '700 10px Inter, sans-serif';
+          ctx.fillText(on ? '✔ Đang bảo vệ' : '⚠ Chưa kích hoạt', sx + 72.5, sy + 48);
+        });
+      }
+    }
+
+    function updateMicroLens(tSec) {
+      mctx.clearRect(0, 0, mW, mH);
+      mctx.fillStyle = '#FFFFFF';
+      mctx.fillRect(0, 0, mW, mH);
+
+      if (SimState.tab === 1) {
+        // Zoomed Organelle View + Eukaryotic Nucleus badge
+        drawProtistSpecimen(mctx, SimState.protist, mW * 0.5, mH * 0.48, 0.88, tSec, SimState.organelle, 0);
+      } else if (SimState.tab === 2) {
+        // Live bar chart of metabolic / division progress
+        const val = SimState.mode2 === 'photo' ? SimState.sunLight : (SimState.mode2 === 'fission' ? SimState.fissionPct : 75);
+        mctx.fillStyle = '#F1F5F9'; drawRoundRect(mctx, 18, 42, mW - 36, 22, 6); mctx.fill();
+        mctx.fillStyle = '#059669'; drawRoundRect(mctx, 18, 42, ((mW - 36) * val) / 100, 22, 6); mctx.fill();
+        mctx.fillStyle = '#0F172A'; mctx.font = '800 10px Inter, sans-serif'; mctx.textAlign = 'center';
+        mctx.fillText(`Mức độ hoạt động: ${Math.round(val)}%`, mW / 2, 86);
+      } else {
+        const ev = evaluatePreventionShields(SimState.shields);
+        mctx.fillStyle = '#ECFDF5'; drawRoundRect(mctx, 14, 16, mW - 28, 96, 8); mctx.fill();
+        mctx.fillStyle = '#065F46'; mctx.font = '800 12px Inter, sans-serif'; mctx.textAlign = 'center';
+        mctx.fillText(`An toàn: ${ev.protectionPct}%`, mW / 2, 52);
+        mctx.font = '600 9.5px Inter, sans-serif';
+        mctx.fillText(`Đã bật ${ev.activeCount} / 4 lá chắn`, mW / 2, 76);
+      }
+    }
+
+    let lastTs = performance.now();
+    function animLoop(now) {
+      const dt = Math.min((now - lastTs) / 1000, 0.05);
+      lastTs = now;
+      const tSec = now * 0.001;
+      SimState.hitRegions = [];
+
+      if (SimState.tab === 1 && SimState.organelle === 'vacuole' && tSec - lastVacuolePulseSec > 2.2) {
+        lastVacuolePulseSec = tSec;
+        playVacuolePumpSound();
+      }
+
+      if (SimState.tab === 2 && SimState.mode2 === 'fission' && SimState.fissionPlaying) {
+        SimState.fissionPct = Math.min(100, SimState.fissionPct + dt * 32);
+        if (SimState.fissionPct >= 100) {
+          SimState.fissionPlaying = false;
+          playSplitPopSound();
+        }
+        syncUI();
+      }
+
+      if (SimState.tab === 1) renderTab1(tSec, dt);
+      else if (SimState.tab === 2) renderTab2(tSec, dt);
+      else renderTab3(tSec);
+
+      updateMicroLens(tSec);
+      requestAnimationFrame(animLoop);
+    }
+
+    window.HPEduSimAPI = {
+      getInfo: () => ({
+        ...HPEDU_META,
+        tab: SimState.tab,
+        protist: SimState.protist,
+        organelle: SimState.organelle,
+        mode2: SimState.mode2,
+        mode3: SimState.mode3,
+        shields: SimState.shields.slice()
+      }),
+      setTab: (id) => { if ([1, 2, 3].includes(Number(id))) switchTab(Number(id)); },
+      runTests: () => runSimUnitTests(),
+      reset: () => resetSim()
+    };
+
+    seedPrey();
+    syncUI();
+    requestAnimationFrame(animLoop);
+  </script>
+
+  <!-- BLOCK 3: SIM-TESTS (6 AUTOMATED UNIT TESTS) -->
+  <script id="sim-tests">
+    function runSimUnitTests() {
+      const results = [];
+      const assert = (name, cond, detail) => results.push({ name, pass: Boolean(cond), detail });
+
+      assert(
+        'TC01: Đủ 4 đại diện nguyên sinh vật chuẩn Hình 27.1 (Trùng roi xanh, Trùng giày, Trùng biến hình, Tảo lục/silic)',
+        Object.keys(PROTISTS_DATA).length === 4 &&
+        Boolean(PROTISTS_DATA.euglena && PROTISTS_DATA.paramecium && PROTISTS_DATA.amoeba && PROTISTS_DATA.algae),
+        Object.values(PROTISTS_DATA).map(p => p.name).join(' | ')
+      );
+
+      assert(
+        'TC02: Tốc độ di chuyển sinh học chính xác (Trùng biến hình 12 < Trùng roi 80 < Trùng giày 120 µm/s)',
+        PROTISTS_DATA.amoeba.speedUm < PROTISTS_DATA.euglena.speedUm &&
+        PROTISTS_DATA.euglena.speedUm < PROTISTS_DATA.paramecium.speedUm,
+        `Amoeba=${PROTISTS_DATA.amoeba.speedUm}, Euglena=${PROTISTS_DATA.euglena.speedUm}, Paramecium=${PROTISTS_DATA.paramecium.speedUm} µm/s`
+      );
+
+      const fSharp = calcFocusBlur(50);
+      const fBlur = calcFocusBlur(15);
+      assert(
+        'TC03: Độ nét kính hiển vi quang học đạt 100% ở điểm nét chuẩn (50%) và mờ khi lệch ốc',
+        fSharp.sharpnessPct === 100 && fSharp.blurPx === 0 && fBlur.blurPx > 2,
+        `sharp=${fSharp.sharpnessPct}%, blur=${fBlur.blurPx}px`
+      );
+
+      const shAll = evaluatePreventionShields([true, true, true, true]);
+      const shHalf = evaluatePreventionShields([true, false, true, false]);
+      assert(
+        'TC04: Đánh giá 4 lá chắn phòng chống bệnh sốt rét & kiết lị (4/4 = 100%, 2/4 = 50%)',
+        shAll.protectionPct === 100 && shHalf.protectionPct === 50,
+        `4/4=${shAll.protectionPct}%, 2/4=${shHalf.protectionPct}%`
+      );
+
+      switchTab(2);
+      const t2Ok = SimState.tab === 2;
+      switchTab(1);
+      assert(
+        'TC05: Chuyển đổi Tab & API điều khiển trạng thái hoạt động ổn định',
+        t2Ok && SimState.tab === 1 && typeof window.HPEduSimAPI.getInfo === 'function',
+        'Tab transitions verified'
+      );
+
+      assert(
+        'TC06: HiDPI Canvas 2D & Thấu kính vi mô khởi tạo đúng kích thước',
+        canvas.width > 0 && canvas.height > 0 && microCanvas.width > 0 && microCanvas.height > 0,
+        `Main=${canvas.width}x${canvas.height}, Lens=${microCanvas.width}x${microCanvas.height}`
+      );
+
+      return results;
+    }
+
+    function openUnitTestModal() {
+      const modal = document.getElementById('unitTestModal');
+      const list = document.getElementById('unitTestResults');
+      const tests = runSimUnitTests();
+      list.innerHTML = tests.map(t => `
+        <div class="test-item ${t.pass ? 'pass' : 'fail'}">
+          <strong>${t.pass ? '✔ PASS' : '✘ FAIL'}</strong> · ${t.name}
+          <div style="font-size:11px; opacity:0.85; margin-top:2px;">${t.detail}</div>
+        </div>
+      `).join('');
+      modal.classList.add('open');
+    }
+
+    function closeUnitTestModal() {
+      document.getElementById('unitTestModal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

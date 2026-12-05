@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HPEduVerse · ScienceLab · KHTN 6 · Bài 6: Đo khối lượng</title>
+<style>
+  :root {
+    /* Vùng nhận diện thương hiệu - CHỈ DÙNG CHO NAVIGATION MENU */
+    --nav-navy: #0B2B4D;
+    --nav-coral: #FF6036;
+
+    /* Bảng màu đặc trưng ScienceLab */
+    --bg-workspace: #F2F8F6;
+    --dot-color: #D7E6E1;
+    --card-bg: #FFFFFF;
+    --card-border: #CBD5E1;
+
+    --primary: #059669;        /* Lab Emerald */
+    --primary-hover: #047857;
+    --primary-light: #ECFDF5;
+    --cyan: #0284C7;           /* Bio-Cyan */
+    --cyan-light: #F0F9FF;
+    --teal: #0D9488;           /* Teal */
+    --teal-light: #F0FDFA;
+    --amber: #D97706;          /* Solar Amber */
+    --amber-light: #FFFBEB;
+    --crimson: #DC2626;        /* Hazard Crimson */
+    --crimson-light: #FEF2F2;
+
+    --text-main: #0F172A;
+    --text-sub: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100vw;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-workspace);
+    background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+    background-size: 20px 20px;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 960px) {
+    html, body {
+      height: 100vh;
+      overflow: hidden;
+    }
+  }
+
+  /* A. NAVIGATION MENU (VÙNG DUY NHẤT DÙNG #0B2B4D VÀ #FF6036) */
+  .top-nav {
+    background-color: var(--nav-navy);
+    color: #FFFFFF;
+    padding: 0 20px;
+    min-height: 54px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px solid #071D36;
+    z-index: 20;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+  }
+
+  .logo-badge {
+    width: 34px;
+    height: 38px;
+    background: #FFFFFF;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .brand-text .hp { color: var(--nav-coral); }
+  .brand-text .verse { color: #FFFFFF; }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #CBD5E1;
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .breadcrumb strong { color: #FFFFFF; font-weight: 600; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    flex-wrap: wrap;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 12px 13px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-tab:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-tab.active {
+    color: #FFFFFF;
+    border-bottom-color: var(--nav-coral);
+    background-color: rgba(255, 96, 54, 0.16);
+  }
+
+  .tab-badge {
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+  }
+
+  .nav-tab.active .tab-badge {
+    background: var(--nav-coral);
+    color: #FFFFFF;
+  }
+
+  .nav-sound-btn {
+    background: rgba(255, 96, 54, 0.22);
+    border: 1px solid var(--nav-coral);
+    border-radius: 6px;
+    padding: 5px 10px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .nav-sound-btn.muted {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #CBD5E1;
+  }
+
+  /* B. KHÔNG GIAN BÀI HỌC TOÀN MÀN HÌNH (30% / 70%) */
+  .main-container {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lab-grid {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 30% calc(70% - 12px);
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 959px) {
+    .lab-grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 0;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #E2E8F0;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .title-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--primary);
+  }
+
+  .panel-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-right: 3px;
+  }
+
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .control-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill {
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pill.emerald { background: var(--primary-light); color: var(--primary); border: 1px solid #A7F3D0; }
+  .pill.cyan { background: var(--cyan-light); color: var(--cyan); border: 1px solid #BAE6FD; }
+  .pill.amber { background: var(--amber-light); color: var(--amber); border: 1px solid #FDE68A; }
+  .pill.crimson { background: var(--crimson-light); color: var(--crimson); border: 1px solid #FECACA; }
+
+  .btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+  .choice-btn {
+    padding: 7px 8px;
+    border: 1px solid var(--card-border);
+    background: #F8FAFC;
+    color: var(--text-sub);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    line-height: 1.25;
+  }
+
+  .choice-btn:hover { border-color: var(--primary); color: var(--text-main); }
+
+  .choice-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+
+  .choice-btn.warn-btn.active {
+    background: var(--amber-light);
+    border-color: var(--amber);
+    color: var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber);
+  }
+
+  .choice-btn.danger-btn.active {
+    background: var(--crimson-light);
+    border-color: var(--crimson);
+    color: var(--crimson);
+    box-shadow: inset 0 0 0 1px var(--crimson);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-primary:disabled { background: #94A3B8; cursor: not-allowed; }
+
+  .btn-secondary {
+    background: #FFFFFF;
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    border-radius: 7px;
+    padding: 7px 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .btn-secondary:hover { background: #F1F5F9; border-color: #94A3B8; }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+    height: 6px;
+    background: #E2E8F0;
+    border-radius: 4px;
+  }
+
+  .range-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--text-sub);
+  }
+
+  /* 5-STEP CHECKLIST */
+  .checklist-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-sub);
+  }
+
+  .step-item.done { color: var(--primary); font-weight: 600; }
+
+  .step-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    color: var(--text-sub);
+    font-size: 9.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-item.done .step-dot { background: var(--primary); color: #FFFFFF; }
+
+  /* BẢNG SO SÁNH NƯỚC & SỮA TAB 2 */
+  .compare-box {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .cmp-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    padding: 4px 6px;
+    background: #FFFFFF;
+    border-radius: 5px;
+    border: 1px solid #E2E8F0;
+  }
+
+  .cmp-row strong { color: var(--primary); }
+
+  /* RIGHT VISUAL STAGE (70%) */
+  .stage-card { justify-content: space-between; }
+
+  .stage-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .instrument-cluster {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .digital-meter {
+    background: #0F172A;
+    color: #34D399;
+    border: 2px solid #475569;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 800;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .digital-meter .lcd-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 9.5px;
+    color: #94A3B8;
+    text-transform: uppercase;
+  }
+
+  .stage-viewport {
+    flex: 1;
+    min-height: 320px;
+    width: 100%;
+    position: relative;
+    background: #F8FBFA;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* CONCLUSION BOX */
+  .conclusion-box {
+    background: var(--teal-light);
+    border: 1px solid #99F6E4;
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 8px 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    flex-shrink: 0;
+  }
+
+  .conclusion-box.danger {
+    background: var(--crimson-light);
+    border-color: #FECACA;
+    border-left-color: var(--crimson);
+  }
+
+  .conclusion-box.warn {
+    background: var(--amber-light);
+    border-color: #FDE68A;
+    border-left-color: var(--amber);
+  }
+
+  .conclusion-tag {
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+
+  .conclusion-box.danger .conclusion-tag { background: var(--crimson); }
+  .conclusion-box.warn .conclusion-tag { background: var(--amber); }
+
+  .footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-sub);
+    padding: 6px 14px;
+    border-top: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+</head>
+<body>
+
+  <!-- A. NAVIGATION MENU -->
+  <header class="top-nav">
+    <div class="brand-area">
+      <div class="logo-badge" title="HPEduVerse">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="32" viewBox="0 0 468 545" role="img" aria-label="HPEduVerse">
+          <g transform="translate(20,20)" shape-rendering="geometricPrecision">
+            <polygon points="121,156 82,179 83,360 122,383 122,323 176,322 177,417 216,439 216,245 177,223 177,279 123,280" fill="#0B2B4D"/>
+            <polygon points="296,143 223,181 223,224 296,183" fill="#0B2B4D"/>
+            <polygon points="15,142 76,106 112,125 50,161 50,366 216,472 398,366 398,161 340,127 376,110 427,140 427,388 216,505 15,385" fill="#0B2B4D"/>
+            <polygon points="88,90 221,10 358,90 333,103 333,145 337,154 339,180 316,180 317,152 322,145 320,109 220,160" fill="#0B2B4D"/>
+            <polygon points="148,141 148,183 222,225 222,181" fill="#FF6036"/>
+            <path d="M 336,191 L 224,245 L 224,439 L 264,415 L 264,346 L 337,346 L 368,318 L 368,211 Z M 326,236 L 327,304 L 276,305 L 274,264 Z" fill="#FF6036" fill-rule="evenodd"/>
+          </g>
+        </svg>
+      </div>
+      <div class="brand-text"><span class="hp">HPEdu</span><span class="verse">Verse</span></div>
+      <div class="breadcrumb">
+        <span>ScienceLab</span>
+        <span>▸</span>
+        <span>KHTN 6</span>
+        <span>▸</span>
+        <strong>Bài 6: Đo khối lượng</strong>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" id="tab-btn-1" onclick="switchTab(1)">
+          <span class="tab-badge">TN 1</span> Cân đồng hồ (5 bước &amp; Sai số)
+        </button>
+        <button class="nav-tab" id="tab-btn-2" onclick="switchTab(2)">
+          <span class="tab-badge">TN 2</span> Cân điện tử (TARE &amp; UNITS)
+        </button>
+      </nav>
+      <button class="nav-sound-btn" id="btn-sound" onclick="toggleSound()" title="Bật/tắt âm thanh dụng cụ thực tế">
+        <span id="sound-icon">🔊</span> <span id="sound-text">Âm thanh: BẬT</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- B. MAIN LAB WORKSPACE -->
+  <main class="main-container">
+    <div class="lab-grid">
+
+      <!-- LEFT CONTROL PANEL (~30%) -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-dot"></span> <span id="ctrl-heading">Thực hành Cân đồng hồ (SGK tr. 21)</span></div>
+        </div>
+
+        <!-- TAB 1 CONTROLS: CÂN ĐỒNG HỒ -->
+        <div id="ctrl-1" class="panel-body">
+          <div class="checklist-box">
+            <div class="step-item done" id="st-1"><span class="step-dot">1</span><span>Chọn cân có GHĐ và ĐCNN thích hợp</span></div>
+            <div class="step-item" id="st-2"><span class="step-dot">2</span><span>Vặn ốc điều chỉnh để kim chỉ đúng vạch 0</span></div>
+            <div class="step-item" id="st-3"><span class="step-dot">3</span><span>Đặt vật cần cân ngay ngắn lên đĩa cân</span></div>
+            <div class="step-item" id="st-4"><span class="step-dot">4</span><span>Đặt mắt nhìn vuông góc (0°) đầu kim cân</span></div>
+            <div class="step-item" id="st-5"><span class="step-dot">5</span><span>Đọc &amp; ghi kết quả khi cân ổn định</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>1. Chọn loại cân đồng hồ</span>
+              <span class="pill cyan" id="lbl-scale-spec">GHĐ 2 kg · ĐCNN 10 g</span>
+            </div>
+            <div class="btn-row-2">
+              <button class="choice-btn active" id="btn-sc-2" onclick="setScaleMax(2000)">Cân 2 kg<br><small>ĐCNN: 10 g</small></button>
+              <button class="choice-btn" id="btn-sc-5" onclick="setScaleMax(5000)">Cân 5 kg<br><small>ĐCNN: 20 g</small></button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>2. Ốc chỉnh kim về vạch 0</span>
+              <span class="pill amber" id="lbl-zero-off">+30 g (Lệch)</span>
+            </div>
+            <input type="range" id="slider-zero" min="-60" max="60" step="10" value="30" oninput="setZeroOffset(Number(this.value))">
+            <div class="range-ticks"><span>-60 g</span><span>0 g (Chuẩn)</span><span>+60 g</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>3. Đặt vật mẫu lên đĩa cân</span></div>
+            <div class="btn-row-2">
+              <button class="choice-btn" id="btn-item-water" onclick="toggleDialItem('water')">🧴 Chai nước<br><small>520 g</small></button>
+              <button class="choice-btn" id="btn-item-book" onclick="toggleDialItem('book')">📘 SGK KHTN 6<br><small>440 g</small></button>
+              <button class="choice-btn" id="btn-item-orange" onclick="toggleDialItem('orange')">🍊 Túi cam<br><small>1 250 g</small></button>
+              <button class="choice-btn danger-btn" id="btn-item-iron" onclick="toggleDialItem('iron')">🏋️ Quả sắt lớn<br><small>2 600 g</small></button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>4. Góc đặt mắt (Thị sai)</span>
+              <span class="pill emerald" id="lbl-eye-ang">0° (Vuông góc)</span>
+            </div>
+            <input type="range" id="slider-eye" min="-35" max="35" step="5" value="0" oninput="setEyeAngle(Number(this.value))">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Kiểm chứng thao tác sai (Câu hỏi tr. 21)</span></div>
+            <div class="btn-row-2">
+              <button class="choice-btn warn-btn" id="btn-err-tilt" onclick="toggleTiltError()">📐 Mặt bàn nghiêng</button>
+              <button class="choice-btn warn-btn" id="btn-err-edge" onclick="toggleEdgeError()">↗ Đặt vật lệch mép</button>
+            </div>
+          </div>
+
+          <button class="btn-secondary" onclick="resetCurrent()">↺ Làm lại thí nghiệm</button>
+        </div>
+
+        <!-- TAB 2 CONTROLS: CÂN ĐIỆN TỬ (MỞ ĐẦU TR. 20) -->
+        <div id="ctrl-2" class="panel-body" style="display:none;">
+          <div class="control-group">
+            <div class="control-label">
+              <span>1. Điều khiển cân (hoặc bấm trực tiếp trên cân)</span>
+              <span class="pill cyan" id="lbl-elec-power">ĐANG TẮT</span>
+            </div>
+            <div class="btn-row-3">
+              <button class="choice-btn" id="btn-e-power" onclick="pressElecPower()">⏻ ON/OFF</button>
+              <button class="choice-btn" id="btn-e-tare" onclick="pressElecTare()">⚖️ TARE</button>
+              <button class="choice-btn" id="btn-e-unit" onclick="pressElecUnit()">⇄ UNITS</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>2. Thao tác đặt cốc &amp; rót chất lỏng (250 mL)</span></div>
+            <button class="btn-primary" id="btn-place-cup" onclick="toggleGlassCup()">🥃 Đặt cốc thủy tinh rỗng (125,0 g)</button>
+            <div class="btn-row-2">
+              <button class="btn-secondary" id="btn-pour-water" onclick="pourLiquid('water')" disabled>💧 Rót đầy Nước</button>
+              <button class="btn-secondary" id="btn-pour-milk" onclick="pourLiquid('milk')" disabled>🥛 Rót đầy Sữa tươi</button>
+            </div>
+            <button class="btn-secondary" id="btn-add-salt" onclick="addSaltScoop()" disabled>🧂 Thêm 1 thìa muối ăn (+15,0 g)</button>
+          </div>
+
+          <!-- Bảng ghi nhận kết quả so sánh Mở đầu tr. 20 -->
+          <div class="compare-box">
+            <div class="control-label">
+              <span>3. Bảng so sánh (Mở đầu SGK tr. 20)</span>
+              <span class="pill emerald">Cùng thể tích 250 mL</span>
+            </div>
+            <div class="cmp-row"><span>Cốc rỗng (bì):</span><strong id="rec-cup">125,0 g</strong></div>
+            <div class="cmp-row"><span>Khối lượng Nước (250 mL):</span><strong id="rec-water">Chưa đo</strong></div>
+            <div class="cmp-row"><span>Khối lượng Sữa tươi (250 mL):</span><strong id="rec-milk">Chưa đo</strong></div>
+          </div>
+
+          <button class="btn-secondary" onclick="resetCurrent()">↺ Làm lại thí nghiệm</button>
+        </div>
+      </section>
+
+      <!-- RIGHT VISUAL STAGE (~70%) -->
+      <section class="card stage-card">
+        <div class="stage-toolbar">
+          <div class="card-title">
+            <span class="title-dot" style="background:var(--cyan);"></span>
+            <span id="stage-heading">Bàn thí nghiệm: Cân đồng hồ lò xo (SGK Hình 6.2)</span>
+          </div>
+          <div class="instrument-cluster">
+            <div class="digital-meter"><span class="lcd-tag" id="lcd-1-tag">KHỐI LƯỢNG THỰC</span><span id="lcd-1-val">0 g</span></div>
+            <div class="digital-meter"><span class="lcd-tag" id="lcd-2-tag">ĐỌC TRÊN CÂN</span><span id="lcd-2-val">+30 g</span></div>
+          </div>
+        </div>
+
+        <div class="stage-viewport">
+          <svg id="lab-svg" viewBox="0 0 840 390" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Mặt bàn gỗ -->
+              <linearGradient id="wood-bench" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E7D7C1"/>
+                <stop offset="35%" stop-color="#D6BE9F"/>
+                <stop offset="100%" stop-color="#B89B74"/>
+              </linearGradient>
+              <!-- Đĩa cân inox bóng -->
+              <linearGradient id="steel-pan" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#94A3B8"/>
+                <stop offset="30%" stop-color="#F8FAFC"/>
+                <stop offset="65%" stop-color="#CBD5E1"/>
+                <stop offset="100%" stop-color="#64748B"/>
+              </linearGradient>
+              <!-- Vỏ cân đồng hồ sơn xanh ngọc -->
+              <linearGradient id="scale-green" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#047857"/>
+                <stop offset="45%" stop-color="#10B981"/>
+                <stop offset="100%" stop-color="#065F46"/>
+              </linearGradient>
+              <!-- Phản quang kính -->
+              <linearGradient id="glass-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6"/>
+                <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+                <stop offset="80%" stop-color="#94A3B8" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.5"/>
+              </linearGradient>
+              <!-- ClipPath cho Kính lúp soi vạch kim cân -->
+              <clipPath id="dial-loupe-clip">
+                <circle cx="715" cy="108" r="76"/>
+              </clipPath>
+              <filter id="soft-shadow" x="-12%" y="-12%" width="124%" height="130%">
+                <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.15"/>
+              </filter>
+            </defs>
+            <g id="stage-root"></g>
+          </svg>
+        </div>
+
+        <!-- HỘP HIỆN TƯỢNG & KẾT LUẬN KHOA HỌC -->
+        <div class="conclusion-box warn" id="conclusion-box">
+          <span class="conclusion-tag" id="conclusion-tag">Bước 2 · Chỉnh kim</span>
+          <div id="conclusion-text">
+            Kim cân đang bị lệch <strong>+30 g</strong> khi chưa đặt vật. Hãy <strong>vặn ốc điều chỉnh</strong> về đúng vạch số <strong>0 g</strong> trước khi đặt vật lên cân!
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    HPEduVerse · ScienceLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+<script>
+  // =========================================================================
+  // 1. REALISTIC INSTRUMENT & PHENOMENON AUDIO (WEB AUDIO API - NO UI BEEPS)
+  // =========================================================================
+  let soundEnabled = true;
+  let audioCtx = null;
+  let lastScrewTs = 0;
+
+  function ensureAudio() {
+    if (!soundEnabled) return null;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  ['pointerdown', 'keydown'].forEach(evt => {
+    window.addEventListener(evt, () => { if (soundEnabled) ensureAudio(); }, { once: true });
+  });
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const btn = document.getElementById('btn-sound');
+    btn.classList.toggle('muted', !soundEnabled);
+    document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+    document.getElementById('sound-text').textContent = soundEnabled ? 'Âm thanh: BẬT' : 'Âm thanh: TẮT';
+    if (soundEnabled) ensureAudio();
+  }
+
+  // Tiếng đặt vật lên đĩa cân inox (trầm, kim loại nhẹ)
+  function playPanThud(heavy = false) {
+    if (!soundEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(heavy ? 180 : 320, now);
+    osc.frequency.exponentialRampToValueAtTime(heavy ? 55 : 95, now + 0.08);
+    g.gain.setValueAtTime(heavy ? 0.25 : 0.14, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.1);
+  }
+
+  // Tiếng lò xo rung khi quá tải GHĐ
+  function playOverloadRattle() {
+    if (!soundEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(110, now);
+    osc.frequency.linearRampToValueAtTime(65, now + 0.22);
+    g.gain.setValueAtTime(0.14, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.25);
+  }
+
+  // Tiếng vặn ốc cơ khí "tách tách" nhỏ khi chỉnh kim về 0
+  function playScrewTick() {
+    if (!soundEnabled) return;
+    const nowMs = performance.now();
+    if (nowMs - lastScrewTs < 55) return;
+    lastScrewTs = nowMs;
+    const ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(750, now);
+    osc.frequency.exponentialRampToValueAtTime(240, now + 0.016);
+    g.gain.setValueAtTime(0.05, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.02);
+  }
+
+  // Tiếng "bíp" nhỏ chân thực của cân điện tử (CHỈ khi bấm ON/OFF, TARE, UNITS)
+  function playScaleBeep(freq = 2100) {
+    if (!soundEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.09, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.07);
+  }
+
+  // Tiếng nước/sữa rót chảy róc rách vào cốc
+  function playPourLiquidSound() {
+    if (!soundEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const dur = 0.75;
+    const bufSize = Math.floor(ctx.sampleRate * dur);
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(780, now);
+    flt.frequency.linearRampToValueAtTime(1450, now + dur);
+    flt.Q.value = 2.0;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.09, now + 0.08);
+    g.gain.setValueAtTime(0.08, now + dur - 0.15);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+    src.start(now);
+  }
+
+  // =========================================================================
+  // 2. STATE & DATA (BÁM SÁT SGK KHTN 6 – BÀI 6, TR. 20–21)
+  // =========================================================================
+  let currentTab = 1;
+
+  // TAB 1: CÂN ĐỒNG HỒ
+  const DIAL_ITEMS = {
+    water:  { name: 'Chai nước suối 500 mL', mass: 520 },
+    book:   { name: 'Quyển SGK KHTN 6', mass: 440 },
+    orange: { name: 'Túi cam', mass: 1250 },
+    iron:   { name: 'Quả cân sắt lớn', mass: 2600 }
+  };
+  let scaleMax = 2000;      // 2000 g (ĐCNN 10 g) | 5000 g (ĐCNN 20 g)
+  let zeroOffset = 30;      // g (cố tình lệch +30 g ban đầu)
+  let activeDialItem = null;// null | 'water' | 'book' | 'orange' | 'iron'
+  let eyeAngle = 0;         // -35..+35 deg
+  let errTilt = false;      // Lỗi mặt bàn nghiêng
+  let errEdge = false;      // Lỗi đặt vật lệch mép đĩa cân
+
+  // Physics for spring pointer & pan compression
+  let pointerMass = 30;     // Current animated needle value (g)
+  let pointerVel = 0;
+  let panDropPx = 0;
+
+  // TAB 2: CÂN ĐIỆN TỬ
+  let elecOn = false;
+  let elecUnit = 'g';       // 'g' | 'kg'
+  let tareOffset = 0;       // g
+  let cupOnPan = false;
+  let liquidType = null;    // null | 'water' | 'milk'
+  let liquidFill = 0;       // 0..1 smooth pour animation
+  let isPouring = false;
+  let saltScoops = 0;       // 15 g each
+  let recWater = null;
+  let recMilk = null;
+
+  // --- HPEDU CORE BRIDGE ---
+  window.HPEduSimAPI = {
+    getInfo: () => ({
+      module: 'ScienceLab',
+      subject: 'KHTN 6',
+      lesson: 'Bài 6: Đo khối lượng',
+      activeTab: currentTab,
+      soundEnabled
+    }),
+    setTab: (id) => { if ([1, 2].includes(Number(id))) switchTab(Number(id)); },
+    reset: () => resetCurrent()
+  };
+
+  function emitEvent(action, payload = {}) {
+    try {
+      window.parent.postMessage({
+        type: 'HPEDU_SIM_EVENT',
+        module: 'ScienceLab',
+        lesson: 'khtn6_bai6',
+        payload: { action, tab: currentTab, ...payload }
+      }, '*');
+    } catch (e) {}
+  }
+
+  function switchTab(tabId) {
+    currentTab = tabId;
+    [1, 2].forEach(id => {
+      document.getElementById(`tab-btn-${id}`).classList.toggle('active', id === tabId);
+      document.getElementById(`ctrl-${id}`).style.display = (id === tabId) ? 'flex' : 'none';
+    });
+    if (tabId === 1) {
+      document.getElementById('ctrl-heading').textContent = 'Thực hành Cân đồng hồ (SGK tr. 21)';
+      document.getElementById('stage-heading').textContent = 'Bàn thí nghiệm: Cân đồng hồ lò xo (SGK Hình 6.2)';
+      document.getElementById('lcd-1-tag').textContent = 'KHỐI LƯỢNG THỰC';
+      document.getElementById('lcd-2-tag').textContent = 'ĐỌC TRÊN CÂN';
+      updateTab1UI();
+    } else {
+      document.getElementById('ctrl-heading').textContent = 'Thực hành Cân điện tử (SGK tr. 20–21)';
+      document.getElementById('stage-heading').textContent = 'Bàn thí nghiệm: Cân điện tử (Nút ON/OFF, TARE, UNITS)';
+      document.getElementById('lcd-1-tag').textContent = 'CHẾ ĐỘ TARE';
+      document.getElementById('lcd-2-tag').textContent = 'MÀN HÌNH CÂN';
+      updateTab2UI();
+    }
+    emitEvent('TAB_CHANGE', { tabId });
+  }
+
+  function resetCurrent() {
+    if (currentTab === 1) {
+      scaleMax = 2000;
+      zeroOffset = 30;
+      activeDialItem = null;
+      eyeAngle = 0;
+      errTilt = false;
+      errEdge = false;
+      document.getElementById('slider-zero').value = 30;
+      document.getElementById('slider-eye').value = 0;
+      document.getElementById('btn-sc-2').classList.add('active');
+      document.getElementById('btn-sc-5').classList.remove('active');
+      document.getElementById('btn-err-tilt').classList.remove('active');
+      document.getElementById('btn-err-edge').classList.remove('active');
+      Object.keys(DIAL_ITEMS).forEach(k => document.getElementById(`btn-item-${k}`).classList.remove('active'));
+      updateTab1UI();
+    } else {
+      elecOn = false;
+      elecUnit = 'g';
+      tareOffset = 0;
+      cupOnPan = false;
+      liquidType = null;
+      liquidFill = 0;
+      isPouring = false;
+      saltScoops = 0;
+      updateTab2UI();
+    }
+    emitEvent('RESET');
+  }
+
+  // =========================================================================
+  // 3. TAB 1: CÂN ĐỒNG HỒ LOGIC
+  // =========================================================================
+  function setScaleMax(m) {
+    scaleMax = m;
+    document.getElementById('btn-sc-2').classList.toggle('active', m === 2000);
+    document.getElementById('btn-sc-5').classList.toggle('active', m === 5000);
+    if (activeDialItem && DIAL_ITEMS[activeDialItem].mass > scaleMax) {
+      playOverloadRattle();
+    }
+    updateTab1UI();
+  }
+
+  function setZeroOffset(v) {
+    if (v !== zeroOffset) playScrewTick();
+    zeroOffset = v;
+    document.getElementById('slider-zero').value = v;
+    updateTab1UI();
+  }
+
+  function toggleDialItem(key) {
+    activeDialItem = (activeDialItem === key) ? null : key;
+    Object.keys(DIAL_ITEMS).forEach(k => document.getElementById(`btn-item-${k}`).classList.toggle('active', k === activeDialItem));
+    if (activeDialItem) {
+      const mass = DIAL_ITEMS[activeDialItem].mass;
+      if (mass > scaleMax) playOverloadRattle();
+      else playPanThud(mass > 1000);
+    }
+    updateTab1UI();
+  }
+
+  function setEyeAngle(deg) {
+    eyeAngle = deg;
+    document.getElementById('slider-eye').value = deg;
+    updateTab1UI();
+  }
+
+  function toggleTiltError() {
+    errTilt = !errTilt;
+    document.getElementById('btn-err-tilt').classList.toggle('active', errTilt);
+    updateTab1UI();
+  }
+
+  function toggleEdgeError() {
+    errEdge = !errEdge;
+    document.getElementById('btn-err-edge').classList.toggle('active', errEdge);
+    updateTab1UI();
+  }
+
+  function getDialState() {
+    const dcnn = scaleMax === 2000 ? 10 : 20;
+    const trueMass = activeDialItem ? DIAL_ITEMS[activeDialItem].mass : 0;
+    const overloaded = trueMass > scaleMax;
+
+    // Error contributions: zeroOffset, tilt (-6%), edge (-4%)
+    let measuredMass = trueMass + zeroOffset;
+    if (errTilt && trueMass > 0) measuredMass -= trueMass * 0.06;
+    if (errEdge && trueMass > 0) measuredMass -= trueMass * 0.04;
+
+    // Parallax error from eye angle
+    const parallaxG = Math.round((eyeAngle / 35) * (scaleMax * 0.025) / dcnn) * dcnn;
+    const apparentMass = overloaded ? scaleMax : Math.max(0, Math.round((measuredMass + parallaxG) / dcnn) * dcnn);
+
+    return {
+      dcnn,
+      trueMass,
+      overloaded,
+      targetNeedleMass: overloaded ? (scaleMax * 1.04) : Math.max(-60, measuredMass),
+      apparentMass,
+      zeroOk: zeroOffset === 0,
+      eyeOk: eyeAngle === 0
+    };
+  }
+
+  function updateTab1UI() {
+    const s = getDialState();
+    document.getElementById('lbl-scale-spec').textContent = `GHĐ ${scaleMax/1000} kg · ĐCNN ${s.dcnn} g`;
+
+    const zPill = document.getElementById('lbl-zero-off');
+    zPill.textContent = s.zeroOk ? '0 g (Chuẩn)' : `${zeroOffset > 0 ? '+' : ''}${zeroOffset} g (Lệch)`;
+    zPill.className = 'pill ' + (s.zeroOk ? 'emerald' : 'amber');
+
+    const ePill = document.getElementById('lbl-eye-ang');
+    ePill.textContent = s.eyeOk ? '0° (Vuông góc)' : `${eyeAngle > 0 ? '+' : ''}${eyeAngle}° (Xiên)`;
+    ePill.className = 'pill ' + (s.eyeOk ? 'emerald' : 'amber');
+
+    // Checklist ticks
+    document.getElementById('st-1').classList.toggle('done', !s.overloaded);
+    document.getElementById('st-2').classList.toggle('done', s.zeroOk);
+    document.getElementById('st-3').classList.toggle('done', activeDialItem !== null && !errTilt && !errEdge && !s.overloaded);
+    document.getElementById('st-4').classList.toggle('done', s.eyeOk);
+    document.getElementById('st-5').classList.toggle('done', activeDialItem !== null && s.zeroOk && s.eyeOk && !errTilt && !errEdge && !s.overloaded);
+
+    document.getElementById('lcd-1-val').textContent = `${s.trueMass.toLocaleString('vi-VN')} g`;
+    document.getElementById('lcd-2-val').textContent = s.overloaded ? 'QUÁ TẢI!' : `${s.apparentMass.toLocaleString('vi-VN')} g`;
+
+    const cBox = document.getElementById('conclusion-box');
+    const cTag = document.getElementById('conclusion-tag');
+    const cTxt = document.getElementById('conclusion-text');
+    cBox.className = 'conclusion-box';
+
+    if (s.overloaded) {
+      cBox.classList.add('danger');
+      cTag.textContent = '⚠ CẢNH BÁO QUÁ GHĐ';
+      cTxt.innerHTML = `<strong>Quá tải cân (2 600 g &gt; 2 kg):</strong> Đặt vật nặng vượt quá Giới hạn đo làm <strong>giãn lò xo, cong kim và hỏng cân</strong>! Hãy chuyển sang <strong>Cân 5 kg</strong> trước khi cân quả sắt này.`;
+    } else if (!s.zeroOk) {
+      cBox.classList.add('warn');
+      cTag.textContent = 'Bước 2 · Chỉnh 0';
+      cTxt.innerHTML = `Kim cân đang bị lệch <strong>${zeroOffset > 0 ? '+' : ''}${zeroOffset} g</strong>. Hãy kéo thanh trượt <strong>Ốc chỉnh kim</strong> về đúng vạch <strong>0 g</strong> để kết quả đo không bị sai số hệ thống.`;
+    } else if (!s.eyeOk || errTilt || errEdge) {
+      cBox.classList.add('warn');
+      cTag.textContent = '⚠ Lỗi thao tác';
+      let errs = [];
+      if (!s.eyeOk) errs.push(`nhìn xiên ${eyeAngle}°`);
+      if (errTilt) errs.push('đặt cân trên mặt nghiêng');
+      if (errEdge) errs.push('đặt vật lệch mép đĩa');
+      cTxt.innerHTML = `<strong>Sai lệch kết quả (${s.apparentMass} g thay vì ${s.trueMass} g):</strong> Nguyên nhân do <strong>${errs.join(', ')}</strong>. Hãy khắc phục để thu được kết quả chính xác!`;
+    } else if (activeDialItem) {
+      cTag.textContent = '✓ Đo chính xác';
+      cTxt.innerHTML = `<strong>Kết quả chính xác:</strong> Thực hiện đúng 5 bước đo bằng cân ${scaleMax/1000} kg (ĐCNN ${s.dcnn} g), khối lượng <strong>${DIAL_ITEMS[activeDialItem].name}</strong> là <strong>${s.trueMass.toLocaleString('vi-VN')} g</strong> (${(s.trueMass/1000).toFixed(2).replace('.', ',')} kg).`;
+    } else {
+      cTag.textContent = 'Bước 3 · Đặt vật';
+      cTxt.innerHTML = 'Kim cân đã chỉ đúng vạch số <strong>0 g</strong>. Hãy chọn một vật mẫu ở cột trái để đặt lên đĩa cân đồng hồ!';
+    }
+  }
+
+  // =========================================================================
+  // 4. TAB 2: CÂN ĐIỆN TỬ LOGIC (TARE & UNITS)
+  // =========================================================================
+  function getElecTotalMass() {
+    let m = 0;
+    if (cupOnPan) m += 125.0;
+    if (liquidType === 'water') m += 250.0 * liquidFill;
+    if (liquidType === 'milk') m += 257.5 * liquidFill;
+    m += saltScoops * 15.0;
+    return m;
+  }
+
+  function pressElecPower() {
+    elecOn = !elecOn;
+    playScaleBeep(elecOn ? 2200 : 1400);
+    if (!elecOn) { tareOffset = 0; }
+    updateTab2UI();
+  }
+
+  function pressElecTare() {
+    if (!elecOn) return;
+    playScaleBeep(2400);
+    tareOffset = getElecTotalMass();
+    updateTab2UI();
+  }
+
+  function pressElecUnit() {
+    if (!elecOn) return;
+    playScaleBeep(1950);
+    elecUnit = (elecUnit === 'g') ? 'kg' : 'g';
+    updateTab2UI();
+  }
+
+  function toggleGlassCup() {
+    cupOnPan = !cupOnPan;
+    if (!cupOnPan) {
+      liquidType = null;
+      liquidFill = 0;
+      isPouring = false;
+      saltScoops = 0;
+    } else {
+      playPanThud(false);
+    }
+    updateTab2UI();
+  }
+
+  function pourLiquid(type) {
+    if (!cupOnPan || isPouring) return;
+    liquidType = type;
+    liquidFill = 0;
+    isPouring = true;
+    saltScoops = 0;
+    playPourLiquidSound();
+    updateTab2UI();
+  }
+
+  function addSaltScoop() {
+    if (!cupOnPan || isPouring) return;
+    if (saltScoops < 5) {
+      saltScoops++;
+      playPanThud(false);
+      updateTab2UI();
+    }
+  }
+
+  function formatElecVal(grams) {
+    if (elecUnit === 'g') return `${grams.toFixed(1).replace('.', ',')} g`;
+    return `${(grams / 1000).toFixed(4).replace('.', ',')} kg`;
+  }
+
+  function updateTab2UI() {
+    const netMass = getElecTotalMass() - tareOffset;
+    const pLbl = document.getElementById('lbl-elec-power');
+    pLbl.textContent = elecOn ? 'ĐANG BẬT' : 'ĐANG TẮT';
+    pLbl.className = 'pill ' + (elecOn ? 'emerald' : 'cyan');
+
+    document.getElementById('btn-e-power').classList.toggle('active', elecOn);
+    document.getElementById('btn-e-tare').classList.toggle('active', elecOn && tareOffset > 0.1);
+    document.getElementById('btn-place-cup').textContent = cupOnPan ? '📤 Nhấc cốc ra khỏi đĩa cân' : '🥃 Đặt cốc thủy tinh rỗng (125,0 g)';
+    document.getElementById('btn-pour-water').disabled = !cupOnPan || isPouring;
+    document.getElementById('btn-pour-milk').disabled = !cupOnPan || isPouring;
+    document.getElementById('btn-add-salt').disabled = !cupOnPan || isPouring;
+
+    // Auto-record water / milk when full and tared
+    if (elecOn && cupOnPan && Math.abs(tareOffset - 125.0) < 0.5 && liquidFill >= 0.99 && saltScoops === 0) {
+      if (liquidType === 'water') {
+        recWater = '250,0 g';
+        document.getElementById('rec-water').textContent = recWater;
+      } else if (liquidType === 'milk') {
+        recMilk = '257,5 g';
+        document.getElementById('rec-milk').textContent = recMilk;
+      }
+    }
+
+    document.getElementById('lcd-1-val').textContent = (elecOn && tareOffset > 0.1) ? `TRỪ BÌ (${tareOffset.toFixed(0)}g)` : 'KHÔNG';
+    document.getElementById('lcd-2-val').textContent = elecOn ? formatElecVal(netMass) : 'OFF';
+
+    const cBox = document.getElementById('conclusion-box');
+    const cTag = document.getElementById('conclusion-tag');
+    const cTxt = document.getElementById('conclusion-text');
+    cBox.className = 'conclusion-box';
+
+    if (!elecOn) {
+      cTag.textContent = 'Bước 1 · Bật cân';
+      cTxt.innerHTML = 'Hãy bấm nút <strong>ON/OFF</strong> (trên bảng điều khiển hoặc trực tiếp trên thân cân điện tử) để khởi động cân về 0,0 g.';
+    } else if (!cupOnPan) {
+      cTag.textContent = 'Bước 2 · Đặt cốc';
+      cTxt.innerHTML = 'Bấm <strong>Đặt cốc thủy tinh rỗng (125,0 g)</strong> lên đĩa cân, sau đó bấm <strong>TARE</strong> để tự động khấu trừ khối lượng cốc.';
+    } else if (tareOffset < 1 && !liquidType) {
+      cTag.textContent = 'Bước 3 · Trừ bì TARE';
+      cTxt.innerHTML = 'Cân đang hiện khối lượng cốc rỗng (125,0 g). Hãy bấm nút <strong>TARE</strong> trên cân để đưa số chỉ về <strong>0,0 g</strong> trước khi rót nước hoặc sữa!';
+    } else if (recWater && recMilk) {
+      cTag.textContent = '✓ Giải đáp Mở đầu';
+      cTxt.innerHTML = '<strong>Kết luận (Mở đầu SGK tr. 20):</strong> Trong cùng một cốc đầy 250 mL, <strong>cốc sữa tươi (257,5 g) nặng hơn cốc nước tinh khiết (250,0 g)</strong>. Dùng cân điện tử và nút TARE giúp so sánh chính xác khối lượng chất lỏng.';
+    } else if (liquidType) {
+      cTag.textContent = 'Đang đo chất lỏng';
+      const lName = liquidType === 'water' ? 'Nước tinh khiết' : 'Sữa tươi';
+      cTxt.innerHTML = `Đã rót đầy 250 mL <strong>${lName}</strong>. Số chỉ trên cân là <strong>${formatElecVal(netMass)}</strong>. Hãy thử rót chất lỏng còn lại hoặc bấm <strong>UNITS</strong> để đổi đơn vị g ↔ kg!`;
+    } else {
+      cTag.textContent = 'Bước 4 · Rót chất lỏng';
+      cTxt.innerHTML = 'Đã trừ bì cốc (TARE = 0,0 g). Hãy bấm <strong>Rót đầy Nước</strong> hoặc <strong>Rót đầy Sữa tươi</strong> để đo chính xác khối lượng chất lỏng bên trong!';
+    }
+  }
+
+  // =========================================================================
+  // 5. ANIMATION LOOP & REALISTIC SVG RENDERERS
+  // =========================================================================
+  let lastTs = performance.now();
+
+  function animLoop(now) {
+    const dt = Math.min((now - lastTs) / 1000, 0.05);
+    lastTs = now;
+
+    if (currentTab === 1) {
+      const s = getDialState();
+      // Spring damping physics for dial pointer
+      const acc = 120 * (s.targetNeedleMass - pointerMass) - 11 * pointerVel;
+      pointerVel += acc * dt;
+      pointerMass += pointerVel * dt;
+      if (s.overloaded) {
+        pointerMass += Math.sin(now * 0.06) * 12; // Rung lắc khi quá tải
+      }
+      const targetDrop = activeDialItem ? Math.min(18, (s.trueMass / scaleMax) * 16) : 0;
+      panDropPx += (targetDrop - panDropPx) * Math.min(1, dt * 10);
+    } else if (isPouring) {
+      liquidFill = Math.min(1, liquidFill + dt * 1.35);
+      if (liquidFill >= 1) {
+        isPouring = false;
+      }
+      updateTab2UI();
+    }
+
+    renderSVG();
+    requestAnimationFrame(animLoop);
+  }
+
+  function renderSVG() {
+    const root = document.getElementById('stage-root');
+    root.innerHTML = (currentTab === 1) ? drawDialScaleSVG() : drawElecScaleSVG();
+  }
+
+  // --- DRAW TAB 1: REALISTIC SPRING DIAL SCALE + PARALLAX ZOOM LOUPE ---
+  function drawDialScaleSVG() {
+    const s = getDialState();
+    const tiltDeg = errTilt ? 9 : 0;
+    const cx = 360, cy = 248, dialR = 92;
+    const ptrAngleDeg = (pointerMass / scaleMax) * 360;
+    const edgeShiftX = errEdge ? 42 : 0;
+
+    // Build dial tick marks
+    let ticksHtml = '';
+    const numMajor = scaleMax === 2000 ? 20 : 25; // Every 100g (2kg) or 200g (5kg)
+    for (let i = 0; i < numMajor * 5; i++) {
+      const deg = (i / (numMajor * 5)) * 360;
+      const rad = ((deg - 90) * Math.PI) / 180;
+      const isMajor = i % 5 === 0;
+      const r1 = isMajor ? dialR - 14 : dialR - 7;
+      const r2 = dialR - 2;
+      const x1 = cx + r1 * Math.cos(rad), y1 = cy + r1 * Math.sin(rad);
+      const x2 = cx + r2 * Math.cos(rad), y2 = cy + r2 * Math.sin(rad);
+      ticksHtml += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${i === 0 ? '#DC2626' : '#0F172A'}" stroke-width="${isMajor ? 1.8 : 0.9}"/>`;
+      if (isMajor && i % (scaleMax === 2000 ? 2 : 5) === 0) {
+        const valG = (i / (numMajor * 5)) * scaleMax;
+        const label = valG === 0 ? '0' : (valG >= 1000 ? (valG/1000) + 'kg' : valG);
+        const rt = dialR - 25;
+        ticksHtml += `<text x="${(cx + rt * Math.cos(rad)).toFixed(1)}" y="${(cy + rt * Math.sin(rad) + 3.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="${i === 0 ? '#DC2626' : '#1E293B'}">${label}</text>`;
+      }
+    }
+
+    // Object on pan graphic
+    let itemHtml = '';
+    const panY = 122 + panDropPx;
+    if (activeDialItem === 'water') {
+      itemHtml = `
+        <g transform="translate(${cx + edgeShiftX}, ${panY})">
+          <rect x="-18" y="-66" width="36" height="62" rx="8" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.8"/>
+          <rect x="-18" y="-44" width="36" height="20" fill="#0284C7" opacity="0.25"/>
+          <rect x="-8" y="-76" width="16" height="10" rx="2" fill="#0284C7"/>
+          <text x="0" y="-31" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0369A1">500mL</text>
+        </g>`;
+    } else if (activeDialItem === 'book') {
+      itemHtml = `
+        <g transform="translate(${cx + edgeShiftX}, ${panY})">
+          <rect x="-46" y="-22" width="92" height="18" rx="2" fill="#059669" stroke="#065F46" stroke-width="1.5"/>
+          <rect x="-44" y="-17" width="88" height="8" fill="#F8FAFC"/>
+          <text x="0" y="-10" text-anchor="middle" font-size="8" font-weight="800" fill="#065F46">SGK KHTN 6</text>
+        </g>`;
+    } else if (activeDialItem === 'orange') {
+      itemHtml = `
+        <g transform="translate(${cx + edgeShiftX}, ${panY})">
+          <circle cx="-16" cy="-16" r="14" fill="#F97316" stroke="#C2410C" stroke-width="1.5"/>
+          <circle cx="14" cy="-16" r="14" fill="#FB923C" stroke="#C2410C" stroke-width="1.5"/>
+          <circle cx="0" cy="-32" r="14" fill="#F97316" stroke="#C2410C" stroke-width="1.5"/>
+        </g>`;
+    } else if (activeDialItem === 'iron') {
+      itemHtml = `
+        <g transform="translate(${cx + edgeShiftX}, ${panY})">
+          <polygon points="-28,-4 -22,-54 22,-54 28,-4" fill="#334155" stroke="#0F172A" stroke-width="2"/>
+          <circle cx="0" cy="-62" r="9" fill="none" stroke="#334155" stroke-width="4"/>
+          <text x="0" y="-24" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">2,6 kg</text>
+        </g>`;
+    }
+
+    // Loupe angle center
+    const loupeFocusRad = ((ptrAngleDeg - 90) * Math.PI) / 180;
+    const tipX = cx + (dialR - 14) * Math.cos(loupeFocusRad);
+    const tipY = cy + (dialR - 14) * Math.sin(loupeFocusRad);
+    const parallaxShiftPx = (eyeAngle / 35) * 14;
+
+    return `
+      <!-- Mặt bàn gỗ (nghiêng nếu bật lỗi) -->
+      <g transform="rotate(${tiltDeg}, 360, 354)">
+        <rect x="30" y="346" width="600" height="16" rx="4" fill="url(#wood-bench)" filter="url(#soft-shadow)"/>
+
+        <!-- Thân cân đồng hồ lò xo -->
+        <g filter="url(#soft-shadow)">
+          <!-- Đế cân -->
+          <path d="M 248 346 L 472 346 L 456 322 L 264 322 Z" fill="#065F46" stroke="#064E3B" stroke-width="2"/>
+          <!-- Hộp thân cân -->
+          <rect x="268" y="152" width="184" height="172" rx="14" fill="url(#scale-green)" stroke="#065F46" stroke-width="2"/>
+          <!-- Trục đỡ đĩa cân -->
+          <rect x="348" y="${panY}" width="24" height="${(154 - panY).toFixed(1)}" fill="#64748B" stroke="#334155"/>
+          <!-- Đĩa cân inox bóng -->
+          <path d="M 262 ${panY - 4} L 458 ${panY - 4} L 444 ${panY + 8} L 276 ${panY + 8} Z" fill="url(#steel-pan)" stroke="#475569" stroke-width="1.8"/>
+          <!-- Ốc vặn chỉnh vạch 0 bên dưới đĩa cân -->
+          <rect x="322" y="138" width="16" height="12" rx="3" fill="#1E293B" stroke="#0F172A"/>
+          <text x="316" y="147" text-anchor="end" font-size="9.5" font-weight="700" fill="#0F172A">Ốc chỉnh 0 →</text>
+        </g>
+
+        <!-- Vật mẫu đặt trên đĩa cân -->
+        ${itemHtml}
+
+        <!-- Mặt đồng hồ tròn chia độ -->
+        <circle cx="${cx}" cy="${cy}" r="${dialR + 4}" fill="#E2E8F0" stroke="#334155" stroke-width="3"/>
+        <circle cx="${cx}" cy="${cy}" r="${dialR}" fill="#FFFFFF"/>
+        ${ticksHtml}
+        <text x="${cx}" y="${cy + 34}" text-anchor="middle" font-size="10" font-weight="800" fill="#059669">GHĐ ${scaleMax/1000} kg</text>
+        <text x="${cx}" y="${cy + 46}" text-anchor="middle" font-size="8.5" font-weight="600" fill="#64748B">ĐCNN ${s.dcnn} g</text>
+
+        <!-- Kim chỉ thị màu đỏ -->
+        <g transform="translate(${cx}, ${cy}) rotate(${ptrAngleDeg.toFixed(2)})">
+          <polygon points="-2.5,14 0,${-(dialR - 8)} 2.5,14" fill="#DC2626"/>
+          <circle cx="0" cy="0" r="7" fill="#334155" stroke="#CBD5E1" stroke-width="1.5"/>
+        </g>
+        <circle cx="${cx}" cy="${cy}" r="${dialR}" fill="url(#glass-sheen)" pointer-events="none"/>
+      </g>
+
+      <!-- Kính lúp soi đầu kim & hiệu ứng thị sai (góc trên bên phải) -->
+      <g filter="url(#soft-shadow)">
+        <circle cx="715" cy="108" r="78" fill="#FFFFFF" stroke="${s.overloaded ? '#DC2626' : '#0284C7'}" stroke-width="4"/>
+        <g clip-path="url(#dial-loupe-clip)">
+          <rect x="635" y="28" width="160" height="160" fill="#F8FAFC"/>
+          <g transform="translate(715, 108) scale(2.1) translate(${-tipX.toFixed(1)}, ${-tipY.toFixed(1)})">
+            <circle cx="${cx}" cy="${cy}" r="${dialR}" fill="#FFFFFF" stroke="#334155" stroke-width="1"/>
+            ${ticksHtml}
+            <!-- Kim dịch thị sai theo góc nhìn mắt -->
+            <g transform="translate(${(cx + parallaxShiftPx * 0.4).toFixed(1)}, ${cy}) rotate(${(ptrAngleDeg + (eyeAngle * 0.25)).toFixed(2)})">
+              <polygon points="-2.2,12 0,${-(dialR - 8)} 2.2,12" fill="#DC2626"/>
+            </g>
+          </g>
+        </g>
+        <rect x="645" y="174" width="140" height="22" rx="11" fill="${s.overloaded ? '#DC2626' : '#0F172A'}"/>
+        <text x="715" y="189" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">
+          ${s.overloaded ? '⚠ QUÁ TẢI GHĐ' : `Đọc: ${s.apparentMass.toLocaleString('vi-VN')} g`}
+        </text>
+        <text x="715" y="210" text-anchor="middle" font-size="10" font-weight="700" fill="${s.eyeOk ? '#059669' : '#D97706'}">
+          ${s.eyeOk ? '👁️ Mắt vuông góc (0°)' : `👁️ Nhìn xiên ${eyeAngle > 0 ? '+' : ''}${eyeAngle}° (Sai số)`}
+        </text>
+      </g>
+    `;
+  }
+
+  // --- DRAW TAB 2: REALISTIC ELECTRONIC SCALE (TARE & UNITS) ---
+  function drawElecScaleSVG() {
+    const netMass = getElecTotalMass() - tareOffset;
+    const lcdStr = elecOn ? formatElecVal(netMass) : '';
+    const liqColor = liquidType === 'milk' ? '#FEFCE8' : '#7DD3FC';
+    const liqStroke = liquidType === 'milk' ? '#E2E8F0' : '#0284C7';
+    const liqH = liquidFill * 92;
+
+    return `
+      <!-- Mặt bàn gỗ -->
+      <rect x="30" y="346" width="780" height="16" rx="4" fill="url(#wood-bench)" filter="url(#soft-shadow)"/>
+
+      <!-- Hộp sữa & Bình nước đặt sẵn bên phải bàn thí nghiệm -->
+      <g transform="translate(650, 224)" opacity="0.9">
+        <rect x="0" y="24" width="54" height="98" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+        <rect x="0" y="48" width="54" height="74" fill="#7DD3FC" opacity="0.6"/>
+        <text x="27" y="90" text-anchor="middle" font-size="10" font-weight="800" fill="#0369A1">Nước</text>
+        <rect x="70" y="16" width="56" height="106" rx="3" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+        <rect x="70" y="42" width="56" height="34" fill="#0284C7"/>
+        <text x="98" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">SỮA</text>
+      </g>
+
+      <!-- THÂN CÂN ĐIỆN TỬ PHÒNG THÍ NGHIỆM -->
+      <g filter="url(#soft-shadow)">
+        <!-- Đĩa cân inox phẳng -->
+        <rect x="245" y="220" width="240" height="12" rx="4" fill="url(#steel-pan)" stroke="#475569" stroke-width="1.8"/>
+        <!-- Thân máy vát chéo -->
+        <path d="M 225 232 L 505 232 L 525 344 L 205 344 Z" fill="#F8FAFC" stroke="#475569" stroke-width="2.2"/>
+        <rect x="225" y="242" width="280" height="92" rx="6" fill="#E2E8F0"/>
+
+        <!-- MÀN HÌNH LCD NỀN XANH NHẠT CÓ ĐÈN NỀN -->
+        <rect x="255" y="252" width="220" height="44" rx="5" fill="${elecOn ? '#D1FAE5' : '#CBD5E1'}" stroke="#334155" stroke-width="2"/>
+        ${elecOn ? `
+          <text x="264" y="264" font-size="9" font-weight="800" fill="#065F46">${tareOffset > 0.1 ? 'TARE' : ''}</text>
+          <text x="466" y="286" text-anchor="end" font-family="'Courier New', monospace" font-size="25" font-weight="800" fill="#064E3B">${lcdStr}</text>
+        ` : `
+          <text x="365" y="279" text-anchor="middle" font-size="12" font-weight="700" fill="#64748B">Bấm ON/OFF để bật cân</text>
+        `}
+
+        <!-- 3 NÚT BẤM VẬT LÍ TRỰC TIẾP TRÊN THÂN CÂN -->
+        <g style="cursor:pointer" onclick="pressElecPower()">
+          <rect x="258" y="304" width="64" height="22" rx="4" fill="${elecOn ? '#059669' : '#334155'}"/>
+          <text x="290" y="319" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">ON/OFF</text>
+        </g>
+        <g style="cursor:pointer" onclick="pressElecTare()">
+          <rect x="334" y="304" width="64" height="22" rx="4" fill="#0284C7"/>
+          <text x="366" y="319" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">TARE</text>
+        </g>
+        <g style="cursor:pointer" onclick="pressElecUnit()">
+          <rect x="410" y="304" width="64" height="22" rx="4" fill="#475569"/>
+          <text x="442" y="319" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">UNITS</text>
+        </g>
+      </g>
+
+      <!-- CỐC THỦY TINH 250 mL ĐẶT TRÊN ĐĨA CÂN -->
+      ${cupOnPan ? `
+        <g>
+          <!-- Dòng chất lỏng đang rót chảy xuống -->
+          ${isPouring ? `
+            <path d="M 412 52 Q 380 85 365 215" fill="none" stroke="${liqColor}" stroke-width="8" stroke-linecap="round"/>
+            <text x="435" y="65" font-size="11" font-weight="800" fill="#0284C7">Đang rót ${liquidType === 'water' ? 'Nước' : 'Sữa'}...</text>
+          ` : ''}
+
+          <!-- Thân cốc thủy tinh -->
+          <path d="M 318 106 L 326 218 Q 365 224 404 218 L 412 106" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+
+          <!-- Mực nước hoặc sữa dâng lên -->
+          ${liqH > 1 ? `
+            <path d="M ${326 - (liqH/112)*6} ${(218 - liqH).toFixed(1)} L 327 217 Q 365 222 403 217 L ${404 + (liqH/112)*6} ${(218 - liqH).toFixed(1)} Z" fill="${liqColor}"/>
+            <ellipse cx="365" cy="${(218 - liqH).toFixed(1)}" rx="${(39 + (liqH/112)*5).toFixed(1)}" ry="5" fill="${liqColor}" stroke="${liqStroke}" stroke-width="1.5"/>
+          ` : ''}
+
+          <!-- Muối ăn nếu thêm -->
+          ${saltScoops > 0 ? `
+            <path d="M 336 216 Q 365 ${212 - saltScoops * 4} 394 216 Z" fill="#F8FAFC" stroke="#CBD5E1"/>
+          ` : ''}
+
+          <!-- Phản quang kính & vạch 250 mL -->
+          <path d="M 318 106 L 326 218 Q 365 224 404 218 L 412 106 Z" fill="url(#glass-sheen)"/>
+          <line x1="324" y1="126" x2="342" y2="126" stroke="#334155" stroke-width="1.4"/>
+          <text x="346" y="130" font-size="9" font-weight="700" fill="#334155">250 mL</text>
+        </g>
+      ` : `
+        <text x="365" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#64748B">Đĩa cân đang trống</text>
+      `}
+    `;
+  }
+
+  // Initialize
+  updateTab1UI();
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

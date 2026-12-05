@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HPEduVerse · ScienceLab · KHTN 6 · Bài 5: Đo chiều dài</title>
+<style>
+  :root {
+    /* Vùng nhận diện thương hiệu - CHỈ DÙNG CHO NAVIGATION MENU */
+    --nav-navy: #0B2B4D;
+    --nav-coral: #FF6036;
+
+    /* Bảng màu đặc trưng ScienceLab */
+    --bg-workspace: #F2F8F6;
+    --dot-color: #D7E6E1;
+    --card-bg: #FFFFFF;
+    --card-border: #CBD5E1;
+
+    --primary: #059669;        /* Lab Emerald */
+    --primary-hover: #047857;
+    --primary-light: #ECFDF5;
+    --cyan: #0284C7;           /* Bio-Cyan */
+    --cyan-light: #F0F9FF;
+    --teal: #0D9488;           /* Teal */
+    --teal-light: #F0FDFA;
+    --amber: #D97706;          /* Solar Amber */
+    --amber-light: #FFFBEB;
+    --crimson: #DC2626;        /* Hazard Crimson */
+    --crimson-light: #FEF2F2;
+
+    --text-main: #0F172A;
+    --text-sub: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100vw;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-workspace);
+    background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+    background-size: 20px 20px;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 960px) {
+    html, body {
+      height: 100vh;
+      overflow: hidden;
+    }
+  }
+
+  /* A. NAVIGATION MENU (VÙNG DUY NHẤT DÙNG #0B2B4D VÀ #FF6036) */
+  .top-nav {
+    background-color: var(--nav-navy);
+    color: #FFFFFF;
+    padding: 0 20px;
+    min-height: 54px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px solid #071D36;
+    z-index: 20;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+  }
+
+  .logo-badge {
+    width: 34px;
+    height: 38px;
+    background: #FFFFFF;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .brand-text .hp { color: var(--nav-coral); }
+  .brand-text .verse { color: #FFFFFF; }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #CBD5E1;
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .breadcrumb strong { color: #FFFFFF; font-weight: 600; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    flex-wrap: wrap;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 12px 13px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-tab:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-tab.active {
+    color: #FFFFFF;
+    border-bottom-color: var(--nav-coral);
+    background-color: rgba(255, 96, 54, 0.16);
+  }
+
+  .tab-badge {
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+  }
+
+  .nav-tab.active .tab-badge {
+    background: var(--nav-coral);
+    color: #FFFFFF;
+  }
+
+  .nav-sound-btn {
+    background: rgba(255, 96, 54, 0.22);
+    border: 1px solid var(--nav-coral);
+    border-radius: 6px;
+    padding: 5px 10px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .nav-sound-btn.muted {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #CBD5E1;
+  }
+
+  /* B. KHÔNG GIAN BÀI HỌC TOÀN MÀN HÌNH (30% / 70%) */
+  .main-container {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lab-grid {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 30% calc(70% - 12px);
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 959px) {
+    .lab-grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 0;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #E2E8F0;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .title-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--primary);
+  }
+
+  .panel-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 3px;
+  }
+
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .control-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill {
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pill.emerald { background: var(--primary-light); color: var(--primary); border: 1px solid #A7F3D0; }
+  .pill.cyan { background: var(--cyan-light); color: var(--cyan); border: 1px solid #BAE6FD; }
+  .pill.amber { background: var(--amber-light); color: var(--amber); border: 1px solid #FDE68A; }
+  .pill.crimson { background: var(--crimson-light); color: var(--crimson); border: 1px solid #FECACA; }
+
+  .btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+  .choice-btn {
+    padding: 7px 8px;
+    border: 1px solid var(--card-border);
+    background: #F8FAFC;
+    color: var(--text-sub);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    line-height: 1.25;
+  }
+
+  .choice-btn:hover {
+    border-color: var(--primary);
+    color: var(--text-main);
+  }
+
+  .choice-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+
+  .choice-btn.cyan-btn.active {
+    background: var(--cyan-light);
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px var(--cyan);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-primary:disabled { background: #94A3B8; cursor: not-allowed; }
+
+  .btn-secondary {
+    background: #FFFFFF;
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    border-radius: 7px;
+    padding: 7px 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .btn-secondary:hover { background: #F1F5F9; border-color: #94A3B8; }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+    height: 6px;
+    background: #E2E8F0;
+    border-radius: 4px;
+  }
+
+  .range-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--text-sub);
+  }
+
+  .calc-card {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .calc-eq {
+    background: #FFFFFF;
+    border: 1px solid #A7F3D0;
+    border-radius: 6px;
+    padding: 7px 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .warn-banner {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: var(--amber-light);
+    color: var(--amber);
+    border: 1px solid #FDE68A;
+    display: none;
+  }
+
+  .warn-banner.show { display: block; }
+
+  /* RIGHT VISUAL STAGE (70%) */
+  .stage-card { justify-content: space-between; }
+
+  .stage-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .instrument-cluster {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .digital-meter {
+    background: #0F172A;
+    color: #34D399;
+    border: 2px solid #475569;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 800;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .digital-meter .lcd-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 9.5px;
+    color: #94A3B8;
+    text-transform: uppercase;
+  }
+
+  .stage-viewport {
+    flex: 1;
+    min-height: 320px;
+    width: 100%;
+    position: relative;
+    background: #F8FBFA;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* CONCLUSION BOX */
+  .conclusion-box {
+    background: var(--teal-light);
+    border: 1px solid #99F6E4;
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 8px 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    flex-shrink: 0;
+  }
+
+  .conclusion-box.warn {
+    background: var(--amber-light);
+    border-color: #FDE68A;
+    border-left-color: var(--amber);
+  }
+
+  .conclusion-tag {
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+
+  .conclusion-box.warn .conclusion-tag { background: var(--amber); }
+
+  .footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-sub);
+    padding: 6px 14px;
+    border-top: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+</head>
+<body>
+
+  <!-- A. NAVIGATION MENU -->
+  <header class="top-nav">
+    <div class="brand-area">
+      <div class="logo-badge" title="HPEduVerse">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="32" viewBox="0 0 468 545" role="img" aria-label="HPEduVerse">
+          <g transform="translate(20,20)" shape-rendering="geometricPrecision">
+            <polygon points="121,156 82,179 83,360 122,383 122,323 176,322 177,417 216,439 216,245 177,223 177,279 123,280" fill="#0B2B4D"/>
+            <polygon points="296,143 223,181 223,224 296,183" fill="#0B2B4D"/>
+            <polygon points="15,142 76,106 112,125 50,161 50,366 216,472 398,366 398,161 340,127 376,110 427,140 427,388 216,505 15,385" fill="#0B2B4D"/>
+            <polygon points="88,90 221,10 358,90 333,103 333,145 337,154 339,180 316,180 317,152 322,145 320,109 220,160" fill="#0B2B4D"/>
+            <polygon points="148,141 148,183 222,225 222,181" fill="#FF6036"/>
+            <path d="M 336,191 L 224,245 L 224,439 L 264,415 L 264,346 L 337,346 L 368,318 L 368,211 Z M 326,236 L 327,304 L 276,305 L 274,264 Z" fill="#FF6036" fill-rule="evenodd"/>
+          </g>
+        </svg>
+      </div>
+      <div class="brand-text"><span class="hp">HPEdu</span><span class="verse">Verse</span></div>
+      <div class="breadcrumb">
+        <span>ScienceLab</span>
+        <span>▸</span>
+        <span>KHTN 6</span>
+        <span>▸</span>
+        <strong>Bài 5: Đo chiều dài</strong>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" id="tab-btn-1" onclick="switchTab(1)">
+          <span class="tab-badge">TN 1</span> Đo chiều dài &amp; Sai số đặt mắt
+        </button>
+        <button class="nav-tab" id="tab-btn-2" onclick="switchTab(2)">
+          <span class="tab-badge">TN 2</span> Đo thể tích vật rắn (Hình 5.4)
+        </button>
+      </nav>
+      <button class="nav-sound-btn" id="btn-sound" onclick="toggleSound()" title="Bật/tắt âm thanh hiện tượng vật lí">
+        <span id="sound-icon">🔊</span> <span id="sound-text">Âm thanh: BẬT</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- B. MAIN LAB WORKSPACE -->
+  <main class="main-container">
+    <div class="lab-grid">
+
+      <!-- LEFT CONTROL PANEL (~30%) -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-dot"></span> <span id="ctrl-heading">Điều khiển phép đo chiều dài</span></div>
+        </div>
+
+        <!-- TAB 1 CONTROLS -->
+        <div id="ctrl-1" class="panel-body">
+          <div class="control-group">
+            <div class="control-label"><span>1. Chọn vật cần đo (SGK tr. 17–18)</span></div>
+            <div class="btn-row-3">
+              <button class="choice-btn active" id="btn-obj-leaf" onclick="setMeasureObj('leaf')">🌿 Chiếc lá<br><small>Hình 5.3</small></button>
+              <button class="choice-btn" id="btn-obj-illusion" onclick="setMeasureObj('illusion')">👁️ Ảo giác<br><small>AB &amp; CD</small></button>
+              <button class="choice-btn" id="btn-obj-pencil" onclick="setMeasureObj('pencil')">✏️ Bút chì<br><small>7,3 cm</small></button>
+            </div>
+            <div id="illusion-subrow" class="btn-row-2" style="display:none; margin-top:4px;">
+              <button class="choice-btn cyan-btn active" id="btn-ill-a" onclick="setIllusionType('a')">Hình a) Vòng tròn</button>
+              <button class="choice-btn cyan-btn" id="btn-ill-b" onclick="setIllusionType('b')">Hình b) Đường hội tụ</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>2. Chọn loại thước (Hình 5.2)</span>
+              <span class="pill cyan" id="lbl-ruler-spec">GHĐ 10 cm · ĐCNN 0,1 cm</span>
+            </div>
+            <div class="btn-row-3">
+              <button class="choice-btn" id="btn-r-1" onclick="setRulerStep(1)">Thước A<br><small>ĐCNN 1 cm</small></button>
+              <button class="choice-btn" id="btn-r-05" onclick="setRulerStep(0.5)">Thước B<br><small>ĐCNN 0,5 cm</small></button>
+              <button class="choice-btn active" id="btn-r-01" onclick="setRulerStep(0.1)">Thước C<br><small>ĐCNN 0,1 cm</small></button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>3. Vị trí vạch 0 của thước (kéo trực tiếp)</span>
+              <span class="pill emerald" id="lbl-ruler-offset">0,0 cm (Đúng)</span>
+            </div>
+            <input type="range" id="slider-ruler-x" min="-1.5" max="1.5" step="0.1" value="0" oninput="setRulerOffset(Number(this.value))">
+            <div class="range-ticks"><span>Lệch trái (-1,5)</span><span>0,0 (Chuẩn)</span><span>Lệch phải (+1,5)</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>4. Góc đặt mắt quan sát (Hình 5.3)</span>
+              <span class="pill emerald" id="lbl-eye-angle">0° (Vuông góc)</span>
+            </div>
+            <input type="range" id="slider-eye" min="-40" max="40" step="2" value="0" oninput="setEyeAngle(Number(this.value))">
+            <div class="range-ticks"><span>-40° (Xiên trái)</span><span>0° (Chuẩn)</span><span>+40° (Xiên phải)</span></div>
+          </div>
+
+          <div class="warn-banner" id="t1-warn-banner">⚠ Đặt thước chưa khớp vạch 0 hoặc đặt mắt bị xiên!</div>
+
+          <div class="btn-row-2">
+            <button class="btn-primary" onclick="snapPerfectMeasure()">✓ Căn chuẩn vạch 0 &amp; mắt 0°</button>
+            <button class="btn-secondary" onclick="resetCurrent()">↺ Làm lại</button>
+          </div>
+        </div>
+
+        <!-- TAB 2 CONTROLS -->
+        <div id="ctrl-2" class="panel-body" style="display:none;">
+          <div class="control-group">
+            <div class="control-label"><span>1. Chọn phương pháp đo (Hình 5.4)</span></div>
+            <div class="btn-row-2">
+              <button class="choice-btn active" id="btn-vol-a" onclick="setVolMode('cylinder')">a) Bỏ lọt bình<br><small>Bình chia độ</small></button>
+              <button class="choice-btn cyan-btn" id="btn-vol-b" onclick="setVolMode('overflow')">b) Không bỏ lọt<br><small>Dùng bình tràn</small></button>
+            </div>
+          </div>
+
+          <!-- Sub-controls for Mode (a): Graduated Cylinder -->
+          <div id="vol-ctrl-a" style="display:flex; flex-direction:column; gap:9px;">
+            <div class="control-group">
+              <div class="control-label"><span>2. Chọn vật rắn không thấm nước</span></div>
+              <div class="btn-row-3">
+                <button class="choice-btn active" id="btn-s-stone" onclick="setSmallSample('stone')">🪨 Đá nhỏ<br><small>16 cm³</small></button>
+                <button class="choice-btn" id="btn-s-iron" onclick="setSmallSample('iron')">⚪ Bi sắt<br><small>10 cm³</small></button>
+                <button class="choice-btn" id="btn-s-copper" onclick="setSmallSample('copper')">🟫 Đồng<br><small>24 cm³</small></button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>3. Mực nước ban đầu V₁</span>
+                <span class="pill cyan" id="lbl-v1">50 mL</span>
+              </div>
+              <input type="range" id="slider-v1" min="40" max="65" step="5" value="50" oninput="setV1(Number(this.value))">
+              <div class="range-ticks"><span>40 mL</span><span>50 mL</span><span>65 mL</span></div>
+            </div>
+
+            <button class="btn-primary" id="btn-drop-cyl" onclick="toggleCylinderDrop()">⬇ Thả từ từ vật vào bình chia độ</button>
+          </div>
+
+          <!-- Sub-controls for Mode (b): Overflow Can -->
+          <div id="vol-ctrl-b" style="display:none; flex-direction:column; gap:9px;">
+            <div class="control-group">
+              <div class="control-label"><span>2. Chọn hòn đá lớn (không bỏ lọt)</span></div>
+              <div class="btn-row-2">
+                <button class="choice-btn active" id="btn-l-32" onclick="setLargeStone(32)">🪨 Hòn đá 1 (32 cm³)</button>
+                <button class="choice-btn" id="btn-l-45" onclick="setLargeStone(45)">🪨 Hòn đá 2 (45 cm³)</button>
+              </div>
+            </div>
+            <button class="btn-primary" id="btn-ov-drop" onclick="runOverflowStep1()">Bước 1: ⬇ Thả đá vào bình tràn</button>
+            <button class="btn-secondary" id="btn-ov-pour" onclick="runOverflowStep2()" disabled>Bước 2: 🫗 Rót sang bình chia độ</button>
+          </div>
+
+          <div class="calc-card">
+            <div class="control-label">
+              <span>Công thức &amp; Kết quả đo</span>
+              <span class="pill emerald">1 mL = 1 cm³</span>
+            </div>
+            <div class="calc-eq" id="vol-calc-eq">V = V₂ − V₁ = ? cm³</div>
+          </div>
+
+          <button class="btn-secondary" onclick="resetCurrent()">↺ Làm lại thí nghiệm</button>
+        </div>
+      </section>
+
+      <!-- RIGHT VISUAL STAGE (~70%) -->
+      <section class="card stage-card">
+        <div class="stage-toolbar">
+          <div class="card-title">
+            <span class="title-dot" style="background:var(--cyan);"></span>
+            <span id="stage-heading">Bàn thực hành: Đo chiều dài chiếc lá (Hình 5.3 SGK)</span>
+          </div>
+          <div class="instrument-cluster">
+            <div class="digital-meter"><span class="lcd-tag" id="lcd-1-tag">GHĐ / ĐCNN</span><span id="lcd-1-val">10 / 0,1 cm</span></div>
+            <div class="digital-meter"><span class="lcd-tag" id="lcd-2-tag">GÓC MẮT</span><span id="lcd-2-val">0°</span></div>
+            <div class="digital-meter"><span class="lcd-tag" id="lcd-3-tag">ĐỌC KẾT QUẢ</span><span id="lcd-3-val">5,6 cm</span></div>
+          </div>
+        </div>
+
+        <div class="stage-viewport">
+          <svg id="lab-svg" viewBox="0 0 840 390" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Mặt bàn gỗ sáng phòng thí nghiệm -->
+              <linearGradient id="wood-bench" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E7D7C1"/>
+                <stop offset="35%" stop-color="#D6BE9F"/>
+                <stop offset="100%" stop-color="#B89B74"/>
+              </linearGradient>
+              <!-- Thước nhựa trong suốt ánh xanh nhẹ -->
+              <linearGradient id="ruler-plastic" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.88"/>
+                <stop offset="45%" stop-color="#BAE6FD" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.85"/>
+              </linearGradient>
+              <!-- Phản quang thủy tinh bình chia độ & bình tràn -->
+              <linearGradient id="glass-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.62"/>
+                <stop offset="16%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+                <stop offset="78%" stop-color="#94A3B8" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+              </linearGradient>
+              <!-- Nước màu xanh trong -->
+              <linearGradient id="water-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.68"/>
+                <stop offset="100%" stop-color="#0284C7" stop-opacity="0.82"/>
+              </linearGradient>
+              <!-- ClipPath cho Kính lúp phóng đại đầu vạch đo -->
+              <clipPath id="loupe-clip">
+                <circle cx="715" cy="92" r="72"/>
+              </clipPath>
+              <filter id="soft-shadow" x="-12%" y="-12%" width="124%" height="130%">
+                <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.14"/>
+              </filter>
+            </defs>
+            <g id="stage-root"></g>
+          </svg>
+        </div>
+
+        <!-- HỘP HIỆN TƯỢNG & KẾT LUẬN KHOA HỌC -->
+        <div class="conclusion-box" id="conclusion-box">
+          <span class="conclusion-tag" id="conclusion-tag">Hiện tượng &amp; Kết luận</span>
+          <div id="conclusion-text">
+            Thước đặt đúng vạch 0 và mắt nhìn vuông góc (0°): kết quả đo chiều dài chiếc lá là <strong>5,6 cm</strong>. Hãy thử kéo thanh trượt <strong>Góc đặt mắt</strong> để quan sát sai số thị sai!
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    HPEduVerse · ScienceLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+<script>
+  // =========================================================================
+  // 1. REALISTIC PHENOMENON-ONLY AUDIO (WEB AUDIO API - NO UI CLICK/BEEP!)
+  // =========================================================================
+  let soundEnabled = true;
+  let audioCtx = null;
+  let lastSlideSoundTs = 0;
+
+  function ensureAudio() {
+    if (!soundEnabled) return null;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  ['pointerdown', 'keydown'].forEach(evt => {
+    window.addEventListener(evt, () => { if (soundEnabled) ensureAudio(); }, { once: true });
+  });
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const btn = document.getElementById('btn-sound');
+    btn.classList.toggle('muted', !soundEnabled);
+    document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+    document.getElementById('sound-text').textContent = soundEnabled ? 'Âm thanh: BẬT' : 'Âm thanh: TẮT';
+    if (soundEnabled) ensureAudio();
+  }
+
+  // Tiếng ma sát nhẹ khi kéo thước nhựa trượt trên mặt bàn
+  function playRulerSlideSound() {
+    if (!soundEnabled) return;
+    const nowMs = performance.now();
+    if (nowMs - lastSlideSoundTs < 75) return;
+    lastSlideSoundTs = nowMs;
+    const ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const bufSize = Math.floor(ctx.sampleRate * 0.045);
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * 0.4;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.value = 1400;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.045, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+    src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+    src.start(now);
+  }
+
+  // Tiếng nước "tõm" khi thả vật rắn chìm vào nước
+  function playWaterPlop() {
+    if (!soundEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(220, now);
+    osc.frequency.exponentialRampToValueAtTime(640, now + 0.11);
+    g.gain.setValueAtTime(0.18, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.14);
+  }
+
+  // Tiếng nước chảy róc rách khi tràn qua vòi hoặc rót vào bình chia độ
+  function playWaterStream(durationSec = 0.7) {
+    if (!soundEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const bufSize = Math.floor(ctx.sampleRate * durationSec);
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(850, now);
+    flt.frequency.linearRampToValueAtTime(1450, now + durationSec);
+    flt.Q.value = 1.8;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.09, now + 0.08);
+    g.gain.setValueAtTime(0.08, now + durationSec - 0.15);
+    g.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+    src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+    src.start(now);
+  }
+
+  // =========================================================================
+  // 2. STATE & CONSTANTS
+  // =========================================================================
+  let currentTab = 1;
+
+  // TAB 1 STATE (1 cm = 52 px on SVG)
+  const PX_PER_CM = 52;
+  const OBJ_START_X = 130; // Vật mẫu luôn bắt đầu tại x = 130
+  const MEASURE_OBJS = {
+    leaf:     { name: 'Chiếc lá xanh (Hình 5.3)', lenCm: 5.6 },
+    illusion: { name: 'Ảo giác AB & CD (Mở đầu)', lenCm: 4.0 },
+    pencil:   { name: 'Bút chì gỗ', lenCm: 7.3 }
+  };
+  let measureObj = 'leaf';
+  let illusionType = 'a';    // 'a' (vòng tròn) | 'b' (đường hội tụ)
+  let rulerStep = 0.1;       // 1 | 0.5 | 0.1 cm
+  let rulerOffsetCm = 0.0;   // -1.5 .. +1.5 cm (0.0 là vạch 0 khớp đầu vật)
+  let eyeAngleDeg = 0;       // -40 .. +40 độ
+  let isDraggingRuler = false;
+  let dragStartX = 0;
+  let dragInitOffset = 0;
+
+  // TAB 2 STATE
+  let volMode = 'cylinder';  // 'cylinder' | 'overflow'
+  const SMALL_SAMPLES = {
+    stone:  { name: 'Hòn đá nhỏ', vol: 16, color: '#64748B' },
+    iron:   { name: 'Viên bi sắt', vol: 10, color: '#334155' },
+    copper: { name: 'Khối đồng', vol: 24, color: '#B45309' }
+  };
+  let smallSample = 'stone';
+  let v1Ml = 50;
+  let cylDropped = false;
+  let cylDropProg = 0;       // 0..1 smooth animation
+  let cylBubbles = [];
+
+  // Mode (b) Overflow Can state
+  let largeStoneVol = 32;    // 32 | 45 cm³
+  let ovStep = 0;            // 0: sẵn sàng, 1: đang/đã thả đá chảy tràn, 2: đã rót sang bình chia độ
+  let ovStreamProg = 0;      // 0..1
+  let ovPourProg = 0;        // 0..1
+
+  // --- HPEDU CORE BRIDGE ---
+  window.HPEduSimAPI = {
+    getInfo: () => ({
+      module: 'ScienceLab',
+      subject: 'KHTN 6',
+      lesson: 'Bài 5: Đo chiều dài',
+      activeTab: currentTab,
+      soundEnabled
+    }),
+    setTab: (id) => { if ([1, 2].includes(Number(id))) switchTab(Number(id)); },
+    reset: () => resetCurrent()
+  };
+
+  function emitEvent(action, payload = {}) {
+    try {
+      window.parent.postMessage({
+        type: 'HPEDU_SIM_EVENT',
+        module: 'ScienceLab',
+        lesson: 'khtn6_bai5',
+        payload: { action, tab: currentTab, ...payload }
+      }, '*');
+    } catch (e) {}
+  }
+
+  // --- TAB SWITCHING ---
+  function switchTab(tabId) {
+    currentTab = tabId;
+    [1, 2].forEach(id => {
+      document.getElementById(`tab-btn-${id}`).classList.toggle('active', id === tabId);
+      document.getElementById(`ctrl-${id}`).style.display = (id === tabId) ? 'flex' : 'none';
+    });
+    if (tabId === 1) {
+      document.getElementById('ctrl-heading').textContent = 'Điều khiển phép đo chiều dài';
+      document.getElementById('lcd-1-tag').textContent = 'GHĐ / ĐCNN';
+      document.getElementById('lcd-2-tag').textContent = 'GÓC MẮT';
+      document.getElementById('lcd-3-tag').textContent = 'ĐỌC KẾT QUẢ';
+      updateTab1UI();
+    } else {
+      document.getElementById('ctrl-heading').textContent = 'Điều khiển đo thể tích (Hình 5.4)';
+      document.getElementById('lcd-1-tag').textContent = 'MỰC V₁';
+      document.getElementById('lcd-2-tag').textContent = 'MỰC V₂';
+      document.getElementById('lcd-3-tag').textContent = 'THỂ TÍCH V';
+      updateTab2UI();
+    }
+    emitEvent('TAB_CHANGE', { tabId });
+  }
+
+  function resetCurrent() {
+    if (currentTab === 1) {
+      rulerOffsetCm = 0;
+      eyeAngleDeg = 0;
+      document.getElementById('slider-ruler-x').value = 0;
+      document.getElementById('slider-eye').value = 0;
+      updateTab1UI();
+    } else {
+      cylDropped = false;
+      cylDropProg = 0;
+      cylBubbles = [];
+      ovStep = 0;
+      ovStreamProg = 0;
+      ovPourProg = 0;
+      updateTab2UI();
+    }
+    emitEvent('RESET');
+  }
+
+  // =========================================================================
+  // 3. TAB 1: LENGTH MEASUREMENT & PARALLAX ERROR
+  // =========================================================================
+  function setMeasureObj(k) {
+    measureObj = k;
+    ['leaf', 'illusion', 'pencil'].forEach(id => document.getElementById(`btn-obj-${id}`).classList.toggle('active', id === k));
+    document.getElementById('illusion-subrow').style.display = (k === 'illusion') ? 'grid' : 'none';
+    updateTab1UI();
+  }
+
+  function setIllusionType(t) {
+    illusionType = t;
+    document.getElementById('btn-ill-a').classList.toggle('active', t === 'a');
+    document.getElementById('btn-ill-b').classList.toggle('active', t === 'b');
+    updateTab1UI();
+  }
+
+  function setRulerStep(step) {
+    rulerStep = step;
+    document.getElementById('btn-r-1').classList.toggle('active', step === 1);
+    document.getElementById('btn-r-05').classList.toggle('active', step === 0.5);
+    document.getElementById('btn-r-01').classList.toggle('active', step === 0.1);
+    updateTab1UI();
+  }
+
+  function setRulerOffset(val) {
+    const next = Math.max(-1.5, Math.min(1.5, Number(val.toFixed(1))));
+    if (next !== rulerOffsetCm) playRulerSlideSound();
+    rulerOffsetCm = next;
+    document.getElementById('slider-ruler-x').value = rulerOffsetCm;
+    updateTab1UI();
+  }
+
+  function setEyeAngle(deg) {
+    eyeAngleDeg = deg;
+    document.getElementById('slider-eye').value = deg;
+    updateTab1UI();
+  }
+
+  function snapPerfectMeasure() {
+    rulerOffsetCm = 0;
+    eyeAngleDeg = 0;
+    document.getElementById('slider-ruler-x').value = 0;
+    document.getElementById('slider-eye').value = 0;
+    updateTab1UI();
+  }
+
+  function getTab1Reading() {
+    const trueLen = MEASURE_OBJS[measureObj].lenCm;
+    // Parallax shift on ruler: tan(angle) * gap (approx 0.65 cm gap between object tip & ruler scale)
+    const rad = (eyeAngleDeg * Math.PI) / 180;
+    const parallaxCm = Math.tan(rad) * 0.68;
+    // Apparent mark on ruler = trueLen - rulerOffsetCm - parallaxCm
+    const rawMark = trueLen - rulerOffsetCm - parallaxCm;
+    // Round to nearest ĐCNN
+    const rounded = Math.round(rawMark / rulerStep) * rulerStep;
+    const decimals = rulerStep === 1 ? 0 : 1;
+    return {
+      trueLen,
+      rawMark,
+      parallaxCm,
+      displayVal: rounded.toFixed(decimals).replace('.', ',') + ' cm',
+      isAligned: Math.abs(rulerOffsetCm) < 0.05,
+      isPerp: Math.abs(eyeAngleDeg) <= 2
+    };
+  }
+
+  function updateTab1UI() {
+    const r = getTab1Reading();
+    const stepStr = rulerStep === 1 ? '1' : rulerStep.toFixed(1).replace('.', ',');
+    document.getElementById('lbl-ruler-spec').textContent = `GHĐ 10 cm · ĐCNN ${stepStr} cm`;
+    document.getElementById('stage-heading').textContent = `Bàn thực hành: Đo chiều dài ${MEASURE_OBJS[measureObj].name}`;
+
+    const offPill = document.getElementById('lbl-ruler-offset');
+    offPill.textContent = r.isAligned ? '0,0 cm (Chuẩn)' : `${rulerOffsetCm > 0 ? '+' : ''}${rulerOffsetCm.toFixed(1).replace('.', ',')} cm (Lệch)`;
+    offPill.className = 'pill ' + (r.isAligned ? 'emerald' : 'amber');
+
+    const eyePill = document.getElementById('lbl-eye-angle');
+    eyePill.textContent = r.isPerp ? '0° (Vuông góc)' : `${eyeAngleDeg > 0 ? '+' : ''}${eyeAngleDeg}° (Nhìn xiên)`;
+    eyePill.className = 'pill ' + (r.isPerp ? 'emerald' : 'amber');
+
+    document.getElementById('lcd-1-val').textContent = `10 / ${stepStr} cm`;
+    document.getElementById('lcd-2-val').textContent = `${eyeAngleDeg > 0 ? '+' : ''}${eyeAngleDeg}°`;
+    document.getElementById('lcd-3-val').textContent = r.displayVal;
+
+    const warn = document.getElementById('t1-warn-banner');
+    const cBox = document.getElementById('conclusion-box');
+    const cTxt = document.getElementById('conclusion-text');
+
+    if (!r.isAligned || !r.isPerp) {
+      warn.classList.add('show');
+      cBox.classList.add('warn');
+      let reasons = [];
+      if (!r.isAligned) reasons.push('vạch số 0 chưa ngang với đầu vật');
+      if (!r.isPerp) reasons.push(`đặt mắt nhìn xiên (${eyeAngleDeg}°) gây sai số thị sai`);
+      cTxt.innerHTML = `<strong>Cảnh báo thao tác sai:</strong> Phép đo bị sai lệch (${r.displayVal} thay vì ${r.trueLen.toFixed(1).replace('.', ',')} cm) do <strong>${reasons.join(' và ')}</strong>. Cần đặt thước đúng vạch 0 và nhìn vuông góc với cạnh thước!`;
+    } else {
+      warn.classList.remove('show');
+      cBox.classList.remove('warn');
+      if (measureObj === 'illusion') {
+        cTxt.innerHTML = `<strong>Kiểm chứng ảo giác (SGK tr. 17):</strong> Dù giác quan dễ cảm nhận sai độ dài, dùng thước đo chính xác cho thấy <strong>AB = CD = 4,0 cm</strong>. Do đó cần dùng dụng cụ đo để xác định chính xác.`;
+      } else {
+        cTxt.innerHTML = `<strong>Phép đo chuẩn (5 bước SGK):</strong> Đặt vạch 0 ngang đầu vật và mắt nhìn vuông góc (0°), đọc theo vạch chia gần nhất (ĐCNN ${stepStr} cm) được kết quả <strong>${r.displayVal}</strong>.`;
+      }
+    }
+  }
+
+  // Ruler dragging on SVG
+  const labSvg = document.getElementById('lab-svg');
+  function getSvgPt(e) {
+    const pt = labSvg.createSVGPoint();
+    const cx = e.touches ? e.touches[0].clientX : e.clientX;
+    const cy = e.touches ? e.touches[0].clientY : e.clientY;
+    pt.x = cx; pt.y = cy;
+    const ctm = labSvg.getScreenCTM();
+    return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 0, y: 0 };
+  }
+  labSvg.addEventListener('mousedown', (e) => {
+    if (currentTab !== 1) return;
+    const p = getSvgPt(e);
+    if (p.y >= 245 && p.y <= 325) {
+      isDraggingRuler = true;
+      dragStartX = p.x;
+      dragInitOffset = rulerOffsetCm;
+    }
+  });
+  labSvg.addEventListener('touchstart', (e) => {
+    if (currentTab !== 1) return;
+    const p = getSvgPt(e);
+    if (p.y >= 245 && p.y <= 325) {
+      isDraggingRuler = true;
+      dragStartX = p.x;
+      dragInitOffset = rulerOffsetCm;
+      if (e.cancelable) e.preventDefault();
+    }
+  }, { passive: false });
+  window.addEventListener('mousemove', (e) => {
+    if (!isDraggingRuler) return;
+    const dxCm = (getSvgPt(e).x - dragStartX) / PX_PER_CM;
+    setRulerOffset(dragInitOffset + dxCm);
+  });
+  window.addEventListener('touchmove', (e) => {
+    if (!isDraggingRuler) return;
+    const dxCm = (getSvgPt(e).x - dragStartX) / PX_PER_CM;
+    setRulerOffset(dragInitOffset + dxCm);
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  window.addEventListener('mouseup', () => { isDraggingRuler = false; });
+  window.addEventListener('touchend', () => { isDraggingRuler = false; });
+
+  // =========================================================================
+  // 4. TAB 2: VOLUME MEASUREMENT (GRADUATED CYLINDER & OVERFLOW CAN)
+  // =========================================================================
+  function setVolMode(m) {
+    volMode = m;
+    document.getElementById('btn-vol-a').classList.toggle('active', m === 'cylinder');
+    document.getElementById('btn-vol-b').classList.toggle('active', m === 'overflow');
+    document.getElementById('vol-ctrl-a').style.display = (m === 'cylinder') ? 'flex' : 'none';
+    document.getElementById('vol-ctrl-b').style.display = (m === 'overflow') ? 'flex' : 'none';
+    resetCurrent();
+  }
+
+  function setSmallSample(k) {
+    smallSample = k;
+    ['stone', 'iron', 'copper'].forEach(id => document.getElementById(`btn-s-${id}`).classList.toggle('active', id === k));
+    cylDropped = false; cylDropProg = 0; cylBubbles = [];
+    updateTab2UI();
+  }
+
+  function setV1(val) {
+    v1Ml = val;
+    document.getElementById('lbl-v1').textContent = `${val} mL`;
+    updateTab2UI();
+  }
+
+  function toggleCylinderDrop() {
+    cylDropped = !cylDropped;
+    if (cylDropped) {
+      playWaterPlop();
+      for (let i = 0; i < 6; i++) {
+        cylBubbles.push({ x: 420 + (Math.random() - 0.5) * 32, y: 315, r: 2 + Math.random() * 2.5, vy: 45 + Math.random() * 25 });
+      }
+    }
+    updateTab2UI();
+  }
+
+  function setLargeStone(vol) {
+    largeStoneVol = vol;
+    document.getElementById('btn-l-32').classList.toggle('active', vol === 32);
+    document.getElementById('btn-l-45').classList.toggle('active', vol === 45);
+    ovStep = 0; ovStreamProg = 0; ovPourProg = 0;
+    updateTab2UI();
+  }
+
+  function runOverflowStep1() {
+    if (ovStep >= 1) return;
+    ovStep = 1;
+    ovStreamProg = 0;
+    playWaterPlop();
+    setTimeout(() => playWaterStream(0.85), 180);
+    updateTab2UI();
+  }
+
+  function runOverflowStep2() {
+    if (ovStep !== 1 || ovStreamProg < 0.95) return;
+    ovStep = 2;
+    ovPourProg = 0;
+    playWaterStream(0.75);
+    updateTab2UI();
+  }
+
+  function updateTab2UI() {
+    const cBox = document.getElementById('conclusion-box');
+    const cTxt = document.getElementById('conclusion-text');
+    cBox.classList.remove('warn');
+
+    if (volMode === 'cylinder') {
+      const s = SMALL_SAMPLES[smallSample];
+      const v2 = v1Ml + (cylDropped ? s.vol : 0);
+      document.getElementById('stage-heading').textContent = 'Đo thể tích vật rắn bỏ lọt bình chia độ (Hình 5.4a)';
+      document.getElementById('btn-drop-cyl').textContent = cylDropped ? '⬆ Kéo vật ra khỏi bình chia độ' : '⬇ Thả từ từ vật vào bình chia độ';
+      document.getElementById('lcd-1-val').textContent = `${v1Ml} mL`;
+      document.getElementById('lcd-2-val').textContent = cylDropped ? `${v2} mL` : '—';
+      document.getElementById('lcd-3-val').textContent = cylDropped ? `${s.vol} cm³` : '—';
+      document.getElementById('vol-calc-eq').textContent = cylDropped
+        ? `V = V₂ − V₁ = ${v2} − ${v1Ml} = ${s.vol} mL = ${s.vol} cm³`
+        : `V = V₂ − V₁ (Hãy thả vật vào bình)`;
+
+      cTxt.innerHTML = cylDropped
+        ? `<strong>Kết luận (Hình 5.4a):</strong> Khi thả chìm <strong>${s.name}</strong> vào bình chia độ, mực nước dâng từ <strong>${v1Ml} mL</strong> lên <strong>${v2} mL</strong>. Thể tích vật là <strong>V = ${v2} − ${v1Ml} = ${s.vol} cm³</strong>.`
+        : `Bấm <strong>Thả từ từ vật vào bình chia độ</strong> để đo thể tích phần nước bị <strong>${s.name}</strong> chiếm chỗ.`;
+    } else {
+      document.getElementById('stage-heading').textContent = 'Đo thể tích vật rắn không bỏ lọt bằng Bình tràn (Hình 5.4b)';
+      document.getElementById('btn-ov-drop').disabled = (ovStep >= 1);
+      document.getElementById('btn-ov-pour').disabled = (ovStep !== 1 || ovStreamProg < 0.95);
+
+      document.getElementById('lcd-1-val').textContent = 'Đầy vòi';
+      document.getElementById('lcd-2-val').textContent = ovStep >= 1 ? `${largeStoneVol} mL` : '0 mL';
+      document.getElementById('lcd-3-val').textContent = ovStep === 2 ? `${largeStoneVol} cm³` : '—';
+      document.getElementById('vol-calc-eq').textContent = ovStep === 2
+        ? `V vật = V nước tràn = ${largeStoneVol} mL = ${largeStoneVol} cm³`
+        : (ovStep === 1 ? 'Nước đã tràn sang bình chứa → Bấm Bước 2' : 'Thả hòn đá lớn vào bình tràn (Bước 1)');
+
+      if (ovStep === 0) {
+        cTxt.innerHTML = 'Bình tràn đã đổ đầy nước tới sát miệng vòi. Bấm <strong>Bước 1: Thả đá vào bình tràn</strong> để hứng phần nước tràn ra vào bình chứa.';
+      } else if (ovStep === 1) {
+        cTxt.innerHTML = 'Hòn đá chìm trong bình tràn đẩy một lượng nước đúng bằng thể tích của nó chảy sang bình chứa. Bấm <strong>Bước 2: Rót sang bình chia độ</strong> để đọc thể tích!';
+      } else {
+        cTxt.innerHTML = `<strong>Kết luận (Hình 5.4b):</strong> Đổ nước từ bình chứa sang bình chia độ đọc được <strong>${largeStoneVol} mL</strong>. Vậy thể tích hòn đá là <strong>V = ${largeStoneVol} cm³</strong>.`;
+      }
+    }
+  }
+
+  // =========================================================================
+  // 5. ANIMATION LOOP & REALISTIC SVG RENDERERS
+  // =========================================================================
+  let lastTs = performance.now();
+
+  function animLoop(now) {
+    const dt = Math.min((now - lastTs) / 1000, 0.05);
+    lastTs = now;
+
+    if (currentTab === 2) {
+      if (volMode === 'cylinder') {
+        const target = cylDropped ? 1 : 0;
+        cylDropProg += (target - cylDropProg) * Math.min(1, dt * 5.5);
+        for (let i = cylBubbles.length - 1; i >= 0; i--) {
+          cylBubbles[i].y -= cylBubbles[i].vy * dt;
+          if (cylBubbles[i].y < 140) cylBubbles.splice(i, 1);
+        }
+      } else {
+        if (ovStep === 1 && ovStreamProg < 1) {
+          ovStreamProg = Math.min(1, ovStreamProg + dt * 1.15);
+          if (ovStreamProg >= 0.95) updateTab2UI();
+        }
+        if (ovStep === 2 && ovPourProg < 1) {
+          ovPourProg = Math.min(1, ovPourProg + dt * 1.4);
+        }
+      }
+    }
+
+    renderSVG();
+    requestAnimationFrame(animLoop);
+  }
+
+  function renderSVG() {
+    const root = document.getElementById('stage-root');
+    if (currentTab === 1) {
+      root.innerHTML = drawTab1SVG();
+    } else {
+      root.innerHTML = (volMode === 'cylinder') ? drawCylinderSVG() : drawOverflowSVG();
+    }
+  }
+
+  // --- RENDER TAB 1: OBJECT + TRANSPARENT RULER + EYE PARALLAX + LOUPE ---
+  function drawTab1SVG() {
+    const r = getTab1Reading();
+    const rulerStartX = OBJ_START_X + rulerOffsetCm * PX_PER_CM;
+    const objEndX = OBJ_START_X + r.trueLen * PX_PER_CM;
+    const rulerTopY = 250;
+
+    // Eye position based on eyeAngleDeg (-40..+40)
+    const eyeY = 92;
+    const eyeX = objEndX + Math.tan((eyeAngleDeg * Math.PI) / 180) * (rulerTopY - eyeY);
+    // Sightline intersection on ruler edge (y = rulerTopY)
+    const hitX = rulerStartX + r.rawMark * PX_PER_CM;
+
+    // Draw selected object
+    let objHtml = '';
+    if (measureObj === 'leaf') {
+      objHtml = `
+        <g filter="url(#soft-shadow)">
+          <!-- Cuống lá bắt đầu đúng tại x = OBJ_START_X -->
+          <path d="M ${OBJ_START_X} 214 Q ${OBJ_START_X + 35} 212 ${OBJ_START_X + 58} 206" fill="none" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+          <!-- Phiến lá xanh kết thúc đúng tại objEndX -->
+          <path d="M ${OBJ_START_X + 52} 206 C ${OBJ_START_X + 95} 152, ${objEndX - 85} 150, ${objEndX} 212 C ${objEndX - 85} 248, ${OBJ_START_X + 95} 245, ${OBJ_START_X + 52} 206 Z" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+          <!-- Gân chính & gân phụ -->
+          <path d="M ${OBJ_START_X + 54} 206 Q ${(OBJ_START_X + objEndX)/2} 202 ${objEndX - 4} 212" fill="none" stroke="#DCFCE7" stroke-width="2.2"/>
+          <path d="M ${OBJ_START_X + 105} 204 Q ${OBJ_START_X + 128} 182 ${OBJ_START_X + 155} 176 M ${OBJ_START_X + 155} 204 Q ${OBJ_START_X + 182} 180 ${OBJ_START_X + 210} 178" fill="none" stroke="#BBF7D0" stroke-width="1.3"/>
+          <path d="M ${OBJ_START_X + 105} 206 Q ${OBJ_START_X + 132} 226 ${OBJ_START_X + 160} 230 M ${OBJ_START_X + 160} 206 Q ${OBJ_START_X + 185} 226 ${OBJ_START_X + 215} 228" fill="none" stroke="#BBF7D0" stroke-width="1.3"/>
+        </g>
+      `;
+    } else if (measureObj === 'illusion') {
+      const lenPx = r.trueLen * PX_PER_CM;
+      if (illusionType === 'a') {
+        objHtml = `
+          <g>
+            <!-- Đường AB (đoạn dưới nằm đúng tại OBJ_START_X..objEndX) -->
+            <line x1="${OBJ_START_X}" y1="215" x2="${objEndX}" y2="215" stroke="#0F172A" stroke-width="4"/>
+            <text x="${OBJ_START_X - 14}" y="220" font-size="12" font-weight="800" fill="#0F172A">A</text>
+            <text x="${objEndX + 8}" y="220" font-size="12" font-weight="800" fill="#0F172A">B</text>
+            <!-- Vòng tròn tạo ảo giác ở hai đầu -->
+            <circle cx="${OBJ_START_X}" cy="215" r="18" fill="none" stroke="#0284C7" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="${objEndX}" cy="215" r="18" fill="none" stroke="#0284C7" stroke-width="1.5" opacity="0.5"/>
+            <!-- Đoạn CD phía trên (cùng độ dài 4.0 cm) -->
+            <line x1="${OBJ_START_X}" y1="158" x2="${objEndX}" y2="158" stroke="#0F172A" stroke-width="4"/>
+            <text x="${OBJ_START_X - 14}" y="162" font-size="12" font-weight="800" fill="#0F172A">C</text>
+            <text x="${objEndX + 8}" y="162" font-size="12" font-weight="800" fill="#0F172A">D</text>
+            <circle cx="${OBJ_START_X - 24}" cy="158" r="24" fill="none" stroke="#0284C7" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="${objEndX + 24}" cy="158" r="24" fill="none" stroke="#0284C7" stroke-width="1.5" opacity="0.5"/>
+          </g>
+        `;
+      } else {
+        objHtml = `
+          <g>
+            <!-- Đường hội tụ tạo ảo giác Ponzo (SGK Hình b tr. 17) -->
+            <line x1="${OBJ_START_X - 35}" y1="238" x2="${OBJ_START_X + lenPx/2 - 18}" y2="120" stroke="#94A3B8" stroke-width="2"/>
+            <line x1="${objEndX + 35}" y1="238" x2="${OBJ_START_X + lenPx/2 + 18}" y2="120" stroke="#94A3B8" stroke-width="2"/>
+            <line x1="${OBJ_START_X}" y1="158" x2="${objEndX}" y2="158" stroke="#DC2626" stroke-width="4"/>
+            <text x="${OBJ_START_X - 16}" y="162" font-size="12" font-weight="800" fill="#DC2626">A</text>
+            <text x="${objEndX + 8}" y="162" font-size="12" font-weight="800" fill="#DC2626">B</text>
+            <line x1="${OBJ_START_X}" y1="215" x2="${objEndX}" y2="215" stroke="#059669" stroke-width="4"/>
+            <text x="${OBJ_START_X - 16}" y="220" font-size="12" font-weight="800" fill="#059669">C</text>
+            <text x="${objEndX + 8}" y="220" font-size="12" font-weight="800" fill="#059669">D</text>
+          </g>
+        `;
+      }
+    } else {
+      // Wooden pencil (7.3 cm)
+      const bodyEnd = objEndX - 28;
+      objHtml = `
+        <g filter="url(#soft-shadow)">
+          <!-- Tẩy hồng + Đai nhôm -->
+          <rect x="${OBJ_START_X}" y="198" width="22" height="24" rx="4" fill="#F472B6" stroke="#BE185D" stroke-width="1.2"/>
+          <rect x="${OBJ_START_X + 18}" y="198" width="12" height="24" fill="#CBD5E1" stroke="#64748B" stroke-width="1.2"/>
+          <!-- Thân bút chì vàng -->
+          <rect x="${OBJ_START_X + 30}" y="198" width="${bodyEnd - (OBJ_START_X + 30)}" height="24" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
+          <line x1="${OBJ_START_X + 30}" y1="206" x2="${bodyEnd}" y2="206" stroke="#FDE68A" stroke-width="2"/>
+          <!-- Đầu gỗ gọt nhọn & ngòi chì -->
+          <polygon points="${bodyEnd},198 ${objEndX},210 ${bodyEnd},222" fill="#FDE68A" stroke="#B45309" stroke-width="1.2"/>
+          <polygon points="${objEndX - 10},206 ${objEndX},210 ${objEndX - 10},214" fill="#1E293B"/>
+        </g>
+      `;
+    }
+
+    // Build Ruler SVG ticks
+    let rulerTicks = '';
+    const totalSub = Math.round(10 / rulerStep);
+    for (let i = 0; i <= totalSub; i++) {
+      const cm = i * rulerStep;
+      const x = rulerStartX + cm * PX_PER_CM;
+      const isCm = Math.abs(cm - Math.round(cm)) < 0.01;
+      const isHalf = Math.abs((cm * 2) - Math.round(cm * 2)) < 0.01;
+      const h = isCm ? 22 : (isHalf ? 15 : 10);
+      rulerTicks += `<line x1="${x.toFixed(1)}" y1="${rulerTopY}" x2="${x.toFixed(1)}" y2="${rulerTopY + h}" stroke="#0F172A" stroke-width="${isCm ? 1.8 : 1}"/>`;
+      if (isCm) {
+        rulerTicks += `<text x="${x.toFixed(1)}" y="${rulerTopY + 37}" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">${Math.round(cm)}</text>`;
+      }
+    }
+
+    // Loupe magnified view centered at (hitX, rulerTopY)
+    const loupeScale = 2.4;
+
+    return `
+      <!-- Mặt bàn gỗ -->
+      <rect x="20" y="346" width="800" height="16" rx="4" fill="url(#wood-bench)" filter="url(#soft-shadow)"/>
+
+      <!-- Đường gióng vạch 0 đầu vật -->
+      <line x1="${OBJ_START_X}" y1="150" x2="${OBJ_START_X}" y2="${rulerTopY}" stroke="${r.isAligned ? '#059669' : '#D97706'}" stroke-width="1.6" stroke-dasharray="5,3"/>
+
+      <!-- Đối tượng đo -->
+      ${objHtml}
+
+      <!-- Con mắt quan sát & Đường ngắm nét đứt (Hình 5.3 SGK) -->
+      <g>
+        <line x1="${eyeX.toFixed(1)}" y1="${eyeY + 10}" x2="${hitX.toFixed(1)}" y2="${rulerTopY}" stroke="${r.isPerp ? '#059669' : '#DC2626'}" stroke-width="2" stroke-dasharray="6,4"/>
+        <circle cx="${hitX.toFixed(1)}" cy="${rulerTopY}" r="4.5" fill="${r.isPerp ? '#059669' : '#DC2626'}"/>
+        <g transform="translate(${eyeX.toFixed(1)}, ${eyeY})">
+          <path d="M -22 0 Q 0 -14 22 0 Q 0 14 -22 0 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+          <circle cx="0" cy="0" r="6.5" fill="#0284C7"/>
+          <circle cx="0" cy="0" r="3" fill="#0F172A"/>
+          <text x="0" y="-18" text-anchor="middle" font-size="10.5" font-weight="700" fill="${r.isPerp ? '#059669' : '#DC2626'}">Mắt (${eyeAngleDeg > 0 ? '+' : ''}${eyeAngleDeg}°)</text>
+        </g>
+      </g>
+
+      <!-- Thước nhựa trong suốt kéo thả được -->
+      <g style="cursor:ew-resize" filter="url(#soft-shadow)">
+        <rect x="${(rulerStartX - 18).toFixed(1)}" y="${rulerTopY}" width="${(10 * PX_PER_CM + 46).toFixed(1)}" height="58" rx="6" fill="url(#ruler-plastic)" stroke="#0284C7" stroke-width="2"/>
+        ${rulerTicks}
+        <text x="${(rulerStartX + 10 * PX_PER_CM + 16).toFixed(1)}" y="${rulerTopY + 37}" font-size="11" font-weight="800" fill="#0369A1">cm</text>
+        <text x="${(rulerStartX + 5 * PX_PER_CM).toFixed(1)}" y="${rulerTopY + 52}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369A1">⇄ Kéo thước trái/phải để căn vạch 0</text>
+      </g>
+
+      <!-- Kính lúp phóng đại đầu vạch đo (góc trên bên phải) -->
+      <g filter="url(#soft-shadow)">
+        <circle cx="715" cy="92" r="74" fill="#FFFFFF" stroke="#0284C7" stroke-width="4"/>
+        <g clip-path="url(#loupe-clip)">
+          <rect x="640" y="18" width="150" height="150" fill="#F8FAFC"/>
+          <g transform="translate(715, 96) scale(${loupeScale}) translate(${-hitX.toFixed(1)}, ${-rulerTopY})">
+            <rect x="${(rulerStartX - 18).toFixed(1)}" y="${rulerTopY}" width="${(10 * PX_PER_CM + 46).toFixed(1)}" height="58" fill="url(#ruler-plastic)" stroke="#0284C7" stroke-width="1"/>
+            ${rulerTicks}
+            <line x1="${hitX.toFixed(1)}" y1="${rulerTopY - 35}" x2="${hitX.toFixed(1)}" y2="${rulerTopY + 12}" stroke="${r.isPerp ? '#059669' : '#DC2626'}" stroke-width="1.2" stroke-dasharray="3,2"/>
+          </g>
+        </g>
+        <rect x="655" y="152" width="120" height="20" rx="10" fill="#0F172A"/>
+        <text x="715" y="166" text-anchor="middle" font-size="10.5" font-weight="800" fill="#34D399">Đọc: ${r.displayVal}</text>
+      </g>
+    `;
+  }
+
+  // --- RENDER TAB 2a: GRADUATED CYLINDER (HÌNH 5.4a) ---
+  function drawCylinderSVG() {
+    const s = SMALL_SAMPLES[smallSample];
+    const curMl = v1Ml + cylDropProg * s.vol;
+    const cylBaseY = 334;
+    const cylTopY = 84; // 100 mL -> 250 px height (2.5 px per mL)
+    const waterY = cylBaseY - curMl * 2.4;
+    const stoneY = 66 + cylDropProg * (cylBaseY - 82);
+
+    let marks = '';
+    for (let ml = 10; ml <= 100; ml += 5) {
+      const y = cylBaseY - ml * 2.4;
+      const isMajor = ml % 10 === 0;
+      marks += `<line x1="382" y1="${y}" x2="${isMajor ? 404 : 394}" y2="${y}" stroke="#334155" stroke-width="${isMajor ? 1.5 : 1}"/>`;
+      if (isMajor) {
+        marks += `<text x="376" y="${y + 3.5}" text-anchor="end" font-size="10" font-weight="700" fill="#334155">${ml}</text>`;
+      }
+    }
+
+    return `
+      <rect x="30" y="346" width="780" height="16" rx="4" fill="url(#wood-bench)" filter="url(#soft-shadow)"/>
+      <!-- Đế bình chia độ -->
+      <ellipse cx="420" cy="342" rx="68" ry="10" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+
+      <!-- Thân bình chia độ 100 mL -->
+      <rect x="380" y="76" width="80" height="262" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+
+      <!-- Nước dâng theo thể tích -->
+      <rect x="382" y="${waterY.toFixed(1)}" width="76" height="${(cylBaseY - waterY + 2).toFixed(1)}" fill="url(#water-grad)"/>
+      <path d="M 382 ${waterY.toFixed(1)} Q 420 ${(waterY + 5).toFixed(1)} 458 ${waterY.toFixed(1)}" fill="none" stroke="#0284C7" stroke-width="2"/>
+
+      <!-- Sợi chỉ & Vật rắn không thấm nước -->
+      <line x1="420" y1="22" x2="420" y2="${stoneY.toFixed(1)}" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <polygon points="${420-16},${stoneY+12} ${420-12},${stoneY-10} ${420+8},${stoneY-14} ${420+18},${stoneY+4} ${420+6},${stoneY+14}" fill="${s.color}" stroke="#0F172A" stroke-width="1.5"/>
+
+      <!-- Bọt khí nhỏ nổi lên -->
+      ${cylBubbles.map(b => `<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r.toFixed(1)}" fill="#FFFFFF" stroke="#0284C7" stroke-width="1"/>`).join('')}
+
+      <!-- Phản quang kính & Vạch chia mL -->
+      <rect x="380" y="76" width="80" height="262" rx="4" fill="url(#glass-sheen)"/>
+      ${marks}
+      <text x="420" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">Bình chia độ (mL)</text>
+
+      <!-- Mũi tên chỉ mực V1 và V2 -->
+      <line x1="464" y1="${(cylBaseY - v1Ml * 2.4).toFixed(1)}" x2="515" y2="${(cylBaseY - v1Ml * 2.4).toFixed(1)}" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="4,3"/>
+      <text x="522" y="${(cylBaseY - v1Ml * 2.4 + 4).toFixed(1)}" font-size="12" font-weight="800" fill="#0284C7">V₁ = ${v1Ml} mL</text>
+
+      ${cylDropProg > 0.5 ? `
+        <line x1="464" y1="${waterY.toFixed(1)}" x2="515" y2="${waterY.toFixed(1)}" stroke="#059669" stroke-width="2"/>
+        <text x="522" y="${(waterY + 4).toFixed(1)}" font-size="12.5" font-weight="800" fill="#059669">V₂ = ${Math.round(curMl)} mL (ΔV = ${s.vol} cm³)</text>
+      ` : ''}
+    `;
+  }
+
+  // --- RENDER TAB 2b: OVERFLOW CAN + CATCH BEAKER + GRADUATED CYLINDER (HÌNH 5.4b) ---
+  function drawOverflowSVG() {
+    const stoneDropY = ovStep >= 1 ? 286 : 95;
+    const catchFill = ovStep === 1 ? (ovStreamProg * largeStoneVol) : (ovStep === 2 ? largeStoneVol * (1 - ovPourProg) : 0);
+    const cylFill = ovStep === 2 ? (ovPourProg * largeStoneVol) : 0;
+
+    return `
+      <rect x="25" y="346" width="790" height="16" rx="4" fill="url(#wood-bench)" filter="url(#soft-shadow)"/>
+
+      <!-- 1. BÌNH TRÀN (BÊN TRÁI) -->
+      <g>
+        <rect x="85" y="148" width="136" height="196" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+        <!-- Nước đầy sát vòi (y = 192) -->
+        <rect x="87" y="192" width="132" height="150" fill="url(#water-grad)"/>
+        <!-- Vòi tràn -->
+        <path d="M 221 190 L 268 190 L 268 214 L 256 214 L 256 202 L 221 202 Z" fill="#E0F2FE" stroke="#475569" stroke-width="2"/>
+        <!-- Hòn đá lớn thả vào bình tràn -->
+        <line x1="153" y1="36" x2="153" y2="${stoneDropY}" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <polygon points="${153-28},${stoneDropY+22} ${153-20},${stoneDropY-18} ${153+16},${stoneDropY-22} ${153+30},${stoneDropY+8} ${153+12},${stoneDropY+24}" fill="#64748B" stroke="#0F172A" stroke-width="1.8"/>
+        <rect x="85" y="148" width="136" height="196" rx="4" fill="url(#glass-sheen)"/>
+        <text x="153" y="376" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">Bình tràn</text>
+      </g>
+
+      <!-- Dòng nước chảy từ vòi bình tràn sang bình chứa -->
+      ${ovStep === 1 && ovStreamProg < 0.98 ? `
+        <path d="M 262 214 Q 266 260 285 330" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+      ` : ''}
+
+      <!-- 2. BÌNH CHỨA (Ở GIỮA) -->
+      <g>
+        <path d="M 268 232 L 280 344 L 382 344 L 394 232" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+        ${catchFill > 1 ? `
+          <rect x="281" y="${(342 - catchFill * 1.9).toFixed(1)}" width="100" height="${(catchFill * 1.9).toFixed(1)}" fill="url(#water-grad)"/>
+        ` : ''}
+        <path d="M 268 232 L 280 344 L 382 344 L 394 232 Z" fill="url(#glass-sheen)"/>
+        <text x="331" y="376" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">Bình chứa</text>
+      </g>
+
+      <!-- Mũi tên rót sang bình chia độ -->
+      <path d="M 415 275 L 520 275" fill="none" stroke="${ovStep === 2 ? '#059669' : '#94A3B8'}" stroke-width="2.5" stroke-dasharray="6,4"/>
+      <polygon points="518,269 532,275 518,281" fill="${ovStep === 2 ? '#059669' : '#94A3B8'}"/>
+      <text x="472" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="${ovStep === 2 ? '#059669' : '#64748B'}">Rót đo thể tích</text>
+
+      <!-- 3. BÌNH CHIA ĐỘ 100 mL (BÊN PHẢI) -->
+      <g>
+        <ellipse cx="615" cy="342" rx="54" ry="8" fill="#CBD5E1" stroke="#475569" stroke-width="1.8"/>
+        <rect x="578" y="102" width="74" height="236" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+        ${cylFill > 1 ? `
+          <rect x="580" y="${(336 - cylFill * 2.2).toFixed(1)}" width="70" height="${(cylFill * 2.2).toFixed(1)}" fill="url(#water-grad)"/>
+          <text x="664" y="${(340 - cylFill * 2.2).toFixed(1)}" font-size="12.5" font-weight="800" fill="#059669">V = ${Math.round(cylFill)} mL</text>
+        ` : ''}
+        ${Array.from({length: 10}).map((_, i) => {
+          const ml = (i + 1) * 10;
+          const y = 336 - ml * 2.2;
+          return `<line x1="580" y1="${y}" x2="598" y2="${y}" stroke="#334155" stroke-width="1.3"/><text x="573" y="${y + 3}" text-anchor="end" font-size="9.5" font-weight="700" fill="#334155">${ml}</text>`;
+        }).join('')}
+        <rect x="578" y="102" width="74" height="236" rx="4" fill="url(#glass-sheen)"/>
+        <text x="615" y="376" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">Bình chia độ (mL)</text>
+      </g>
+    `;
+  }
+
+  // Initialize
+  updateTab1UI();
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

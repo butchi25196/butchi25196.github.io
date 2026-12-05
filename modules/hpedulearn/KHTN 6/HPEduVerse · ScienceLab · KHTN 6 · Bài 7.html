@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HPEduVerse · ScienceLab · KHTN 6 · Bài 7: Đo thời gian</title>
+<style>
+  :root {
+    /* Vùng nhận diện thương hiệu - CHỈ DÙNG CHO NAVIGATION MENU */
+    --nav-navy: #0B2B4D;
+    --nav-coral: #FF6036;
+
+    /* Bảng màu đặc trưng ScienceLab */
+    --bg-workspace: #F2F8F6;
+    --dot-color: #D7E6E1;
+    --card-bg: #FFFFFF;
+    --card-border: #CBD5E1;
+
+    --primary: #059669;        /* Lab Emerald */
+    --primary-hover: #047857;
+    --primary-light: #ECFDF5;
+    --cyan: #0284C7;           /* Bio-Cyan */
+    --cyan-light: #F0F9FF;
+    --teal: #0D9488;           /* Teal */
+    --teal-light: #F0FDFA;
+    --amber: #D97706;          /* Solar Amber */
+    --amber-light: #FFFBEB;
+    --crimson: #DC2626;        /* Hazard Crimson */
+    --crimson-light: #FEF2F2;
+
+    --text-main: #0F172A;
+    --text-sub: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100vw;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-workspace);
+    background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+    background-size: 20px 20px;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 960px) {
+    html, body {
+      height: 100vh;
+      overflow: hidden;
+    }
+  }
+
+  /* A. NAVIGATION MENU (VÙNG DUY NHẤT DÙNG #0B2B4D VÀ #FF6036) */
+  .top-nav {
+    background-color: var(--nav-navy);
+    color: #FFFFFF;
+    padding: 0 20px;
+    min-height: 54px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px solid #071D36;
+    z-index: 20;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+  }
+
+  .logo-badge {
+    width: 34px;
+    height: 38px;
+    background: #FFFFFF;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .brand-text .hp { color: var(--nav-coral); }
+  .brand-text .verse { color: #FFFFFF; }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #CBD5E1;
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .breadcrumb strong { color: #FFFFFF; font-weight: 600; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    flex-wrap: wrap;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 12px 13px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-tab:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-tab.active {
+    color: #FFFFFF;
+    border-bottom-color: var(--nav-coral);
+    background-color: rgba(255, 96, 54, 0.16);
+  }
+
+  .tab-badge {
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+  }
+
+  .nav-tab.active .tab-badge {
+    background: var(--nav-coral);
+    color: #FFFFFF;
+  }
+
+  .nav-sound-btn {
+    background: rgba(255, 96, 54, 0.22);
+    border: 1px solid var(--nav-coral);
+    border-radius: 6px;
+    padding: 5px 10px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .nav-sound-btn.muted {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #CBD5E1;
+  }
+
+  /* B. KHÔNG GIAN BÀI HỌC TOÀN MÀN HÌNH (30% / 70%) */
+  .main-container {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lab-grid {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 30% calc(70% - 12px);
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 959px) {
+    .lab-grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 0;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #E2E8F0;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .title-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--primary);
+  }
+
+  .panel-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-right: 3px;
+  }
+
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .control-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill {
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pill.emerald { background: var(--primary-light); color: var(--primary); border: 1px solid #A7F3D0; }
+  .pill.cyan { background: var(--cyan-light); color: var(--cyan); border: 1px solid #BAE6FD; }
+  .pill.amber { background: var(--amber-light); color: var(--amber); border: 1px solid #FDE68A; }
+  .pill.crimson { background: var(--crimson-light); color: var(--crimson); border: 1px solid #FECACA; }
+
+  .btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .btn-col { display: flex; flex-direction: column; gap: 5px; }
+
+  .choice-btn {
+    padding: 7px 9px;
+    border: 1px solid var(--card-border);
+    background: #F8FAFC;
+    color: var(--text-sub);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.15s;
+  }
+
+  .choice-btn.center { justify-content: center; text-align: center; }
+  .choice-btn:hover { border-color: var(--primary); color: var(--text-main); }
+
+  .choice-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+
+  .choice-btn.amber-btn.active {
+    background: var(--amber-light);
+    border-color: var(--amber);
+    color: var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber);
+  }
+
+  .est-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .est-input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid var(--card-border);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+    background: #FFFFFF;
+    user-select: text;
+  }
+
+  .est-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.15);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background-color 0.12s, transform 0.08s;
+  }
+
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-primary:active { transform: translateY(1px); }
+
+  .btn-danger {
+    background: var(--crimson);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background-color 0.12s, transform 0.08s;
+  }
+
+  .btn-danger:hover { background: #B91C1C; }
+  .btn-danger:active { transform: translateY(1px); }
+
+  .btn-cyan {
+    background: var(--cyan);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background-color 0.12s, transform 0.08s;
+  }
+
+  .btn-cyan:hover { background: #0369A1; }
+  .btn-cyan:active { transform: translateY(1px); }
+
+  .btn-secondary {
+    background: #FFFFFF;
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    border-radius: 7px;
+    padding: 7px 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background-color 0.12s, transform 0.08s;
+  }
+
+  .btn-secondary:hover { background: #F1F5F9; border-color: #94A3B8; }
+  .btn-secondary:active { transform: translateY(1px); }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+    height: 6px;
+    background: #E2E8F0;
+    border-radius: 4px;
+  }
+
+  .range-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--text-sub);
+  }
+
+  /* BẢNG GHI KẾT QUẢ 3 LẦN ĐO */
+  .data-table-wrap {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  table.measure-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    background: #FFFFFF;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  table.measure-table th, table.measure-table td {
+    border: 1px solid #CBD5E1;
+    padding: 4px 6px;
+    text-align: center;
+  }
+
+  table.measure-table th {
+    background: #F1F5F9;
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 11px;
+  }
+
+  table.measure-table tr.avg-row td {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 800;
+  }
+
+  .warn-banner {
+    display: none;
+    background: var(--amber-light);
+    border: 1px solid #FDE68A;
+    border-left: 3px solid var(--amber);
+    color: #92400E;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .warn-banner.show { display: flex; }
+
+  .quick-reset-btn {
+    background: var(--amber);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* RIGHT VISUAL STAGE (70%) */
+  .stage-card { justify-content: space-between; }
+
+  .stage-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .instrument-cluster {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .digital-meter {
+    background: #0F172A;
+    color: #34D399;
+    border: 2px solid #475569;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 800;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .digital-meter .lcd-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 9.5px;
+    color: #94A3B8;
+    text-transform: uppercase;
+  }
+
+  /* TAB 1 SIDE-BY-SIDE STAGE: EVENT (LEFT) + REALISTIC STOPWATCH (RIGHT) */
+  .tab1-stage {
+    flex: 1;
+    min-height: 310px;
+    display: grid;
+    grid-template-columns: 1.28fr 1fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 780px) {
+    .tab1-stage { grid-template-columns: 1fr; }
+  }
+
+  .event-stage-box {
+    background: #F8FBFA;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 240px;
+  }
+
+  .stopwatch-stage-box {
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 10px 10px 10px;
+    gap: 8px;
+    min-height: 240px;
+  }
+
+  .sw-svg-wrap {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sw-btn-bar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr 1fr;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .sub-tag {
+    position: absolute;
+    top: 7px;
+    left: 9px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #CBD5E1;
+    border-radius: 5px;
+    padding: 2px 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    z-index: 4;
+  }
+
+  /* TAB 2 STAGE: 3 TIMEKEEPING INSTRUMENTS */
+  .tab2-stage {
+    flex: 1;
+    min-height: 310px;
+    background: #F8FBFA;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* CONCLUSION BOX */
+  .conclusion-box {
+    background: var(--teal-light);
+    border: 1px solid #99F6E4;
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 8px 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    flex-shrink: 0;
+  }
+
+  .conclusion-box.warn {
+    background: var(--amber-light);
+    border-color: #FDE68A;
+    border-left-color: var(--amber);
+  }
+
+  .conclusion-tag {
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+
+  .conclusion-box.warn .conclusion-tag { background: var(--amber); }
+
+  .footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-sub);
+    padding: 6px 14px;
+    border-top: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Hiệu ứng nhấn nút trên SVG đồng hồ bấm giây */
+  .svg-btn { cursor: pointer; transition: transform 0.07s; }
+  .svg-btn:active { transform: translateY(2px); }
+</style>
+</head>
+<body>
+
+  <!-- A. NAVIGATION MENU -->
+  <header class="top-nav">
+    <div class="brand-area">
+      <div class="logo-badge" title="HPEduVerse">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="32" viewBox="0 0 468 545" role="img" aria-label="HPEduVerse">
+          <g transform="translate(20,20)" shape-rendering="geometricPrecision">
+            <polygon points="121,156 82,179 83,360 122,383 122,323 176,322 177,417 216,439 216,245 177,223 177,279 123,280" fill="#0B2B4D"/>
+            <polygon points="296,143 223,181 223,224 296,183" fill="#0B2B4D"/>
+            <polygon points="15,142 76,106 112,125 50,161 50,366 216,472 398,366 398,161 340,127 376,110 427,140 427,388 216,505 15,385" fill="#0B2B4D"/>
+            <polygon points="88,90 221,10 358,90 333,103 333,145 337,154 339,180 316,180 317,152 322,145 320,109 220,160" fill="#0B2B4D"/>
+            <polygon points="148,141 148,183 222,225 222,181" fill="#FF6036"/>
+            <path d="M 336,191 L 224,245 L 224,439 L 264,415 L 264,346 L 337,346 L 368,318 L 368,211 Z M 326,236 L 327,304 L 276,305 L 274,264 Z" fill="#FF6036" fill-rule="evenodd"/>
+          </g>
+        </svg>
+      </div>
+      <div class="brand-text"><span class="hp">HPEdu</span><span class="verse">Verse</span></div>
+      <div class="breadcrumb">
+        <span>ScienceLab</span>
+        <span>▸</span>
+        <span>KHTN 6</span>
+        <span>▸</span>
+        <strong>Bài 7: Đo thời gian</strong>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" id="tab-btn-1" onclick="switchTab(1)">
+          <span class="tab-badge">TN 1</span> Thực hành đồng hồ bấm giây
+        </button>
+        <button class="nav-tab" id="tab-btn-2" onclick="switchTab(2)">
+          <span class="tab-badge">TN 2</span> So sánh dụng cụ đo thời gian
+        </button>
+      </nav>
+      <button class="nav-sound-btn" id="btn-sound" onclick="toggleSound()" title="Bật/tắt âm thanh hiện tượng & dụng cụ">
+        <span id="sound-icon">🔊</span> <span id="sound-text">Âm thanh: BẬT</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- B. MAIN LAB WORKSPACE -->
+  <main class="main-container">
+    <div class="lab-grid">
+
+      <!-- LEFT CONTROL PANEL (~30%) -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-dot"></span> <span id="ctrl-heading">Điều khiển đo thời gian (SGK tr. 23)</span></div>
+        </div>
+
+        <!-- TAB 1 CONTROLS -->
+        <div id="ctrl-1" class="panel-body">
+          <div class="control-group">
+            <div class="control-label"><span>1. Chọn sự kiện cần đo (SGK tr. 23)</span></div>
+            <div class="btn-col">
+              <button class="choice-btn active" id="btn-ev-walk" onclick="selectEvent('walk')">
+                <span>🚶 Đi bộ 1 vòng quanh lớp học</span><small>~8,00 s</small>
+              </button>
+              <button class="choice-btn" id="btn-ev-song" onclick="selectEvent('song')">
+                <span>🎵 Hát một đoạn bài "Đội ca"</span><small>~10,00 s</small>
+              </button>
+              <button class="choice-btn" id="btn-ev-ramp" onclick="selectEvent('ramp')">
+                <span>⚪ Viên bi lăn hết máng nghiêng</span><small>~4,50 s</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>2. Ước lượng của em trước khi đo</span>
+              <span class="pill cyan">Đơn vị: s</span>
+            </div>
+            <div class="est-row">
+              <input type="number" class="est-input" id="input-est" step="0.1" min="0.5" max="30" value="8.0" oninput="updateTableStats()">
+              <span style="font-size:12px; font-weight:700; color:var(--text-sub);">giây (s)</span>
+            </div>
+          </div>
+
+          <div class="btn-row-2">
+            <button class="btn-primary" id="btn-run-ev" onclick="startMotionEvent()">▶ Chạy sự kiện</button>
+            <button class="btn-secondary" onclick="resetMotionEvent()">↺ Đặt lại sự kiện</button>
+          </div>
+
+          <div class="warn-banner" id="reset-warn-banner">
+            <span>⚠ Lưu ý: Trước khi đo lần mới, cần nhấn Reset để đưa đồng hồ về 0:00.00!</span>
+            <button class="quick-reset-btn" onclick="pressStopwatchReset()">Reset ngay</button>
+          </div>
+
+          <!-- Bảng ghi kết quả 3 lần đo -->
+          <div class="data-table-wrap">
+            <div class="control-label">
+              <span>3. Bảng kết quả 3 lần đo</span>
+              <span class="pill emerald" id="lbl-diff-est">Sai lệch: —</span>
+            </div>
+            <table class="measure-table">
+              <thead>
+                <tr>
+                  <th>Lần 1 (s)</th>
+                  <th>Lần 2 (s)</th>
+                  <th>Lần 3 (s)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td id="td-r1">—</td>
+                  <td id="td-r2">—</td>
+                  <td id="td-r3">—</td>
+                </tr>
+                <tr class="avg-row">
+                  <td colspan="3" id="td-avg">Giá trị trung bình t_tb = —</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2 CONTROLS -->
+        <div id="ctrl-2" class="panel-body" style="display:none;">
+          <div class="control-group">
+            <div class="control-label"><span>1. Chọn chế độ quan sát (Mở đầu tr. 22)</span></div>
+            <div class="btn-col">
+              <button class="choice-btn active" id="btn-v-all" onclick="setViewMode('all')">
+                <span>🔍 Xem đồng thời cả 3 dụng cụ</span><small>So sánh</small>
+              </button>
+              <button class="choice-btn" id="btn-v-sun" onclick="setViewMode('sun')">
+                <span>☀️ Đồng hồ mặt trời</span><small>Bóng nắng</small>
+              </button>
+              <button class="choice-btn" id="btn-v-sand" onclick="setViewMode('sand')">
+                <span>⏳ Đồng hồ cát (10 s)</span><small>Cát chảy</small>
+              </button>
+              <button class="choice-btn" id="btn-v-dig" onclick="setViewMode('dig')">
+                <span>📟 Đồng hồ điện tử</span><small>Hiện đại</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>2. Giờ trong ngày (6:00 – 18:00)</span>
+              <span class="pill amber" id="lbl-hour">10:00</span>
+            </div>
+            <input type="range" id="slider-hour" min="6" max="18" step="0.25" value="10" oninput="setDayHour(Number(this.value))">
+            <div class="range-ticks"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
+          </div>
+
+          <div class="btn-row-2">
+            <button class="choice-btn center amber-btn" id="btn-cloudy" onclick="toggleCloudy()">☁️ Nhiều mây / Đêm</button>
+            <button class="btn-primary" onclick="flipHourglass()">↻ Lật đồng hồ cát</button>
+          </div>
+
+          <button class="btn-secondary" onclick="resetCurrent()">↺ Đặt lại mặc định</button>
+        </div>
+      </section>
+
+      <!-- RIGHT VISUAL STAGE (~70%) -->
+      <section class="card stage-card">
+        <div class="stage-toolbar">
+          <div class="card-title">
+            <span class="title-dot" style="background:var(--cyan);"></span>
+            <span id="stage-heading">Thực hành đo thời gian bằng đồng hồ bấm giây (Hình 7.2)</span>
+          </div>
+          <div class="instrument-cluster">
+            <div class="digital-meter"><span class="lcd-tag" id="lcd-1-tag">SỰ KIỆN</span><span id="lcd-1-val">SẴN SÀNG</span></div>
+            <div class="digital-meter"><span class="lcd-tag" id="lcd-2-tag">ĐỒNG HỒ</span><span id="lcd-2-val">0:00.00</span></div>
+          </div>
+        </div>
+
+        <!-- TAB 1 STAGE: EVENT (LEFT) + REALISTIC STOPWATCH (RIGHT) -->
+        <div class="tab1-stage" id="stage-tab-1">
+          <div class="event-stage-box">
+            <div class="sub-tag" id="motion-sub-tag">🎯 Sơ đồ lớp học: Học sinh đi bộ 1 vòng quanh lớp</div>
+            <svg id="motion-svg" viewBox="0 0 460 320" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="wood-ramp" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#E7D7C1"/>
+                  <stop offset="100%" stop-color="#B89B74"/>
+                </linearGradient>
+                <radialGradient id="steel-ball" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="45%" stop-color="#94A3B8"/>
+                  <stop offset="100%" stop-color="#1E293B"/>
+                </radialGradient>
+              </defs>
+              <g id="motion-root"></g>
+            </svg>
+          </div>
+
+          <div class="stopwatch-stage-box">
+            <div class="sub-tag">⏱️ Đồng hồ bấm giây điện tử (Hình 7.2)</div>
+            <div class="sw-svg-wrap">
+              <svg id="stopwatch-svg" viewBox="0 0 280 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="sw-shell" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#334155"/>
+                    <stop offset="50%" stop-color="#1E293B"/>
+                    <stop offset="100%" stop-color="#0F172A"/>
+                  </linearGradient>
+                </defs>
+                <g id="stopwatch-root"></g>
+              </svg>
+            </div>
+            <!-- Nút điều khiển đồng bộ lớn ngay bên dưới đồng hồ SVG -->
+            <div class="sw-btn-bar">
+              <button class="btn-primary" id="btn-sw-startstop" onclick="pressStopwatchStartStop()">▶ START</button>
+              <button class="btn-secondary" id="btn-sw-reset" onclick="pressStopwatchReset()">↺ RESET</button>
+              <button class="btn-cyan" id="btn-sw-save" onclick="pressStopwatchSave()">💾 Lưu kết quả</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2 STAGE: 3 TIMEKEEPING INSTRUMENTS -->
+        <div class="tab2-stage" id="stage-tab-2" style="display:none;">
+          <svg id="clocks-svg" viewBox="0 0 840 360" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sand-glass" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.62"/>
+                <stop offset="20%" stop-color="#E0F2FE" stop-opacity="0.16"/>
+                <stop offset="80%" stop-color="#94A3B8" stop-opacity="0.08"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.5"/>
+              </linearGradient>
+              <linearGradient id="stone-dial" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F1F5F9"/>
+                <stop offset="100%" stop-color="#CBD5E1"/>
+              </linearGradient>
+            </defs>
+            <g id="clocks-root"></g>
+          </svg>
+        </div>
+
+        <!-- CONCLUSION BOX -->
+        <div class="conclusion-box" id="conclusion-box">
+          <span class="conclusion-tag" id="conclusion-tag">Quan sát &amp; Kết luận</span>
+          <div id="conclusion-text">
+            Nhập thời gian ước lượng, bấm <strong>Chạy sự kiện</strong> và tự canh bấm <strong>START / STOP</strong> trên đồng hồ bấm giây để đo chính xác thời gian sự kiện diễn ra.
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    HPEduVerse · ScienceLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+<script>
+  // =========================================================================
+  // 1. REALISTIC PHENOMENON & INSTRUMENT AUDIO (WEB AUDIO API - DEFAULT ON)
+  // =========================================================================
+  let soundEnabled = true;
+  let audioCtx = null;
+  let sandNoiseGain = null;
+  let rollNoiseGain = null;
+
+  function ensureAudio() {
+    if (!soundEnabled) return null;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      audioCtx = new Ctx();
+
+      const bufSize = audioCtx.sampleRate * 2;
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+
+      // Channel 1: Soft sand flowing sound
+      const sandFlt = audioCtx.createBiquadFilter();
+      sandFlt.type = 'bandpass';
+      sandFlt.frequency.value = 3200;
+      sandFlt.Q.value = 1.2;
+      sandNoiseGain = audioCtx.createGain();
+      sandNoiseGain.gain.value = 0;
+      src.connect(sandFlt); sandFlt.connect(sandNoiseGain); sandNoiseGain.connect(audioCtx.destination);
+
+      // Channel 2: Steel ball rolling on wood
+      const rollFlt = audioCtx.createBiquadFilter();
+      rollFlt.type = 'lowpass';
+      rollFlt.frequency.value = 240;
+      rollNoiseGain = audioCtx.createGain();
+      rollNoiseGain.gain.value = 0;
+      src.connect(rollFlt); rollFlt.connect(rollNoiseGain); rollNoiseGain.connect(audioCtx.destination);
+
+      src.start();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  ['pointerdown', 'keydown'].forEach(evt => {
+    window.addEventListener(evt, () => { if (soundEnabled) ensureAudio(); }, { once: true });
+  });
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const btn = document.getElementById('btn-sound');
+    btn.classList.toggle('muted', !soundEnabled);
+    document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+    document.getElementById('sound-text').textContent = soundEnabled ? 'Âm thanh: BẬT' : 'Âm thanh: TẮT';
+    if (!soundEnabled && audioCtx) {
+      if (sandNoiseGain) sandNoiseGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.04);
+      if (rollNoiseGain) rollNoiseGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.04);
+    } else if (soundEnabled) {
+      ensureAudio();
+    }
+  }
+
+  // Tiếng "tách/bíp" đặc trưng của nút đồng hồ bấm giây điện tử
+  function playStopwatchBeep(freq = 2200) {
+    if (!soundEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.06, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.05);
+  }
+
+  // Tiếng bước chân nhẹ khi đi bộ quanh lớp
+  function playFootstep() {
+    if (!soundEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(140, now);
+    osc.frequency.exponentialRampToValueAtTime(55, now + 0.045);
+    g.gain.setValueAtTime(0.11, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.055);
+  }
+
+  // Phát 1 nốt nhạc giai điệu diễu hành bài "Đội ca"
+  function playMarchNote(freq) {
+    if (!soundEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.1, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.34);
+  }
+
+  function updateContinuousSounds() {
+    if (!audioCtx || !sandNoiseGain || !rollNoiseGain) return;
+    const now = audioCtx.currentTime;
+    const sandActive = soundEnabled && currentTab === 2 && sandRunning && sandRemain > 0.02;
+    sandNoiseGain.gain.setTargetAtTime(sandActive ? 0.024 : 0, now, 0.08);
+
+    const rollActive = soundEnabled && currentTab === 1 && evRunning && activeEvent === 'ramp';
+    rollNoiseGain.gain.setTargetAtTime(rollActive ? 0.065 : 0, now, 0.06);
+  }
+
+  // =========================================================================
+  // 2. STATE & DATA (BÁM SÁT SGK KHTN 6 – BÀI 7, TR. 22–23)
+  // =========================================================================
+  let currentTab = 1;
+
+  // TAB 1: EVENTS
+  const EVENTS = {
+    walk: { name: 'Đi bộ 1 vòng quanh lớp học', duration: 8.00, defaultEst: 8.0 },
+    song: { name: 'Hát một đoạn bài "Đội ca"', duration: 10.00, defaultEst: 10.0 },
+    ramp: { name: 'Viên bi lăn hết máng nghiêng', duration: 4.50, defaultEst: 4.5 }
+  };
+  const SONG_LYRICS = [
+    { t: 0.0, text: 'Cùng nhau ta đi lên', note: 392 },
+    { t: 1.6, text: 'theo bước đoàn thanh niên đi lên,', note: 523 },
+    { t: 3.4, text: 'cố gắng xứng đáng cháu ngoan Bác Hồ.', note: 587 },
+    { t: 5.4, text: 'Lời thề ta ghi sâu', note: 659 },
+    { t: 7.0, text: 'mãi mãi trong tim không phai,', note: 587 },
+    { t: 8.5, text: 'quyết xứng danh thiếu niên anh hùng!', note: 523 }
+  ];
+
+  let activeEvent = 'walk';
+  let evRunning = false;
+  let evStartPerf = 0;
+  let evElapsed = 0;
+  let lastStepIdx = -1;
+  let lastNoteIdx = -1;
+
+  // STOPWATCH STATE (HIGH-PRECISION performance.now())
+  let swRunning = false;
+  let swStartPerf = 0;
+  let swAccumulatedMs = 0;
+  let records = []; // up to 3 measurements
+
+  // TAB 2: 3 INSTRUMENTS
+  let viewMode = 'all';   // 'all' | 'sun' | 'sand' | 'dig'
+  let dayHour = 10.0;     // 6.0 .. 18.0
+  let isCloudy = false;
+  let sandRemain = 10.0;  // 10.0 .. 0.0 s
+  let sandRunning = true;
+
+  // --- HPEDU CORE API ---
+  window.HPEduSimAPI = {
+    getInfo: () => ({
+      module: 'ScienceLab',
+      subject: 'KHTN 6',
+      lesson: 'Bài 7: Đo thời gian',
+      activeTab: currentTab,
+      activeEvent,
+      records,
+      soundEnabled
+    }),
+    setTab: (id) => { if ([1, 2].includes(Number(id))) switchTab(Number(id)); },
+    reset: () => resetCurrent()
+  };
+
+  function emitEvent(action, payload = {}) {
+    try {
+      window.parent.postMessage({
+        type: 'HPEDU_SIM_EVENT',
+        module: 'ScienceLab',
+        lesson: 'khtn6_bai7',
+        payload: { action, tab: currentTab, ...payload }
+      }, '*');
+    } catch (e) {}
+  }
+
+  // --- TAB SWITCHING (NO UI BEEP) ---
+  function switchTab(tabId) {
+    currentTab = tabId;
+    [1, 2].forEach(id => {
+      document.getElementById(`tab-btn-${id}`).classList.toggle('active', id === tabId);
+      document.getElementById(`ctrl-${id}`).style.display = (id === tabId) ? 'flex' : 'none';
+      document.getElementById(`stage-tab-${id}`).style.display = (id === tabId) ? (id === 1 ? 'grid' : 'flex') : 'none';
+    });
+
+    if (tabId === 1) {
+      document.getElementById('ctrl-heading').textContent = 'Điều khiển đo thời gian (SGK tr. 23)';
+      document.getElementById('stage-heading').textContent = 'Thực hành đo thời gian bằng đồng hồ bấm giây (Hình 7.2)';
+      document.getElementById('lcd-1-tag').textContent = 'SỰ KIỆN';
+      document.getElementById('lcd-2-tag').textContent = 'ĐỒNG HỒ';
+      updateTab1Conclusion();
+    } else {
+      document.getElementById('ctrl-heading').textContent = 'So sánh 3 dụng cụ đo thời gian';
+      document.getElementById('stage-heading').textContent = 'So sánh Đồng hồ mặt trời, Đồng hồ cát & Đồng hồ điện tử (SGK tr. 22)';
+      document.getElementById('lcd-1-tag').textContent = 'GIỜ HIỆN TẠI';
+      document.getElementById('lcd-2-tag').textContent = 'ĐỒNG HỒ CÁT';
+      updateTab2Conclusion();
+    }
+    updateContinuousSounds();
+    emitEvent('TAB_CHANGE', { tabId });
+  }
+
+  function resetCurrent() {
+    if (currentTab === 1) {
+      resetMotionEvent();
+      pressStopwatchReset(true);
+      records = [];
+      updateTableStats();
+      updateTab1Conclusion();
+    } else {
+      viewMode = 'all';
+      dayHour = 10.0;
+      isCloudy = false;
+      sandRemain = 10.0;
+      sandRunning = true;
+      document.getElementById('slider-hour').value = 10;
+      document.getElementById('lbl-hour').textContent = '10:00';
+      document.getElementById('btn-cloudy').classList.remove('active');
+      setViewMode('all');
+      updateTab2Conclusion();
+    }
+    updateContinuousSounds();
+    emitEvent('RESET');
+  }
+
+  // =========================================================================
+  // 3. TAB 1: 100% ACCURATE STOPWATCH & EVENTS
+  // =========================================================================
+  function getStopwatchSec(nowPerf = performance.now()) {
+    const ms = swRunning ? (swAccumulatedMs + (nowPerf - swStartPerf)) : swAccumulatedMs;
+    return Math.max(0, ms / 1000);
+  }
+
+  function formatSw(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    const cs = Math.floor((sec - Math.floor(sec)) * 100);
+    return `${m}:${String(s).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
+  }
+
+  function selectEvent(ev) {
+    activeEvent = ev;
+    resetMotionEvent();
+    pressStopwatchReset(true);
+    records = [];
+    document.getElementById('input-est').value = EVENTS[ev].defaultEst;
+    ['walk', 'song', 'ramp'].forEach(k => document.getElementById(`btn-ev-${k}`).classList.toggle('active', k === ev));
+
+    const tags = {
+      walk: '🎯 Sơ đồ lớp học: Học sinh đi bộ 1 vòng quanh lớp (~8,00 s)',
+      song: '🎯 Sân khấu: Hát một đoạn bài "Đội ca" (~10,00 s)',
+      ramp: '🎯 Phòng thí nghiệm: Viên bi lăn hết máng nghiêng (~4,50 s)'
+    };
+    document.getElementById('motion-sub-tag').textContent = tags[ev];
+    updateTableStats();
+    updateTab1Conclusion();
+  }
+
+  function startMotionEvent() {
+    evElapsed = 0;
+    evStartPerf = performance.now();
+    evRunning = true;
+    lastStepIdx = -1;
+    lastNoteIdx = -1;
+    updateContinuousSounds();
+  }
+
+  function resetMotionEvent() {
+    evRunning = false;
+    evElapsed = 0;
+    lastStepIdx = -1;
+    lastNoteIdx = -1;
+    updateContinuousSounds();
+  }
+
+  function pressStopwatchStartStop() {
+    const now = performance.now();
+    playStopwatchBeep(swRunning ? 1650 : 2250);
+
+    if (!swRunning) {
+      // Nếu đồng hồ đang dừng ở số > 0, hiện nhắc nhở màu Amber nhưng VẪN CHẠY TIẾP bình thường
+      if (swAccumulatedMs > 10) {
+        document.getElementById('reset-warn-banner').classList.add('show');
+      } else {
+        document.getElementById('reset-warn-banner').classList.remove('show');
+      }
+      swStartPerf = now;
+      swRunning = true;
+    } else {
+      swAccumulatedMs += (now - swStartPerf);
+      swRunning = false;
+    }
+
+    const btn = document.getElementById('btn-sw-startstop');
+    if (swRunning) {
+      btn.textContent = '⏹ STOP';
+      btn.className = 'btn-danger';
+    } else {
+      btn.textContent = '▶ START';
+      btn.className = 'btn-primary';
+    }
+    updateTab1Conclusion();
+  }
+
+  function pressStopwatchReset(silent = false) {
+    if (!silent) playStopwatchBeep(1350);
+    swRunning = false;
+    swAccumulatedMs = 0;
+    swStartPerf = performance.now();
+    document.getElementById('reset-warn-banner').classList.remove('show');
+    const btn = document.getElementById('btn-sw-startstop');
+    btn.textContent = '▶ START';
+    btn.className = 'btn-primary';
+    updateTab1Conclusion();
+  }
+
+  function pressStopwatchSave() {
+    const sec = getStopwatchSec();
+    if (sec < 0.05) return;
+    playStopwatchBeep(2600);
+    if (records.length >= 3) records = [];
+    records.push(Number(sec.toFixed(2)));
+    updateTableStats();
+    updateTab1Conclusion();
+    emitEvent('RECORD_TIME', { event: activeEvent, value: Number(sec.toFixed(2)), count: records.length });
+  }
+
+  function updateTableStats() {
+    for (let i = 0; i < 3; i++) {
+      const td = document.getElementById(`td-r${i + 1}`);
+      td.textContent = records[i] !== undefined ? records[i].toFixed(2).replace('.', ',') : '—';
+    }
+    const avgTd = document.getElementById('td-avg');
+    const diffPill = document.getElementById('lbl-diff-est');
+    if (records.length > 0) {
+      const avg = records.reduce((a, b) => a + b, 0) / records.length;
+      avgTd.textContent = `Giá trị trung bình t_tb = ${avg.toFixed(2).replace('.', ',')} s`;
+      const est = parseFloat(document.getElementById('input-est').value) || 0;
+      const diff = Math.abs(avg - est);
+      diffPill.textContent = `Lệch ước lượng: ${diff.toFixed(2).replace('.', ',')} s`;
+    } else {
+      avgTd.textContent = 'Giá trị trung bình t_tb = —';
+      diffPill.textContent = 'Sai lệch: —';
+    }
+  }
+
+  function updateTab1Conclusion() {
+    const cBox = document.getElementById('conclusion-box');
+    const cTag = document.getElementById('conclusion-tag');
+    const cTxt = document.getElementById('conclusion-text');
+    cBox.classList.remove('warn');
+
+    const curSec = getStopwatchSec();
+    if (records.length === 3) {
+      const avg = records.reduce((a, b) => a + b, 0) / 3;
+      cTag.textContent = '✓ Hoàn thành 3 lần đo';
+      cTxt.innerHTML = `<strong>Kết quả đo ${EVENTS[activeEvent].name}:</strong> Giá trị trung bình <strong>t_tb = ${avg.toFixed(2).replace('.', ',')} s</strong> (thời gian thực là ${EVENTS[activeEvent].duration.toFixed(2).replace('.', ',')} s). Đo nhiều lần và lấy trung bình giúp giảm sai số phản xạ.`;
+    } else if (swRunning) {
+      cTag.textContent = 'Đang bấm giờ';
+      cTxt.innerHTML = 'Đồng hồ bấm giây đang chạy chính xác từng 0,01 giây! Hãy chú ý quan sát vạch đích để nhấn <strong>STOP</strong> đúng thời điểm kết thúc sự kiện.';
+    } else if (curSec > 0.01) {
+      cTag.textContent = 'Đã dừng đồng hồ';
+      cTxt.innerHTML = `Thời gian đo được là <strong>${curSec.toFixed(2).replace('.', ',')} s</strong>. Bấm <strong>Lưu kết quả</strong> vào bảng, sau đó nhớ nhấn <strong>RESET</strong> về 0:00.00 trước khi đo lần mới!`;
+    } else {
+      cTag.textContent = 'Quy tắc bấm giây';
+      cTxt.innerHTML = 'Thực hiện 3 thao tác chuẩn (SGK tr. 23): (1) Nhấn <strong>Reset</strong> về 0:00.00, (2) Bấm <strong>Start</strong> đúng lúc sự kiện bắt đầu, (3) Bấm <strong>Stop</strong> đúng lúc sự kiện kết thúc.';
+    }
+  }
+
+  // =========================================================================
+  // 4. TAB 2: 3 TIMEKEEPING INSTRUMENTS (SGK TR. 22)
+  // =========================================================================
+  function setViewMode(m) {
+    viewMode = m;
+    ['all', 'sun', 'sand', 'dig'].forEach(k => document.getElementById(`btn-v-${k}`).classList.toggle('active', k === m));
+    updateTab2Conclusion();
+  }
+
+  function setDayHour(h) {
+    dayHour = h;
+    const hh = Math.floor(h);
+    const mm = Math.round((h - hh) * 60);
+    document.getElementById('lbl-hour').textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    updateTab2Conclusion();
+  }
+
+  function toggleCloudy() {
+    isCloudy = !isCloudy;
+    document.getElementById('btn-cloudy').classList.toggle('active', isCloudy);
+    updateTab2Conclusion();
+  }
+
+  function flipHourglass() {
+    sandRemain = 10.0;
+    sandRunning = true;
+    playStopwatchBeep(1100);
+    updateContinuousSounds();
+  }
+
+  function updateTab2Conclusion() {
+    const cBox = document.getElementById('conclusion-box');
+    const cTag = document.getElementById('conclusion-tag');
+    const cTxt = document.getElementById('conclusion-text');
+    cBox.classList.remove('warn');
+
+    if (isCloudy && (viewMode === 'all' || viewMode === 'sun')) {
+      cBox.classList.add('warn');
+      cTag.textContent = 'Hạn chế Đồng hồ mặt trời';
+      cTxt.innerHTML = '<strong>Trời nhiều mây / Ban đêm:</strong> Không có ánh nắng trực tiếp nên <strong>đồng hồ mặt trời mất bóng, không đo được thời gian</strong>; trong khi đồng hồ cát và đồng hồ điện tử vẫn hoạt động bình thường.';
+      return;
+    }
+
+    if (viewMode === 'sun') {
+      cTag.textContent = 'Đồng hồ mặt trời';
+      cTxt.innerHTML = '<strong>Đồng hồ mặt trời:</strong> Đo thời gian dựa vào bóng của kim gnomon dưới ánh nắng. <em>Hạn chế:</em> phụ thuộc ánh nắng, không dùng được khi trời mây hoặc ban đêm.';
+    } else if (viewMode === 'sand') {
+      cTag.textContent = 'Đồng hồ cát (10 s)';
+      cTxt.innerHTML = '<strong>Đồng hồ cát:</strong> Đo thời gian dựa vào lượng cát chảy từ bầu trên xuống bầu dưới. <em>Hạn chế:</em> chỉ đo được khoảng thời gian ngắn cố định và phải lật thủ công.';
+    } else if (viewMode === 'dig') {
+      cTag.textContent = 'Đồng hồ điện tử';
+      cTxt.innerHTML = '<strong>Đồng hồ điện tử:</strong> Hiển thị số trực tiếp rõ ràng, độ chính xác cao, hoạt động liên tục cả ngày lẫn đêm trong mọi điều kiện thời tiết (chỉ cần pin/nguồn điện).';
+    } else {
+      cTag.textContent = 'So sánh 3 dụng cụ';
+      cTxt.innerHTML = 'Kéo thanh trượt <strong>Giờ trong ngày</strong> hoặc bật <strong>Nhiều mây / Đêm</strong> để thấy ưu điểm vượt trội của đồng hồ điện tử so với đồng hồ mặt trời và đồng hồ cát.';
+    }
+  }
+
+  // =========================================================================
+  // 5. ANIMATION LOOP & REALISTIC SVG RENDERERS
+  // =========================================================================
+  let lastTs = performance.now();
+
+  function animLoop(now) {
+    const dt = Math.min((now - lastTs) / 1000, 0.05);
+    lastTs = now;
+
+    // Update running event with performance.now()
+    if (evRunning) {
+      evElapsed = (now - evStartPerf) / 1000;
+      const dur = EVENTS[activeEvent].duration;
+
+      if (activeEvent === 'walk') {
+        const stepIdx = Math.floor(evElapsed * 2.2);
+        if (stepIdx !== lastStepIdx && evElapsed < dur) {
+          lastStepIdx = stepIdx;
+          playFootstep();
+        }
+      } else if (activeEvent === 'song') {
+        for (let i = SONG_LYRICS.length - 1; i >= 0; i--) {
+          if (evElapsed >= SONG_LYRICS[i].t) {
+            if (i !== lastNoteIdx) {
+              lastNoteIdx = i;
+              playMarchNote(SONG_LYRICS[i].note);
+            }
+            break;
+          }
+        }
+      }
+
+      if (evElapsed >= dur) {
+        evElapsed = dur;
+        evRunning = false;
+        updateContinuousSounds();
+      }
+    }
+
+    // Update hourglass in Tab 2
+    if (sandRunning && sandRemain > 0) {
+      sandRemain = Math.max(0, sandRemain - dt);
+      if (sandRemain <= 0) {
+        sandRunning = false;
+        updateContinuousSounds();
+      }
+    }
+
+    // Render active tab
+    if (currentTab === 1) {
+      const swSec = getStopwatchSec(now);
+      document.getElementById('lcd-1-val').textContent = evRunning ? 'ĐANG CHẠY' : (evElapsed > 0 ? 'KẾT THÚC' : 'SẴN SÀNG');
+      document.getElementById('lcd-2-val').textContent = formatSw(swSec);
+      renderMotionSVG();
+      renderStopwatchSVG(swSec);
+    } else {
+      const hh = Math.floor(dayHour);
+      const mm = Math.round((dayHour - hh) * 60);
+      document.getElementById('lcd-1-val').textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+      document.getElementById('lcd-2-val').textContent = `${sandRemain.toFixed(1).replace('.', ',')} s`;
+      renderClocksSVG(now);
+    }
+
+    requestAnimationFrame(animLoop);
+  }
+
+  // --- RENDER TAB 1 LEFT: MOTION / SONG / RAMP ---
+  function renderMotionSVG() {
+    const root = document.getElementById('motion-root');
+    const dur = EVENTS[activeEvent].duration;
+    const p = Math.min(1, evElapsed / dur);
+    const atStart = evRunning && p < 0.08;
+    const atFinish = (!evRunning && evElapsed >= dur - 0.01);
+
+    let html = '';
+    if (activeEvent === 'walk') {
+      // Top-down classroom floor plan
+      const rx = 64, ry = 76, rw = 332, rh = 190;
+      let sx = rx, sy = ry;
+      if (p < 0.32) { sx = rx + (p / 0.32) * rw; sy = ry; }
+      else if (p < 0.50) { sx = rx + rw; sy = ry + ((p - 0.32) / 0.18) * rh; }
+      else if (p < 0.82) { sx = rx + rw - ((p - 0.50) / 0.32) * rw; sy = ry + rh; }
+      else { sx = rx; sy = ry + rh - ((p - 0.82) / 0.18) * rh; }
+
+      html = `
+        <!-- Khung lớp học -->
+        <rect x="34" y="42" width="392" height="252" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+        <!-- Bảng xanh trên cùng -->
+        <rect x="135" y="46" width="190" height="12" rx="2" fill="#065F46"/>
+        <text x="230" y="55" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">BẢNG LỚP HỌC</text>
+        <!-- Các dãy bàn ghế học sinh -->
+        ${[112, 166, 220].map(y => `
+          <rect x="108" y="${y}" width="102" height="24" rx="4" fill="#E7D7C1" stroke="#B89B74"/>
+          <rect x="250" y="${y}" width="102" height="24" rx="4" fill="#E7D7C1" stroke="#B89B74"/>
+        `).join('')}
+        <!-- Đường đi bộ nét đứt quanh lớp -->
+        <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="14" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-dasharray="6,4"/>
+        <!-- Vạch Xuất phát / Đích -->
+        <circle cx="${rx}" cy="${ry}" r="7.5" fill="${atFinish ? '#DC2626' : '#059669'}"/>
+        <text x="${rx + 12}" y="${ry - 6}" font-size="9.5" font-weight="800" fill="${atFinish ? '#DC2626' : '#059669'}">VẠCH XP / ĐÍCH</text>
+        <!-- Học sinh đang đi bộ -->
+        <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="13" fill="#059669" stroke="#FFFFFF" stroke-width="2.5"/>
+        <text x="${sx.toFixed(1)}" y="${(sy + 4.5).toFixed(1)}" text-anchor="middle" font-size="13" fill="#FFFFFF">🚶</text>
+      `;
+    } else if (activeEvent === 'song') {
+      // Sân khấu hát bài "Đội ca"
+      let activeLine = 'Nhấn "Chạy sự kiện" để bắt đầu hát Đội ca...';
+      if (evRunning || evElapsed > 0) {
+        for (let i = SONG_LYRICS.length - 1; i >= 0; i--) {
+          if (evElapsed >= SONG_LYRICS[i].t) { activeLine = SONG_LYRICS[i].text; break; }
+        }
+      }
+      const bounce = evRunning ? Math.abs(Math.sin(evElapsed * 6)) * 12 : 0;
+      html = `
+        <rect x="34" y="46" width="392" height="240" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+        <!-- Cờ Đội & Nốt nhạc chuyển động -->
+        <circle cx="230" cy="118" r="38" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
+        <text x="230" y="130" text-anchor="middle" font-size="34">🎺</text>
+        ${evRunning ? `
+          <text x="152" y="${(105 - bounce).toFixed(1)}" font-size="22" fill="#059669">♪</text>
+          <text x="302" y="${(112 - bounce * 0.8).toFixed(1)}" font-size="24" fill="#0284C7">♫</text>
+        ` : ''}
+        <!-- Dòng lời bài hát chạy theo nhịp -->
+        <rect x="54" y="182" width="352" height="44" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+        <text x="230" y="209" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">${activeLine}</text>
+        <!-- Thanh tiến độ bài hát -->
+        <rect x="64" y="246" width="332" height="10" rx="5" fill="#E2E8F0"/>
+        <rect x="64" y="246" width="${(p * 332).toFixed(1)}" height="10" rx="5" fill="${atFinish ? '#DC2626' : '#059669'}"/>
+        <text x="230" y="274" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${atFinish ? '✓ Hết đoạn bài Đội ca!' : (evRunning ? '♪ Đang hát theo nhịp diễu hành...' : 'Sẵn sàng')}</text>
+      `;
+    } else {
+      // Viên bi lăn hết máng nghiêng
+      const pQuad = p * p;
+      const bx = 72 + pQuad * 320;
+      const by = 82 + pQuad * 144;
+      html = `
+        <rect x="24" y="256" width="412" height="14" rx="4" fill="#CBD5E1"/>
+        <rect x="58" y="96" width="16" height="160" fill="#92400E"/>
+        <polygon points="46,92 414,256 414,270 46,108" fill="url(#wood-ramp)" stroke="#78350F" stroke-width="1.5"/>
+        <!-- Vạch xuất phát & Đích -->
+        <line x1="72" y1="64" x2="72" y2="115" stroke="#059669" stroke-width="2.5" stroke-dasharray="4,2"/>
+        <circle cx="72" cy="56" r="6" fill="${atStart ? '#10B981' : '#94A3B8'}"/>
+        <text x="72" y="45" text-anchor="middle" font-size="10" font-weight="800" fill="#059669">XUẤT PHÁT</text>
+
+        <line x1="392" y1="215" x2="392" y2="270" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="4,2"/>
+        <circle cx="392" cy="206" r="6" fill="${atFinish ? '#EF4444' : '#94A3B8'}"/>
+        <text x="392" y="195" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">ĐÍCH</text>
+
+        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="12" fill="url(#steel-ball)" stroke="#0F172A" stroke-width="1.2"/>
+      `;
+    }
+    root.innerHTML = html;
+  }
+
+  // --- RENDER TAB 1 RIGHT: REALISTIC ELECTRONIC STOPWATCH SVG (SGK HÌNH 7.2) ---
+  function renderStopwatchSVG(swSec) {
+    const root = document.getElementById('stopwatch-root');
+    const timeStr = formatSw(swSec);
+
+    root.innerHTML = `
+      <!-- Nút bấm trái (RESET) trên đỉnh vỏ đồng hồ -->
+      <g class="svg-btn" onclick="pressStopwatchReset()">
+        <rect x="64" y="18" width="44" height="22" rx="6" fill="#475569" stroke="#0F172A" stroke-width="2" transform="rotate(-24, 86, 29)"/>
+      </g>
+      <!-- Nút bấm phải (START/STOP) trên đỉnh vỏ đồng hồ -->
+      <g class="svg-btn" onclick="pressStopwatchStartStop()">
+        <rect x="172" y="18" width="44" height="22" rx="6" fill="${swRunning ? '#DC2626' : '#059669'}" stroke="#0F172A" stroke-width="2" transform="rotate(24, 194, 29)"/>
+      </g>
+      <!-- Khuyên móc dây chính giữa -->
+      <rect x="128" y="10" width="24" height="16" rx="5" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+
+      <!-- Thân đồng hồ bấm giây cầm tay đen nhám (Hình 7.2 SGK) -->
+      <rect x="34" y="34" width="212" height="224" rx="54" fill="url(#sw-shell)" stroke="#0F172A" stroke-width="3.5"/>
+      <!-- Viền màu đặc trưng Vàng – Đỏ – Xanh giống Hình 7.2 -->
+      <path d="M 62 72 A 84 84 0 0 1 114 48" fill="none" stroke="#0284C7" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 122 46 A 84 84 0 0 1 158 46" fill="none" stroke="#EAB308" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 166 48 A 84 84 0 0 1 218 72" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- Nhãn nút bấm trên mặt đồng hồ -->
+      <text x="82" y="84" text-anchor="middle" font-size="9" font-weight="800" fill="#94A3B8">RESET</text>
+      <text x="196" y="84" text-anchor="middle" font-size="9" font-weight="800" fill="#FCA5A5">START/STOP</text>
+
+      <!-- Màn hình LCD xám xanh hiển thị số 0:00.00 sắc nét -->
+      <rect x="54" y="96" width="172" height="74" rx="8" fill="#CBD8C9" stroke="#0F172A" stroke-width="3"/>
+      <text x="64" y="112" font-size="9" font-weight="800" fill="#334155">${swRunning ? '● RUN' : '■ STOP'} · ĐCNN 0,01 s</text>
+      <text x="140" y="152" text-anchor="middle" font-family="'Courier New', monospace" font-size="34" font-weight="800" fill="#0F172A">${timeStr}</text>
+
+      <!-- Chú thích phía dưới màn hình -->
+      <text x="140" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#CBD5E1">HPEDU STOPWATCH</text>
+      <text x="140" y="216" text-anchor="middle" font-size="9" fill="#94A3B8">Bấm nút trên đỉnh đồng hồ</text>
+      <text x="140" y="230" text-anchor="middle" font-size="9" fill="#94A3B8">hoặc các nút lớn bên dưới</text>
+    `;
+  }
+
+  // --- RENDER TAB 2: 3 REALISTIC TIMEKEEPING INSTRUMENTS (SGK TR. 22) ---
+  function renderClocksSVG(now) {
+    const root = document.getElementById('clocks-root');
+    const hasSun = !isCloudy;
+    const hh = Math.floor(dayHour);
+    const mm = Math.round((dayHour - hh) * 60);
+    const ss = Math.floor((now / 1000) % 60);
+    const cs = Math.floor((now / 10) % 100);
+    const liveDigitalStr = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
+
+    // 1. Sundial
+    const shadowDeg = ((dayHour - 12) / 6) * 80;
+    const sundialHtml = `
+      <g>
+        <rect x="20" y="18" width="248" height="324" rx="10" fill="${isCloudy ? '#E2E8F0' : '#FEFCE8'}" stroke="#CBD5E1" stroke-width="1.5"/>
+        ${hasSun
+          ? `<circle cx="${52 + ((dayHour - 6) / 12) * 184}" cy="58" r="16" fill="#F59E0B"/>`
+          : `<text x="144" y="66" text-anchor="middle" font-size="24">☁️ 🌙</text>`}
+        <!-- Mặt đá đồng hồ mặt trời VI – XII – VI -->
+        <ellipse cx="144" cy="212" rx="92" ry="56" fill="url(#stone-dial)" stroke="#64748B" stroke-width="2.5"/>
+        <text x="144" y="174" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">XII</text>
+        <text x="70" y="216" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">VI</text>
+        <text x="218" y="216" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">VI</text>
+        ${hasSun ? `
+          <g transform="translate(144, 214) rotate(${shadowDeg.toFixed(1)})">
+            <polygon points="-4,0 0,-50 4,0" fill="#0F172A" opacity="0.68"/>
+          </g>
+        ` : `<text x="144" y="252" text-anchor="middle" font-size="10.5" font-weight="800" fill="#DC2626">Mất bóng nắng!</text>`}
+        <polygon points="140,214 144,172 152,214" fill="#B45309" stroke="#78350F" stroke-width="1.2"/>
+        <text x="144" y="318" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0F172A">1. Đồng hồ mặt trời</text>
+      </g>
+    `;
+
+    // 2. Hourglass (10 s)
+    const frac = sandRemain / 10.0;
+    const topH = frac * 62;
+    const botH = (1 - frac) * 62;
+    const hourglassHtml = `
+      <g transform="translate(276, 0)">
+        <rect x="20" y="18" width="248" height="324" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <rect x="74" y="64" width="140" height="14" rx="4" fill="#92400E"/>
+        <rect x="74" y="258" width="140" height="14" rx="4" fill="#92400E"/>
+        <line x1="88" y1="78" x2="88" y2="258" stroke="#B45309" stroke-width="6"/>
+        <line x1="200" y1="78" x2="200" y2="258" stroke="#B45309" stroke-width="6"/>
+        <path d="M 98 78 L 190 78 Q 190 135 148 168 Q 190 201 190 258 L 98 258 Q 98 201 140 168 Q 98 135 98 78 Z" fill="url(#sand-glass)" stroke="#475569" stroke-width="2"/>
+        ${topH > 1 ? `<polygon points="${144 - topH*0.65},${164 - topH} ${144 + topH*0.65},${164 - topH} 144,166" fill="#F59E0B"/>` : ''}
+        ${sandRunning && sandRemain > 0.05 ? `<line x1="144" y1="166" x2="144" y2="254" stroke="#F59E0B" stroke-width="2.8" stroke-dasharray="3,2"/>` : ''}
+        ${botH > 1 ? `<polygon points="104,256 184,256 144,${256 - botH}" fill="#D97706"/>` : ''}
+        <text x="144" y="294" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">Còn lại: ${sandRemain.toFixed(1).replace('.', ',')} s</text>
+        <text x="144" y="318" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0F172A">2. Đồng hồ cát (10 s)</text>
+      </g>
+    `;
+
+    // 3. Electronic Desk Clock (SGK tr. 22)
+    const digitalHtml = `
+      <g transform="translate(552, 0)">
+        <rect x="20" y="18" width="248" height="324" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <rect x="38" y="102" width="212" height="128" rx="14" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+        <rect x="50" y="114" width="188" height="104" rx="8" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+        <text x="144" y="134" text-anchor="middle" font-size="10" font-weight="700" fill="#94A3B8">26/11 · 23,5 °C</text>
+        <text x="144" y="176" text-anchor="middle" font-family="'Courier New', monospace" font-size="25" font-weight="800" fill="#34D399">${liveDigitalStr}</text>
+        <text x="144" y="204" text-anchor="middle" font-size="9.5" font-weight="700" fill="#38BDF8">✓ Chính xác mọi thời tiết</text>
+        <text x="144" y="318" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0F172A">3. Đồng hồ điện tử</text>
+      </g>
+    `;
+
+    if (viewMode === 'all') {
+      root.innerHTML = sundialHtml + hourglassHtml + digitalHtml;
+    } else if (viewMode === 'sun') {
+      root.innerHTML = `<g transform="translate(276, 0)">${sundialHtml}</g>`;
+    } else if (viewMode === 'sand') {
+      root.innerHTML = `<g transform="translate(0, 0)">${hourglassHtml}</g>`;
+    } else {
+      root.innerHTML = `<g transform="translate(-276, 0)">${digitalHtml}</g>`;
+    }
+  }
+
+  // Initialize
+  selectEvent('walk');
+  requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

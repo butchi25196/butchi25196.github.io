@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HPEduVerse · ScienceLab · KHTN 6 · Bài 25: Vi khuẩn</title>
+<style>
+  :root {
+    --nav-navy: #0B2B4D;
+    --nav-coral: #FF6036;
+    --ws-bg: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --border: #CBD5E1;
+    --primary: #059669;
+    --primary-hover: #047857;
+    --primary-light: #ECFDF5;
+    --cyan: #0284C7;
+    --cyan-light: #F0F9FF;
+    --amber: #D97706;
+    --amber-light: #FFFBEB;
+    --crimson: #DC2626;
+    --crimson-light: #FEF2F2;
+    --text-main: #0F172A;
+    --text-sub: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--ws-bg);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A. TOP NAVIGATION (STRICTLY NAVY #0B2B4D & CORAL #FF6036) */
+  .top-nav {
+    background: var(--nav-navy);
+    color: #FFFFFF;
+    height: 52px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #071D36;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .logo-badge {
+    width: 30px;
+    height: 34px;
+    background: #FFFFFF;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .brand-text .hp { color: #FFFFFF; }
+  .brand-text .verse { color: var(--nav-coral); }
+
+  .subject-badge {
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    letter-spacing: 0.02em;
+  }
+
+  .lesson-pill {
+    background: rgba(255, 96, 54, 0.18);
+    border: 1px solid rgba(255, 96, 54, 0.55);
+    color: #FFD8CC;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 100%;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    font-family: inherit;
+    font-size: 11.8px;
+    font-weight: 600;
+    padding: 0 10px;
+    height: 100%;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s;
+  }
+
+  .nav-tab:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-tab.active {
+    color: #FFFFFF;
+    border-bottom-color: var(--nav-coral);
+    background: rgba(255, 96, 54, 0.14);
+  }
+
+  .fig-badge {
+    font-size: 9.8px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+  }
+
+  .nav-tab.active .fig-badge {
+    background: var(--nav-coral);
+  }
+
+  .nav-tool-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 6px;
+    padding: 5px 9px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11.4px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+
+  .nav-tool-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .nav-tool-btn.active {
+    background: rgba(255, 96, 54, 0.25);
+    border-color: var(--nav-coral);
+  }
+
+  /* B. LIGHT LABORATORY WORKSPACE */
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 12px;
+    background-color: var(--ws-bg);
+    background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* LEFT CONTROL DOCK (310px, MAX 3 COHESIVE CARDS) */
+  .control-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .ctrl-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  .ctrl-card-title {
+    font-size: 11.4px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .pill {
+    font-size: 10.2px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #A7F3D0;
+  }
+
+  .pill.cyan {
+    background: var(--cyan-light);
+    color: var(--cyan);
+    border-color: #BAE6FD;
+  }
+
+  .pill.amber {
+    background: var(--amber-light);
+    color: var(--amber);
+    border-color: #FDE68A;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .opt-btn {
+    padding: 6px 6px;
+    border: 1px solid var(--border);
+    background: #F8FAFC;
+    color: var(--text-sub);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.24;
+    transition: all 0.15s;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--primary);
+    color: var(--text-main);
+  }
+
+  .opt-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+
+  .opt-btn.cyan.active {
+    background: var(--cyan-light);
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px var(--cyan);
+  }
+
+  .opt-btn.amber.active {
+    background: var(--amber-light);
+    border-color: var(--amber);
+    color: var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    padding: 6px 9px;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .switch-tag {
+    font-size: 9.8px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: #E2E8F0;
+    color: var(--text-sub);
+  }
+
+  .switch-tag.on {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+    height: 6px;
+  }
+
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .slider-lbl {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.2px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .btn-secondary {
+    width: 100%;
+    background: #FFFFFF;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6.5px 10px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover { background: #F1F5F9; }
+
+  /* RIGHT STAGE PANEL (LIGHT LABORATORY THEME, ZERO DARK STAGE) */
+  .stage-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+
+  #labCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #FFFFFF;
+  }
+
+  /* TOP-RIGHT .micro-lens INSET */
+  .micro-lens {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 232px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1.5px solid var(--cyan);
+    border-radius: 9px;
+    padding: 7px 9px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 5;
+  }
+
+  .micro-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.8px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+
+  .micro-box {
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    background: #F8FAFC;
+    height: 84px;
+    overflow: hidden;
+  }
+
+  .micro-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.8px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  /* BOTTOM-LEFT FLOATING HUD CARD */
+  .hud-card {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    max-width: min(560px, calc(100% - 268px));
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 9px;
+    padding: 9px 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 5;
+  }
+
+  .hud-card.amber { border-left-color: var(--amber); }
+  .hud-card.crimson { border-left-color: var(--crimson); }
+
+  .hud-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .hud-badge {
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .hud-card.amber .hud-badge { background: var(--amber); }
+  .hud-card.crimson .hud-badge { background: var(--crimson); }
+
+  .hud-metric {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+
+  .hud-body {
+    font-size: 12px;
+    line-height: 1.42;
+    color: var(--text-main);
+  }
+
+  /* UNIT TEST MODAL */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 580px;
+    padding: 16px 18px;
+    box-shadow: 0 20px 35px rgba(15, 23, 42, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 8px;
+  }
+
+  .modal-head h3 {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .modal-close {
+    background: #F1F5F9;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .test-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 330px;
+    overflow-y: auto;
+    font-size: 12.2px;
+  }
+
+  .test-item {
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid #E2E8F0;
+  }
+
+  .test-item.pass { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+  .test-item.fail { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+</style>
+</head>
+<body>
+
+  <!-- A. TOP NAVIGATION -->
+  <header class="top-nav">
+    <div class="brand-area">
+      <div class="logo-badge" title="HPEduVerse">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="28" viewBox="0 0 468 545" role="img" aria-label="HPEduVerse"><g transform="translate(20,20)" shape-rendering="geometricPrecision"><polygon points="121,156 82,179 83,360 122,383 122,323 176,322 177,417 216,439 216,245 177,223 177,279 123,280" fill="#0B2B4D"/><polygon points="296,143 223,181 223,224 296,183" fill="#0B2B4D"/><polygon points="15,142 76,106 112,125 50,161 50,366 216,472 398,366 398,161 340,127 376,110 427,140 427,388 216,505 15,385" fill="#0B2B4D"/><polygon points="88,90 221,10 358,90 333,103 333,145 337,154 339,180 316,180 317,152 322,145 320,109 220,160" fill="#0B2B4D"/><polygon points="148,141 148,183 222,225 222,181" fill="#FF6036"/><path d="M 336,191 L 224,245 L 224,439 L 264,415 L 264,346 L 337,346 L 368,318 L 368,211 Z M 326,236 L 327,304 L 276,305 L 274,264 Z" fill="#FF6036" fill-rule="evenodd"/></g></svg>
+      </div>
+      <div class="brand-text"><span class="hp">HPEdu</span><span class="verse">Verse</span></div>
+      <span class="subject-badge">ScienceLab</span>
+      <span class="lesson-pill">KHTN6.C5.25 · Vi khuẩn</span>
+    </div>
+
+    <div class="nav-right">
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" id="tab-btn-1" onclick="switchTab(1)">
+          <span class="fig-badge">Hình 25.1–25.2</span> Hình dạng &amp; Cấu tạo
+        </button>
+        <button class="nav-tab" id="tab-btn-2" onclick="switchTab(2)">
+          <span class="fig-badge">Hình 25.3</span> Dinh dưỡng &amp; Phân đôi
+        </button>
+        <button class="nav-tab" id="tab-btn-3" onclick="switchTab(3)">
+          <span class="fig-badge">Hình 25.4–25.5</span> Vai trò &amp; Phòng chống
+        </button>
+      </nav>
+      <button class="nav-tool-btn active" id="btn-sound" onclick="toggleSound()" title="Bật/tắt âm thanh hiện tượng sinh học">
+        <span id="sound-icon">🔊</span> <span>Âm thanh</span>
+      </button>
+      <button class="nav-tool-btn" onclick="openUnitTestModal()" title="Kiểm thử tự động (V5.1)">
+        🧪 Unit Test
+      </button>
+    </div>
+  </header>
+
+  <!-- B. WORKSPACE (LEFT 310px DOCK + RIGHT LIGHT STAGE PANEL) -->
+  <main class="workspace">
+
+    <!-- LEFT CONTROL DOCK -->
+    <aside class="control-dock">
+
+      <!-- TAB 1 DOCK (2 Cohesive Cards) -->
+      <div id="dock-1" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-card-title">
+            <span>1. Hình dạng vi khuẩn (Hình 25.1)</span>
+            <span class="pill cyan" id="pill-t1-size">~2,0 µm</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-sh-bacillus" onclick="selectShape('bacillus')">🟢 Trực khuẩn (Que)<br><small>E. coli / Lactobacillus</small></button>
+            <button class="opt-btn amber" id="btn-sh-coccus" onclick="selectShape('coccus')">🟡 Cầu khuẩn (Cầu)<br><small>Staphylococcus / Chuỗi</small></button>
+            <button class="opt-btn cyan" id="btn-sh-spirillum" onclick="selectShape('spirillum')">🌀 Xoắn khuẩn (Xoắn)<br><small>H. pylori / Treponema</small></button>
+            <button class="opt-btn" id="btn-sh-vibrio" onclick="selectShape('vibrio')">🌙 Phẩy khuẩn (Phẩy)<br><small>Vibrio cholerae</small></button>
+          </div>
+          <div class="toggle-row" onclick="toggleCutaway()">
+            <span>🔪 Mặt cắt cấu tạo tế bào nhân sơ</span>
+            <span class="switch-tag on" id="tag-cutaway">ĐANG BẬT</span>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-card-title">
+            <span>2. 6 Thành phần cấu tạo (Hình 25.2)</span>
+            <span class="pill" id="pill-t1-part">Vùng nhân</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn" id="btn-pt-wall" onclick="selectPart('wall')">1. Thành tế bào<br><small>(Peptidoglycan)</small></button>
+            <button class="opt-btn cyan" id="btn-pt-membrane" onclick="selectPart('membrane')">2. Màng tế bào<br><small>(Trao đổi chất)</small></button>
+            <button class="opt-btn" id="btn-pt-cytoplasm" onclick="selectPart('cytoplasm')">3. Tế bào chất<br><small>(Chứa ribosome)</small></button>
+            <button class="opt-btn amber active" id="btn-pt-nucleoid" onclick="selectPart('nucleoid')">4. Vùng nhân<br><small>(DNA trần, chưa màng)</small></button>
+            <button class="opt-btn cyan" id="btn-pt-flagella" onclick="selectPart('flagella')">5. Roi (Tiên mao)<br><small>(Di chuyển)</small></button>
+            <button class="opt-btn" id="btn-pt-pili" onclick="selectPart('pili')">6. Lông nhung<br><small>(Khuẩn mao bám dính)</small></button>
+          </div>
+          <button class="btn-secondary" onclick="resetSim()">↺ Làm lại mặc định</button>
+        </div>
+      </div>
+
+      <!-- TAB 2 DOCK (2 Cohesive Cards) -->
+      <div id="dock-2" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-card-title">
+            <span>1. Sinh sản phân đôi (Hình 25.3)</span>
+            <span class="pill" id="pill-t2-gen">Thế hệ 0 · 1 TB</span>
+          </div>
+          <div class="slider-row">
+            <div class="slider-lbl">
+              <span>Thế hệ phân đôi (Mỗi 20 phút)</span>
+              <span id="lbl-gen-time">0 phút (2⁰ = 1)</span>
+            </div>
+            <input type="range" id="slider-gen" min="0" max="5" step="1" value="0" oninput="setGeneration(Number(this.value))">
+          </div>
+          <div class="grid-3">
+            <button class="opt-btn active" id="btn-g-0" onclick="setGeneration(0)">TH 0 (1)</button>
+            <button class="opt-btn" id="btn-g-1" onclick="setGeneration(1)">TH 1 (2)</button>
+            <button class="opt-btn" id="btn-g-2" onclick="setGeneration(2)">TH 2 (4)</button>
+            <button class="opt-btn" id="btn-g-3" onclick="setGeneration(3)">TH 3 (8)</button>
+            <button class="opt-btn" id="btn-g-4" onclick="setGeneration(4)">TH 4 (16)</button>
+            <button class="opt-btn amber" id="btn-g-5" onclick="setGeneration(5)">TH 5 (32)</button>
+          </div>
+          <button class="btn-primary" id="btn-fission-play" onclick="toggleFissionPlay()">▶ Chạy mô phỏng phân đôi</button>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-card-title">
+            <span>2. Nhiệt độ &amp; Dinh dưỡng nuôi cấy</span>
+            <span class="pill amber" id="pill-t2-temp">37°C · Tối ưu</span>
+          </div>
+          <div class="slider-row">
+            <div class="slider-lbl">
+              <span>Nhiệt độ môi trường</span>
+              <span id="lbl-temp-val">37°C</span>
+            </div>
+            <input type="range" id="slider-temp" min="4" max="100" step="1" value="37" oninput="setTemperature(Number(this.value))">
+          </div>
+          <div class="grid-3">
+            <button class="opt-btn cyan" id="btn-tp-4" onclick="setTemperature(4)">❄️ 4°C<br><small>Tủ lạnh</small></button>
+            <button class="opt-btn active" id="btn-tp-37" onclick="setTemperature(37)">🔥 37°C<br><small>Tối ưu</small></button>
+            <button class="opt-btn amber" id="btn-tp-100" onclick="setTemperature(100)">♨️ 100°C<br><small>Đun sôi</small></button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-lbl">
+              <span>Nguồn chất dinh dưỡng hữu cơ</span>
+              <span id="lbl-nut-val">85%</span>
+            </div>
+            <input type="range" id="slider-nut" min="10" max="100" step="5" value="85" oninput="setNutrient(Number(this.value))">
+          </div>
+          <button class="btn-secondary" onclick="resetSim()">↺ Làm lại mặc định</button>
+        </div>
+      </div>
+
+      <!-- TAB 3 DOCK (2 Cohesive Cards) -->
+      <div id="dock-3" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-card-title">
+            <span>1. Vai trò &amp; Tác hại (Hình 25.4–25.5)</span>
+            <span class="pill cyan" id="pill-t3-mode">Có lợi</span>
+          </div>
+          <div class="grid-3">
+            <button class="opt-btn active" id="btn-m3-good" onclick="setTab3Mode('good')">🌱 Có lợi<br><small>(Hình 25.4)</small></button>
+            <button class="opt-btn amber" id="btn-m3-harm" onclick="setTab3Mode('harm')">🤒 Có hại<br><small>(Hình 25.5)</small></button>
+            <button class="opt-btn cyan" id="btn-m3-prev" onclick="setTab3Mode('prev')">🛡️ Phòng bệnh<br><small>(&amp; Kháng sinh)</small></button>
+          </div>
+
+          <!-- Good Roles -->
+          <div id="sub3-good" class="grid-2">
+            <button class="opt-btn active" id="btn-gd-decomp" onclick="selectSub3('decomp')">🍂 Phân giải đất<br><small>Tạo muối khoáng</small></button>
+            <button class="opt-btn cyan" id="btn-gd-yogurt" onclick="selectSub3('yogurt')">🥛 Sữa chua &amp; Dưa<br><small>Lactobacillus</small></button>
+            <button class="opt-btn" id="btn-gd-gut" onclick="selectSub3('gut')">🧬 Tiêu hoá ruột<br><small>Lợi khuẩn người</small></button>
+            <button class="opt-btn amber" id="btn-gd-nodule" onclick="selectSub3('nodule')">🫘 Nốt sần họ Đậu<br><small>Cố định đạm N₂</small></button>
+          </div>
+
+          <!-- Harmful Diseases -->
+          <div id="sub3-harm" class="grid-2" style="display:none;">
+            <button class="opt-btn active" id="btn-hm-diarrhea" onclick="selectSub3('diarrhea')">🤢 Bệnh tiêu chảy<br><small>Phẩy khuẩn tả / E.coli</small></button>
+            <button class="opt-btn amber" id="btn-hm-tb" onclick="selectSub3('tb')">🫁 Bệnh lao phổi<br><small>Trực khuẩn lao</small></button>
+            <button class="opt-btn cyan" id="btn-hm-dental" onclick="selectSub3('dental')">🦷 Viêm họng / Sâu răng<br><small>Liên cầu khuẩn</small></button>
+            <button class="opt-btn" id="btn-hm-spoil" onclick="selectSub3('spoil')">🍲 Thức ăn ôi thiu<br><small>Phân huỷ hỏng</small></button>
+          </div>
+
+          <!-- Prevention & Antibiotic Safety -->
+          <div id="sub3-prev" style="display:none; flex-direction:column; gap:5px;">
+            <div class="grid-2">
+              <button class="opt-btn cyan active" id="btn-pv-wash" onclick="selectSub3('wash')">🧼 Rửa tay xà phòng<br><small>Vệ sinh cá nhân</small></button>
+              <button class="opt-btn" id="btn-pv-boil" onclick="selectSub3('boil')">🍲 Ăn chín &amp; Lạnh<br><small>Bảo quản thực phẩm</small></button>
+              <button class="opt-btn amber" id="btn-pv-env" onclick="selectSub3('env')">🧹 Vệ sinh môi trường<br><small>Thoáng sạch, diệt mầm</small></button>
+              <button class="opt-btn" id="btn-pv-ab" onclick="selectSub3('ab')">💊 Kháng sinh an toàn<br><small>Đúng đơn vs Lạm dụng</small></button>
+            </div>
+            <button class="btn-primary" id="btn-pv-exec" onclick="togglePrevAction()">🧼 Thực hiện rửa tay bằng xà phòng</button>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-card-title"><span>Ghi nhớ trọng tâm KHTN 6</span></div>
+          <div style="font-size:11.2px; line-height:1.4; color:var(--text-sub);">
+            • Vi khuẩn là sinh vật <strong>đơn bào nhân sơ</strong> kích thước hiển vi (~1–5 µm).<br>
+            • Đa số vi khuẩn có lợi; chỉ dùng <strong>thuốc kháng sinh</strong> khi mắc bệnh do vi khuẩn và phải theo đúng đơn của bác sĩ.
+          </div>
+          <button class="btn-secondary" onclick="resetSim()">↺ Làm lại mặc định</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT STAGE PANEL -->
+    <section class="stage-panel">
+      <!-- TOP-RIGHT .micro-lens INSET -->
+      <div class="micro-lens">
+        <div class="micro-head">
+          <span id="lens-title">📏 So sánh tế bào (Nhân sơ vs Nhân thực)</span>
+          <span id="lens-badge" style="color:var(--primary);">1–2 µm</span>
+        </div>
+        <div class="micro-box">
+          <canvas id="microCanvas" width="212" height="84"></canvas>
+        </div>
+        <div class="micro-foot">
+          <span id="lens-foot-l" style="color:var(--primary);">VK: Chưa màng nhân</span>
+          <span id="lens-foot-r" style="color:var(--cyan);">TB: ~25 µm</span>
+        </div>
+      </div>
+
+      <!-- MAIN HiDPI CANVAS -->
+      <canvas id="labCanvas"></canvas>
+
+      <!-- BOTTOM-LEFT FLOATING HUD CARD -->
+      <div class="hud-card" id="hudCard">
+        <div class="hud-top">
+          <span class="hud-badge" id="hudBadge">Hình 25.1 · Trực khuẩn</span>
+          <span class="hud-metric" id="hudMetric">Kích thước: ~2,0 µm · Tế bào nhân sơ</span>
+        </div>
+        <div class="hud-body" id="hudBody">
+          <strong>Trực khuẩn hình que (E. coli / Lactobacillus):</strong> Có thành tế bào, màng tế bào, tế bào chất, <strong>vùng nhân (DNA trần, chưa có màng nhân)</strong>, roi bơi và lông nhung bám dính. Bấm trực tiếp vào các bộ phận trên hình để quan sát!
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 1) UNIT TEST MODAL -->
+  <div id="unitTestModal" class="modal-backdrop" onclick="if(event.target===this) closeUnitTestModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🧪 Kiểm thử tự động · KHTN6.C5.25 · Vi khuẩn</h3>
+        <button class="modal-close" onclick="closeUnitTestModal()">Đóng ✕</button>
+      </div>
+      <div class="test-list" id="unitTestResults"></div>
+    </div>
+  </div>
+
+  <!-- 2) SIM-CORE: PURE BIOLOGICAL LOGIC, STATE & WEB AUDIO SOUNDSCAPE -->
+  <script id="sim-core">
+    const HPEDU_META = {
+      platform: 'HPEduVerse',
+      lab: 'ScienceLab',
+      grade: 6,
+      subject: 'KHTN',
+      book: 'Kết nối tri thức với cuộc sống',
+      lessonCode: 'khtn6_bai25',
+      lessonTitle: 'Bài 25: Vi khuẩn',
+      ctgdpt2018: ['KHTN6.C5.25'],
+      version: 'V5.1'
+    };
+
+    const SHAPES_DATA = {
+      bacillus: {
+        id: 'bacillus', name: 'Trực khuẩn hình que', sci: 'Escherichia coli / Lactobacillus',
+        sizeUm: 2.0, sizeStr: '~2,0 µm',
+        desc: 'Tế bào hình que thuôn hai đầu, xung quanh có lông nhung bám dính và các roi bơi (tiên mao) uốn sóng giúp di chuyển trong môi trường lỏng.'
+      },
+      coccus: {
+        id: 'coccus', name: 'Cầu khuẩn (Chùm & Chuỗi)', sci: 'Staphylococcus / Streptococcus',
+        sizeUm: 1.0, sizeStr: '~1,0 µm',
+        desc: 'Tế bào hình cầu nhỏ (~1 µm), thường liên kết thành từng chùm như chùm nho (tụ cầu) hoặc chuỗi dài (liên cầu), không có roi di chuyển.'
+      },
+      spirillum: {
+        id: 'spirillum', name: 'Xoắn khuẩn hình xoắn', sci: 'Helicobacter pylori / Treponema',
+        sizeUm: 4.5, sizeStr: '~4,5 µm',
+        desc: 'Cơ thể dạng sợi xoắn lò xo mềm mại, có chùm roi ở đầu quay xoáy như mũi khoan giúp di chuyển dễ dàng trong chất nhầy.'
+      },
+      vibrio: {
+        id: 'vibrio', name: 'Phẩy khuẩn hình dấu phẩy', sci: 'Vibrio cholerae',
+        sizeUm: 2.2, sizeStr: '~2,2 µm',
+        desc: 'Tế bào hình que uốn cong đặc trưng giống dấu phẩy, mang 1 roi dài ở một đầu giúp bơi rất nhanh trong nước.'
+      }
+    };
+
+    const PARTS_DATA = {
+      wall:      { id: 'wall',      name: '1. Thành tế bào (Peptidoglycan)', desc: 'Lớp vỏ cứng chắc bao ngoài màng tế bào, giữ ổn định hình dạng vi khuẩn và bảo vệ tế bào khỏi vỡ do áp suất thẩm thấu.' },
+      membrane:  { id: 'membrane',  name: '2. Màng tế bào',                   desc: 'Lớp màng mỏng nằm sát bên trong thành tế bào, kiểm soát quá trình trao đổi chất chọn lọc giữa tế bào với môi trường.' },
+      cytoplasm: { id: 'cytoplasm', name: '3. Tế bào chất',                   desc: 'Chất keo nằm trong màng tế bào, chứa nhiều hạt ribosome tổng hợp protein và các chất dự trữ; chưa có các bào quan có màng.' },
+      nucleoid:  { id: 'nucleoid',  name: '4. Vùng nhân (DNA trần)',          desc: 'Chứa phân tử DNA vòng mang thông tin di truyền; CHƯA có màng nhân bao bọc nên vi khuẩn thuộc nhóm tế bào nhân sơ.' },
+      flagella:  { id: 'flagella',  name: '5. Roi (Tiên mao)',                desc: 'Sợi protein dài nhô ra khỏi thành tế bào, quay tròn như chân vịt giúp vi khuẩn di chuyển trong môi trường nước.' },
+      pili:      { id: 'pili',      name: '6. Lông nhung (Khuẩn mao)',        desc: 'Các sợi lông ngắn mảnh mọc quanh thân tế bào, giúp vi khuẩn bám chặt vào bề mặt tế bào vật chủ hoặc giá thể.' }
+    };
+
+    const SUB3_INFO = {
+      // Good roles
+      decomp: {
+        mode: 'good', badge: 'Có lợi · Phân giải đất', metric: 'Khép kín vòng tuần hoàn vật chất',
+        text: '<strong>Vi khuẩn phân giải trong đất:</strong> Phân huỷ xác động thực vật, lá rụng và chất thải hữu cơ thành muối khoáng đơn giản trả lại cho đất, giúp đất tơi xốp màu mỡ nuôi cây xanh.'
+      },
+      yogurt: {
+        mode: 'good', badge: 'Hình 25.4 · Lên men Lactic', metric: 'Lactobacillus biến đường → Acid lactic',
+        text: '<strong>Chế biến thực phẩm (Sữa chua, Dưa muối):</strong> Vi khuẩn lactic lên men đường lactose trong sữa tạo sữa chua thơm mịn, giàu lợi khuẩn và bảo quản thực phẩm tự nhiên.'
+      },
+      gut: {
+        mode: 'good', badge: 'Có lợi · Hệ vi sinh ruột', metric: '~100 nghìn tỉ lợi khuẩn cộng sinh',
+        text: '<strong>Hỗ trợ tiêu hoá trong ruột người:</strong> Các lợi khuẩn đường ruột giúp phân giải thức ăn khó tiêu, tổng hợp vitamin (nhóm B, K) và ức chế vi khuẩn gây bệnh.'
+      },
+      nodule: {
+        mode: 'good', badge: 'Có lợi · Nốt sần họ Đậu', metric: 'Cố định khí N₂ → Đạm (NH₄⁺)',
+        text: '<strong>Vi khuẩn cố định đạm (Rhizobium):</strong> Sống cộng sinh trong nốt sần rễ cây họ Đậu, chuyển hoá khí Nitrogen tự do trong không khí thành muối đạm nuôi cây.'
+      },
+      // Harmful diseases
+      diarrhea: {
+        mode: 'harm', badge: 'Hình 25.5 · Bệnh tiêu chảy', metric: 'Tác nhân: Phẩy khuẩn tả / E. coli độc',
+        text: '<strong>Bệnh tiêu chảy:</strong> Do phẩy khuẩn tả hoặc trực khuẩn E. coli gây bệnh xâm nhập qua thức ăn ôi thiu, nước chưa đun sôi, gây đau bụng, đi ngoài nhiều lần và mất nước.'
+      },
+      tb: {
+        mode: 'harm', badge: 'Hình 25.5 · Bệnh lao phổi', metric: 'Tác nhân: Trực khuẩn lao (M. tuberculosis)',
+        text: '<strong>Bệnh lao phổi:</strong> Do trực khuẩn lao lây qua đường hô hấp, tạo các ổ tổn thương ở phổi gây ho kéo dài, ho ra máu, sốt nhẹ về chiều và sút cân.'
+      },
+      dental: {
+        mode: 'harm', badge: 'Có hại · Viêm họng & Sâu răng', metric: 'Tác nhân: Liên cầu khuẩn (Streptococcus)',
+        text: '<strong>Bệnh viêm họng &amp; Sâu răng:</strong> Vi khuẩn trong khoang miệng lên men đường còn sót trên răng tạo acid ăn mòn men răng và gây viêm niêm mạc họng.'
+      },
+      spoil: {
+        mode: 'harm', badge: 'Có hại · Thức ăn ôi thiu', metric: 'Phân huỷ protein & tinh bột ở nhiệt độ ấm',
+        text: '<strong>Làm hư hỏng, ôi thiu thức ăn:</strong> Vi khuẩn sinh sản nhanh trên thức ăn để lâu ngoài nhiệt độ thường, sinh độc tố và mùi chua thối gây ngộ độc thực phẩm.'
+      },
+      // Prevention & Antibiotic safety
+      wash: {
+        mode: 'prev', badge: 'Phòng bệnh · Vệ sinh cá nhân',
+        textOn: '<strong>Rửa tay bằng xà phòng &amp; nước sạch:</strong> Xà phòng cuốn trôi và loại bỏ >98% vi khuẩn bám trên da tay trước khi ăn và sau khi đi vệ sinh.',
+        textOff: '<strong>Bàn tay chưa rửa sạch:</strong> Vi khuẩn bám trên bề mặt đồ vật và da tay dễ theo thức ăn xâm nhập đường tiêu hoá gây bệnh tiêu chảy.'
+      },
+      boil: {
+        mode: 'prev', badge: 'Phòng bệnh · An toàn thực phẩm',
+        textOn: '<strong>Ăn chín, uống sôi &amp; Bảo quản lạnh 4°C:</strong> Đun sôi 100°C tiêu diệt vi khuẩn gây bệnh; nhiệt độ lạnh 4°C làm chậm tối đa tốc độ phân đôi của vi khuẩn.',
+        textOff: '<strong>Thức ăn để hở ở nhiệt độ phòng 30°C:</strong> Vi khuẩn phân đôi liên tục mỗi 20 phút khiến thức ăn nhanh chóng bị ôi thiu, nhiễm khuẩn.'
+      },
+      env: {
+        mode: 'prev', badge: 'Phòng bệnh · Vệ sinh môi trường',
+        textOn: '<strong>Giữ vệ sinh môi trường &amp; đeo khẩu trang:</strong> Nhà cửa thông thoáng, xử lí rác thải đúng quy định và đeo khẩu trang giúp ngăn vi khuẩn lao lây lan.',
+        textOff: '<strong>Môi trường ẩm thấp, ô nhiễm:</strong> Tạo điều kiện thuận lợi cho vi khuẩn gây bệnh phát triển và phát tán qua không khí, nguồn nước.'
+      },
+      ab: {
+        mode: 'prev', badge: 'Sử dụng kháng sinh an toàn',
+        textOn: '<strong>Dùng kháng sinh đúng chỉ định của bác sĩ:</strong> Thuốc kháng sinh phá huỷ thành tế bào vi khuẩn gây bệnh, tiêu diệt đúng tác nhân và ngăn ngừa kháng thuốc.',
+        textOff: '<strong>Cảnh báo lạm dụng thuốc kháng sinh:</strong> Tự ý dùng kháng sinh sai liều hoặc dùng trị bệnh do virus sẽ làm vi khuẩn biến đổi <strong>kháng kháng sinh</strong> và tiêu diệt lợi khuẩn ruột!'
+      }
+    };
+
+    function calcFissionPopulation(generation) {
+      const g = Math.max(0, Math.min(10, Math.floor(Number(generation) || 0)));
+      return Math.pow(2, g);
+    }
+
+    function evaluateThermalGrowth(tempC, nutrientPct) {
+      const t = Number(tempC);
+      const n = Math.max(0, Math.min(100, Number(nutrientPct))) / 100;
+      if (t >= 85) return { rate: 0, status: 'Tiêu diệt (100°C)', alive: false };
+      if (t <= 8) return { rate: Number((0.08 * n).toFixed(2)), status: 'Ức chế chậm (4°C)', alive: true };
+      const gauss = Math.exp(-Math.pow((t - 37) / 16, 2));
+      const rate = Number((gauss * n).toFixed(2));
+      return { rate, status: t >= 30 && t <= 42 ? 'Tối ưu (37°C)' : 'Trung bình', alive: true };
+    }
+
+    const SimState = {
+      tab: 1,
+      soundOn: true,
+
+      // Tab 1
+      shape: 'bacillus',
+      cutaway: true,
+      part: 'nucleoid',
+
+      // Tab 2
+      generation: 0,
+      fissionPhase: 0,      // 0..1 smooth division progress
+      fissionPlaying: false,
+      tempC: 37,
+      nutrientPct: 85,
+
+      // Tab 3
+      mode3: 'good',        // 'good' | 'harm' | 'prev'
+      sub3: 'decomp',
+      prevApplied: false,
+
+      hitRegions: []
+    };
+
+    // Pure Web Audio API Biological Soundscape (Zero UI Click/Beep)
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!SimState.soundOn) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    ['pointerdown', 'keydown'].forEach(ev => {
+      window.addEventListener(ev, () => { if (SimState.soundOn) getAudioCtx(); }, { once: true });
+    });
+
+    function playBioFluidPulse() {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const osc = ctxA.createOscillator(), g = ctxA.createGain();
+      osc.type = 'sine';
+      const base = 320 + Math.random() * 110;
+      osc.frequency.setValueAtTime(base, now);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.75, now + 0.065);
+      g.gain.setValueAtTime(0.065, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.connect(g); g.connect(ctxA.destination);
+      osc.start(now); osc.stop(now + 0.085);
+    }
+
+    function playDivisionSplitSound() {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const osc = ctxA.createOscillator(), g = ctxA.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(260, now);
+      osc.frequency.exponentialRampToValueAtTime(580, now + 0.08);
+      g.gain.setValueAtTime(0.09, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+      osc.connect(g); g.connect(ctxA.destination);
+      osc.start(now); osc.stop(now + 0.1);
+    }
+
+    function playFermentationWashSound() {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const dur = 0.34;
+      const buf = ctxA.createBuffer(1, Math.floor(ctxA.sampleRate * dur), ctxA.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / d.length) * Math.PI);
+      const src = ctxA.createBufferSource(); src.buffer = buf;
+      const flt = ctxA.createBiquadFilter(); flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(640, now);
+      flt.frequency.linearRampToValueAtTime(1120, now + dur);
+      flt.Q.value = 1.5;
+      const g = ctxA.createGain();
+      g.gain.setValueAtTime(0.06, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(flt); flt.connect(g); g.connect(ctxA.destination);
+      src.start(now);
+    }
+  </script>
+
+  <!-- 3) SIM-UI: CONTROLS & HiDPI LIGHT LAB CANVAS RENDERING -->
+  <script id="sim-ui">
+    const canvas = document.getElementById('labCanvas');
+    const ctx = canvas.getContext('2d');
+    const microCanvas = document.getElementById('microCanvas');
+    const mctx = microCanvas.getContext('2d');
+    let W = 820, H = 460;
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.lineTo(x + w - rad, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + rad);
+      c.lineTo(x + w, y + h - rad);
+      c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      c.lineTo(x + rad, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - rad);
+      c.lineTo(x, y + rad);
+      c.quadraticCurveTo(x, y, x + rad, y);
+      c.closePath();
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : null;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = (rect && rect.width > 120) ? rect.width : 820;
+      H = (rect && rect.height > 120) ? rect.height : 460;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (W / rect.width);
+      const my = (e.clientY - rect.top) * (H / rect.height);
+      for (let i = SimState.hitRegions.length - 1; i >= 0; i--) {
+        const r = SimState.hitRegions[i];
+        if (mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h) {
+          r.onClick();
+          return;
+        }
+      }
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (W / rect.width);
+      const my = (e.clientY - rect.top) * (H / rect.height);
+      const hit = SimState.hitRegions.some(r => mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h);
+      canvas.style.cursor = hit ? 'pointer' : 'default';
+    });
+
+    // --- UI EVENT HANDLERS (ZERO UI BEEP/CLICK) ---
+    function toggleSound() {
+      SimState.soundOn = !SimState.soundOn;
+      document.getElementById('btn-sound').classList.toggle('active', SimState.soundOn);
+      document.getElementById('sound-icon').textContent = SimState.soundOn ? '🔊' : '🔇';
+      if (SimState.soundOn) getAudioCtx();
+    }
+
+    function switchTab(id) {
+      SimState.tab = id;
+      SimState.fissionPlaying = false;
+      [1, 2, 3].forEach(t => {
+        document.getElementById(`tab-btn-${t}`).classList.toggle('active', t === id);
+        document.getElementById(`dock-${t}`).style.display = t === id ? 'flex' : 'none';
+      });
+      syncUI();
+    }
+
+    function selectShape(sh) {
+      SimState.shape = sh;
+      playBioFluidPulse();
+      ['bacillus', 'coccus', 'spirillum', 'vibrio'].forEach(k => {
+        document.getElementById(`btn-sh-${k}`).classList.toggle('active', k === sh);
+      });
+      syncUI();
+    }
+
+    function toggleCutaway() {
+      SimState.cutaway = !SimState.cutaway;
+      const tag = document.getElementById('tag-cutaway');
+      tag.textContent = SimState.cutaway ? 'ĐANG BẬT' : 'ĐANG TẮT';
+      tag.classList.toggle('on', SimState.cutaway);
+      syncUI();
+    }
+
+    function selectPart(pt) {
+      SimState.part = pt;
+      ['wall', 'membrane', 'cytoplasm', 'nucleoid', 'flagella', 'pili'].forEach(k => {
+        document.getElementById(`btn-pt-${k}`).classList.toggle('active', k === pt);
+      });
+      syncUI();
+    }
+
+    function setGeneration(g) {
+      SimState.generation = Math.max(0, Math.min(5, g));
+      SimState.fissionPhase = 0;
+      playDivisionSplitSound();
+      [0, 1, 2, 3, 4, 5].forEach(i => {
+        document.getElementById(`btn-g-${i}`).classList.toggle('active', i === SimState.generation);
+      });
+      syncUI();
+    }
+
+    function toggleFissionPlay() {
+      if (SimState.tempC >= 85) setTemperature(37);
+      if (SimState.generation >= 5) {
+        SimState.generation = 0;
+        SimState.fissionPhase = 0;
+      }
+      SimState.fissionPlaying = !SimState.fissionPlaying;
+      syncUI();
+    }
+
+    function setTemperature(t) {
+      SimState.tempC = t;
+      document.getElementById('btn-tp-4').classList.toggle('active', t === 4);
+      document.getElementById('btn-tp-37').classList.toggle('active', t === 37);
+      document.getElementById('btn-tp-100').classList.toggle('active', t === 100);
+      if (t >= 85) SimState.fissionPlaying = false;
+      syncUI();
+    }
+
+    function setNutrient(n) {
+      SimState.nutrientPct = n;
+      syncUI();
+    }
+
+    function setTab3Mode(m) {
+      SimState.mode3 = m;
+      SimState.prevApplied = false;
+      ['good', 'harm', 'prev'].forEach(k => document.getElementById(`btn-m3-${k}`).classList.toggle('active', k === m));
+      document.getElementById('sub3-good').style.display = m === 'good' ? 'grid' : 'none';
+      document.getElementById('sub3-harm').style.display = m === 'harm' ? 'grid' : 'none';
+      document.getElementById('sub3-prev').style.display = m === 'prev' ? 'flex' : 'none';
+      if (m === 'good') selectSub3('decomp');
+      else if (m === 'harm') selectSub3('diarrhea');
+      else selectSub3('wash');
+    }
+
+    function selectSub3(key) {
+      SimState.sub3 = key;
+      SimState.prevApplied = false;
+      ['decomp', 'yogurt', 'gut', 'nodule'].forEach(k => {
+        const el = document.getElementById(`btn-gd-${k}`);
+        if (el) el.classList.toggle('active', k === key);
+      });
+      ['diarrhea', 'tb', 'dental', 'spoil'].forEach(k => {
+        const el = document.getElementById(`btn-hm-${k}`);
+        if (el) el.classList.toggle('active', k === key);
+      });
+      ['wash', 'boil', 'env', 'ab'].forEach(k => {
+        const el = document.getElementById(`btn-pv-${k}`);
+        if (el) el.classList.toggle('active', k === key);
+      });
+      if (key === 'yogurt') playFermentationWashSound();
+      syncUI();
+    }
+
+    function togglePrevAction() {
+      SimState.prevApplied = !SimState.prevApplied;
+      if (SimState.prevApplied) playFermentationWashSound();
+      syncUI();
+    }
+
+    function resetSim() {
+      if (SimState.tab === 1) {
+        SimState.cutaway = true;
+        document.getElementById('tag-cutaway').textContent = 'ĐANG BẬT';
+        document.getElementById('tag-cutaway').classList.add('on');
+        selectPart('nucleoid');
+        selectShape('bacillus');
+      } else if (SimState.tab === 2) {
+        SimState.fissionPlaying = false;
+        setTemperature(37);
+        setNutrient(85);
+        setGeneration(0);
+      } else {
+        setTab3Mode('good');
+      }
+    }
+
+    function syncUI() {
+      const hudCard = document.getElementById('hudCard');
+      const hudBadge = document.getElementById('hudBadge');
+      const hudMetric = document.getElementById('hudMetric');
+      const hudBody = document.getElementById('hudBody');
+      hudCard.className = 'hud-card';
+
+      if (SimState.tab === 1) {
+        const sh = SHAPES_DATA[SimState.shape];
+        const pt = PARTS_DATA[SimState.part];
+        document.getElementById('pill-t1-size').textContent = sh.sizeStr;
+        document.getElementById('pill-t1-part').textContent = pt.name.split('. ')[1].split(' (')[0];
+
+        document.getElementById('lens-title').textContent = '📏 Tế bào nhân sơ vs Nhân thực';
+        document.getElementById('lens-badge').textContent = sh.sizeStr;
+        document.getElementById('lens-foot-l').textContent = 'VK: Chưa màng nhân';
+        document.getElementById('lens-foot-r').textContent = 'TB: ~25 µm';
+
+        hudBadge.textContent = 'Hình 25.1–25.2 · ' + sh.name;
+        hudMetric.textContent = sh.sci + ' · ' + sh.sizeStr;
+        hudBody.innerHTML = `<strong>${sh.name}:</strong> ${sh.desc} <br><strong>${pt.name}:</strong> ${pt.desc}`;
+      } else if (SimState.tab === 2) {
+        const pop = calcFissionPopulation(SimState.generation);
+        const mins = SimState.generation * 20;
+        const th = evaluateThermalGrowth(SimState.tempC, SimState.nutrientPct);
+
+        document.getElementById('pill-t2-gen').textContent = `Thế hệ ${SimState.generation} · ${pop} TB`;
+        document.getElementById('lbl-gen-time').textContent = `${mins} phút (2^${SimState.generation} = ${pop})`;
+        document.getElementById('slider-gen').value = SimState.generation;
+        document.getElementById('btn-fission-play').textContent = SimState.fissionPlaying ? '⏸ Tạm dừng phân đôi' : '▶ Chạy mô phỏng phân đôi';
+
+        document.getElementById('pill-t2-temp').textContent = `${SimState.tempC}°C · ${th.status.split(' ')[0]}`;
+        document.getElementById('lbl-temp-val').textContent = `${SimState.tempC}°C`;
+        document.getElementById('slider-temp').value = SimState.tempC;
+        document.getElementById('lbl-nut-val').textContent = `${SimState.nutrientPct}%`;
+        document.getElementById('slider-nut').value = SimState.nutrientPct;
+
+        document.getElementById('lens-title').textContent = '📈 Đường cong tăng trưởng 2ⁿ';
+        document.getElementById('lens-badge').textContent = `${pop} tế bào`;
+        document.getElementById('lens-foot-l').textContent = `Tốc độ: ${Math.round(th.rate * 100)}%`;
+        document.getElementById('lens-foot-r').textContent = `${mins} phút`;
+
+        if (!th.alive) {
+          hudCard.classList.add('crimson');
+          hudBadge.textContent = 'Đun sôi 100°C · Tiêu diệt';
+          hudMetric.textContent = 'Nhiệt độ cao phá huỷ protein & màng vi khuẩn';
+          hudBody.innerHTML = '<strong>Ở 100°C (Đun sôi):</strong> Vi khuẩn gây bệnh bị tiêu diệt hoàn toàn và ngừng sinh sản. Đây là cơ sở khoa học của nguyên tắc <strong>ăn chín, uống sôi</strong>.';
+        } else if (SimState.tempC <= 8) {
+          hudCard.classList.add('amber');
+          hudBadge.textContent = 'Tủ lạnh 4°C · Ức chế';
+          hudMetric.textContent = 'Tốc độ phân đôi giảm mạnh (~8%)';
+          hudBody.innerHTML = '<strong>Bảo quản lạnh ở 4°C:</strong> Vi khuẩn chưa chết nhưng bị ức chế trao đổi chất, thời gian phân đôi kéo dài rất lâu giúp giữ thực phẩm tươi ngon.';
+        } else {
+          hudBadge.textContent = 'Hình 25.3 · Sinh sản phân đôi';
+          hudMetric.textContent = `2^${SimState.generation} = ${pop} tế bào sau ${mins} phút`;
+          hudBody.innerHTML = '<strong>Sinh sản bằng cách phân đôi:</strong> Từ 1 tế bào vi khuẩn mẹ nhân đôi DNA vùng nhân, kéo dài tế bào, hình thành vách ngăn ngang và tách thành 2 tế bào con giống hệt nhau (mỗi 20 phút ở 37°C).';
+        }
+      } else {
+        const mNames = { good: 'Có lợi', harm: 'Có hại', prev: 'Phòng bệnh' };
+        document.getElementById('pill-t3-mode').textContent = mNames[SimState.mode3];
+        const info = SUB3_INFO[SimState.sub3];
+
+        document.getElementById('lens-title').textContent = '🔬 Vi sinh thực tiễn';
+        document.getElementById('lens-badge').textContent = 'SGK Tr. 90–92';
+        document.getElementById('lens-foot-l').textContent = '✔ Kháng sinh đúng đơn';
+        document.getElementById('lens-foot-r').textContent = '✔ Ăn chín uống sôi';
+
+        if (SimState.mode3 === 'good') {
+          hudBadge.textContent = info.badge;
+          hudMetric.textContent = info.metric;
+          hudBody.innerHTML = info.text;
+        } else if (SimState.mode3 === 'harm') {
+          hudCard.classList.add('crimson');
+          hudBadge.textContent = info.badge;
+          hudMetric.textContent = info.metric;
+          hudBody.innerHTML = info.text;
+        } else {
+          const btnMap = {
+            wash: SimState.prevApplied ? '🖐️ Quay lại bàn tay chưa rửa' : '🧼 Thực hiện rửa tay bằng xà phòng',
+            boil: SimState.prevApplied ? '🌡️ Để thực phẩm ở nhiệt độ phòng' : '🍲 Thực hiện đun sôi & bảo quản lạnh',
+            env:  SimState.prevApplied ? '🌫️ Quay lại môi trường chưa vệ sinh' : '🧹 Thực hiện vệ sinh môi trường & đeo khẩu trang',
+            ab:   SimState.prevApplied ? '⚠️ Xem hậu quả lạm dụng kháng sinh' : '💊 Dùng thuốc kháng sinh đúng đơn bác sĩ'
+          };
+          document.getElementById('btn-pv-exec').textContent = btnMap[SimState.sub3];
+          if (!SimState.prevApplied) hudCard.classList.add('amber');
+          hudBadge.textContent = info.badge;
+          hudMetric.textContent = SimState.prevApplied ? '✔ Đã áp dụng biện pháp bảo vệ' : '⚠ Chưa áp dụng biện pháp';
+          hudBody.innerHTML = SimState.prevApplied ? info.textOn : info.textOff;
+        }
+      }
+    }
+
+    // --- CANVAS RENDERING (BRIGHT LABORATORY PALETTE) ---
+    function drawCallout(x1, y1, x2, y2, text, col) {
+      ctx.save();
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(x1, y1, 3.8, 0, Math.PI * 2); ctx.fill();
+
+      ctx.font = '700 10.8px Inter, sans-serif';
+      const tw = ctx.measureText(text).width + 14;
+      const bx = x2 < x1 ? x2 - tw : x2;
+      ctx.fillStyle = '#FFFFFF';
+      drawRoundRect(ctx, bx, y2 - 11, tw, 22, 5); ctx.fill();
+      ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#0F172A';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(text, bx + tw / 2, y2);
+      ctx.restore();
+    }
+
+    function drawBacteriumSpecimen(c, shape, cx, cy, scale, tSec, cutaway, activePart, phase) {
+      c.save();
+      c.translate(cx, cy);
+      c.scale(scale, scale);
+
+      if (shape === 'coccus' && !cutaway) {
+        // Grape-like cluster (Staphylococcus) + short chain
+        const pts = [[-32, -16], [0, -24], [30, -14], [-38, 10], [-8, 6], [24, 10], [-18, 30], [14, 28]];
+        pts.forEach(p => {
+          const g = c.createRadialGradient(p[0] - 5, p[1] - 5, 2, p[0], p[1], 18);
+          g.addColorStop(0, '#FEF08A'); g.addColorStop(0.55, '#F59E0B'); g.addColorStop(1, '#B45309');
+          c.fillStyle = g;
+          c.beginPath(); c.arc(p[0], p[1], 16.5, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = '#78350F'; c.lineWidth = 1.2; c.stroke();
+        });
+        c.restore();
+        return;
+      }
+
+      if (shape === 'spirillum') {
+        const wave = Math.sin(tSec * 7.5) * 10;
+        c.strokeStyle = activePart === 'flagella' ? '#D97706' : '#0284C7';
+        c.lineWidth = 2.6;
+        c.beginPath(); c.moveTo(94, 0); c.quadraticCurveTo(118, wave, 142, -wave * 0.7); c.stroke();
+        c.beginPath(); c.moveTo(-94, 0); c.quadraticCurveTo(-118, -wave, -142, wave * 0.7); c.stroke();
+
+        c.lineCap = 'round';
+        c.strokeStyle = activePart === 'wall' ? '#047857' : '#059669';
+        c.lineWidth = 28;
+        c.beginPath();
+        for (let x = -90; x <= 90; x += 4) {
+          const y = Math.sin(x * 0.055 + tSec * 2.2) * 18;
+          if (x === -90) c.moveTo(x, y); else c.lineTo(x, y);
+        }
+        c.stroke();
+
+        if (cutaway) {
+          c.strokeStyle = '#ECFDF5'; c.lineWidth = 18;
+          c.beginPath();
+          for (let x = -84; x <= 84; x += 4) {
+            const y = Math.sin(x * 0.055 + tSec * 2.2) * 18;
+            if (x === -84) c.moveTo(x, y); else c.lineTo(x, y);
+          }
+          c.stroke();
+          c.strokeStyle = activePart === 'nucleoid' ? '#DC2626' : '#4F46E5';
+          c.lineWidth = 2.6;
+          c.beginPath(); c.moveTo(-18, 0); c.quadraticCurveTo(0, -10, 18, 0); c.stroke();
+        }
+        c.restore();
+        return;
+      }
+
+      if (shape === 'vibrio') {
+        const wv = Math.sin(tSec * 10) * 14;
+        c.strokeStyle = activePart === 'flagella' ? '#D97706' : '#0284C7';
+        c.lineWidth = 3;
+        c.beginPath(); c.moveTo(68, -20); c.quadraticCurveTo(96, -34 + wv, 130, -16 - wv * 0.6); c.stroke();
+
+        c.lineCap = 'round';
+        c.strokeStyle = activePart === 'wall' ? '#0369A1' : '#0284C7';
+        c.lineWidth = 44;
+        c.beginPath(); c.moveTo(-64, 16); c.quadraticCurveTo(0, 34, 64, -20); c.stroke();
+
+        if (cutaway) {
+          c.strokeStyle = '#F0F9FF'; c.lineWidth = 30;
+          c.beginPath(); c.moveTo(-60, 15); c.quadraticCurveTo(0, 32, 60, -18); c.stroke();
+          c.strokeStyle = activePart === 'nucleoid' ? '#DC2626' : '#4F46E5';
+          c.lineWidth = 3;
+          c.beginPath(); c.moveTo(-22, 16); c.quadraticCurveTo(0, 6, 18, 12); c.quadraticCurveTo(28, 2, 12, -4); c.stroke();
+        }
+        c.restore();
+        return;
+      }
+
+      // Standard Bacillus or Cutaway Coccus with all 6 textbook structures
+      const isCoccus = shape === 'coccus';
+      const elongate = phase * 56;
+      const bw = (isCoccus ? 144 : 206) + elongate;
+      const bh = isCoccus ? 132 : 94;
+      const rCap = bh / 2;
+
+      // 5. Flagella (Tiên mao)
+      const fWave = Math.sin(tSec * 8.5) * 11;
+      c.strokeStyle = activePart === 'flagella' ? '#D97706' : '#0284C7';
+      c.lineWidth = activePart === 'flagella' ? 3.2 : 2.2;
+      [-14, 0, 14].forEach((dy, idx) => {
+        c.beginPath();
+        c.moveTo(bw / 2 - 4, dy);
+        c.quadraticCurveTo(bw / 2 + 34, dy + fWave * (idx % 2 === 0 ? 1 : -1), bw / 2 + 74, dy - fWave * 0.7);
+        c.stroke();
+      });
+
+      // 6. Pili (Lông nhung / Khuẩn mao)
+      c.strokeStyle = activePart === 'pili' ? '#DC2626' : '#64748B';
+      c.lineWidth = activePart === 'pili' ? 2.2 : 1.4;
+      for (let px = -bw / 2 + 24; px <= bw / 2 - 24; px += 17) {
+        c.beginPath(); c.moveTo(px, -bh / 2); c.lineTo(px, -bh / 2 - 10); c.stroke();
+        c.beginPath(); c.moveTo(px, bh / 2); c.lineTo(px, bh / 2 + 10); c.stroke();
+      }
+
+      // 1. Cell Wall (Thành tế bào)
+      c.fillStyle = activePart === 'wall' ? '#10B981' : '#059669';
+      c.strokeStyle = '#065F46'; c.lineWidth = 2.4;
+      drawRoundRect(c, -bw / 2, -bh / 2, bw, bh, rCap); c.fill(); c.stroke();
+
+      if (cutaway) {
+        // 2. Plasma Membrane (Màng tế bào)
+        c.fillStyle = activePart === 'membrane' ? '#F59E0B' : '#FBBF24';
+        drawRoundRect(c, -bw / 2 + 9, -bh / 2 + 9, bw - 18, bh - 18, rCap - 9); c.fill();
+
+        // 3. Cytoplasm (Tế bào chất + Ribosome granules)
+        c.fillStyle = activePart === 'cytoplasm' ? '#A7F3D0' : '#ECFDF5';
+        drawRoundRect(c, -bw / 2 + 15, -bh / 2 + 15, bw - 30, bh - 30, rCap - 15); c.fill();
+
+        c.fillStyle = activePart === 'cytoplasm' ? '#047857' : '#64748B';
+        [[-56, -14], [-46, 16], [52, -16], [62, 14], [-32, -22], [36, 20]].forEach(rb => {
+          if (!isCoccus || Math.abs(rb[0]) < 40) {
+            c.beginPath(); c.arc(rb[0], rb[1], 2.4, 0, Math.PI * 2); c.fill();
+          }
+        });
+
+        // 4. Nucleoid Region (Vùng nhân - naked circular DNA without nuclear membrane)
+        const splitOffset = phase > 0.15 ? phase * 42 : 0;
+        const offsets = phase > 0.15 ? [-splitOffset, splitOffset] : [0];
+        offsets.forEach(ox => {
+          c.strokeStyle = activePart === 'nucleoid' ? '#DC2626' : '#4F46E5';
+          c.lineWidth = activePart === 'nucleoid' ? 3.5 : 2.6;
+          c.beginPath();
+          c.moveTo(ox - 22, -4);
+          c.bezierCurveTo(ox - 15, -23, ox + 12, -19, ox + 21, -2);
+          c.bezierCurveTo(ox + 26, 15, ox - 8, 21, ox - 19, 6);
+          c.bezierCurveTo(ox - 26, -6, ox + 6, -12, ox + 12, 6);
+          c.stroke();
+        });
+
+        // Septum constriction during binary fission
+        if (phase > 0.35 && phase < 0.98) {
+          const pinch = ((phase - 0.35) / 0.63) * (bh * 0.44);
+          c.fillStyle = '#F8FAFC';
+          c.beginPath(); c.moveTo(-7, -bh / 2 - 2); c.lineTo(7, -bh / 2 - 2); c.lineTo(0, -bh / 2 + pinch); c.closePath(); c.fill();
+          c.beginPath(); c.moveTo(-7, bh / 2 + 2); c.lineTo(7, bh / 2 + 2); c.lineTo(0, bh / 2 - pinch); c.closePath(); c.fill();
+        }
+      }
+
+      c.restore();
+    }
+
+    function renderTab1(tSec) {
+      // Brightfield optical microscope background
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const cx = W * 0.40, cy = H * 0.44;
+      const R = Math.min(W * 0.33, H * 0.39);
+
+      // Microscope circular FOV ring
+      ctx.save();
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.12)'; ctx.shadowBlur = 16;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+      const rad = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R);
+      rad.addColorStop(0, '#FFFFFF');
+      rad.addColorStop(0.82, '#F1F5F9');
+      rad.addColorStop(1, '#CBD5E1');
+      ctx.fillStyle = rad; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+      // Subtle Brownian motion
+      const bx = cx + Math.sin(tSec * 1.6) * 3.5;
+      const by = cy + Math.cos(tSec * 1.3) * 3.0;
+      const sc = (R / 168) * 1.05;
+      drawBacteriumSpecimen(ctx, SimState.shape, bx, by, sc, tSec, SimState.cutaway, SimState.part, 0);
+      ctx.restore();
+
+      ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+      // Interactive clickable anatomical regions
+      SimState.hitRegions.push({ x: cx - 35, y: cy - 22, w: 70, h: 44, onClick: () => selectPart('nucleoid') });
+      SimState.hitRegions.push({ x: cx - 100, y: cy - 52, w: 200, h: 20, onClick: () => selectPart('wall') });
+      SimState.hitRegions.push({ x: cx - 100, y: cy + 32, w: 200, h: 20, onClick: () => selectPart('membrane') });
+      SimState.hitRegions.push({ x: cx + 95, y: cy - 26, w: 80, h: 52, onClick: () => selectPart('flagella') });
+
+      if (SimState.cutaway) {
+        drawCallout(cx - 58, cy - 46, cx - 135, cy - 82, '1. Thành tế bào', '#059669');
+        drawCallout(cx - 50, cy + 36, cx - 135, cy + 74, '2. Màng tế bào', '#D97706');
+        drawCallout(cx + 42, cy - 22, cx + 124, cy - 72, '3. Tế bào chất', '#0D9488');
+        drawCallout(cx, cy, cx + 124, cy - 16, '4. Vùng nhân (Chưa màng nhân)', '#4F46E5');
+        drawCallout(cx + 115, cy + 8, cx + 124, cy + 36, '5. Roi (Tiên mao)', '#0284C7');
+        drawCallout(cx + 26, cy + 48, cx + 124, cy + 80, '6. Lông nhung (Khuẩn mao)', '#64748B');
+      }
+
+      // Micrometer Scale Bar (1 µm)
+      ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(cx - 32, cy + R - 18); ctx.lineTo(cx + 32, cy + R - 18); ctx.stroke();
+      ctx.fillStyle = '#0F172A'; ctx.font = '800 10.5px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('1 µm · Kính hiển vi quang học', cx, cy + R - 25);
+    }
+
+    function renderTab2(tSec) {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const cx = W * 0.41, cy = H * 0.43;
+      const th = evaluateThermalGrowth(SimState.tempC, SimState.nutrientPct);
+      const pop = calcFissionPopulation(SimState.generation);
+
+      // Petri dish / Culture chamber
+      ctx.save();
+      ctx.fillStyle = th.alive ? '#ECFDF5' : '#FEF2F2';
+      ctx.strokeStyle = th.alive ? '#059669' : '#DC2626';
+      ctx.lineWidth = 2.5;
+      drawRoundRect(ctx, cx - 220, cy - 125, 440, 250, 24); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      if (!th.alive) {
+        // Boiled at 100°C: inactivated/lysed bacteria
+        [[-80, -30], [20, -40], [90, 20], [-40, 45]].forEach(p => {
+          ctx.save(); ctx.translate(cx + p[0], cy + p[1]); ctx.rotate(0.4);
+          ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+          drawRoundRect(ctx, -28, -12, 56, 24, 12); ctx.stroke();
+          ctx.restore();
+        });
+        ctx.fillStyle = '#991B1B'; ctx.font = '800 13px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('100°C (Đun sôi): Vi khuẩn bị tiêu diệt hoàn toàn!', cx, cy + 102);
+        return;
+      }
+
+      if (SimState.generation === 0) {
+        // Show single mother cell dividing smoothly with fissionPhase
+        drawBacteriumSpecimen(ctx, 'bacillus', cx, cy - 8, 1.05, tSec, true, 'nucleoid', SimState.fissionPhase);
+      } else {
+        // Display 2^n daughter bacteria arranged neatly in colony
+        const cols = pop <= 2 ? 2 : (pop <= 8 ? 4 : 8);
+        const rows = Math.ceil(pop / cols);
+        const sc = pop <= 4 ? 0.56 : (pop <= 16 ? 0.38 : 0.28);
+        const spacingX = Math.min(95, 380 / cols);
+        const spacingY = Math.min(68, 185 / rows);
+
+        for (let i = 0; i < pop; i++) {
+          const r = Math.floor(i / cols);
+          const col = i % cols;
+          const bx = cx - ((cols - 1) * spacingX) / 2 + col * spacingX + Math.sin(tSec * 2 + i) * 2;
+          const by = cy - 10 - ((rows - 1) * spacingY) / 2 + r * spacingY + Math.cos(tSec * 1.8 + i) * 2;
+          drawBacteriumSpecimen(ctx, 'bacillus', bx, by, sc, tSec + i, true, 'nucleoid', 0);
+        }
+      }
+
+      ctx.fillStyle = '#065F46'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`Nhiệt độ: ${SimState.tempC}°C · Dinh dưỡng: ${SimState.nutrientPct}% · Số tế bào: 2^${SimState.generation} = ${pop}`, cx, cy + 106);
+    }
+
+    function renderTab3(tSec) {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const cx = W * 0.41, cy = H * 0.43;
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = SimState.mode3 === 'harm' ? '#DC2626' : (SimState.mode3 === 'prev' && !SimState.prevApplied ? '#D97706' : '#059669');
+      ctx.lineWidth = 2.4;
+      drawRoundRect(ctx, cx - 205, cy - 120, 410, 240, 16); ctx.fill(); ctx.stroke();
+
+      const k = SimState.sub3;
+      if (k === 'decomp') {
+        // Soil organic matter -> Decomposer bacteria -> Mineral ions -> Growing plant
+        ctx.fillStyle = '#FEF3C7'; ctx.fillRect(cx - 185, cy + 18, 370, 58);
+        ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.ellipse(cx - 115, cy + 6, 30, 12, -0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#059669'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(cx + 115, cy + 20); ctx.lineTo(cx + 115, cy - 62); ctx.stroke();
+        ctx.fillStyle = '#10B981';
+        ctx.beginPath(); ctx.ellipse(cx + 92, cy - 44, 24, 10, -0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx + 138, cy - 48, 24, 10, 0.3, 0, Math.PI * 2); ctx.fill();
+        for (let i = 0; i < 6; i++) {
+          const fx = cx - 80 + ((tSec * 55 + i * 32) % 190);
+          ctx.fillStyle = '#0284C7'; ctx.beginPath(); ctx.arc(fx, cy + 40, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = '#065F46'; ctx.font = '800 12.5px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Xác sinh vật → VK phân giải đất → Muối khoáng nuôi cây xanh', cx, cy + 98);
+      } else if (k === 'yogurt') {
+        // Fermentation jar: Lactobacillus turning milk into creamy yogurt
+        ctx.fillStyle = '#F0F9FF'; ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 2.2;
+        drawRoundRect(ctx, cx - 72, cy - 68, 144, 126, 16); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0284C7'; ctx.fillRect(cx - 56, cy - 80, 112, 12);
+        for (let i = 0; i < 6; i++) {
+          const bx = cx - 42 + (i % 3) * 42;
+          const by = cy - 28 + Math.floor(i / 3) * 44 - ((tSec * 16 + i * 7) % 14);
+          drawBacteriumSpecimen(ctx, 'bacillus', bx, by, 0.24, tSec + i, false, 'wall', 0);
+        }
+        ctx.fillStyle = '#065F46'; ctx.font = '800 12.5px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Vi khuẩn Lactobacillus lên men sữa thành sữa chua thơm mịn (Hình 25.4)', cx, cy + 94);
+      } else if (k === 'gut') {
+        ctx.fillStyle = '#FFF1F2'; ctx.strokeStyle = '#E11D48'; ctx.lineWidth = 2;
+        drawRoundRect(ctx, cx - 150, cy - 58, 300, 102, 30); ctx.fill(); ctx.stroke();
+        for (let i = 0; i < 7; i++) {
+          const bx = cx - 115 + i * 38;
+          const by = cy - 8 + Math.sin(tSec * 2 + i) * 14;
+          drawBacteriumSpecimen(ctx, 'bacillus', bx, by, 0.22, tSec + i, false, 'wall', 0);
+        }
+        ctx.fillStyle = '#065F46'; ctx.font = '800 12.5px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Hệ lợi khuẩn đường ruột hỗ trợ tiêu hoá & tổng hợp vitamin', cx, cy + 88);
+      } else if (k === 'nodule') {
+        ctx.fillStyle = '#FEF3C7'; ctx.fillRect(cx - 180, cy - 12, 360, 82);
+        ctx.strokeStyle = '#D97706'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(cx, cy - 16); ctx.lineTo(cx, cy + 64);
+        ctx.moveTo(cx, cy + 12); ctx.lineTo(cx - 60, cy + 54);
+        ctx.moveTo(cx, cy + 16); ctx.lineTo(cx + 60, cy + 56); ctx.stroke();
+        [[-30, 34], [-48, 46], [28, 36], [48, 48], [0, 44]].forEach(nd => {
+          ctx.fillStyle = '#FB7185'; ctx.strokeStyle = '#BE123C'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(cx + nd[0], cy + nd[1], 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+        ctx.fillStyle = '#0284C7'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Khí N₂ không khí  ↓  VK nốt sần rễ Đậu cố định thành Đạm', cx, cy - 42);
+      } else if (k === 'diarrhea' || k === 'tb' || k === 'dental' || k === 'spoil') {
+        const shMap = { diarrhea: 'vibrio', tb: 'bacillus', dental: 'coccus', spoil: 'bacillus' };
+        drawBacteriumSpecimen(ctx, shMap[k], cx, cy - 18, 0.88, tSec, true, 'wall', 0);
+        ctx.fillStyle = '#991B1B'; ctx.font = '800 13px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(SUB3_INFO[k].metric, cx, cy + 88);
+      } else if (k === 'wash') {
+        ctx.fillStyle = '#FFEDD5'; ctx.strokeStyle = '#C2410C'; ctx.lineWidth = 2;
+        drawRoundRect(ctx, cx - 85, cy - 58, 170, 84, 28); ctx.fill(); ctx.stroke();
+        if (!SimState.prevApplied) {
+          [[-45, -24], [0, -14], [42, -26], [-24, 6], [28, 4]].forEach(p => {
+            ctx.fillStyle = '#DC2626'; ctx.beginPath(); ctx.arc(cx + p[0], cy + p[1], 7.5, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.fillStyle = '#B45309'; ctx.font = '800 12.5px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('⚠ Tay chưa rửa: Vi khuẩn bám dày trên da', cx, cy + 82);
+        } else {
+          ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 2.2;
+          for (let b = 0; b < 8; b++) {
+            const bx = cx - 64 + ((tSec * 48 + b * 22) % 135);
+            const by = cy - 34 + (b % 3) * 18;
+            ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.fillStyle = '#065F46'; ctx.font = '800 12.5px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('✔ Rửa tay bằng xà phòng loại bỏ >98% vi khuẩn!', cx, cy + 82);
+        }
+      } else if (k === 'boil') {
+        ctx.fillStyle = SimState.prevApplied ? '#F0F9FF' : '#FFFBEB';
+        ctx.strokeStyle = SimState.prevApplied ? '#0284C7' : '#D97706'; ctx.lineWidth = 2.2;
+        drawRoundRect(ctx, cx - 105, cy - 58, 210, 86, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0F172A'; ctx.font = '800 12.5px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(SimState.prevApplied ? '🍲 Đun sôi 100°C & Bảo quản 4°C' : '🌡️ Để thức ăn hở ở 30°C', cx, cy - 16);
+        ctx.fillStyle = SimState.prevApplied ? '#065F46' : '#B45309';
+        ctx.fillText(SimState.prevApplied ? '✔ Tiêu diệt & ức chế vi khuẩn sinh sản!' : '⚠ Vi khuẩn tăng theo cấp số nhân 2ⁿ!', cx, cy + 82);
+      } else if (k === 'env') {
+        ctx.fillStyle = '#FFEDD5'; ctx.beginPath(); ctx.arc(cx - 95, cy - 16, 30, 0, Math.PI * 2); ctx.fill();
+        if (SimState.prevApplied) {
+          ctx.fillStyle = '#0284C7'; drawRoundRect(ctx, cx - 82, cy - 18, 22, 24, 6); ctx.fill();
+        }
+        for (let i = 0; i < 7; i++) {
+          const dx = ((tSec * 65 + i * 22) % (SimState.prevApplied ? 26 : 165));
+          ctx.fillStyle = SimState.prevApplied ? '#0284C7' : '#DC2626';
+          ctx.beginPath(); ctx.arc(cx - 64 + dx, cy - 14 + Math.sin(i) * 14, 4, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = SimState.prevApplied ? '#065F46' : '#B45309';
+        ctx.font = '800 12.5px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(SimState.prevApplied ? '✔ Đeo khẩu trang & giữ vệ sinh ngăn mầm bệnh!' : '⚠ Không đeo khẩu trang: Giọt bắn phát tán xa!', cx, cy + 82);
+      } else {
+        // Antibiotic safety visualization
+        drawBacteriumSpecimen(ctx, 'bacillus', cx, cy - 18, 0.78, tSec, true, 'wall', 0);
+        if (SimState.prevApplied) {
+          ctx.strokeStyle = '#059669'; ctx.lineWidth = 3;
+          drawRoundRect(ctx, cx - 96, cy - 64, 192, 92, 46); ctx.stroke();
+          ctx.fillStyle = '#065F46'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('✔ Kháng sinh đúng đơn ức chế thành tế bào vi khuẩn!', cx, cy + 82);
+        } else {
+          ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 3;
+          drawRoundRect(ctx, cx - 96, cy - 64, 192, 92, 46); ctx.stroke();
+          ctx.fillStyle = '#991B1B'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('⚠ Lạm dụng kháng sinh tạo vi khuẩn KHÁNG THUỐC!', cx, cy + 82);
+        }
+      }
+    }
+
+    // --- TOP-RIGHT .micro-lens INSET RENDERING ---
+    function updateMicroLens() {
+      mctx.clearRect(0, 0, 212, 84);
+      mctx.fillStyle = '#F8FAFC';
+      mctx.fillRect(0, 0, 212, 84);
+
+      if (SimState.tab === 1) {
+        const sh = SHAPES_DATA[SimState.shape];
+        // Eukaryotic Cell (~25 µm) vs Prokaryotic Bacterium (1–4.5 µm) vs Virus (~0.1 µm)
+        mctx.fillStyle = '#0284C7'; mctx.fillRect(12, 16, 186, 9);
+        mctx.fillStyle = '#0F172A'; mctx.font = '700 8.8px Inter, sans-serif'; mctx.textAlign = 'left';
+        mctx.fillText('Tế bào nhân thực (~25 µm · Có nhân)', 12, 12);
+
+        const bactW = Math.max(28, Math.round((sh.sizeUm / 25) * 186) + 22);
+        mctx.fillStyle = '#059669'; mctx.fillRect(12, 42, bactW, 9);
+        mctx.fillStyle = '#065F46';
+        mctx.fillText(`Vi khuẩn: ${sh.sizeStr} (Nhân sơ)`, 12, 38);
+
+        mctx.fillStyle = '#D97706'; mctx.fillRect(12, 68, 12, 9);
+        mctx.fillStyle = '#475569';
+        mctx.fillText('Virus (~0,1 µm · Chưa tế bào)', 12, 64);
+      } else if (SimState.tab === 2) {
+        // Exponential growth curve 2^n
+        mctx.strokeStyle = '#CBD5E1'; mctx.lineWidth = 1;
+        mctx.beginPath(); mctx.moveTo(18, 70); mctx.lineTo(196, 70); mctx.moveTo(18, 12); mctx.lineTo(18, 70); mctx.stroke();
+
+        mctx.strokeStyle = SimState.tempC >= 85 ? '#DC2626' : '#059669';
+        mctx.lineWidth = 2.4;
+        mctx.beginPath();
+        for (let g = 0; g <= SimState.generation; g++) {
+          const px = 18 + (g / 5) * 174;
+          const py = 70 - (calcFissionPopulation(g) / 32) * 54;
+          if (g === 0) mctx.moveTo(px, py); else mctx.lineTo(px, py);
+        }
+        mctx.stroke();
+
+        for (let g = 0; g <= SimState.generation; g++) {
+          const px = 18 + (g / 5) * 174;
+          const py = 70 - (calcFissionPopulation(g) / 32) * 54;
+          mctx.fillStyle = '#0284C7';
+          mctx.beginPath(); mctx.arc(px, py, 3.2, 0, Math.PI * 2); mctx.fill();
+        }
+      } else {
+        // Summary badge inside micro-lens
+        mctx.fillStyle = '#ECFDF5'; drawRoundRect(mctx, 10, 10, 92, 64, 6); mctx.fill();
+        mctx.fillStyle = '#FEF2F2'; drawRoundRect(mctx, 110, 10, 92, 64, 6); mctx.fill();
+        mctx.fillStyle = '#065F46'; mctx.font = '800 9.5px Inter, sans-serif'; mctx.textAlign = 'center';
+        mctx.fillText('Đa số CÓ LỢI', 56, 34);
+        mctx.font = '600 8.5px Inter, sans-serif';
+        mctx.fillText('Phân giải · Sữa chua', 56, 52);
+        mctx.fillStyle = '#991B1B'; mctx.font = '800 9.5px Inter, sans-serif';
+        mctx.fillText('Một số CÓ HẠI', 156, 34);
+        mctx.font = '600 8.5px Inter, sans-serif';
+        mctx.fillText('Tiêu chảy · Lao phổi', 156, 52);
+      }
+    }
+
+    let lastTs = performance.now();
+    function animLoop(now) {
+      const dt = Math.min((now - lastTs) / 1000, 0.05);
+      lastTs = now;
+      const tSec = now * 0.001;
+      SimState.hitRegions = [];
+
+      if (SimState.tab === 2 && SimState.fissionPlaying) {
+        const th = evaluateThermalGrowth(SimState.tempC, SimState.nutrientPct);
+        if (!th.alive) {
+          SimState.fissionPlaying = false;
+          syncUI();
+        } else {
+          SimState.fissionPhase += dt * (0.45 + th.rate * 0.85);
+          if (SimState.fissionPhase >= 1) {
+            SimState.fissionPhase = 0;
+            if (SimState.generation < 5) {
+              SimState.generation++;
+              playDivisionSplitSound();
+            } else {
+              SimState.fissionPlaying = false;
+            }
+            syncUI();
+          }
+        }
+      }
+
+      if (SimState.tab === 1) renderTab1(tSec);
+      else if (SimState.tab === 2) renderTab2(tSec);
+      else renderTab3(tSec);
+
+      updateMicroLens();
+      requestAnimationFrame(animLoop);
+    }
+
+    syncUI();
+    requestAnimationFrame(animLoop);
+  </script>
+
+  <!-- 4) SIM-TESTS: 6 AUTOMATED UNIT TESTS & window.HPEduSimAPI -->
+  <script id="sim-tests">
+    function runSimUnitTests() {
+      const results = [];
+      const assert = (name, cond, detail) => results.push({ name, pass: Boolean(cond), detail });
+
+      assert(
+        'TC01: Đủ 4 hình dạng vi khuẩn chuẩn Hình 25.1 (Trực khuẩn, Cầu khuẩn, Xoắn khuẩn, Phẩy khuẩn)',
+        Object.keys(SHAPES_DATA).length === 4 &&
+        Boolean(SHAPES_DATA.bacillus && SHAPES_DATA.coccus && SHAPES_DATA.spirillum && SHAPES_DATA.vibrio),
+        Object.values(SHAPES_DATA).map(s => s.name).join(' | ')
+      );
+
+      assert(
+        'TC02: Đủ 6 thành phần cấu tạo tế bào nhân sơ chuẩn Hình 25.2 (Thành, Màng, TB chất, Vùng nhân, Roi, Lông nhung)',
+        Object.keys(PARTS_DATA).length === 6 && Boolean(PARTS_DATA.nucleoid && PARTS_DATA.pili),
+        Object.values(PARTS_DATA).map(p => p.name.split('. ')[1]).join(', ')
+      );
+
+      assert(
+        'TC03: Quy luật sinh sản phân đôi 2ⁿ (Thế hệ 0→1, 1→2, 2→4, 3→8, 4→16, 5→32)',
+        calcFissionPopulation(0) === 1 && calcFissionPopulation(1) === 2 &&
+        calcFissionPopulation(3) === 8 && calcFissionPopulation(5) === 32,
+        '2^0=1, 2^1=2, 2^3=8, 2^5=32'
+      );
+
+      const thCold = evaluateThermalGrowth(4, 85);
+      const thOpt = evaluateThermalGrowth(37, 85);
+      const thBoil = evaluateThermalGrowth(100, 85);
+      assert(
+        'TC04: Tác động nhiệt độ sinh học (4°C ức chế chậm, 37°C tối ưu, 100°C tiêu diệt vi khuẩn)',
+        thCold.alive && thCold.rate < 0.2 && thOpt.rate > 0.8 && !thBoil.alive && thBoil.rate === 0,
+        `4°C=${thCold.rate}, 37°C=${thOpt.rate}, 100°C=${thBoil.status}`
+      );
+
+      assert(
+        'TC05: Đầy đủ nội dung Tab 3 (4 vai trò có lợi, 4 tác hại/bệnh lý, 4 biện pháp phòng chống & kháng sinh an toàn)',
+        Object.keys(SUB3_INFO).length === 12 && Boolean(SUB3_INFO.yogurt && SUB3_INFO.tb && SUB3_INFO.ab),
+        '12 chuyên mục đầy đủ SGK Tr. 90–92'
+      );
+
+      assert(
+        'TC06: Kích thước HiDPI Canvas hợp lệ & API chuẩn V5.1 sẵn sàng',
+        canvas.width > 0 && canvas.height > 0 && typeof window.HPEduSimAPI === 'object',
+        `Canvas=${canvas.width}x${canvas.height}`
+      );
+
+      return results;
+    }
+
+    function openUnitTestModal() {
+      const modal = document.getElementById('unitTestModal');
+      const list = document.getElementById('unitTestResults');
+      const tests = runSimUnitTests();
+      list.innerHTML = tests.map(t => `
+        <div class="test-item ${t.pass ? 'pass' : 'fail'}">
+          <strong>${t.pass ? '✔ PASS' : '✘ FAIL'}</strong> · ${t.name}
+          <div style="font-size:11px; opacity:0.85; margin-top:2px;">${t.detail}</div>
+        </div>
+      `).join('');
+      modal.classList.add('open');
+    }
+
+    function closeUnitTestModal() {
+      document.getElementById('unitTestModal').classList.remove('open');
+    }
+
+    window.HPEduSimAPI = {
+      getInfo: () => ({
+        ...HPEDU_META,
+        tab: SimState.tab,
+        shape: SimState.shape,
+        part: SimState.part,
+        generation: SimState.generation,
+        tempC: SimState.tempC
+      }),
+      setTab: (id) => { if ([1, 2, 3].includes(Number(id))) switchTab(Number(id)); },
+      runTests: () => runSimUnitTests(),
+      reset: () => resetSim()
+    };
+  </script>
+</body>
+</html>

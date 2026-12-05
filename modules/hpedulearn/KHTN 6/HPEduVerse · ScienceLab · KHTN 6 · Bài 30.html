@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HPEduVerse · ScienceLab · KHTN 6 · Bài 30: Thực hành phân loại thực vật</title>
+<style>
+  :root {
+    --nav-navy: #0B2B4D;
+    --nav-coral: #FF6036;
+    --ws-bg: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --primary: #059669;
+    --primary-hover: #047857;
+    --primary-light: #ECFDF5;
+    --cyan: #0284C7;
+    --cyan-light: #F0F9FF;
+    --amber: #D97706;
+    --amber-light: #FFFBEB;
+    --crimson: #DC2626;
+    --crimson-light: #FEF2F2;
+    --text-main: #0F172A;
+    --text-sub: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--ws-bg);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 1. TOP NAVIGATION (54px, #0B2B4D & #FF6036 ONLY) */
+  .top-nav {
+    height: 54px;
+    background-color: var(--nav-navy);
+    color: #FFFFFF;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #071D36;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .logo-badge {
+    width: 30px;
+    height: 34px;
+    background: #FFFFFF;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .brand-text .hp { color: #FFFFFF; }
+  .brand-text .verse { color: var(--nav-coral); }
+
+  .nav-divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.22);
+    flex-shrink: 0;
+  }
+
+  .subject-badge {
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+
+  .ct-pill {
+    background: rgba(255, 96, 54, 0.22);
+    border: 1px solid rgba(255, 96, 54, 0.55);
+    color: #FFD8CC;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .lesson-title {
+    font-size: 12.2px;
+    font-weight: 600;
+    color: #F8FAFC;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 100%;
+    flex-shrink: 0;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    font-family: inherit;
+    font-size: 11.4px;
+    font-weight: 600;
+    padding: 0 9px;
+    height: 100%;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-tab.active {
+    color: #FFFFFF;
+    border-bottom-color: var(--nav-coral);
+    background: rgba(255, 96, 54, 0.15);
+  }
+
+  .nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .nav-tool-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 6px;
+    padding: 5px 8px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+
+  .nav-tool-btn:hover { background: rgba(255, 255, 255, 0.2); }
+  .nav-tool-btn.active {
+    background: rgba(255, 96, 54, 0.25);
+    border-color: var(--nav-coral);
+  }
+
+  /* 2. FULLSCREEN LIGHT WORKSPACE (100vh - 54px) */
+  .workspace {
+    height: calc(100vh - 54px);
+    width: 100%;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 12px;
+    background-color: var(--ws-bg);
+    background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* LEFT CONTROL DOCK (310px) */
+  .control-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .ctrl-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .ctrl-header {
+    font-size: 11.2px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #A7F3D0;
+  }
+
+  .pill.cyan {
+    background: var(--cyan-light);
+    color: var(--cyan);
+    border-color: #BAE6FD;
+  }
+
+  .pill.amber {
+    background: var(--amber-light);
+    color: var(--amber);
+    border-color: #FDE68A;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  .opt-btn {
+    padding: 5.5px 5px;
+    border: 1px solid var(--border-strong);
+    background: #F8FAFC;
+    color: var(--text-sub);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 10.8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.24;
+    transition: all 0.15s;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--primary);
+    color: var(--text-main);
+  }
+
+  .opt-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+
+  .opt-btn.cyan.active {
+    background: var(--cyan-light);
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px var(--cyan);
+  }
+
+  .opt-btn.amber.active {
+    background: var(--amber-light);
+    border-color: var(--amber);
+    color: var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5.5px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle-row:hover { border-color: var(--primary); }
+
+  .switch-tag {
+    font-size: 9.6px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: #E2E8F0;
+    color: var(--text-sub);
+  }
+
+  .switch-tag.on {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 11.4px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .btn-cyan {
+    width: 100%;
+    background: var(--cyan);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 6.5px 10px;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-cyan:hover { background: #0369A1; }
+
+  .btn-secondary {
+    width: 100%;
+    background: #FFFFFF;
+    color: var(--text-main);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover { background: #F1F5F9; }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.2px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .mini-table th {
+    background: #F1F5F9;
+    color: var(--text-main);
+    font-weight: 700;
+    padding: 4px 5px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mini-table td {
+    padding: 3.5px 5px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-sub);
+  }
+
+  .note-box {
+    font-size: 10.8px;
+    line-height: 1.4;
+    color: var(--text-sub);
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+  }
+
+  select.group-select {
+    font-family: inherit;
+    font-size: 10.4px;
+    font-weight: 600;
+    padding: 2.5px 4px;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    background: #FFFFFF;
+    color: var(--text-main);
+    cursor: pointer;
+    width: 100%;
+  }
+
+  /* RIGHT RESPONSIVE HiDPI STAGE */
+  .main-stage {
+    background: var(--ws-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+
+  #labCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #F8FAFC;
+  }
+
+  /* TOP-LEFT HUD BAR (.top-hud) */
+  .top-hud {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    max-width: min(565px, calc(100% - 266px));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--primary);
+    border-radius: 9px;
+    padding: 8px 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  .top-hud.amber { border-left-color: var(--amber); }
+  .top-hud.crimson { border-left-color: var(--crimson); }
+
+  .hud-metrics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .hud-tag {
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .top-hud.amber .hud-tag { background: var(--amber); }
+  .top-hud.crimson .hud-tag { background: var(--crimson); }
+
+  .metric-chip {
+    background: #F1F5F9;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5px 6px;
+    font-size: 10.4px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .hud-desc {
+    font-size: 11.6px;
+    line-height: 1.38;
+    color: var(--text-main);
+  }
+
+  /* BOTTOM-RIGHT FLOATING .micro-lens (236x194px) */
+  .micro-lens {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 236px;
+    height: 194px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--cyan);
+    border-radius: 10px;
+    padding: 8px 10px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+    z-index: 6;
+  }
+
+  .micro-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.4px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+
+  .micro-canvas-box {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #FFFFFF;
+    overflow: hidden;
+  }
+
+  #microCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .micro-foot {
+    font-size: 9.6px;
+    font-weight: 600;
+    color: var(--text-sub);
+    line-height: 1.25;
+  }
+
+  /* UNIT TEST MODAL */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 580px;
+    padding: 16px 18px;
+    box-shadow: 0 20px 35px rgba(15, 23, 42, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .modal-head h3 {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .modal-close {
+    background: #F1F5F9;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .test-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 330px;
+    overflow-y: auto;
+    font-size: 12px;
+  }
+
+  .test-item {
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+  }
+
+  .test-item.pass { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+  .test-item.fail { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+</style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="top-nav">
+    <div class="brand-area">
+      <div class="logo-badge" title="HPEduVerse">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="26" viewBox="0 0 468 545" role="img" aria-label="HPEduVerse"><g transform="translate(20,20)" shape-rendering="geometricPrecision"><polygon points="121,156 82,179 83,360 122,383 122,323 176,322 177,417 216,439 216,245 177,223 177,279 123,280" fill="#0B2B4D"/><polygon points="296,143 223,181 223,224 296,183" fill="#0B2B4D"/><polygon points="15,142 76,106 112,125 50,161 50,366 216,472 398,366 398,161 340,127 376,110 427,140 427,388 216,505 15,385" fill="#0B2B4D"/><polygon points="88,90 221,10 358,90 333,103 333,145 337,154 339,180 316,180 317,152 322,145 320,109 220,160" fill="#0B2B4D"/><polygon points="148,141 148,183 222,225 222,181" fill="#FF6036"/><path d="M 336,191 L 224,245 L 224,439 L 264,415 L 264,346 L 337,346 L 368,318 L 368,211 Z M 326,236 L 327,304 L 276,305 L 274,264 Z" fill="#FF6036" fill-rule="evenodd"/></g></svg>
+      </div>
+      <div class="brand-text"><span class="hp">HPEdu</span><span class="verse">Verse</span></div>
+      <div class="nav-divider"></div>
+      <span class="subject-badge">ScienceLab</span>
+      <span class="ct-pill">KHTN6.C6.30</span>
+      <span class="lesson-title">KHTN 6 · Bài 30: Thực hành phân loại thực vật</span>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" id="tab-btn-1" onclick="switchTab(1)">1. Chuẩn bị &amp; Thu thập mẫu (Hình 30.1)</button>
+      <button class="nav-tab" id="tab-btn-2" onclick="switchTab(2)">2. Quan sát &amp; Phân tích đặc điểm</button>
+      <button class="nav-tab" id="tab-btn-3" onclick="switchTab(3)">3. Xây dựng sơ đồ phân loại &amp; Báo cáo</button>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="nav-tool-btn active" id="btn-sound" onclick="toggleSound()" title="Bật/tắt âm thanh tự nhiên vườn thực vật">
+        <span id="sound-icon">🔊</span> <span>Âm thanh</span>
+      </button>
+      <button class="nav-tool-btn" onclick="openUnitTestModal()" title="Kiểm thử tự động V5.1">
+        🧪 Unit Test
+      </button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE -->
+  <main class="workspace">
+
+    <!-- LEFT CONTROL DOCK (310px) -->
+    <aside class="control-dock">
+
+      <!-- TAB 1: CHUẨN BỊ & THU THẬP MẪU (HÌNH 30.1) -->
+      <div id="dock-1" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Chọn 8 mẫu thực vật thực địa</span>
+            <span class="pill cyan" id="pill-t1-pressed">1 / 8 ép mẫu</span>
+          </div>
+          <div class="grid-2" id="grid-samples-1"></div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>2. Quy trình ép mẫu tiêu bản (Hình 30.1)</span>
+            <span class="pill" id="pill-t1-cur">Rêu tường</span>
+          </div>
+          <div class="toggle-row" onclick="togglePressHerbarium()">
+            <span>📰 Ép mẫu phẳng trên giấy báo &amp; Bìa cứng</span>
+            <span class="switch-tag on" id="tag-press">ĐÃ ÉP MẪU</span>
+          </div>
+          <div class="toggle-row" onclick="toggleLabelTag()">
+            <span>🏷️ Gắn nhãn tiêu bản (Địa điểm · Ngày · Người thu)</span>
+            <span class="switch-tag on" id="tag-label">ĐÃ GẮN NHÃN</span>
+          </div>
+          <button class="btn-primary" onclick="pressAll8Samples()">⚡ Thu thập &amp; Ép đủ 8 mẫu chuẩn</button>
+          <div class="note-box" id="box-t1-meta">
+            <strong>Nhãn tiêu bản:</strong> Vườn thực vật Trường PTNT TH&amp;THCS Hướng Phùng · Môi trường ẩm ướt · Người thu: Nhóm HS KHTN 6.
+          </div>
+          <button class="btn-secondary" onclick="resetSim()">↺ Làm lại mặc định</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: QUAN SÁT & PHÂN TÍCH ĐẶC ĐIỂM -->
+      <div id="dock-2" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Chọn mẫu đang phân tích</span>
+            <span class="pill cyan" id="pill-t2-sample">Rêu tường</span>
+          </div>
+          <div class="grid-4" id="grid-samples-2"></div>
+          <div class="toggle-row" onclick="toggleLoupe()">
+            <span>🔍 Kính lúp 2,5× di theo chuột</span>
+            <span class="switch-tag on" id="tag-loupe">ĐANG BẬT</span>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>2. Tích chọn 3 tiêu chí vàng thực nghiệm</span>
+            <span class="pill" id="pill-t2-result">Nhóm Rêu</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn" id="btn-tr-vasc-yes" onclick="setObservedTrait('hasVascular', true)">✔ Có mạch dẫn</button>
+            <button class="opt-btn active" id="btn-tr-vasc-no" onclick="setObservedTrait('hasVascular', false)">✘ Chưa mạch dẫn</button>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn amber" id="btn-tr-seed-yes" onclick="setObservedTrait('hasSeed', true)">✔ Có hạt</button>
+            <button class="opt-btn amber active" id="btn-tr-seed-no" onclick="setObservedTrait('hasSeed', false)">✘ Không có hạt</button>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn cyan" id="btn-tr-flw-yes" onclick="setObservedTrait('hasFlowerFruit', true)">✔ Có Hoa &amp; Quả</button>
+            <button class="opt-btn cyan active" id="btn-tr-flw-no" onclick="setObservedTrait('hasFlowerFruit', false)">✘ Không có Hoa &amp; Quả</button>
+          </div>
+          <div class="grid-2">
+            <button class="btn-cyan" onclick="autoDetectTraits()">🔬 Soi đối chiếu chuẩn</button>
+            <button class="btn-secondary" onclick="resetSim()">↺ Làm lại</button>
+          </div>
+          <div class="note-box" id="box-t2-morph">
+            <strong>Hình thái rễ &amp; gân lá:</strong> Rễ giả sợi mảnh, lá nhỏ mỏng 1 lớp tế bào, sinh sản bằng túi bào tử ở ngọn.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: XÂY DỰNG SƠ ĐỒ PHÂN LOẠI & BÁO CÁO -->
+      <div id="dock-3" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ctrl-card">
+          <div class="ctrl-header">
+            <span>1. Chế độ hiển thị sân khấu</span>
+            <span class="pill cyan" id="pill-t3-score">0 / 8 đúng</span>
+          </div>
+          <div class="grid-2">
+            <button class="opt-btn active" id="btn-v3-tree" onclick="setTab3View('tree')">🌳 Sơ đồ khoá lưỡng phân<br><small>(8 mẫu thực vật)</small></button>
+            <button class="opt-btn cyan" id="btn-v3-report" onclick="setTab3View('report')">📋 Bảng báo cáo thực hành<br><small>(Đối chiếu kết quả)</small></button>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-header"><span>2. Phiếu xếp nhóm 8 mẫu vật</span></div>
+          <table class="mini-table">
+            <thead><tr><th style="width:44%;">Mẫu thực vật</th><th>Nhóm phân loại</th></tr></thead>
+            <tbody id="tbody-report-assign"></tbody>
+          </table>
+          <div class="grid-2">
+            <button class="btn-primary" onclick="checkStudentReport()">✔ Kiểm tra báo cáo</button>
+            <button class="btn-cyan" onclick="autoFillReport()">⚡ Gợi ý đáp án</button>
+          </div>
+          <button class="btn-secondary" onclick="resetSim()">↺ Làm lại phiếu báo cáo</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT RESPONSIVE HiDPI STAGE -->
+    <section class="main-stage">
+      <!-- TOP-LEFT HUD BAR -->
+      <div class="top-hud" id="topHud">
+        <div class="hud-metrics" id="hudMetrics"></div>
+        <div class="hud-desc" id="hudDesc"></div>
+      </div>
+
+      <!-- MAIN HiDPI CANVAS -->
+      <canvas id="labCanvas"></canvas>
+
+      <!-- BOTTOM-RIGHT FLOATING .micro-lens (236x194px) -->
+      <div class="micro-lens">
+        <div class="micro-head">
+          <span id="lens-title">🔬 Vi phẫu hiển vi 40×</span>
+          <span id="lens-sub" style="color:var(--primary);">Chưa mạch dẫn</span>
+        </div>
+        <div class="micro-canvas-box">
+          <canvas id="microCanvas"></canvas>
+        </div>
+        <div class="micro-foot" id="lens-foot">
+          Mặt cắt giải phẫu lá/thân &amp; cơ quan sinh sản của mẫu đang chọn
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 1) UNIT TEST MODAL -->
+  <div id="unitTestModal" class="modal-backdrop" onclick="if(event.target===this) closeUnitTestModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🧪 Kiểm thử tự động · KHTN6.C6.30 · Bài 30: Thực hành phân loại thực vật</h3>
+        <button class="modal-close" onclick="closeUnitTestModal()">Đóng ✕</button>
+      </div>
+      <div class="test-list" id="unitTestResults"></div>
+    </div>
+  </div>
+
+  <!-- 2) SIM-CORE -->
+  <script id="sim-core">
+    const HPEDU_META = {
+      platform: 'HPEduVerse',
+      lab: 'ScienceLab',
+      grade: 6,
+      subject: 'KHTN',
+      book: 'Kết nối tri thức với cuộc sống',
+      lessonCode: 'khtn6_bai30',
+      lessonTitle: 'Bài 30: Thực hành phân loại thực vật',
+      ctgdpt2018: ['KHTN6.C6.30'],
+      version: 'V5.1'
+    };
+
+    const SPECIMENS_8 = {
+      moss: {
+        id: 'moss', num: 1, name: 'Rêu tường', sci: 'Funaria hygrometrica',
+        group: 'Rêu', groupKey: 'moss',
+        habitat: 'Bờ tường ẩm, tảng đá râm mát ven suối',
+        date: '15/11/2026', collector: 'Nhóm 1 · Lớp 6A',
+        hasVascular: false, hasSeed: false, hasFlowerFruit: false,
+        rootType: 'Rễ giả (sợi mảnh bám giá thể)', venation: 'Lá nhỏ mỏng 1 lớp tế bào (chưa gân)',
+        reproOrgan: 'Túi bào tử trên cuống dài ở ngọn'
+      },
+      fern: {
+        id: 'fern', num: 2, name: 'Cây dương xỉ', sci: 'Nephrolepis cordifolia',
+        group: 'Dương xỉ', groupKey: 'fern',
+        habitat: 'Đất ẩm ven rừng Trường Sơn, dưới tán cây lớn',
+        date: '15/11/2026', collector: 'Nhóm 1 · Lớp 6A',
+        hasVascular: true, hasSeed: false, hasFlowerFruit: false,
+        rootType: 'Rễ thật (rễ chùm ăn sâu trong đất)', venation: 'Lá kép lông chim, lá non cuộn tròn',
+        reproOrgan: 'Ổ túi bào tử màu nâu ở mặt dưới lá già'
+      },
+      pine: {
+        id: 'pine', num: 3, name: 'Cây thông', sci: 'Pinus kesiya',
+        group: 'Hạt trần', groupKey: 'gymno',
+        habitat: 'Đồi thông khí hậu mát vùng núi Quảng Trị',
+        date: '15/11/2026', collector: 'Nhóm 2 · Lớp 6A',
+        hasVascular: true, hasSeed: true, hasFlowerFruit: false,
+        rootType: 'Rễ cọc lớn bám sâu giữ đất đồi', venation: 'Lá hình kim mọc cụm 2–3 lá',
+        reproOrgan: 'Nón đực & Nón cái hoá gỗ (Hạt lộ trên lá noãn hở)'
+      },
+      cycad: {
+        id: 'cycad', num: 4, name: 'Cây vạn tuế', sci: 'Cycas revoluta',
+        group: 'Hạt trần', groupKey: 'gymno',
+        habitat: 'Vườn thực vật trường học & sườn núi đá',
+        date: '15/11/2026', collector: 'Nhóm 2 · Lớp 6A',
+        hasVascular: true, hasSeed: true, hasFlowerFruit: false,
+        rootType: 'Rễ cọc khoẻ hoá gỗ', venation: 'Lá kép lông chim cứng xếp vòng ở ngọn',
+        reproOrgan: 'Nón đực hình trụ & Nón cái mang hạt trần màu cam đỏ'
+      },
+      rice: {
+        id: 'rice', num: 5, name: 'Cây lúa', sci: 'Oryza sativa',
+        group: 'Hạt kín', groupKey: 'angio',
+        habitat: 'Cánh đồng ruộng nước bản địa',
+        date: '15/11/2026', collector: 'Nhóm 3 · Lớp 6A',
+        hasVascular: true, hasSeed: true, hasFlowerFruit: true,
+        rootType: 'Rễ chùm (Lớp Một lá mầm)', venation: 'Lá hình dải dài, gân lá song song',
+        reproOrgan: 'Bông lúa mang hoa nhỏ & hạt thóc (quả dính vỏ)'
+      },
+      pomelo: {
+        id: 'pomelo', num: 6, name: 'Cây bưởi', sci: 'Citrus maxima',
+        group: 'Hạt kín', groupKey: 'angio',
+        habitat: 'Vườn cây ăn quả địa phương',
+        date: '15/11/2026', collector: 'Nhóm 3 · Lớp 6A',
+        hasVascular: true, hasSeed: true, hasFlowerFruit: true,
+        rootType: 'Rễ cọc (Lớp Hai lá mầm)', venation: 'Lá đơn phiến rộng, gân hình mạng',
+        reproOrgan: 'Hoa trắng thơm & Quả bưởi mọng nước chứa hạt kín'
+      },
+      rose: {
+        id: 'rose', num: 7, name: 'Cây hoa hồng', sci: 'Rosa chinensis',
+        group: 'Hạt kín', groupKey: 'angio',
+        habitat: 'Vườn hoa khuôn viên trường học',
+        date: '15/11/2026', collector: 'Nhóm 4 · Lớp 6A',
+        hasVascular: true, hasSeed: true, hasFlowerFruit: true,
+        rootType: 'Rễ cọc (Lớp Hai lá mầm)', venation: 'Lá kép lông chim răng cưa, gân hình mạng',
+        reproOrgan: 'Hoa hồng nhiều cánh sặc sỡ & Quả chứa hạt kín'
+      },
+      flamboyant: {
+        id: 'flamboyant', num: 8, name: 'Cây phượng vĩ', sci: 'Delonix regia',
+        group: 'Hạt kín', groupKey: 'angio',
+        habitat: 'Sân trường học & đường phố',
+        date: '15/11/2026', collector: 'Nhóm 4 · Lớp 6A',
+        hasVascular: true, hasSeed: true, hasFlowerFruit: true,
+        rootType: 'Rễ cọc thân gỗ lớn (Lớp Hai lá mầm)', venation: 'Lá kép lông chim 2 lần, gân hình mạng',
+        reproOrgan: 'Hoa phượng đỏ 5 cánh & Quả đậu dài chứa hạt kín'
+      }
+    };
+
+    function classifyByTraits(hasVascular, hasSeed, hasFlowerFruit) {
+      if (!hasVascular) return { group: 'Rêu', valid: true, note: 'Chưa có mạch dẫn, rễ giả, sinh sản bằng bào tử.' };
+      if (!hasSeed) return { group: 'Dương xỉ', valid: true, note: 'Đã có mạch dẫn, rễ thật, chưa có hạt (sinh sản bào tử).' };
+      if (!hasFlowerFruit) return { group: 'Hạt trần', valid: true, note: 'Có mạch dẫn và hạt, nhưng chưa có hoa và quả (hạt lộ trên nón).' };
+      return { group: 'Hạt kín', valid: true, note: 'Có mạch dẫn hoàn thiện, có hoa, quả và hạt được bảo vệ kín trong quả.' };
+    }
+
+    function gradeClassificationReport(assignments) {
+      let correct = 0;
+      const details = {};
+      Object.values(SPECIMENS_8).forEach(sp => {
+        const chosen = assignments[sp.id] || '';
+        const ok = chosen === sp.group;
+        if (ok) correct++;
+        details[sp.id] = { expected: sp.group, chosen, ok };
+      });
+      return { correct, total: 8, details };
+    }
+
+    const SimState = {
+      tab: 1,
+      soundOn: true,
+
+      // Tab 1: Herbarium Press & Field Collection
+      selectedId: 'moss',
+      pressedMap: { moss: true },
+      labeledMap: { moss: true },
+
+      // Tab 2: Observation & Trait Analysis
+      loupeOn: true,
+      obsTraits: { hasVascular: false, hasSeed: false, hasFlowerFruit: false },
+
+      // Tab 3: Dichotomous Tree & Student Report
+      tab3View: 'tree',     // 'tree' | 'report'
+      reportAssign: {},     // { moss: 'Rêu', ... }
+      reportChecked: false,
+
+      mouseX: -999,
+      mouseY: -999,
+      hitRegions: []
+    };
+
+    // Pure Botanical & Nature Web Audio Engine (Zero UI Click/Beep)
+    let audioCtx = null;
+    let gardenGain = null;
+    let lastBirdSec = 0;
+
+    function getAudioCtx() {
+      if (!SimState.soundOn) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+
+        // Soft botanical garden breeze
+        const bufSize = audioCtx.sampleRate * 2;
+        const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        let b0 = 0, b1 = 0;
+        for (let i = 0; i < bufSize; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.996 * b0 + w * 0.024;
+          b1 = 0.985 * b1 + w * 0.030;
+          d[i] = (b0 + b1 + w * 0.035) * 0.5;
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        const flt = audioCtx.createBiquadFilter();
+        flt.type = 'bandpass'; flt.frequency.value = 430; flt.Q.value = 1.3;
+        gardenGain = audioCtx.createGain();
+        gardenGain.gain.value = 0;
+        src.connect(flt); flt.connect(gardenGain); gardenGain.connect(audioCtx.destination);
+        src.start();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    ['pointerdown', 'keydown'].forEach(ev => {
+      window.addEventListener(ev, () => { if (SimState.soundOn) getAudioCtx(); }, { once: true });
+    });
+
+    function playLeafPaperRustle() {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      const dur = 0.24;
+      const buf = ctxA.createBuffer(1, Math.floor(ctxA.sampleRate * dur), ctxA.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / d.length) * Math.PI);
+      const src = ctxA.createBufferSource(); src.buffer = buf;
+      const flt = ctxA.createBiquadFilter(); flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(950, now);
+      flt.frequency.linearRampToValueAtTime(1650, now + dur);
+      flt.Q.value = 1.5;
+      const g = ctxA.createGain();
+      g.gain.setValueAtTime(0.055, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(flt); flt.connect(g); g.connect(ctxA.destination);
+      src.start(now);
+    }
+
+    function playGardenBirdChirp() {
+      if (!SimState.soundOn) return;
+      const ctxA = getAudioCtx();
+      if (!ctxA || ctxA.state !== 'running') return;
+      const now = ctxA.currentTime;
+      [0, 0.13].forEach((off, idx) => {
+        const osc = ctxA.createOscillator(), g = ctxA.createGain();
+        osc.type = 'sine';
+        const f0 = idx === 0 ? 2150 : 2520;
+        osc.frequency.setValueAtTime(f0, now + off);
+        osc.frequency.exponentialRampToValueAtTime(f0 * 1.25, now + off + 0.055);
+        g.gain.setValueAtTime(0.001, now + off);
+        g.gain.linearRampToValueAtTime(0.022, now + off + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.11);
+        osc.connect(g); g.connect(ctxA.destination);
+        osc.start(now + off); osc.stop(now + off + 0.12);
+      });
+    }
+
+    function updateContinuousGardenAudio(tSec) {
+      if (!audioCtx || !gardenGain) return;
+      if (!SimState.soundOn) {
+        gardenGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.08);
+        return;
+      }
+      gardenGain.gain.setTargetAtTime(0.024, audioCtx.currentTime, 0.14);
+      if (tSec - lastBirdSec > 7.5) {
+        lastBirdSec = tSec;
+        playGardenBirdChirp();
+      }
+    }
+
+    // --- HiDPI CANVAS 2D ENGINE ---
+    const canvas = document.getElementById('labCanvas');
+    const ctx = canvas.getContext('2d');
+    const microCanvas = document.getElementById('microCanvas');
+    const mctx = microCanvas.getContext('2d');
+    let W = 820, H = 480, mW = 216, mH = 132;
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.lineTo(x + w - rad, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + rad);
+      c.lineTo(x + w, y + h - rad);
+      c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      c.lineTo(x + rad, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - rad);
+      c.lineTo(x, y + rad);
+      c.quadraticCurveTo(x, y, x + rad, y);
+      c.closePath();
+    }
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r1 = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : null;
+      W = (r1 && r1.width > 120) ? r1.width : 820;
+      H = (r1 && r1.height > 120) ? r1.height : 480;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const r2 = microCanvas.parentElement ? microCanvas.parentElement.getBoundingClientRect() : null;
+      mW = (r2 && r2.width > 60) ? r2.width : 216;
+      mH = (r2 && r2.height > 40) ? r2.height : 132;
+      microCanvas.width = Math.round(mW * dpr);
+      microCanvas.height = Math.round(mH * dpr);
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      SimState.mouseX = (e.clientX - rect.left) * (W / rect.width);
+      SimState.mouseY = (e.clientY - rect.top) * (H / rect.height);
+      const hit = SimState.hitRegions.some(r => SimState.mouseX >= r.x && SimState.mouseX <= r.x + r.w && SimState.mouseY >= r.y && SimState.mouseY <= r.y + r.h);
+      canvas.style.cursor = (SimState.tab === 2 && SimState.loupeOn) ? 'none' : (hit ? 'pointer' : 'default');
+    });
+    canvas.addEventListener('mouseleave', () => { SimState.mouseX = -999; SimState.mouseY = -999; });
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (W / rect.width);
+      const my = (e.clientY - rect.top) * (H / rect.height);
+      for (let i = SimState.hitRegions.length - 1; i >= 0; i--) {
+        const r = SimState.hitRegions[i];
+        if (mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h) {
+          r.onClick();
+          return;
+        }
+      }
+    });
+
+    // NATURAL HISTORY BOTANICAL 2D ILLUSTRATIONS FOR ALL 8 SPECIMENS
+    function drawBotanicalSpecimen8(c, id, cx, cy, scale) {
+      c.save();
+      c.translate(cx, cy);
+      c.scale(scale, scale);
+
+      if (id === 'moss') {
+        // Rêu tường: rễ giả sợi mảnh, thân ngắn, lá nhỏ mỏng & túi bào tử ở ngọn
+        c.fillStyle = '#94A3B8'; c.beginPath(); c.ellipse(0, 26, 44, 10, 0, 0, Math.PI * 2); c.fill();
+        [-22, -7, 8, 22].forEach((ox, idx) => {
+          c.strokeStyle = '#92400E'; c.lineWidth = 1;
+          c.beginPath(); c.moveTo(ox, 20); c.lineTo(ox - 4, 28); c.moveTo(ox, 20); c.lineTo(ox + 4, 28); c.stroke();
+          c.strokeStyle = '#15803D'; c.lineWidth = 2.4;
+          c.beginPath(); c.moveTo(ox, 20); c.lineTo(ox, -6); c.stroke();
+          for (let ly = 14; ly >= -2; ly -= 5) {
+            c.fillStyle = '#22C55E';
+            c.beginPath(); c.ellipse(ox - 5, ly, 5, 2, -0.3, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.ellipse(ox + 5, ly, 5, 2, 0.3, 0, Math.PI * 2); c.fill();
+          }
+          if (idx % 2 === 1) {
+            c.strokeStyle = '#B45309'; c.lineWidth = 1.4;
+            c.beginPath(); c.moveTo(ox, -6); c.quadraticCurveTo(ox + 3, -24, ox + 7, -34); c.stroke();
+            c.fillStyle = '#D97706';
+            c.beginPath(); c.ellipse(ox + 9, -36, 4.5, 3, 0.5, 0, Math.PI * 2); c.fill();
+          }
+        });
+      } else if (id === 'fern') {
+        // Cây dương xỉ: thân rễ ngầm, rễ chùm, lá kép lông chim, lá non cuộn tròn & ổ túi bào tử
+        c.strokeStyle = '#78350F'; c.lineWidth = 4; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(-24, 22); c.lineTo(24, 22); c.stroke();
+        c.strokeStyle = '#92400E'; c.lineWidth = 1.2;
+        for (let r = -20; r <= 20; r += 8) { c.beginPath(); c.moveTo(r, 23); c.lineTo(r - 3, 34); c.stroke(); }
+        // Coiled fiddlehead (lá non cuộn tròn)
+        c.strokeStyle = '#22C55E'; c.lineWidth = 2.6;
+        c.beginPath(); c.moveTo(-8, 20); c.quadraticCurveTo(-18, -4, -10, -14); c.arc(-8, -12, 5, Math.PI, Math.PI * 2.6); c.stroke();
+        // Compound frond with sori
+        c.strokeStyle = '#15803D'; c.lineWidth = 2.6;
+        c.beginPath(); c.moveTo(4, 20); c.quadraticCurveTo(10, -12, 16, -42); c.stroke();
+        for (let p = -34; p <= 8; p += 9) {
+          const w = 22 - Math.abs(p + 12) * 0.4;
+          c.fillStyle = '#16A34A';
+          c.beginPath(); c.ellipse(8 - w / 2, p, w / 2, 3.2, -0.15, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.ellipse(12 + w / 2, p, w / 2, 3.2, 0.15, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#92400E';
+          c.beginPath(); c.arc(8 - w * 0.45, p, 1.3, 0, Math.PI * 2); c.arc(12 + w * 0.45, p, 1.3, 0, Math.PI * 2); c.fill();
+        }
+      } else if (id === 'pine') {
+        // Cây thông: cành gỗ, cụm lá kim 2-3 lá, nón thông hoá gỗ
+        c.strokeStyle = '#78350F'; c.lineWidth = 4.5;
+        c.beginPath(); c.moveTo(-26, 22); c.lineTo(24, -14); c.stroke();
+        c.strokeStyle = '#15803D'; c.lineWidth = 1.5;
+        [[-12, 10], [4, -2], [18, -11]].forEach(pt => {
+          for (let a = -1.1; a <= 1.1; a += 0.32) {
+            c.beginPath(); c.moveTo(pt[0], pt[1]); c.lineTo(pt[0] + Math.cos(a - 0.8) * 22, pt[1] + Math.sin(a - 0.8) * 22); c.stroke();
+          }
+        });
+        c.fillStyle = '#92400E'; c.strokeStyle = '#451A03'; c.lineWidth = 1.4;
+        c.beginPath(); c.ellipse(8, 14, 10, 14, 0.3, 0, Math.PI * 2); c.fill(); c.stroke();
+      } else if (id === 'cycad') {
+        // Cây vạn tuế: thân trụ xù xì, tán lá kép lông chim cứng xếp vòng, nón ở tâm
+        c.fillStyle = '#78350F'; drawRoundRect(c, -9, -6, 18, 36, 4); c.fill();
+        [-0.7, -0.35, 0.35, 0.7].forEach(ang => {
+          c.save(); c.translate(0, -6); c.rotate(ang);
+          c.strokeStyle = '#14532D'; c.lineWidth = 2.2;
+          c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -34); c.stroke();
+          for (let y = -8; y >= -30; y -= 5) {
+            c.beginPath(); c.moveTo(-10, y); c.lineTo(10, y); c.stroke();
+          }
+          c.restore();
+        });
+        c.fillStyle = '#EA580C'; c.beginPath(); c.ellipse(0, -14, 6, 10, 0, 0, Math.PI * 2); c.fill();
+      } else if (id === 'rice') {
+        // Cây lúa: rễ chùm, thân đốt, lá hẹp gân song song, bông lúa hạt vàng
+        c.strokeStyle = '#B45309'; c.lineWidth = 1.2;
+        for (let r = -4; r <= 4; r++) { c.beginPath(); c.moveTo(r * 1.5, 20); c.lineTo(r * 4, 34); c.stroke(); }
+        c.strokeStyle = '#15803D'; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(-4, 20); c.quadraticCurveTo(-2, -6, 8, -28); c.stroke();
+        c.fillStyle = '#16A34A';
+        c.beginPath(); c.moveTo(-2, 4); c.quadraticCurveTo(-30, -10, -40, 8); c.quadraticCurveTo(-24, -2, -2, 8); c.fill();
+        c.strokeStyle = '#CA8A04'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(8, -28); c.quadraticCurveTo(26, -26, 32, -2); c.stroke();
+        for (let g = 0; g < 7; g++) {
+          c.fillStyle = '#FACC15'; c.beginPath(); c.ellipse(11 + g * 3, -27 + g * 3.2, 3.2, 1.8, 0.7, 0, Math.PI * 2); c.fill();
+        }
+      } else if (id === 'pomelo') {
+        // Cây bưởi: lá đơn gân mạng có eo cuống lá, hoa trắng 5 cánh, quả bưởi tròn vàng xanh
+        c.strokeStyle = '#15803D'; c.lineWidth = 3.5;
+        c.beginPath(); c.moveTo(-18, 26); c.lineTo(14, -22); c.stroke();
+        c.fillStyle = '#16A34A'; c.strokeStyle = '#14532D'; c.lineWidth = 1.2;
+        c.beginPath(); c.ellipse(-18, -4, 16, 9, -0.35, 0, Math.PI * 2); c.fill(); c.stroke();
+        // Pomelo fruit
+        c.fillStyle = '#FACC15'; c.strokeStyle = '#CA8A04'; c.lineWidth = 1.6;
+        c.beginPath(); c.arc(14, 6, 16, 0, Math.PI * 2); c.fill(); c.stroke();
+        // White flower
+        c.fillStyle = '#FFFFFF'; c.strokeStyle = '#94A3B8'; c.lineWidth = 1;
+        c.beginPath(); c.arc(-4, -24, 7, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = '#F59E0B'; c.beginPath(); c.arc(-4, -24, 2.5, 0, Math.PI * 2); c.fill();
+      } else if (id === 'rose') {
+        // Cây hoa hồng: thân có gai, lá kép răng cưa, hoa hồng nhiều cánh xoắn
+        c.strokeStyle = '#15803D'; c.lineWidth = 3.2;
+        c.beginPath(); c.moveTo(0, 30); c.lineTo(0, -8); c.stroke();
+        c.fillStyle = '#991B1B';
+        c.beginPath(); c.moveTo(2, 14); c.lineTo(8, 11); c.lineTo(2, 18); c.fill();
+        c.fillStyle = '#16A34A';
+        c.beginPath(); c.ellipse(-15, 10, 12, 6, -0.3, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.ellipse(15, 6, 12, 6, 0.3, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#E11D48';
+        c.beginPath(); c.arc(0, -16, 15, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#FECDD3'; c.lineWidth = 1.3;
+        c.beginPath(); c.arc(0, -16, 9, 0.3, Math.PI * 1.7); c.stroke();
+      } else {
+        // Cây phượng vĩ: lá kép lông chim 2 lần, hoa phượng đỏ 5 cánh & quả đậu dài
+        c.strokeStyle = '#78350F'; c.lineWidth = 3.5;
+        c.beginPath(); c.moveTo(-22, 26); c.lineTo(18, -16); c.stroke();
+        c.fillStyle = '#16A34A';
+        c.beginPath(); c.ellipse(-14, -10, 18, 8, -0.3, 0, Math.PI * 2); c.fill();
+        // Flamboyant red flower
+        c.fillStyle = '#EF4444';
+        c.beginPath(); c.arc(16, -20, 11, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#FEF08A'; c.beginPath(); c.arc(14, -22, 4, 0, Math.PI * 2); c.fill();
+        // Long flat pod fruit
+        c.fillStyle = '#78350F';
+        drawRoundRect(c, -4, 4, 34, 6, 3); c.fill();
+      }
+
+      c.restore();
+    }
+
+    // TAB 1 RENDERER: HERBARIUM SPECIMEN SHEET (HÌNH 30.1) + 8 COLLECTED SAMPLES BAR
+    function renderTab1() {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+      const sp = SPECIMENS_8[SimState.selectedId];
+      const isPressed = Boolean(SimState.pressedMap[sp.id]);
+      const isLabeled = Boolean(SimState.labeledMap[sp.id]);
+
+      // Center Herbarium Pressing Sheet (Giấy báo & Tờ bìa tiêu bản Hình 30.1)
+      const cx = W * 0.39, cy = H * 0.45;
+      ctx.save();
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.12)'; ctx.shadowBlur = 16;
+      ctx.fillStyle = isPressed ? '#FFFBEB' : '#FFFFFF';
+      ctx.strokeStyle = isPressed ? '#D97706' : '#CBD5E1';
+      ctx.lineWidth = 2.4;
+      drawRoundRect(ctx, cx - 175, cy - 118, 350, 236, 10); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      // Specimen mounting strips when pressed
+      if (isPressed) {
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.85)';
+        ctx.fillRect(cx - 56, cy - 24, 24, 6);
+        ctx.fillRect(cx + 32, cy + 12, 24, 6);
+      }
+
+      drawBotanicalSpecimen8(ctx, sp.id, cx - 35, cy - 8, 1.65);
+
+      // Herbarium Label Card on Bottom-Right of Sheet (Hình 30.1)
+      if (isLabeled) {
+        const lx = cx + 32, ly = cy + 32;
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#059669'; ctx.lineWidth = 1.6;
+        drawRoundRect(ctx, lx, ly, 132, 74, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#065F46'; ctx.font = '800 9.5px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(`Mẫu #${sp.num}: ${sp.name}`, lx + 8, ly + 16);
+        ctx.fillStyle = '#475569'; ctx.font = 'italic 600 8.5px Inter, sans-serif';
+        ctx.fillText(sp.sci, lx + 8, ly + 30);
+        ctx.font = '600 8.2px Inter, sans-serif';
+        ctx.fillText(`Ngày: ${sp.date}`, lx + 8, ly + 45);
+        ctx.fillText(`Thu: ${sp.collector}`, lx + 8, ly + 59);
+      }
+
+      // Clickable Specimen Strip on Top-Right / Left-Bottom for fast switching
+      const all = Object.values(SPECIMENS_8);
+      const cardW = Math.min(82, (W - 280) / 8.5);
+      all.forEach((item, idx) => {
+        const bx = 22 + idx * (cardW + 6);
+        const by = H - 72;
+        const active = item.id === sp.id;
+        const done = SimState.pressedMap[item.id] && SimState.labeledMap[item.id];
+        ctx.fillStyle = active ? '#ECFDF5' : '#FFFFFF';
+        ctx.strokeStyle = active ? '#059669' : (done ? '#34D399' : '#CBD5E1');
+        ctx.lineWidth = active ? 2.2 : 1.2;
+        drawRoundRect(ctx, bx, by, cardW, 56, 7); ctx.fill(); ctx.stroke();
+        drawBotanicalSpecimen8(ctx, item.id, bx + cardW / 2, by + 22, 0.34);
+        ctx.fillStyle = '#0F172A'; ctx.font = '700 8.6px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`${item.num}. ${item.name.replace('Cây ', '')}`, bx + cardW / 2, by + 48);
+
+        SimState.hitRegions.push({ x: bx, y: by, w: cardW, h: 56, onClick: () => selectSample(item.id) });
+      });
+    }
+
+    // TAB 2 RENDERER: SPECIMEN OBSERVATION + 2.5x LOUPE
+    function drawTab2Scene(c) {
+      c.fillStyle = '#F8FAFC'; c.fillRect(0, 0, W, H);
+      const sp = SPECIMENS_8[SimState.selectedId];
+      const cx = W * 0.40, cy = H * 0.50;
+
+      c.fillStyle = '#FFFFFF'; c.strokeStyle = '#0284C7'; c.lineWidth = 2.2;
+      drawRoundRect(c, cx - 185, cy - 115, 370, 230, 14); c.fill(); c.stroke();
+
+      drawBotanicalSpecimen8(c, sp.id, cx, cy - 12, 1.95);
+
+      c.fillStyle = '#0F172A'; c.font = '800 13px Inter, sans-serif'; c.textAlign = 'center';
+      c.fillText(`Mẫu #${sp.num}: ${sp.name} (${sp.sci})`, cx, cy + 78);
+      c.fillStyle = '#0284C7'; c.font = '600 10.5px Inter, sans-serif';
+      c.fillText(`${sp.rootType} · ${sp.venation}`, cx, cy + 98);
+    }
+
+    function renderTab2() {
+      drawTab2Scene(ctx);
+      if (SimState.loupeOn && SimState.mouseX > 0 && SimState.mouseY > 0) {
+        const lx = SimState.mouseX, ly = SimState.mouseY, lr = 56;
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(lx + lr * 0.72, ly + lr * 0.72); ctx.lineTo(lx + lr * 1.38, ly + lr * 1.38); ctx.stroke();
+
+        ctx.save();
+        ctx.beginPath(); ctx.arc(lx, ly, lr, 0, Math.PI * 2); ctx.clip();
+        ctx.translate(lx, ly); ctx.scale(2.5, 2.5); ctx.translate(-lx, -ly);
+        drawTab2Scene(ctx);
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.beginPath(); ctx.ellipse(lx - 18, ly - 22, 22, 9, -0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#059669'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.arc(lx, ly, lr, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+
+    // TAB 3 RENDERER: DICHOTOMOUS KEY TREE FOR 8 PLANTS OR PRACTICE REPORT TABLE
+    function renderTab3() {
+      ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+
+      if (SimState.tab3View === 'tree') {
+        const sX = (W - 250) / 570, sY = (H - 96) / 310;
+        function X(v) { return 20 + v * sX; }
+        function Y(v) { return 90 + v * sY; }
+
+        const nodes = [
+          { id: 'r',  x: 285, y: 18,  w: 220, h: 24, txt: '8 mẫu thực vật (Bài 30 SGK)', col: '#0F172A' },
+          { id: '1a', x: 110, y: 74,  w: 145, h: 24, txt: '1a. Chưa mạch dẫn', col: '#059669' },
+          { id: '1b', x: 370, y: 74,  w: 145, h: 24, txt: '1b. Có mạch dẫn', col: '#0284C7' },
+          { id: 'g1', x: 110, y: 136, w: 148, h: 42, txt: 'Nhóm Rêu: Rêu tường', col: '#059669', leaf: true },
+
+          { id: '2a', x: 250, y: 136, w: 136, h: 24, txt: '2a. Không có hạt', col: '#059669' },
+          { id: '2b', x: 455, y: 136, w: 136, h: 24, txt: '2b. Có hạt', col: '#D97706' },
+          { id: 'g2', x: 250, y: 202, w: 156, h: 42, txt: 'Dương xỉ: Cây dương xỉ', col: '#059669', leaf: true },
+
+          { id: '3a', x: 390, y: 202, w: 136, h: 24, txt: '3a. Không hoa/quả', col: '#D97706' },
+          { id: '3b', x: 515, y: 202, w: 128, h: 24, txt: '3b. Có hoa & quả', col: '#0284C7' },
+          { id: 'g3', x: 355, y: 274, w: 165, h: 46, txt: 'Hạt trần: Thông, Vạn tuế', col: '#D97706', leaf: true },
+          { id: 'g4', x: 510, y: 274, w: 175, h: 46, txt: 'Hạt kín: Lúa, Bưởi, Hồng, Phượng', col: '#0284C7', leaf: true }
+        ];
+
+        const edges = [
+          ['r', '1a'], ['r', '1b'], ['1a', 'g1'],
+          ['1b', '2a'], ['1b', '2b'], ['2a', 'g2'],
+          ['2b', '3a'], ['2b', '3b'], ['3a', 'g3'], ['3b', 'g4']
+        ];
+        const map = {}; nodes.forEach(n => map[n.id] = n);
+
+        edges.forEach(e => {
+          const a = map[e[0]], b = map[e[1]];
+          ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(X(a.x), Y(a.y + a.h / 2)); ctx.lineTo(X(b.x), Y(b.y - b.h / 2)); ctx.stroke();
+        });
+
+        nodes.forEach(n => {
+          const nx = X(n.x), ny = Y(n.y), nw = Math.max(96, n.w * sX), nh = Math.max(22, n.h * sY);
+          ctx.fillStyle = n.leaf ? '#FFFFFF' : n.col;
+          drawRoundRect(ctx, nx - nw / 2, ny - nh / 2, nw, nh, 7); ctx.fill();
+          ctx.strokeStyle = n.col; ctx.lineWidth = 2; ctx.stroke();
+
+          ctx.fillStyle = n.leaf ? '#0F172A' : '#FFFFFF';
+          ctx.font = n.leaf ? '800 9.6px Inter, sans-serif' : '700 9.6px Inter, sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(n.txt, nx, ny);
+        });
+      } else {
+        // Visual Practice Report Sheet (Hình 30.1 Table) on Canvas
+        const gr = gradeClassificationReport(SimState.reportAssign);
+        const startX = 24, startY = 96, tableW = W - 280, rowH = Math.min(34, (H - 120) / 9);
+
+        ctx.fillStyle = '#0F172A';
+        drawRoundRect(ctx, startX, startY, tableW, rowH, 6); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '800 10.5px Inter, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText('STT · Tên mẫu vật', startX + 12, startY + rowH / 2);
+        ctx.fillText('Đặc điểm nhận dạng chính', startX + tableW * 0.34, startY + rowH / 2);
+        ctx.fillText('Kết quả xếp nhóm', startX + tableW * 0.74, startY + rowH / 2);
+
+        Object.values(SPECIMENS_8).forEach((sp, idx) => {
+          const y = startY + (idx + 1) * rowH;
+          const det = gr.details[sp.id];
+          ctx.fillStyle = SimState.reportChecked ? (det.ok ? '#ECFDF5' : '#FEF2F2') : '#FFFFFF';
+          ctx.fillRect(startX, y, tableW, rowH);
+          ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1; ctx.strokeRect(startX, y, tableW, rowH);
+
+          ctx.fillStyle = '#0F172A'; ctx.font = '700 10.2px Inter, sans-serif';
+          ctx.fillText(`${sp.num}. ${sp.name}`, startX + 12, y + rowH / 2);
+          ctx.fillStyle = '#475569'; ctx.font = '500 9.6px Inter, sans-serif';
+          ctx.fillText(sp.reproOrgan.slice(0, 34) + '...', startX + tableW * 0.34, y + rowH / 2);
+
+          ctx.fillStyle = SimState.reportChecked ? (det.ok ? '#059669' : '#DC2626') : '#0284C7';
+          ctx.font = '800 10px Inter, sans-serif';
+          const badge = det.chosen ? (SimState.reportChecked ? (det.ok ? `✔ ${det.chosen}` : `✘ ${det.chosen} (${det.expected})`) : det.chosen) : '— Chưa chọn —';
+          ctx.fillText(badge, startX + tableW * 0.74, y + rowH / 2);
+        });
+      }
+    }
+
+    // BOTTOM-RIGHT FLOATING .micro-lens (236x194px)
+    function updateMicroLens() {
+      mctx.clearRect(0, 0, mW, mH);
+      mctx.fillStyle = '#FFFFFF';
+      mctx.fillRect(0, 0, mW, mH);
+
+      const sp = SPECIMENS_8[SimState.selectedId];
+      if (SimState.tab === 1 || SimState.tab === 2) {
+        // Anatomical cross-section of vascular tissue & seed enclosure
+        mctx.fillStyle = sp.hasVascular ? '#F0F9FF' : '#ECFDF5';
+        drawRoundRect(mctx, 12, 12, mW - 24, mH - 34, 10); mctx.fill();
+        mctx.strokeStyle = sp.hasVascular ? '#0284C7' : '#059669'; mctx.lineWidth = 2; mctx.stroke();
+
+        if (!sp.hasVascular) {
+          for (let c = 0; c < 5; c++) {
+            mctx.strokeStyle = '#059669'; mctx.lineWidth = 1.4;
+            mctx.strokeRect(26 + c * 32, 32, 32, 34);
+            mctx.fillStyle = '#10B981'; mctx.beginPath(); mctx.arc(42 + c * 32, 49, 5, 0, Math.PI * 2); mctx.fill();
+          }
+          mctx.fillStyle = '#065F46'; mctx.font = '800 9px Inter, sans-serif'; mctx.textAlign = 'center';
+          mctx.fillText('Chưa mạch dẫn · Không hạt', mW / 2, mH - 8);
+        } else {
+          // Xylem + Phloem + Seed state
+          mctx.fillStyle = '#DC2626';
+          [[-22, -10], [0, -14], [22, -10]].forEach(p => { mctx.beginPath(); mctx.arc(mW / 2 + p[0], mH * 0.42 + p[1], 8.5, 0, Math.PI * 2); mctx.fill(); });
+          mctx.fillStyle = '#0284C7';
+          [[-16, 12], [0, 14], [16, 12]].forEach(p => { mctx.beginPath(); mctx.arc(mW / 2 + p[0], mH * 0.42 + p[1], 6, 0, Math.PI * 2); mctx.fill(); });
+          mctx.fillStyle = '#0F172A'; mctx.font = '800 8.8px Inter, sans-serif'; mctx.textAlign = 'center';
+          const lbl = !sp.hasSeed ? 'Có mạch · Sinh sản bào tử' : (!sp.hasFlowerFruit ? 'Có mạch · Hạt trần (noãn hở)' : 'Có mạch · Hạt kín trong quả');
+          mctx.fillText(lbl, mW / 2, mH - 8);
+        }
+      } else {
+        const gr = gradeClassificationReport(SimState.reportAssign);
+        mctx.fillStyle = '#ECFDF5'; drawRoundRect(mctx, 14, 16, mW - 28, mH - 36, 8); mctx.fill();
+        mctx.fillStyle = '#065F46'; mctx.font = '800 12px Inter, sans-serif'; mctx.textAlign = 'center';
+        mctx.fillText(`Kết quả: ${gr.correct} / 8 mẫu`, mW / 2, 52);
+        mctx.fillStyle = '#0284C7'; mctx.font = '700 9.2px Inter, sans-serif';
+        mctx.fillText('Rêu (1) · Dương xỉ (1) · Hạt trần (2) · Hạt kín (4)', mW / 2, 78);
+      }
+    }
+
+    function animLoop(now) {
+      const tSec = now * 0.001;
+      SimState.hitRegions = [];
+      updateContinuousGardenAudio(tSec);
+
+      if (SimState.tab === 1) renderTab1();
+      else if (SimState.tab === 2) renderTab2();
+      else renderTab3();
+
+      updateMicroLens();
+      requestAnimationFrame(animLoop);
+    }
+
+    window.HPEduSimAPI = {
+      getInfo: () => ({
+        ...HPEDU_META,
+        tab: SimState.tab,
+        selectedId: SimState.selectedId,
+        pressedCount: Object.keys(SimState.pressedMap).length,
+        reportScore: gradeClassificationReport(SimState.reportAssign).correct
+      }),
+      setTab: (id) => { if ([1, 2, 3].includes(Number(id))) switchTab(Number(id)); },
+      runTests: () => runSimUnitTests(),
+      reset: () => resetSim()
+    };
+  </script>
+
+  <!-- 3) SIM-UI -->
+  <script id="sim-ui">
+    function toggleSound() {
+      SimState.soundOn = !SimState.soundOn;
+      document.getElementById('btn-sound').classList.toggle('active', SimState.soundOn);
+      document.getElementById('sound-icon').textContent = SimState.soundOn ? '🔊' : '🔇';
+      if (SimState.soundOn) getAudioCtx();
+    }
+
+    function switchTab(id) {
+      SimState.tab = id;
+      [1, 2, 3].forEach(t => {
+        document.getElementById(`tab-btn-${t}`).classList.toggle('active', t === id);
+        document.getElementById(`dock-${t}`).style.display = t === id ? 'flex' : 'none';
+      });
+      syncUI();
+    }
+
+    function selectSample(id) {
+      SimState.selectedId = id;
+      playLeafPaperRustle();
+      const sp = SPECIMENS_8[id];
+      SimState.obsTraits = {
+        hasVascular: sp.hasVascular,
+        hasSeed: sp.hasSeed,
+        hasFlowerFruit: sp.hasFlowerFruit
+      };
+      syncUI();
+    }
+
+    function togglePressHerbarium() {
+      const id = SimState.selectedId;
+      SimState.pressedMap[id] = !SimState.pressedMap[id];
+      playLeafPaperRustle();
+      syncUI();
+    }
+
+    function toggleLabelTag() {
+      const id = SimState.selectedId;
+      SimState.labeledMap[id] = !SimState.labeledMap[id];
+      playLeafPaperRustle();
+      syncUI();
+    }
+
+    function pressAll8Samples() {
+      Object.keys(SPECIMENS_8).forEach(k => {
+        SimState.pressedMap[k] = true;
+        SimState.labeledMap[k] = true;
+      });
+      playLeafPaperRustle();
+      syncUI();
+    }
+
+    function toggleLoupe() {
+      SimState.loupeOn = !SimState.loupeOn;
+      const t = document.getElementById('tag-loupe');
+      t.textContent = SimState.loupeOn ? 'ĐANG BẬT' : 'ĐANG TẮT';
+      t.classList.toggle('on', SimState.loupeOn);
+    }
+
+    function setObservedTrait(key, val) {
+      SimState.obsTraits[key] = val;
+      if (key === 'hasVascular' && !val) {
+        SimState.obsTraits.hasSeed = false;
+        SimState.obsTraits.hasFlowerFruit = false;
+      }
+      if (key === 'hasSeed' && !val) {
+        SimState.obsTraits.hasFlowerFruit = false;
+      }
+      if (key === 'hasFlowerFruit' && val) {
+        SimState.obsTraits.hasVascular = true;
+        SimState.obsTraits.hasSeed = true;
+      }
+      syncUI();
+    }
+
+    function autoDetectTraits() {
+      const sp = SPECIMENS_8[SimState.selectedId];
+      SimState.obsTraits = { hasVascular: sp.hasVascular, hasSeed: sp.hasSeed, hasFlowerFruit: sp.hasFlowerFruit };
+      playLeafPaperRustle();
+      syncUI();
+    }
+
+    function setTab3View(v) {
+      SimState.tab3View = v;
+      document.getElementById('btn-v3-tree').classList.toggle('active', v === 'tree');
+      document.getElementById('btn-v3-report').classList.toggle('active', v === 'report');
+      syncUI();
+    }
+
+    function setReportGroup(id, val) {
+      SimState.reportAssign[id] = val;
+      SimState.reportChecked = false;
+      syncUI();
+    }
+
+    function checkStudentReport() {
+      SimState.reportChecked = true;
+      setTab3View('report');
+    }
+
+    function autoFillReport() {
+      Object.values(SPECIMENS_8).forEach(sp => { SimState.reportAssign[sp.id] = sp.group; });
+      SimState.reportChecked = true;
+      setTab3View('report');
+    }
+
+    function resetSim() {
+      if (SimState.tab === 1) {
+        SimState.pressedMap = { moss: true };
+        SimState.labeledMap = { moss: true };
+        selectSample('moss');
+      } else if (SimState.tab === 2) {
+        SimState.loupeOn = true;
+        document.getElementById('tag-loupe').textContent = 'ĐANG BẬT';
+        document.getElementById('tag-loupe').classList.add('on');
+        selectSample('moss');
+      } else {
+        SimState.reportAssign = {};
+        SimState.reportChecked = false;
+        setTab3View('tree');
+      }
+    }
+
+    function syncUI() {
+      const hud = document.getElementById('topHud');
+      const hudMetrics = document.getElementById('hudMetrics');
+      const hudDesc = document.getElementById('hudDesc');
+      hud.className = 'top-hud';
+
+      const all = Object.values(SPECIMENS_8);
+      const sp = SPECIMENS_8[SimState.selectedId];
+
+      // Build sample grids
+      document.getElementById('grid-samples-1').innerHTML = all.map(item => `
+        <button class="opt-btn ${item.id === sp.id ? 'active' : ''}" onclick="selectSample('${item.id}')">
+          ${item.num}. ${item.name} ${(SimState.pressedMap[item.id] && SimState.labeledMap[item.id]) ? '✓' : ''}
+        </button>
+      `).join('');
+
+      document.getElementById('grid-samples-2').innerHTML = all.map(item => `
+        <button class="opt-btn ${item.id === sp.id ? 'active' : ''}" onclick="selectSample('${item.id}')">
+          #${item.num}
+        </button>
+      `).join('');
+
+      // Report table in Tab 3
+      document.getElementById('tbody-report-assign').innerHTML = all.map(item => {
+        const curVal = SimState.reportAssign[item.id] || '';
+        return `<tr>
+          <td><strong>${item.num}. ${item.name}</strong></td>
+          <td>
+            <select class="group-select" onchange="setReportGroup('${item.id}', this.value)">
+              <option value="" ${curVal === '' ? 'selected' : ''}>-- Chọn nhóm --</option>
+              <option value="Rêu" ${curVal === 'Rêu' ? 'selected' : ''}>Nhóm Rêu</option>
+              <option value="Dương xỉ" ${curVal === 'Dương xỉ' ? 'selected' : ''}>Nhóm Dương xỉ</option>
+              <option value="Hạt trần" ${curVal === 'Hạt trần' ? 'selected' : ''}>Nhóm Hạt trần</option>
+              <option value="Hạt kín" ${curVal === 'Hạt kín' ? 'selected' : ''}>Nhóm Hạt kín</option>
+            </select>
+          </td>
+        </tr>`;
+      }).join('');
+
+      if (SimState.tab === 1) {
+        const doneCnt = all.filter(x => SimState.pressedMap[x.id] && SimState.labeledMap[x.id]).length;
+        const isPressed = Boolean(SimState.pressedMap[sp.id]);
+        const isLabeled = Boolean(SimState.labeledMap[sp.id]);
+        document.getElementById('pill-t1-pressed').textContent = `${doneCnt} / 8 ép mẫu`;
+        document.getElementById('pill-t1-cur').textContent = sp.name;
+
+        const tp = document.getElementById('tag-press');
+        tp.textContent = isPressed ? 'ĐÃ ÉP MẪU' : 'CHƯA ÉP'; tp.classList.toggle('on', isPressed);
+        const tl = document.getElementById('tag-label');
+        tl.textContent = isLabeled ? 'ĐÃ GẮN NHÃN' : 'CHƯA NHÃN'; tl.classList.toggle('on', isLabeled);
+
+        document.getElementById('box-t1-meta').innerHTML = `<strong>Nhãn tiêu bản #${sp.num}:</strong> ${sp.name} (<em>${sp.sci}</em>) · Nơi thu: ${sp.habitat} · Ngày: ${sp.date}.`;
+        document.getElementById('lens-title').textContent = '🔬 Vi phẫu & Đặc điểm mẫu';
+        document.getElementById('lens-sub').textContent = sp.hasVascular ? 'Có mạch dẫn' : 'Chưa mạch dẫn';
+
+        hudMetrics.innerHTML = `
+          <span class="hud-tag">Bước 1 · Thu thập &amp; Ép mẫu</span>
+          <span class="metric-chip">Mẫu #${sp.num}: ${sp.name}</span>
+          <span class="metric-chip">Tiêu bản hoàn thiện: ${doneCnt}/8</span>
+        `;
+        hudDesc.innerHTML = `<strong>${sp.name} (<em>${sp.sci}</em>):</strong> Sống ở ${sp.habitat.toLowerCase()}. Bấm công tắc <strong>Ép mẫu</strong> &amp; <strong>Gắn nhãn</strong> hoặc bấm vào từng mẫu phía dưới để hoàn thành bộ sưu tập tiêu bản!`;
+      } else if (SimState.tab === 2) {
+        const obs = SimState.obsTraits;
+        const cls = classifyByTraits(obs.hasVascular, obs.hasSeed, obs.hasFlowerFruit);
+        const isMatch = cls.group === sp.group;
+
+        document.getElementById('pill-t2-sample').textContent = sp.name;
+        document.getElementById('pill-t2-result').textContent = `Nhóm ${cls.group}`;
+
+        document.getElementById('btn-tr-vasc-yes').classList.toggle('active', obs.hasVascular);
+        document.getElementById('btn-tr-vasc-no').classList.toggle('active', !obs.hasVascular);
+        document.getElementById('btn-tr-seed-yes').classList.toggle('active', obs.hasSeed);
+        document.getElementById('btn-tr-seed-no').classList.toggle('active', !obs.hasSeed);
+        document.getElementById('btn-tr-flw-yes').classList.toggle('active', obs.hasFlowerFruit);
+        document.getElementById('btn-tr-flw-no').classList.toggle('active', !obs.hasFlowerFruit);
+
+        document.getElementById('box-t2-morph').innerHTML = `<strong>Đặc điểm hình thái ${sp.name}:</strong> ${sp.rootType}; ${sp.venation}; ${sp.reproOrgan}.`;
+        document.getElementById('lens-title').textContent = '🔬 Vi phẫu hiển vi 40×';
+        document.getElementById('lens-sub').textContent = sp.hasVascular ? 'Có mạch dẫn' : 'Chưa mạch dẫn';
+
+        if (!isMatch) hud.classList.add('amber');
+        hudMetrics.innerHTML = `
+          <span class="hud-tag">Bước 2 · Phân tích đặc điểm</span>
+          <span class="metric-chip">Mẫu: ${sp.name}</span>
+          <span class="metric-chip">Xếp loại: ${cls.group} ${isMatch ? '✔' : '(Chưa khớp)'}</span>
+        `;
+        hudDesc.innerHTML = isMatch
+          ? `<strong>Chính xác! ${sp.name} thuộc nhóm ${cls.group}:</strong> ${cls.note}`
+          : `<strong>Gợi ý quan sát:</strong> Hãy di chuột dùng <strong>kính lúp 2,5×</strong> và soi vi phẫu 40× để tích chọn đúng 3 tiêu chí của <strong>${sp.name}</strong> (${sp.reproOrgan}).`;
+      } else {
+        const gr = gradeClassificationReport(SimState.reportAssign);
+        document.getElementById('pill-t3-score').textContent = `${gr.correct} / 8 đúng`;
+        document.getElementById('lens-title').textContent = '📊 Tổng kết phân loại';
+        document.getElementById('lens-sub').textContent = `${gr.correct}/8 mẫu`;
+
+        hudMetrics.innerHTML = `
+          <span class="hud-tag">Bước 3 · Sơ đồ &amp; Báo cáo</span>
+          <span class="metric-chip">Đạt: ${gr.correct} / 8 mẫu</span>
+          <span class="metric-chip">4 nhóm thực vật</span>
+        `;
+        hudDesc.innerHTML = gr.correct === 8
+          ? '<strong>Xuất sắc! Hoàn thành 8/8 mẫu thực hành:</strong> Rêu (<em>Rêu tường</em>), Dương xỉ (<em>Dương xỉ</em>), Hạt trần (<em>Thông, Vạn tuế</em>), Hạt kín (<em>Lúa, Bưởi, Hoa hồng, Phượng vĩ</em>).'
+          : 'Chọn nhóm phân loại cho từng mẫu ở bảng bên trái (hoặc chuyển giữa <strong>Sơ đồ khoá lưỡng phân</strong> và <strong>Bảng báo cáo thực hành</strong>) rồi bấm <strong>✔ Kiểm tra báo cáo</strong>!';
+      }
+    }
+
+    syncUI();
+    requestAnimationFrame(animLoop);
+  </script>
+
+  <!-- 4) SIM-TESTS -->
+  <script id="sim-tests">
+    function runSimUnitTests() {
+      const results = [];
+      const assert = (name, cond, detail) => results.push({ name, pass: Boolean(cond), detail });
+
+      assert(
+        'TC01: Đủ 8 mẫu thực vật thực hành chuẩn SGK Bài 30 (Rêu, Dương xỉ, Thông, Vạn tuế, Lúa, Bưởi, Hoa hồng, Phượng vĩ)',
+        Object.keys(SPECIMENS_8).length === 8,
+        Object.values(SPECIMENS_8).map(s => s.name).join(', ')
+      );
+
+      assert(
+        'TC02: Hàm phân loại 3 tiêu chí vàng xếp đúng cả 4 nhóm (Rêu, Dương xỉ, Hạt trần, Hạt kín)',
+        classifyByTraits(false, false, false).group === 'Rêu' &&
+        classifyByTraits(true, false, false).group === 'Dương xỉ' &&
+        classifyByTraits(true, true, false).group === 'Hạt trần' &&
+        classifyByTraits(true, true, true).group === 'Hạt kín',
+        'Rêu / Dương xỉ / Hạt trần / Hạt kín'
+      );
+
+      const gAll = gradeClassificationReport({
+        moss: 'Rêu', fern: 'Dương xỉ', pine: 'Hạt trần', cycad: 'Hạt trần',
+        rice: 'Hạt kín', pomelo: 'Hạt kín', rose: 'Hạt kín', flamboyant: 'Hạt kín'
+      });
+      assert(
+        'TC03: Chấm điểm báo cáo thực hành đạt 8/8 khi xếp đúng toàn bộ 8 mẫu',
+        gAll.correct === 8 && gAll.total === 8,
+        `Score=${gAll.correct}/${gAll.total}`
+      );
+
+      const gPartial = gradeClassificationReport({ moss: 'Rêu', pine: 'Hạt kín' });
+      assert(
+        'TC04: Phát hiện sai sót khi xếp nhầm Cây thông (Hạt trần) sang Hạt kín',
+        gPartial.correct === 1 && gPartial.details.pine.ok === false,
+        `Correct=${gPartial.correct}, pine.ok=${gPartial.details.pine.ok}`
+      );
+
+      switchTab(2);
+      const t2Ok = SimState.tab === 2;
+      switchTab(3);
+      const t3Ok = SimState.tab === 3;
+      switchTab(1);
+      assert(
+        'TC05: Chuyển đổi 3 Tab & API điều khiển trạng thái hoạt động ổn định',
+        t2Ok && t3Ok && SimState.tab === 1 && typeof window.HPEduSimAPI.getInfo === 'function',
+        'Tab 1 ↔ Tab 2 ↔ Tab 3 verified'
+      );
+
+      assert(
+        'TC06: HiDPI Canvas 2D & Thấu kính vi mô khởi tạo đúng kích thước',
+        canvas.width > 0 && canvas.height > 0 && microCanvas.width > 0 && microCanvas.height > 0,
+        `Main=${canvas.width}x${canvas.height}, Lens=${microCanvas.width}x${microCanvas.height}`
+      );
+
+      return results;
+    }
+
+    function openUnitTestModal() {
+      const modal = document.getElementById('unitTestModal');
+      const list = document.getElementById('unitTestResults');
+      const tests = runSimUnitTests();
+      list.innerHTML = tests.map(t => `
+        <div class="test-item ${t.pass ? 'pass' : 'fail'}">
+          <strong>${t.pass ? '✔ PASS' : '✘ FAIL'}</strong> · ${t.name}
+          <div style="font-size:11px; opacity:0.85; margin-top:2px;">${t.detail}</div>
+        </div>
+      `).join('');
+      modal.classList.add('open');
+    }
+
+    function closeUnitTestModal() {
+      document.getElementById('unitTestModal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

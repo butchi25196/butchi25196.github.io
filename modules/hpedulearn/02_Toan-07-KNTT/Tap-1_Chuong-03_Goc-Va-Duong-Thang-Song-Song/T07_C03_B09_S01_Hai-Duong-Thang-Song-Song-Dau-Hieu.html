@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toán 7 KNTT · Bài 9: Hai đường thẳng song song và dấu hiệu nhận biết | HPEduVerse MathLab</title>
+  <style>
+    /* ==========================================================================
+       1. HỆ THỐNG BIẾN MÀU & QUY CHUẨN THƯƠNG HIỆU HPEDUVERSE (FLAT GEOMETRIC)
+       Tuyệt đối không dùng gradient, không dùng box-shadow/text-shadow/blur.
+       ========================================================================== */
+    :root {
+      /* Brand Shell Colors */
+      --hp-navy: #0B2B4D;
+      --hp-navy-dark: #071E36;
+      --hp-navy-border: #1A426E;
+      --hp-coral: #FF6036;
+      --hp-white: #FFFFFF;
+
+      /* MathLab Canvas & Surface Colors */
+      --bg-workspace: #F3F6FA;
+      --bg-panel: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-muted: #EEF2F7;
+
+      /* Text Hierarchy */
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+
+      /* Borders */
+      --border-strong: #CBD5E1;
+      --border-light: #E2E8F0;
+
+      /* Semantic Mathematics Palette */
+      --math-cobalt: #1D4ED8;
+      --math-cobalt-bg: #EFF6FF;
+      --math-cobalt-border: #93C5FD;
+
+      --math-amber: #D97706;
+      --math-amber-bg: #FFFBEB;
+      --math-amber-border: #FCD34D;
+
+      --math-teal: #059669;
+      --math-teal-bg: #ECFDF5;
+      --math-teal-border: #6EE7B7;
+
+      --math-rose: #E11D48;
+      --math-rose-bg: #FFF1F2;
+      --math-rose-border: #FDA4AF;
+
+      /* Typography */
+      --font-sans: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "Consolas", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-workspace);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       2. KHUNG BỐ CỤC CHÍNH (100vw x 100dvh, OVERFLOW HIDDEN)
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* --------------------------------------------------------------------------
+       2.1. Thanh điều hướng thương hiệu (Brand Header)
+       -------------------------------------------------------------------------- */
+    .brand-header {
+      height: 58px;
+      min-height: 58px;
+      background-color: var(--hp-navy);
+      color: var(--hp-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 3px solid var(--hp-coral);
+      gap: 12px;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    /* Khung vùng an toàn nền trắng chuẩn cho HP_Symbol_Navy_Coral */
+    .logo-safezone {
+      width: 38px;
+      height: 42px;
+      background-color: var(--hp-white);
+      border: 1px solid var(--hp-coral);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .logo-safezone svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-overline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+    }
+
+    .brand-badge-coral {
+      background-color: var(--hp-coral);
+      color: var(--hp-white);
+      padding: 1px 6px;
+      border-radius: 2px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .brand-lesson-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--hp-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hệ thống Tab điều hướng trên thanh Header */
+    .header-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab {
+      background-color: var(--hp-navy-dark);
+      color: #CBD5E1;
+      border: 1px solid var(--hp-navy-border);
+      padding: 7px 12px;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .nav-tab:hover {
+      background-color: #133B66;
+      color: var(--hp-white);
+    }
+
+    .nav-tab.active {
+      background-color: var(--hp-coral);
+      color: var(--hp-white);
+      border-color: var(--hp-coral);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 3px;
+      background-color: rgba(255, 255, 255, 0.16);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* --------------------------------------------------------------------------
+       2.2. Không gian làm việc MathLab (Subject Workspace)
+       -------------------------------------------------------------------------- */
+    .workspace {
+      flex: 1;
+      height: calc(100dvh - 58px);
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .tab-view {
+      display: none;
+      width: 100%;
+      height: 100%;
+      grid-template-columns: 388px 1fr;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .tab-view.active {
+      display: grid;
+    }
+
+    /* Cột điều khiển bên trái */
+    .control-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .control-column::-webkit-scrollbar,
+    .step-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .control-column::-webkit-scrollbar-track,
+    .step-scroll::-webkit-scrollbar-track {
+      background: var(--bg-muted);
+    }
+    .control-column::-webkit-scrollbar-thumb,
+    .step-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 2px;
+    }
+
+    /* Cột mô phỏng bên phải */
+    .stage-column {
+      display: grid;
+      grid-template-rows: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: 10px;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* --------------------------------------------------------------------------
+       3. THÀNH PHẦN GIAO DIỆN PHẲNG (CARDS, BUTTONS, SLIDERS, BADGES)
+       -------------------------------------------------------------------------- */
+    .panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 6px;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--hp-navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .title-indicator {
+      width: 8px;
+      height: 14px;
+      border-radius: 2px;
+      background-color: var(--hp-coral);
+      display: inline-block;
+    }
+
+    .title-indicator.cobalt { background-color: var(--math-cobalt); }
+    .title-indicator.amber  { background-color: var(--math-amber); }
+    .title-indicator.teal   { background-color: var(--math-teal); }
+    .title-indicator.rose   { background-color: var(--math-rose); }
+
+    .sgk-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background-color: var(--bg-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    /* Lưới nút bấm preset */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .preset-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .btn {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--math-cobalt-bg);
+      border-color: var(--math-cobalt);
+      color: var(--math-cobalt);
+    }
+
+    .btn.active {
+      background-color: var(--math-cobalt);
+      border-color: var(--math-cobalt);
+      color: var(--hp-white);
+    }
+
+    .btn.amber-active {
+      background-color: var(--math-amber-bg);
+      border-color: var(--math-amber);
+      color: #92400E;
+    }
+
+    .btn.amber-active.active {
+      background-color: var(--math-amber);
+      border-color: var(--math-amber);
+      color: var(--hp-white);
+    }
+
+    .btn.teal-btn {
+      background-color: var(--math-teal-bg);
+      border-color: var(--math-teal-border);
+      color: #065F46;
+    }
+
+    .btn.teal-btn:hover,
+    .btn.teal-btn.active {
+      background-color: var(--math-teal);
+      border-color: var(--math-teal);
+      color: var(--hp-white);
+    }
+
+    .btn.rose-btn {
+      background-color: var(--math-rose-bg);
+      border-color: var(--math-rose-border);
+      color: var(--math-rose);
+    }
+
+    .btn.rose-btn:hover,
+    .btn.rose-btn.active {
+      background-color: var(--math-rose);
+      border-color: var(--math-rose);
+      color: var(--hp-white);
+    }
+
+    /* Thanh trượt điều khiển */
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .val-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-subtle);
+    }
+
+    .val-chip.cobalt { color: var(--math-cobalt); border-color: var(--math-cobalt-border); background-color: var(--math-cobalt-bg); }
+    .val-chip.amber  { color: #B45309; border-color: var(--math-amber-border); background-color: var(--math-amber-bg); }
+    .val-chip.teal   { color: var(--math-teal); border-color: var(--math-teal-border); background-color: var(--math-teal-bg); }
+    .val-chip.rose   { color: var(--math-rose); border-color: var(--math-rose-border); background-color: var(--math-rose-bg); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      background: var(--math-cobalt);
+      border: 2px solid var(--hp-white);
+      cursor: pointer;
+    }
+
+    input[type="range"].amber-slider::-webkit-slider-thumb {
+      background: var(--math-amber);
+    }
+
+    input[type="range"].teal-slider::-webkit-slider-thumb {
+      background: var(--math-teal);
+    }
+
+    /* Hộp ghi chú sư phạm */
+    .callout {
+      padding: 8px 10px;
+      border-radius: 4px;
+      border-left: 4px solid var(--math-cobalt);
+      background-color: var(--math-cobalt-bg);
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+
+    .callout.amber {
+      border-left-color: var(--math-amber);
+      background-color: var(--math-amber-bg);
+    }
+
+    .callout.teal {
+      border-left-color: var(--math-teal);
+      background-color: var(--math-teal-bg);
+    }
+
+    .callout.rose {
+      border-left-color: var(--math-rose);
+      background-color: var(--math-rose-bg);
+    }
+
+    /* --------------------------------------------------------------------------
+       4. KHÔNG GIAN TRỰC QUAN SVG & LỜI GIẢI ĐỒNG BỘ
+       -------------------------------------------------------------------------- */
+    .canvas-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .svg-viewport {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .svg-viewport svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Khung lời giải và nhật ký từng bước ở nửa dưới bên phải */
+    .bottom-split {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .step-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 3px;
+    }
+
+    .step-item {
+      padding: 7px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-subtle);
+      font-size: 12.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .step-item.active-cobalt {
+      border-color: var(--math-cobalt);
+      background-color: var(--math-cobalt-bg);
+    }
+
+    .step-item.active-amber {
+      border-color: var(--math-amber);
+      background-color: var(--math-amber-bg);
+    }
+
+    .step-item.active-teal {
+      border-color: var(--math-teal);
+      background-color: var(--math-teal-bg);
+    }
+
+    .step-item.active-rose {
+      border-color: var(--math-rose);
+      background-color: var(--math-rose-bg);
+    }
+
+    .step-idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 3px;
+      background-color: var(--hp-navy);
+      color: var(--hp-white);
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-idx.cobalt { background-color: var(--math-cobalt); }
+    .step-idx.amber  { background-color: var(--math-amber); }
+    .step-idx.teal   { background-color: var(--math-teal); }
+    .step-idx.rose   { background-color: var(--math-rose); }
+
+    /* Công thức toán học chuẩn */
+    .math-formula-box {
+      padding: 10px 12px;
+      background-color: var(--bg-subtle);
+      border: 2px solid var(--math-cobalt);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    /* Chú giải màu sắc */
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    @media (max-width: 1060px) {
+      .tab-view.active {
+        grid-template-columns: 335px 1fr;
+      }
+      .brand-lesson-name {
+        font-size: 13.5px;
+      }
+      .nav-tab {
+        padding: 6px 9px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- ========================================================================
+       THANH ĐIỀU HƯỚNG THƯƠNG HIỆU (BRAND SHELL: #0B2B4D + #FF6036)
+       Chỉ sử dụng duy nhất biểu trưng HP_Symbol_Navy_Coral trong khung trắng
+       ======================================================================== -->
+  <header class="brand-header">
+    <div class="brand-identity">
+      <div class="logo-safezone" title="HPEduVerse Brand Symbol">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 516" role="img" aria-label="HP_Symbol_Navy_Coral">
+          <path fill="#0B2B4D" fill-rule="evenodd" d="M116,150 L75,174 L76,357 L116,381 L116,319 L117,318 L166,318 L168,320 L168,414 L208,438 L208,252 L207,251 L207,247 L208,246 L207,243 L208,241 L192,231 L180,225 L175,221 L167,218 L167,275 L166,276 L117,276 L116,275 Z M290,137 L214,177 L214,221 L259,196 L261,194 L270,190 L279,184 L288,180 L290,178 Z M7,139 L7,382 L22,392 L40,402 L45,406 L78,425 L83,429 L101,439 L106,443 L129,456 L134,460 L214,508 L224,503 L229,499 L252,486 L304,453 L422,382 L422,139 L375,111 L368,106 L362,107 L360,109 L332,123 L358,140 L379,152 L387,158 L387,363 L314,409 L298,418 L293,422 L216,468 L212,467 L187,452 L182,448 L149,429 L144,425 L126,415 L121,411 L108,404 L103,400 L90,393 L85,389 L72,382 L42,363 L42,158 L47,154 L103,121 L103,120 L68,102 Z M80,86 L83,89 L212,156 L215,156 L226,149 L241,142 L243,140 L312,104 L313,105 L313,142 L309,147 L307,176 L331,176 L328,147 L325,143 L325,100 L328,97 L330,97 L349,87 L349,86 L327,74 L315,66 L298,57 L276,43 L271,41 L259,33 L254,31 L214,7 Z"/>
+          <path fill="#FF6036" fill-rule="evenodd" d="M318,184 L291,198 L275,208 L261,215 L254,220 L231,232 L224,237 L224,244 L225,245 L225,248 L224,249 L224,257 L225,258 L225,438 L267,414 L267,355 L266,354 L266,345 L268,338 L329,338 L359,315 L359,209 Z M318,229 L319,230 L319,296 L318,297 L267,297 L266,296 L266,255 L268,253 L300,237 L302,237 L312,231 Z M139,137 L139,179 L141,181 L148,184 L164,194 L171,197 L173,199 L213,221 L213,177 L204,173 L202,171 L186,163 L179,158 L168,153 L150,142 Z"/>
+        </svg>
+      </div>
+      <div class="brand-titles">
+        <div class="brand-overline">
+          <span class="brand-badge-coral">TOÁN 7 · KNTT</span>
+          <span>CHƯƠNG III: GÓC VÀ ĐƯỜNG THẲNG SONG SONG · TRANG 46–49</span>
+        </div>
+        <h1 class="brand-lesson-name">Bài 9: Hai đường thẳng song song và dấu hiệu nhận biết</h1>
+      </div>
+    </div>
+
+    <nav class="header-tabs" role="tablist" aria-label="Các mục học tập Bài 9">
+      <button class="nav-tab active" role="tab" aria-selected="true" data-tab="tab1">
+        <span class="tab-num">1</span>
+        <span>Góc so le trong &amp; Góc đồng vị</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="tab2">
+        <span class="tab-num">2</span>
+        <span>Dấu hiệu nhận biết a // b</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="tab3">
+        <span class="tab-num">3</span>
+        <span>Vẽ a // b bằng Ê-ke &amp; Thước</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       KHÔNG GIAN MÔ PHỎNG TOÁN HỌC (SUBJECT WORKSPACE)
+       ======================================================================== -->
+  <main class="workspace">
+
+    <!-- ======================================================================
+         TAB 1: GÓC SO LE TRONG & GÓC ĐỒNG VỊ (MỤC 1, LT1, BÀI 3.6 TRANG 46–47, 49)
+         ====================================================================== -->
+    <section id="tab1" class="tab-view active" role="tabpanel">
+      <aside class="control-column">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator cobalt"></span>Chế độ khám phá Mục 1</span>
+            <span class="sgk-tag">SGK Trang 46–47, 49</span>
+          </div>
+          <div class="preset-grid">
+            <button class="btn active" data-t1mode="h319">
+              Luyện tập 1 (Tr. 47 – Hình 3.19)
+            </button>
+            <button class="btn teal-btn" data-t1mode="b36">
+              Bài 3.6 (Tr. 49 – Hình 3.24)
+            </button>
+          </div>
+        </div>
+
+        <!-- Điều khiển Chế độ 1: Hình 3.19 (Luyện tập 1 trang 47: Đường thẳng c cắt a, b tại A và B) -->
+        <div class="panel" id="t1H319Controls">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator amber"></span>Các cặp góc trên Hình 3.19 (Luyện tập 1)</span>
+            <span class="sgk-tag">∠A₂ = ∠B₄ = 40°</span>
+          </div>
+          <div class="preset-grid">
+            <button class="btn active" data-t1pair="alt1">
+              So le trong 1: ∠A₂ và ∠B₄
+            </button>
+            <button class="btn" data-t1pair="alt2">
+              So le trong 2: ∠A₃ và ∠B₁
+            </button>
+            <button class="btn teal-btn" data-t1pair="cor1">
+              Đồng vị 1: ∠A₁ và ∠B₁
+            </button>
+            <button class="btn teal-btn" data-t1pair="cor2">
+              Đồng vị 2: ∠A₂ và ∠B₂
+            </button>
+            <button class="btn teal-btn" data-t1pair="cor3">
+              Đồng vị 3: ∠A₃ và ∠B₃
+            </button>
+            <button class="btn teal-btn" data-t1pair="cor4">
+              Đồng vị 4: ∠A₄ và ∠B₄
+            </button>
+          </div>
+
+          <div class="control-row" style="margin-top:4px;">
+            <div class="control-label">
+              <span>Thay đổi số đo góc nhọn ∠A₂ = ∠B₄:</span>
+              <span class="val-chip cobalt" id="t1AngleChip">∠A₂ = ∠B₄ = 40° ⇒ Góc bù = 140°</span>
+            </div>
+            <input type="range" id="t1AngleSlider" min="25" max="75" step="5" value="40">
+          </div>
+        </div>
+
+        <!-- Điều khiển Chế độ 2: Bài 3.6 Trang 49 (Tam giác ABC có MN cắt AB, AC) -->
+        <div class="panel" id="t1B36Controls" style="display:none;">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator teal"></span>Bài 3.6 (Trang 49 – Hình 3.24): Tam giác ABC &amp; MN</span>
+            <span class="sgk-tag">MN // BC</span>
+          </div>
+          <div class="preset-grid" style="grid-template-columns: 1fr;">
+            <button class="btn active" data-t1b36="a">
+              3.6a: Góc so le trong với ∠MNB là ∠NBC
+            </button>
+            <button class="btn" data-t1b36="b">
+              3.6b: Góc đồng vị với ∠ACB là ∠ANM
+            </button>
+            <button class="btn teal-btn" data-t1b36="d">
+              3.6d: Các cặp góc bằng nhau: ∠ANM = ∠ACB, ∠AMN = ∠ABC, ∠MNB = ∠NBC
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator teal"></span>Nhận diện vị trí góc (SGK Trang 46–47)</span>
+          </div>
+          <div class="callout cobalt" style="font-size:12px;">
+            Khi đường thẳng <span class="mono">c</span> cắt hai đường thẳng <span class="mono">a</span> và <span class="mono">b</span>:<br>
+            • <strong>Hai góc so le trong:</strong> Nằm ở vùng <strong>phía trong</strong> hai đường thẳng <span class="mono">a, b</span> và ở <strong>hai phía</strong> của đường thẳng cắt <span class="mono">c</span> (dạng chữ <strong>Z</strong>).<br>
+            • <strong>Hai góc đồng vị:</strong> Nằm ở <strong>cùng một phía</strong> đối với đường cắt <span class="mono">c</span> và <strong>cùng một vị trí</strong> (trên/dưới) đối với <span class="mono">a, b</span> (dạng chữ <strong>F</strong>).
+          </div>
+        </div>
+      </aside>
+
+      <div class="stage-column">
+        <div class="canvas-panel">
+          <div class="panel-header">
+            <span class="panel-title" id="t1CanvasTitle"><span class="title-indicator cobalt"></span>Luyện tập 1 (Trang 47 – Hình 3.19): Đường thẳng c cắt hai đường thẳng a, b tại A và B</span>
+            <div class="legend-bar">
+              <span class="legend-item"><span class="legend-dot" style="background:#1D4ED8"></span>Cặp góc đang xét</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#D97706"></span>Góc kề bù (180° − α)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#059669"></span>Khung chữ Z / chữ F</span>
+            </div>
+          </div>
+          <div class="svg-viewport">
+            <svg id="t1Svg" viewBox="0 0 760 285" aria-label="Mô hình Góc so le trong và Góc đồng vị"></svg>
+          </div>
+        </div>
+
+        <div class="bottom-split">
+          <div class="canvas-panel">
+            <div class="panel-header">
+              <span class="panel-title"><span class="title-indicator amber"></span>Số đo 8 góc tại hai đỉnh A và B</span>
+              <span class="sgk-tag" id="t1BadgeTag">Luyện tập 1 (Trang 47)</span>
+            </div>
+            <div class="math-formula-box" id="t1FormulaBox">
+              ∠A₂ = ∠A₄ = ∠B₄ = ∠B₂ = 40° &nbsp;|&nbsp; ∠A₁ = ∠A₃ = ∠B₁ = ∠B₃ = 140°
+            </div>
+            <div class="callout teal" id="t1SubNote" style="margin-top:auto;">
+              Nhận xét (SGK trang 47): Khi một cặp góc so le trong bằng nhau (∠A₂ = ∠B₄ = 40°) thì cặp góc so le trong còn lại cũng bằng nhau và mỗi cặp góc đồng vị đều bằng nhau!
+            </div>
+          </div>
+
+          <div class="canvas-panel">
+            <div class="panel-header">
+              <span class="panel-title"><span class="title-indicator teal"></span>Lời giải chi tiết Luyện tập 1 &amp; Bài 3.6</span>
+            </div>
+            <div class="step-scroll" id="t1StepList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: DẤU HIỆU NHẬN BIẾT HAI ĐƯỜNG THẲNG SONG SONG (MỤC 2, LT2, BÀI 3.7, 3.8)
+         ====================================================================== -->
+    <section id="tab2" class="tab-view" role="tabpanel">
+      <aside class="control-column">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator cobalt"></span>Bộ mẫu SGK: Dấu hiệu nhận biết (Trang 47–49)</span>
+            <span class="sgk-tag">a // b</span>
+          </div>
+          <div class="preset-grid">
+            <button class="btn active" data-t2case="general">
+              1. Dấu hiệu tổng quát: c cắt a, b
+            </button>
+            <button class="btn" data-t2case="lt2">
+              2. Luyện tập 2 (Tr. 48 – Hình 3.22): AB // DC
+            </button>
+            <button class="btn" data-t2case="b37">
+              3. Bài 3.7 (Tr. 49 – Hình 3.25): EF // NM
+            </button>
+            <button class="btn teal-btn" data-t2case="b38">
+              4. Bài 3.8 &amp; Mở đầu: Cùng vuông góc (90°)
+            </button>
+          </div>
+          <button class="btn rose-btn" data-t2case="trap" style="width:100%;">
+            Phản ví dụ: Hai góc so le trong lệch nhau (60° ≠ 45°) ⇒ a cắt b!
+          </button>
+        </div>
+
+        <!-- Thanh trượt thí nghiệm độ lệch góc giữa 2 đường thẳng a và b -->
+        <div class="panel" id="t2SliderPanel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator amber"></span>Thí nghiệm xoay đường thẳng b quanh điểm B</span>
+            <span class="sgk-tag">So sánh ∠A và ∠B</span>
+          </div>
+          <div class="control-row">
+            <div class="control-label">
+              <span>Góc tại đỉnh A (cố định):</span>
+              <span class="val-chip cobalt" id="t2AngleAChip">∠A = 60°</span>
+            </div>
+            <input type="range" id="t2AngleASlider" min="35" max="90" step="5" value="60">
+          </div>
+
+          <div class="control-row" style="margin-top:4px;">
+            <div class="control-label">
+              <span>Góc tại đỉnh B (thay đổi để kiểm tra a // b):</span>
+              <span class="val-chip teal" id="t2AngleBChip">∠B = 60° (= ∠A ⇒ a // b!)</span>
+            </div>
+            <input type="range" id="t2AngleBSlider" class="teal-slider" min="35" max="90" step="5" value="60">
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator teal"></span>Dấu hiệu nhận biết (SGK Trang 47)</span>
+          </div>
+          <div class="callout teal" style="font-size:12px;">
+            Nếu đường thẳng <span class="mono">c</span> cắt hai đường thẳng phân biệt <span class="mono">a, b</span> và trong các góc tạo thành có:<br>
+            • Một cặp góc <strong>so le trong bằng nhau</strong>, hoặc<br>
+            • Một cặp góc <strong>đồng vị bằng nhau</strong><br>
+            thì <span class="mono">a</span> và <span class="mono">b</span> <strong>song song với nhau</strong> (<span class="mono">a // b</span>).
+          </div>
+        </div>
+      </aside>
+
+      <div class="stage-column">
+        <div class="canvas-panel">
+          <div class="panel-header">
+            <span class="panel-title" id="t2CanvasTitle"><span class="title-indicator cobalt"></span>Kiểm chứng dấu hiệu nhận biết hai đường thẳng song song qua góc so le trong &amp; đồng vị</span>
+            <div class="legend-bar">
+              <span class="legend-item"><span class="legend-dot" style="background:#059669"></span>Song song (∠A = ∠B)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#E11D48"></span>Cắt nhau (∠A ≠ ∠B)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#1D4ED8"></span>Đường cát tuyến</span>
+            </div>
+          </div>
+          <div class="svg-viewport">
+            <svg id="t2Svg" viewBox="0 0 760 285" aria-label="Mô hình Dấu hiệu nhận biết hai đường thẳng song song"></svg>
+          </div>
+        </div>
+
+        <div class="bottom-split">
+          <div class="canvas-panel">
+            <div class="panel-header">
+              <span class="panel-title"><span class="title-indicator amber"></span>Kết luận quan hệ song song</span>
+              <span class="sgk-tag" id="t2BadgeTag">Dấu hiệu nhận biết (Trang 47)</span>
+            </div>
+            <div class="math-formula-box" id="t2FormulaBox">
+              ∠A₃ = ∠B₁ = 60° (hai góc so le trong) &nbsp;⇒&nbsp; a // b
+            </div>
+            <div class="callout teal" id="t2SubNote" style="margin-top:auto;">
+              Hệ quả (Mở đầu &amp; Bài 3.8): Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì chúng song song với nhau.
+            </div>
+          </div>
+
+          <div class="canvas-panel">
+            <div class="panel-header">
+              <span class="panel-title"><span class="title-indicator teal"></span>Trình bày lời giải chuẩn SGK KNTT</span>
+            </div>
+            <div class="step-scroll" id="t2StepList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: VẼ HAI ĐƯỜNG THẲNG SONG SONG BẰNG Ê-KE & THƯỚC (THỰC HÀNH 1, 2 & BÀI 3.9–3.11)
+         ====================================================================== -->
+    <section id="tab3" class="tab-view" role="tabpanel">
+      <aside class="control-column">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator cobalt"></span>Chọn bài thực hành dựng hình (Trang 48–49)</span>
+            <span class="sgk-tag">Ê-ke &amp; Thước thẳng</span>
+          </div>
+          <div class="preset-grid">
+            <button class="btn active" data-t3task="th1">
+              Thực hành 1 &amp; Bài 3.9: Trượt góc 60° của ê-ke
+            </button>
+            <button class="btn" data-t3task="th2">
+              Thực hành 2 (Tr. 49): Trượt góc vuông 90° của ê-ke
+            </button>
+            <button class="btn teal-btn" data-t3task="b310">
+              Bài 3.10 (Tr. 49): Qua A, B dựng a // b (cùng ⊥ AB)
+            </button>
+            <button class="btn amber-active" data-t3task="b311">
+              Bài 3.11 (Tr. 49): Vẽ AB // MN và AB = MN
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator amber"></span>Thanh trượt điều khiển thao tác trượt Ê-ke</span>
+            <span class="sgk-tag">0% → 100%</span>
+          </div>
+          <div class="control-row">
+            <div class="control-label">
+              <span>Vị trí trượt Ê-ke dọc theo mép thước thẳng:</span>
+              <span class="val-chip teal" id="t3SlideChip">100% (Đã tới điểm A → Kẻ đường thẳng b // a!)</span>
+            </div>
+            <input type="range" id="t3SlideSlider" class="teal-slider" min="0" max="100" step="5" value="100">
+          </div>
+
+          <div class="preset-grid-3" style="margin-top:4px;">
+            <button class="btn" data-t3step="0">Bước 1: Đặt ê-ke tại a</button>
+            <button class="btn" data-t3step="50">Bước 2: Trượt ê-ke</button>
+            <button class="btn active" data-t3step="100">Bước 3: Qua A kẻ b // a</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title"><span class="title-indicator teal"></span>Giải thích nguyên lý Ê-ke (Thực hành 1 – Trang 48)</span>
+          </div>
+          <div class="callout teal" style="font-size:12px;">
+            <strong>Vì sao trượt ê-ke dọc theo thước thẳng lại vẽ được <span class="mono">b // a</span>?</strong><br>
+            Vì mép thước thẳng đóng vai trò là <strong>đường thẳng cắt <span class="mono">c</span></strong>, còn góc của ê-ke (<span class="mono">60°</span>, <span class="mono">90°</span> hoặc <span class="mono">30°</span>) không đổi khi trượt nên tạo ra <strong>hai góc đồng vị bằng nhau</strong> ⇒ <span class="mono">b // a</span>.
+          </div>
+        </div>
+      </aside>
+
+      <div class="stage-column">
+        <div class="canvas-panel">
+          <div class="panel-header">
+            <span class="panel-title" id="t3CanvasTitle"><span class="title-indicator cobalt"></span>Thực hành 1 &amp; Bài 3.9 (Trang 48–49): Trượt góc 60° của ê-ke dọc theo thước thẳng đi qua điểm A</span>
+            <div class="legend-bar">
+              <span class="legend-item"><span class="legend-dot" style="background:#D97706"></span>Thước thẳng cố định (Cát tuyến)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#1D4ED8"></span>Ê-ke trượt tạo 2 góc đồng vị</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#059669"></span>Đường thẳng b // a qua A</span>
+            </div>
+          </div>
+          <div class="svg-viewport">
+            <svg id="t3Svg" viewBox="0 0 760 285" aria-label="Mô hình Vẽ hai đường thẳng song song bằng ê-ke và thước"></svg>
+          </div>
+        </div>
+
+        <div class="bottom-split">
+          <div class="canvas-panel">
+            <div class="panel-header">
+              <span class="panel-title"><span class="title-indicator amber"></span>Cơ sở toán học của phép dựng hình</span>
+              <span class="sgk-tag" id="t3BadgeTag">Thực hành 1 &amp; Bài 3.9 (Trang 48–49)</span>
+            </div>
+            <div class="math-formula-box" id="t3FormulaBox">
+              ∠A₁ = ∠M₁ = 60° (hai góc đồng vị bằng góc nhọn ê-ke) &nbsp;⇒&nbsp; b // a
+            </div>
+            <div class="callout teal" id="t3SubNote" style="margin-top:auto;">
+              Có thể dùng bất kì góc nào của ê-ke (góc 60°, góc 30° hoặc góc vuông 90°) để trượt dọc theo thước thẳng đều tạo ra hai góc đồng vị bằng nhau.
+            </div>
+          </div>
+
+          <div class="canvas-panel">
+            <div class="panel-header">
+              <span class="panel-title"><span class="title-indicator teal"></span>Quy trình dựng hình từng bước</span>
+            </div>
+            <div class="step-scroll" id="t3StepList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  /* ==========================================================================
+     TIỆN ÍCH HÌNH HỌC PHẲNG SVG
+     ========================================================================== */
+  function degToRad(deg) {
+    return (deg * Math.PI) / 180;
+  }
+
+  function polarPt(cx, cy, r, deg) {
+    var rad = degToRad(deg);
+    return {
+      x: cx + r * Math.cos(rad),
+      y: cy - r * Math.sin(rad)
+    };
+  }
+
+  function sectorPath(cx, cy, r, startDeg, endDeg) {
+    var p1 = polarPt(cx, cy, r, startDeg);
+    var p2 = polarPt(cx, cy, r, endDeg);
+    var largeArc = (Math.abs(endDeg - startDeg) > 180) ? 1 : 0;
+    return 'M ' + cx + ' ' + cy +
+           ' L ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) +
+           ' A ' + r + ' ' + r + ' 0 ' + largeArc + ' 0 ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1) + ' Z';
+  }
+
+  /* ==========================================================================
+     ĐIỀU HƯỚNG TAB CHÍNH
+     ========================================================================== */
+  var tabButtons = document.querySelectorAll('.nav-tab');
+  var tabViews = document.querySelectorAll('.tab-view');
+
+  tabButtons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-tab');
+      tabButtons.forEach(function(b) {
+        var isAct = b === btn;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      tabViews.forEach(function(v) {
+        v.classList.toggle('active', v.id === target);
+      });
+    });
+  });
+
+  /* ==========================================================================
+     TAB 1: GÓC SO LE TRONG & GÓC ĐỒNG VỊ (LUYỆN TẬP 1 TRANG 47 & BÀI 3.6 TRANG 49)
+     ========================================================================== */
+  var t1State = {
+    mode: 'h319',   // 'h319' | 'b36'
+    pair: 'alt1',   // 'alt1' | 'alt2' | 'cor1' | 'cor2' | 'cor3' | 'cor4'
+    alpha: 40,      // ∠A2 = ∠B4 = 40° (LT1 trang 47)
+    b36Part: 'a'    // 'a' | 'b' | 'd'
+  };
+
+  function renderTab1() {
+    var svg = document.getElementById('t1Svg');
+    var formulaBox = document.getElementById('t1FormulaBox');
+    var subNote = document.getElementById('t1SubNote');
+    var stepList = document.getElementById('t1StepList');
+    var badgeTag = document.getElementById('t1BadgeTag');
+    var canvasTitle = document.getElementById('t1CanvasTitle');
+
+    document.getElementById('t1H319Controls').style.display = (t1State.mode === 'h319') ? 'flex' : 'none';
+    document.getElementById('t1B36Controls').style.display  = (t1State.mode === 'b36')  ? 'flex' : 'none';
+
+    if (t1State.mode === 'h319') {
+      /* LUYỆN TẬP 1 (TRANG 47 – HÌNH 3.19):
+         Đường thẳng c cắt hai đường thẳng a, b tại A và B.
+         Quy ước đánh số góc tại A và B theo Hình 3.19 SGK:
+         - Đường thẳng a (trên) và b (dưới) nằm ngang; đường cắt c nghiêng góc alpha (40°).
+         - Tại đỉnh A: A1 (trên-phải, tù 140°), A2 (dưới-phải, nhọn 40°), A3 (dưới-trái, tù 140°), A4 (trên-trái, nhọn 40°).
+         - Tại đỉnh B: B1 (trên-phải, tù 140°), B2 (dưới-phải, nhọn 40°), B3 (dưới-trái, tù 140°), B4 (trên-trái, nhọn 40°).
+         Khi đó:
+         - Hai cặp so le trong: (A2 và B4 = 40°), (A3 và B1 = 140°).
+         - Bốn cặp đồng vị: (A1 và B1 = 140°), (A2 và B2 = 40°), (A3 và B3 = 140°), (A4 và B4 = 40°). */
+      var a = t1State.alpha;
+      var obt = 180 - a;
+      var slopeDeg = 180 - a; // Đường thẳng c đi từ trên-trái xuống dưới-phải tạo góc nhọn a ở dưới-phải (360-a) và trên-trái (180-a)
+
+      document.getElementById('t1AngleChip').textContent =
+        '∠A₂ = ∠B₄ = ' + a + '° ⇒ Góc kề bù = ' + obt + '°';
+
+      canvasTitle.innerHTML = '<span class="title-indicator cobalt"></span>Luyện tập 1 (Trang 47 – Hình 3.19): Biết ∠A₂ = ' + a + '°, ∠B₄ = ' + a + '° → Tính các góc còn lại';
+      badgeTag.textContent = 'Luyện tập 1 (Trang 47)';
+
+      // Tọa độ đỉnh A (trên) và đỉnh B (dưới) nằm trên đường thẳng c nghiêng góc (180 - a)
+      var cyA = 88, cyB = 198;
+      var dy = cyB - cyA; // 110px
+      // Để hình luôn cân đối trong khung kể cả khi kéo slider a từ 25..75, dùng góc hiển thị nhẹ nhàng nhưng giữ đúng quan hệ góc nhọn/tù
+      var dx = Math.round(dy / Math.tan(degToRad(Math.max(42, a + 15))));
+      var cxA = 380 - Math.round(dx / 2);
+      var cxB = 380 + Math.round(dx / 2);
+
+      // Góc hướng của tia c đi xuống-phải (từ A tới B) và đi lên-trái (từ B tới A) trong hệ polarPt (0° sang phải, 90° lên trên)
+      var angDownRight = 360 - Math.round((Math.atan2(dy, cxB - cxA) * 180) / Math.PI);
+      var angUpLeft = angDownRight - 180;
+
+      // Định nghĩa phạm vi quạt của 4 góc tại mỗi đỉnh (startDeg -> endDeg ngược chiều kim đồng hồ):
+      // Góc 1 (trên-phải, tù): từ 0° đến angUpLeft
+      // Góc 4 (trên-trái, nhọn): từ angUpLeft đến 180°
+      // Góc 3 (dưới-trái, tù): từ 180° đến angDownRight
+      // Góc 2 (dưới-phải, nhọn): từ angDownRight đến 360°
+      var SECTORS = {
+        1: [0, angUpLeft],
+        2: [angDownRight, 360],
+        3: [180, angDownRight],
+        4: [angUpLeft, 180]
+      };
+
+      var PAIR_INFO = {
+        alt1: { aIdx: 2, bIdx: 4, type: 'Hai góc so le trong (Dạng chữ Z)', val: a },
+        alt2: { aIdx: 3, bIdx: 1, type: 'Hai góc so le trong (Dạng chữ Z ngược)', val: obt },
+        cor1: { aIdx: 1, bIdx: 1, type: 'Hai góc đồng vị (Trên – Phải, Dạng chữ F)', val: obt },
+        cor2: { aIdx: 2, bIdx: 2, type: 'Hai góc đồng vị (Dưới – Phải, Dạng chữ F)', val: a },
+        cor3: { aIdx: 3, bIdx: 3, type: 'Hai góc đồng vị (Dưới – Trái, Dạng chữ F)', val: obt },
+        cor4: { aIdx: 4, bIdx: 4, type: 'Hai góc đồng vị (Trên – Trái, Dạng chữ F)', val: a }
+      };
+
+      var curP = PAIR_INFO[t1State.pair];
+      var html = '';
+      html += '<rect x="18" y="12" width="724" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+
+      // Tô nền mờ vùng "Phía trong" giữa hai đường thẳng a và b để học sinh hiểu chữ "trong" của "so le trong"
+      html += '<rect x="65" y="' + cyA + '" width="630" height="' + (cyB - cyA) + '" fill="#F8FAFC"/>';
+      html += '<text x="685" y="' + ((cyA + cyB) / 2 + 4) + '" text-anchor="end" font-size="11" font-weight="700" fill="#94A3B8">VÙNG PHÍA TRONG (Giữa a và b)</text>';
+
+      // Vẽ quạt của tất cả 8 góc (cặp đang chọn tô đậm màu Xanh Coban / Ngọc lam)
+      for (var idx = 1; idx <= 4; idx++) {
+        var sRange = SECTORS[idx];
+        var isSelA = (idx === curP.aIdx);
+        var isSelB = (idx === curP.bIdx);
+
+        html += '<path d="' + sectorPath(cxA, cyA, isSelA ? 52 : 38, sRange[0], sRange[1]) + '" fill="' + (isSelA ? '#DBEAFE' : '#F1F5F9') + '" stroke="' + (isSelA ? '#1D4ED8' : '#CBD5E1') + '" stroke-width="' + (isSelA ? 2.4 : 1) + '"/>';
+        html += '<path d="' + sectorPath(cxB, cyB, isSelB ? 52 : 38, sRange[0], sRange[1]) + '" fill="' + (isSelB ? '#A7F3D0' : '#F1F5F9') + '" stroke="' + (isSelB ? '#059669' : '#CBD5E1') + '" stroke-width="' + (isSelB ? 2.4 : 1) + '"/>';
+      }
+
+      // Hai đường thẳng ngang a và b
+      html += '<line x1="65" y1="' + cyA + '" x2="695" y2="' + cyA + '" stroke="#0F172A" stroke-width="2.6"/>';
+      html += '<line x1="65" y1="' + cyB + '" x2="695" y2="' + cyB + '" stroke="#0F172A" stroke-width="2.6"/>';
+      html += '<text x="80" y="' + (cyA - 10) + '" font-size="14" font-weight="800" fill="#0B2B4D">a</text>';
+      html += '<text x="80" y="' + (cyB - 10) + '" font-size="14" font-weight="800" fill="#0B2B4D">b</text>';
+
+      // Đường thẳng cắt c đi qua A và B
+      var pTopC = polarPt(cxA, cyA, 66, angUpLeft);
+      var pBotC = polarPt(cxB, cyB, 66, angDownRight);
+      html += '<line x1="' + pTopC.x.toFixed(1) + '" y1="' + pTopC.y.toFixed(1) + '" x2="' + pBotC.x.toFixed(1) + '" y2="' + pBotC.y.toFixed(1) + '" stroke="#1D4ED8" stroke-width="2.8"/>';
+      html += '<text x="' + (pTopC.x - 16).toFixed(1) + '" y="' + (pTopC.y + 6).toFixed(1) + '" font-size="14" font-weight="800" fill="#1D4ED8">c</text>';
+
+      // Đỉnh A và B
+      html += '<circle cx="' + cxA + '" cy="' + cyA + '" r="4.5" fill="#0B2B4D"/>';
+      html += '<circle cx="' + cxB + '" cy="' + cyB + '" r="4.5" fill="#0B2B4D"/>';
+
+      // Nhãn 4 góc quanh A và 4 góc quanh B
+      for (var k = 1; k <= 4; k++) {
+        var midDeg = (SECTORS[k][0] + SECTORS[k][1]) / 2;
+        var valK = (k === 2 || k === 4) ? a : obt;
+        var isActA = (k === curP.aIdx);
+        var isActB = (k === curP.bIdx);
+
+        var ptLA = polarPt(cxA, cyA, isActA ? 72 : 56, midDeg);
+        var ptLB = polarPt(cxB, cyB, isActB ? 72 : 56, midDeg);
+
+        html += '<text x="' + ptLA.x.toFixed(1) + '" y="' + (ptLA.y + 4).toFixed(1) + '" text-anchor="middle" font-size="' + (isActA ? '12.5' : '11') + '" font-weight="800" fill="' + (isActA ? '#1D4ED8' : '#475569') + '">A' + ['₁','₂','₃','₄'][k-1] + ' (' + valK + '°)</text>';
+        html += '<text x="' + ptLB.x.toFixed(1) + '" y="' + (ptLB.y + 4).toFixed(1) + '" text-anchor="middle" font-size="' + (isActB ? '12.5' : '11') + '" font-weight="800" fill="' + (isActB ? '#059669' : '#475569') + '">B' + ['₁','₂','₃','₄'][k-1] + ' (' + valK + '°)</text>';
+      }
+
+      // Thẻ chú thích cặp góc đang chọn
+      html += '<rect x="470" y="24" width="256" height="52" rx="5" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>';
+      html += '<text x="598" y="44" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E40AF">' + curP.type + '</text>';
+      html += '<text x="598" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">∠A' + ['₁','₂','₃','₄'][curP.aIdx-1] + ' = ∠B' + ['₁','₂','₃','₄'][curP.bIdx-1] + ' = ' + curP.val + '°</text>';
+
+      svg.innerHTML = html;
+
+      formulaBox.style.borderColor = '#1D4ED8';
+      formulaBox.innerHTML =
+        'Đỉnh A: ∠A₂ = ∠A₄ = ' + a + '°; ∠A₁ = ∠A₃ = ' + obt + '° &nbsp;|&nbsp; Đỉnh B: ∠B₄ = ∠B₂ = ' + a + '°; ∠B₁ = ∠B₃ = ' + obt + '°';
+      subNote.className = 'callout teal';
+      subNote.innerHTML = '<strong>Nhận xét SGK (Trang 47):</strong> Khi <span class="mono">∠A₂ = ∠B₄ = ' + a + '°</span> thì cặp góc so le trong còn lại cũng bằng nhau (<span class="mono">∠A₃ = ∠B₁ = ' + obt + '°</span>) và cả 4 cặp góc đồng vị đều bằng nhau!';
+
+      stepList.innerHTML =
+        '<div class="step-item active-cobalt"><span class="step-idx cobalt">B1</span><div>Tại đỉnh <span class="mono">A</span>: Vì <span class="mono">∠A₄</span> đối đỉnh với <span class="mono">∠A₂</span> nên <span class="mono">∠A₄ = ∠A₂ = ' + a + '°</span>. Hai góc <span class="mono">∠A₁</span> và <span class="mono">∠A₃</span> kề bù với <span class="mono">∠A₂</span> nên <span class="mono">∠A₁ = ∠A₃ = 180° − ' + a + '° = ' + obt + '°</span>.</div></div>' +
+        '<div class="step-item active-amber"><span class="step-idx amber">B2</span><div>Tại đỉnh <span class="mono">B</span>: Vì <span class="mono">∠B₂</span> đối đỉnh với <span class="mono">∠B₄</span> nên <span class="mono">∠B₂ = ∠B₄ = ' + a + '°</span>. Hai góc <span class="mono">∠B₁</span> và <span class="mono">∠B₃</span> kề bù với <span class="mono">∠B₄</span> nên <span class="mono">∠B₁ = ∠B₃ = 180° − ' + a + '° = ' + obt + '°</span>.</div></div>' +
+        '<div class="step-item active-teal"><span class="step-idx teal">KL</span><div>Cặp góc đang chọn <span class="mono">∠A' + ['₁','₂','₃','₄'][curP.aIdx-1] + '</span> và <span class="mono">∠B' + ['₁','₂','₃','₄'][curP.bIdx-1] + '</span> là <strong>' + curP.type.toLowerCase() + '</strong> và cùng bằng <span class="mono">' + curP.val + '°</span>.</div></div>';
+
+    } else {
+      /* BÀI 3.6 (TRANG 49 – HÌNH 3.24): Tam giác ABC có đường thẳng MN // BC (M thuộc AB, N thuộc AC) và đường nối BN */
+      canvasTitle.innerHTML = '<span class="title-indicator teal"></span>Bài 3.6 (Trang 49 – Hình 3.24): Nhận diện góc so le trong và góc đồng vị khi MN // BC';
+      badgeTag.textContent = 'Bài 3.6 (Trang 49)';
+
+      // Đỉnh A(340, 36), B(160, 232), C(560, 232). MN nằm ngang ở y = 124 => M(259, 124), N(440, 124)
+      var Ax = 340, Ay = 36;
+      var Bx = 160, By = 232;
+      var Cx = 560, Cy = 232;
+      var Mx = 259, My = 124;
+      var Nx = 440, Ny = 124;
+
+      var html36 = '';
+      html36 += '<rect x="18" y="12" width="724" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+
+      // Đường thẳng chứa MN và BC kéo dài nhẹ
+      html36 += '<line x1="120" y1="' + My + '" x2="620" y2="' + Ny + '" stroke="#1D4ED8" stroke-width="2.2" stroke-dasharray="5,3"/>';
+      html36 += '<line x1="95" y1="' + By + '" x2="645" y2="' + Cy + '" stroke="#1D4ED8" stroke-width="2.2" stroke-dasharray="5,3"/>';
+
+      // Tam giác ABC, đoạn MN và đoạn chéo BN
+      html36 += '<polygon points="' + Ax + ',' + Ay + ' ' + Bx + ',' + By + ' ' + Cx + ',' + Cy + '" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5"/>';
+      html36 += '<line x1="' + Mx + '" y1="' + My + '" x2="' + Nx + '" y2="' + Ny + '" stroke="#1D4ED8" stroke-width="3"/>';
+      html36 += '<line x1="' + Bx + '" y1="' + By + '" x2="' + Nx + '" y2="' + Ny + '" stroke="#D97706" stroke-width="2.4"/>';
+
+      // Tô nổi bật cặp góc theo câu 3.6a, 3.6b, 3.6d
+      if (t1State.b36Part === 'a') {
+        // Cặp góc so le trong ∠MNB và ∠NBC (cát tuyến BN cắt MN và BC)
+        var angBN = (Math.atan2(Ny - By, Nx - Bx) * -180) / Math.PI; // ~21°
+        html36 += '<path d="' + sectorPath(Nx, Ny, 46, 180, 180 + angBN) + '" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>';
+        html36 += '<path d="' + sectorPath(Bx, By, 46, 0, angBN) + '" fill="#A7F3D0" stroke="#059669" stroke-width="2.2"/>';
+      } else if (t1State.b36Part === 'b') {
+        // Cặp góc đồng vị ∠ANM và ∠ACB (cát tuyến AC cắt MN và BC)
+        var angCA = 180 - (Math.atan2(Cy - Ay, Cx - Ax) * 180) / Math.PI; // ~138°
+        html36 += '<path d="' + sectorPath(Nx, Ny, 42, angCA, 180) + '" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>';
+        html36 += '<path d="' + sectorPath(Cx, Cy, 42, angCA, 180) + '" fill="#A7F3D0" stroke="#059669" stroke-width="2.2"/>';
+      } else {
+        // Câu d: Hiển thị đồng thời ∠AMN = ∠ABC và ∠ANM = ∠ACB
+        var angBA = (Math.atan2(My - By, Mx - Bx) * -180) / Math.PI;
+        var angCA2 = 180 - (Math.atan2(Cy - Ay, Cx - Ax) * 180) / Math.PI;
+        html36 += '<path d="' + sectorPath(Mx, My, 36, 0, angBA) + '" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>';
+        html36 += '<path d="' + sectorPath(Bx, By, 36, 0, angBA) + '" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>';
+        html36 += '<path d="' + sectorPath(Nx, Ny, 38, angCA2, 180) + '" fill="#A7F3D0" stroke="#059669" stroke-width="2"/>';
+        html36 += '<path d="' + sectorPath(Cx, Cy, 38, angCA2, 180) + '" fill="#A7F3D0" stroke="#059669" stroke-width="2"/>';
+      }
+
+      // Các đỉnh A, B, C, M, N
+      var pts = [
+        { x: Ax, y: Ay, lbl: 'A', dx: 0, dy: -10 },
+        { x: Bx, y: By, lbl: 'B', dx: -16, dy: 16 },
+        { x: Cx, y: Cy, lbl: 'C', dx: 16, dy: 16 },
+        { x: Mx, y: My, lbl: 'M', dx: -16, dy: -8 },
+        { x: Nx, y: Ny, lbl: 'N', dx: 16, dy: -8 }
+      ];
+      pts.forEach(function(p) {
+        html36 += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4.5" fill="#0B2B4D"/>';
+        html36 += '<text x="' + (p.x + p.dx) + '" y="' + (p.y + p.dy) + '" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0B2B4D">' + p.lbl + '</text>';
+      });
+
+      svg.innerHTML = html36;
+
+      if (t1State.b36Part === 'a') {
+        formulaBox.innerHTML = 'Bài 3.6a: Góc ở vị trí so le trong với góc ∠MNB là góc ∠NBC (cát tuyến BN)';
+      } else if (t1State.b36Part === 'b') {
+        formulaBox.innerHTML = 'Bài 3.6b: Góc ở vị trí đồng vị với góc ∠ACB là góc ∠ANM (cát tuyến AC)';
+      } else {
+        formulaBox.innerHTML = 'Bài 3.6d (MN // BC): ∠ANM = ∠ACB (đồng vị); ∠AMN = ∠ABC (đồng vị); ∠MNB = ∠NBC (so le trong)';
+      }
+
+      subNote.className = 'callout teal';
+      subNote.innerHTML = '<strong>Mẹo xác định đường cắt (cát tuyến) trong Bài 3.6:</strong> Hai đỉnh của cặp góc so le trong hoặc đồng vị luôn cùng nằm trên <strong>đường thẳng cắt</strong> (ví dụ đỉnh <span class="mono">N</span> và <span class="mono">B</span> nằm trên đường cắt <span class="mono">BN</span>).';
+
+      stepList.innerHTML =
+        '<div class="step-item active-cobalt"><span class="step-idx cobalt">3.6a</span><div>Đường thẳng <span class="mono">BN</span> cắt hai đường thẳng <span class="mono">MN</span> và <span class="mono">BC</span> tạo thành cặp góc so le trong là <span class="mono">∠MNB</span> và <span class="mono">∠NBC</span>.</div></div>' +
+        '<div class="step-item active-amber"><span class="step-idx amber">3.6b</span><div>Đường thẳng <span class="mono">AC</span> cắt hai đường thẳng <span class="mono">MN</span> và <span class="mono">BC</span> tạo thành cặp góc đồng vị là <span class="mono">∠ACB</span> và <span class="mono">∠ANM</span>.</div></div>' +
+        '<div class="step-item active-teal"><span class="step-idx teal">3.6d</span><div>Khi <span class="mono">MN // BC</span>, các cặp góc bằng nhau là: <span class="mono">∠ANM = ∠ACB</span>; <span class="mono">∠AMN = ∠ABC</span>; <span class="mono">∠MNB = ∠NBC</span>.</div></div>';
+    }
+  }
+
+  /* Sự kiện Tab 1 */
+  document.querySelectorAll('[data-t1mode]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      t1State.mode = btn.getAttribute('data-t1mode');
+      document.querySelectorAll('[data-t1mode]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderTab1();
+    });
+  });
+
+  document.querySelectorAll('[data-t1pair]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      t1State.pair = btn.getAttribute('data-t1pair');
+      document.querySelectorAll('[data-t1pair]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderTab1();
+    });
+  });
+
+  document.getElementById('t1AngleSlider').addEventListener('input', function(e) {
+    t1State.alpha = parseInt(e.target.value, 10);
+    renderTab1();
+  });
+
+  document.querySelectorAll('[data-t1b36]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      t1State.b36Part = btn.getAttribute('data-t1b36');
+      document.querySelectorAll('[data-t1b36]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderTab1();
+    });
+  });
+
+  /* ==========================================================================
+     TAB 2: DẤU HIỆU NHẬN BIẾT HAI ĐƯỜNG THẲNG SONG SONG (LT2, BÀI 3.7, BÀI 3.8)
+     ========================================================================== */
+  var t2State = {
+    caseKey: 'general', // 'general' | 'lt2' | 'b37' | 'b38' | 'trap'
+    angA: 60,
+    angB: 60
+  };
+
+  function renderTab2() {
+    var svg = document.getElementById('t2Svg');
+    var formulaBox = document.getElementById('t2FormulaBox');
+    var subNote = document.getElementById('t2SubNote');
+    var stepList = document.getElementById('t2StepList');
+    var badgeTag = document.getElementById('t2BadgeTag');
+    var canvasTitle = document.getElementById('t2CanvasTitle');
+
+    var aA = t2State.angA;
+    var aB = t2State.angB;
+    var isParallel = (aA === aB);
+
+    document.getElementById('t2AngleAChip').textContent = '∠A = ' + aA + '°';
+    document.getElementById('t2AngleBChip').textContent =
+      '∠B = ' + aB + '° ' + (isParallel ? '(= ∠A ⇒ Song song!)' : '(≠ ∠A ⇒ Cắt nhau!)');
+    document.getElementById('t2AngleBChip').className = 'val-chip ' + (isParallel ? 'teal' : 'rose');
+
+    var html = '';
+    html += '<rect x="18" y="12" width="724" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+
+    if (t2State.caseKey === 'b37') {
+      /* BÀI 3.7 (TRANG 49 – HÌNH 3.25): Biết ∠ENM = ∠NFE = aA. Giải thích vì sao EF // NM */
+      canvasTitle.innerHTML = '<span class="title-indicator teal"></span>Bài 3.7 (Trang 49 – Hình 3.25): Biết ∠ENM = ∠NFE = ' + aA + '° → Giải thích vì sao EF // NM';
+      badgeTag.textContent = 'Bài 3.7 (Trang 49)';
+
+      var Nx = 310, Ny = 78;
+      var Mx = 540, My = 78;
+      var Fx = 430, Fy = 212;
+      var Ex = 200, Ey = 212;
+
+      var angFN = (Math.atan2(Fy - Ny, Fx - Nx) * 180) / Math.PI; // ~48°
+      // Quạt góc ∠MNF tại N (từ 0° xuống -angFN) và góc ∠EFN tại F (từ 180°-angFN đến 180°)
+      html += '<path d="' + sectorPath(Nx, Ny, 54, 360 - angFN, 360) + '" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>';
+      html += '<path d="' + sectorPath(Fx, Fy, 54, 180 - angFN, 180) + '" fill="' + (isParallel ? '#A7F3D0' : '#FFE4E6') + '" stroke="' + (isParallel ? '#059669' : '#E11D48') + '" stroke-width="2.2"/>';
+
+      // Đường thẳng NM (trên) và đường thẳng EF (dưới, xoay nhẹ nếu aB != aA)
+      var tiltRad = degToRad(aB - aA);
+      var ExRot = Fx - 230 * Math.cos(tiltRad);
+      var EyRot = Fy + 230 * Math.sin(tiltRad);
+
+      html += '<line x1="160" y1="' + Ny + '" x2="620" y2="' + My + '" stroke="#0F172A" stroke-width="2.8"/>';
+      html += '<line x1="' + ExRot.toFixed(1) + '" y1="' + EyRot.toFixed(1) + '" x2="580" y2="' + (Fy - 150 * Math.sin(tiltRad)).toFixed(1) + '" stroke="' + (isParallel ? '#059669' : '#E11D48') + '" stroke-width="2.8"/>';
+      // Đường cắt NF (hoặc NE theo kí hiệu đỉnh)
+      html += '<line x1="' + (Nx - 30) + '" y1="' + (Ny - 34) + '" x2="' + (Fx + 30) + '" y2="' + (Fy + 34) + '" stroke="#1D4ED8" stroke-width="2.5"/>';
+
+      html += '<circle cx="' + Nx + '" cy="' + Ny + '" r="4.5" fill="#0B2B4D"/>';
+      html += '<circle cx="' + Mx + '" cy="' + My + '" r="4.5" fill="#0B2B4D"/>';
+      html += '<circle cx="' + Fx + '" cy="' + Fy + '" r="4.5" fill="#0B2B4D"/>';
+      html += '<circle cx="' + ExRot.toFixed(1) + '" cy="' + EyRot.toFixed(1) + '" r="4.5" fill="#0B2B4D"/>';
+
+      html += '<text x="' + Nx + '" y="' + (Ny - 12) + '" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0B2B4D">N</text>';
+      html += '<text x="' + Mx + '" y="' + (My - 12) + '" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0B2B4D">M</text>';
+      html += '<text x="' + Fx + '" y="' + (Fy + 22) + '" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0B2B4D">F</text>';
+      html += '<text x="' + ExRot.toFixed(1) + '" y="' + (EyRot + 22).toFixed(1) + '" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0B2B4D">E</text>';
+
+      html += '<text x="' + (Nx + 76) + '" y="' + (Ny + 26) + '" font-size="12.5" font-weight="800" fill="#1D4ED8">' + aA + '°</text>';
+      html += '<text x="' + (Fx - 86) + '" y="' + (Fy - 16) + '" font-size="12.5" font-weight="800" fill="' + (isParallel ? '#059669' : '#E11D48') + '">' + aB + '°</text>';
+
+      svg.innerHTML = html;
+      formulaBox.style.borderColor = isParallel ? '#059669' : '#E11D48';
+      formulaBox.innerHTML = isParallel
+        ? ('∠MNF = ∠EFN = ' + aA + '° (hai góc ở vị trí so le trong) &nbsp;⇒&nbsp; EF // NM')
+        : ('<span style="color:#E11D48">∠MNF (' + aA + '°) ≠ ∠EFN (' + aB + '°) ⇒ EF và NM cắt nhau!</span>');
+      subNote.className = 'callout ' + (isParallel ? 'teal' : 'rose');
+      subNote.innerHTML = '<strong>Bài 3.7 (Trang 49):</strong> Hai góc bằng nhau nằm ở vị trí <strong>so le trong</strong> (tạo thành khung chữ Z) nên hai đường thẳng <span class="mono">EF</span> và <span class="mono">NM</span> song song với nhau.';
+      stepList.innerHTML =
+        '<div class="step-item active-cobalt"><span class="step-idx cobalt">B1</span><div>Xét đường thẳng cắt hai đường thẳng <span class="mono">EF</span> và <span class="mono">NM</span>.</div></div>' +
+        '<div class="step-item active-amber"><span class="step-idx amber">B2</span><div>Ta có hai góc ở vị trí <strong>so le trong</strong> bằng nhau (cùng bằng <span class="mono">' + aA + '°</span>).</div></div>' +
+        '<div class="step-item active-teal"><span class="step-idx teal">KL</span><div>Suy ra <span class="mono">EF // NM</span> (dấu hiệu nhận biết hai đường thẳng song song).</div></div>';
+      return;
+    }
+
+    if (t2State.caseKey === 'b38') {
+      /* BÀI 3.8 (TRANG 49 – HÌNH 3.26) & BÀI TOÁN MỞ ĐẦU (TRANG 46): AB ⊥ AD và DC ⊥ AD ⇒ AB // DC */
+      canvasTitle.innerHTML = '<span class="title-indicator teal"></span>Bài 3.8 (Trang 49 – Hình 3.26) &amp; Mở đầu (Trang 46): Cùng vuông góc với đường thẳng thứ ba';
+      badgeTag.textContent = 'Bài 3.8 & Mở đầu (Trang 46, 49)';
+
+      var Ax8 = 210, Ay8 = 76;
+      var Bx8 = 540, By8 = 76;
+      var Dx8 = 210, Dy8 = 210;
+      var Cx8 = 540, Cy8 = 210;
+
+      // Vẽ đường thẳng đứng AD và hai đường ngang AB, DC
+      html += '<line x1="' + Ax8 + '" y1="30" x2="' + Dx8 + '" y2="255" stroke="#1D4ED8" stroke-width="2.8"/>';
+      html += '<line x1="120" y1="' + Ay8 + '" x2="620" y2="' + By8 + '" stroke="#0F172A" stroke-width="2.8"/>';
+
+      var tilt8 = degToRad(aB - 90);
+      var CxRot = Dx8 + 410 * Math.cos(tilt8);
+      var CyRot = Dy8 - 410 * Math.sin(tilt8);
+      html += '<line x1="120" y1="' + (Dy8 + 90 * Math.sin(tilt8)).toFixed(1) + '" x2="' + CxRot.toFixed(1) + '" y2="' + CyRot.toFixed(1) + '" stroke="' + (aB === 90 ? '#059669' : '#E11D48') + '" stroke-width="2.8"/>';
+
+      // Ký hiệu góc vuông tại A và tại D
+      html += '<rect x="' + Ax8 + '" y="' + Ay8 + '" width="18" height="18" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>';
+      if (aB === 90) {
+        html += '<rect x="' + Dx8 + '" y="' + (Dy8 - 18) + '" width="18" height="18" fill="#A7F3D0" stroke="#059669" stroke-width="2"/>';
+      } else {
+        html += '<path d="' + sectorPath(Dx8, Dy8, 38, 0, aB) + '" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>';
+      }
+
+      html += '<circle cx="' + Ax8 + '" cy="' + Ay8 + '" r="4.5" fill="#0B2B4D"/>';
+      html += '<circle cx="' + Bx8 + '" cy="' + By8 + '" r="4.5" fill="#0B2B4D"/>';
+      html += '<circle cx="' + Dx8 + '" cy="' + Dy8 + '" r="4.5" fill="#0B2B4D"/>';
+      html += '<circle cx="' + Cx8 + '" cy="' + Cy8 + '" r="4.5" fill="#0B2B4D"/>';
+
+      html += '<text x="' + (Ax8 - 16) + '" y="' + (Ay8 - 10) + '" font-size="13.5" font-weight="800" fill="#0B2B4D">A</text>';
+      html += '<text x="' + Bx8 + '" y="' + (By8 - 10) + '" font-size="13.5" font-weight="800" fill="#0B2B4D">B</text>';
+      html += '<text x="' + (Dx8 - 16) + '" y="' + (Dy8 + 20) + '" font-size="13.5" font-weight="800" fill="#0B2B4D">D</text>';
+      html += '<text x="' + Cx8 + '" y="' + (Cy8 + 20) + '" font-size="13.5" font-weight="800" fill="#0B2B4D">C</text>';
+
+      html += '<text x="' + (Ax8 + 28) + '" y="' + (Ay8 + 24) + '" font-size="12.5" font-weight="800" fill="#1D4ED8">∠BAD = 90°</text>';
+      html += '<text x="' + (Dx8 + 28) + '" y="' + (Dy8 - 8) + '" font-size="12.5" font-weight="800" fill="' + (aB === 90 ? '#059669' : '#E11D48') + '">∠ADC = ' + aB + '°</text>';
+
+      svg.innerHTML = html;
+      formulaBox.style.borderColor = (aB === 90) ? '#059669' : '#E11D48';
+      formulaBox.innerHTML = (aB === 90)
+        ? 'AB ⊥ AD và DC ⊥ AD &nbsp;⇒&nbsp; ∠BAD = ∠ADC = 90° &nbsp;⇒&nbsp; AB // DC'
+        : ('<span style="color:#E11D48">∠BAD = 90° ≠ ∠ADC = ' + aB + '° ⇒ AB và DC không song song!</span>');
+      subNote.className = 'callout teal';
+      subNote.innerHTML = '<strong>Ứng dụng thực tế (Mở đầu trang 46):</strong> Các bác thợ xây kiểm tra các thanh ngang trên mái nhà có song song không bằng cách đo xem chúng có <strong>cùng vuông góc với một thanh dọc</strong> hay không.';
+      stepList.innerHTML =
+        '<div class="step-item active-cobalt"><span class="step-idx cobalt">B1</span><div>Ta có <span class="mono">AB ⊥ AD ⇒ ∠BAD = 90°</span> và <span class="mono">DC ⊥ AD ⇒ ∠ADC = 90°</span>.</div></div>' +
+        '<div class="step-item active-amber"><span class="step-idx amber">B2</span><div>Đường thẳng <span class="mono">AD</span> cắt hai đường thẳng <span class="mono">AB, DC</span> tạo ra hai góc đồng vị (hoặc so le trong với tia đối) cùng bằng <span class="mono">90°</span>.</div></div>' +
+        '<div class="step-item active-teal"><span class="step-idx teal">KL</span><div>Vậy <span class="mono">AB // DC</span> (Hai đường thẳng phân biệt cùng vuông góc với đường thẳng thứ ba thì song song).</div></div>';
+      return;
+    }
+
+    /* Chế độ Tổng quát, Luyện tập 2 (Hình 3.22) và Phản ví dụ (trap) */
+    if (t2State.caseKey === 'lt2') {
+      canvasTitle.innerHTML = '<span class="title-indicator cobalt"></span>Luyện tập 2 (Trang 48 – Hình 3.22): Giải thích vì sao AB // DC khi hai góc so le trong bằng ' + aA + '°';
+      badgeTag.textContent = 'Luyện tập 2 (Trang 48)';
+    } else if (!isParallel) {
+      canvasTitle.innerHTML = '<span class="title-indicator rose"></span>Phản ví dụ: Hai góc so le trong không bằng nhau (' + aA + '° ≠ ' + aB + '°) ⇒ Hai đường thẳng a và b cắt nhau!';
+      badgeTag.textContent = 'Phản ví dụ (a cắt b)';
+    } else {
+      canvasTitle.innerHTML = '<span class="title-indicator cobalt"></span>Dấu hiệu nhận biết: Đường thẳng c cắt a, b tạo cặp góc so le trong (hoặc đồng vị) bằng ' + aA + '° ⇒ a // b';
+      badgeTag.textContent = 'Dấu hiệu nhận biết (Trang 47)';
+    }
+
+    var Ax = 330, Ay = 84;
+    var Bx = 260, By = 198;
+    var angC = (Math.atan2(Ay - By, Ax - Bx) * -180) / Math.PI; // ~58.5°
+
+    // Quạt góc tại A (từ 180° đến 180° + angC) và tại B (từ 0° đến angC + (aB - aA))
+    var delta = aB - aA;
+    html += '<path d="' + sectorPath(Ax, Ay, 50, 180, 180 + angC) + '" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>';
+    html += '<path d="' + sectorPath(Bx, By, 50, delta, angC) + '" fill="' + (isParallel ? '#A7F3D0' : '#FFE4E6') + '" stroke="' + (isParallel ? '#059669' : '#E11D48') + '" stroke-width="2.2"/>';
+
+    // Đường thẳng a (đi qua A, nằm ngang)
+    html += '<line x1="80" y1="' + Ay + '" x2="680" y2="' + Ay + '" stroke="#0F172A" stroke-width="2.8"/>';
+    html += '<text x="95" y="' + (Ay - 10) + '" font-size="14" font-weight="800" fill="#0B2B4D">' + (t2State.caseKey === 'lt2' ? 'AB' : 'a') + '</text>';
+
+    // Đường thẳng b (đi qua B, nghiêng góc delta so với phương ngang)
+    var pBL = polarPt(Bx, By, 180, 180 + delta);
+    var pBR = polarPt(Bx, By, 420, delta);
+    html += '<line x1="' + pBL.x.toFixed(1) + '" y1="' + pBL.y.toFixed(1) + '" x2="' + pBR.x.toFixed(1) + '" y2="' + pBR.y.toFixed(1) + '" stroke="' + (isParallel ? '#059669' : '#E11D48') + '" stroke-width="2.8"/>';
+    html += '<text x="95" y="' + (pBL.y - 10).toFixed(1) + '" font-size="14" font-weight="800" fill="' + (isParallel ? '#059669' : '#E11D48') + '">' + (t2State.caseKey === 'lt2' ? 'DC' : 'b') + '</text>';
+
+    // Đường cắt c đi qua A và B
+    var pCTop = polarPt(Ax, Ay, 58, angC);
+    var pCBot = polarPt(Bx, By, 58, 180 + angC);
+    html += '<line x1="' + pCTop.x.toFixed(1) + '" y1="' + pCTop.y.toFixed(1) + '" x2="' + pCBot.x.toFixed(1) + '" y2="' + pCBot.y.toFixed(1) + '" stroke="#1D4ED8" stroke-width="2.6"/>';
+
+    html += '<circle cx="' + Ax + '" cy="' + Ay + '" r="4.5" fill="#0B2B4D"/>';
+    html += '<circle cx="' + Bx + '" cy="' + By + '" r="4.5" fill="#0B2B4D"/>';
+    html += '<text x="' + (Ax + 14) + '" y="' + (Ay - 10) + '" font-size="13.5" font-weight="800" fill="#0B2B4D">' + (t2State.caseKey === 'lt2' ? 'A' : 'A') + '</text>';
+    html += '<text x="' + (Bx - 16) + '" y="' + (By + 20) + '" font-size="13.5" font-weight="800" fill="#0B2B4D">' + (t2State.caseKey === 'lt2' ? 'C' : 'B') + '</text>';
+
+    html += '<text x="' + (Ax - 65) + '" y="' + (Ay + 26) + '" font-size="12.5" font-weight="800" fill="#1D4ED8">' + aA + '°</text>';
+    html += '<text x="' + (Bx + 60) + '" y="' + (By - 14) + '" font-size="12.5" font-weight="800" fill="' + (isParallel ? '#059669' : '#E11D48') + '">' + aB + '°</text>';
+
+    // Hộp trạng thái song song / cắt nhau bên phải
+    html += '<rect x="470" y="112" width="248" height="62" rx="5" fill="' + (isParallel ? '#ECFDF5' : '#FFF1F2') + '" stroke="' + (isParallel ? '#059669' : '#E11D48') + '" stroke-width="2"/>';
+    html += '<text x="594" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="' + (isParallel ? '#065F46' : '#9F1239') + '">' +
+      (isParallel ? '✓ HAI GÓC SO LE TRONG BẰNG NHAU' : '✗ HAI GÓC SO LE TRONG KHÁC NHAU') + '</text>';
+    html += '<text x="594" y="158" text-anchor="middle" font-size="14" font-weight="800" fill="' + (isParallel ? '#059669' : '#E11D48') + '">' +
+      (isParallel ? ((t2State.caseKey === 'lt2' ? '⇒ AB // DC' : '⇒ Đường thẳng a // b')) : '⇒ Hai đường thẳng CẮT NHAU') + '</text>';
+
+    svg.innerHTML = html;
+
+    formulaBox.style.borderColor = isParallel ? '#059669' : '#E11D48';
+    formulaBox.innerHTML = isParallel
+      ? ('Hai góc so le trong bằng nhau (cùng bằng ' + aA + '°) &nbsp;⇒&nbsp; ' + (t2State.caseKey === 'lt2' ? 'AB // DC' : 'a // b'))
+      : ('<span style="color:#E11D48">Vì ' + aA + '° ≠ ' + aB + '° nên hai đường thẳng KHÔNG song song (kéo dài sẽ cắt nhau)</span>');
+
+    subNote.className = 'callout ' + (isParallel ? 'teal' : 'rose');
+    subNote.innerHTML = isParallel
+      ? '<strong>Cách trình bày chuẩn SGK:</strong> Nêu 2 góc bằng nhau → Chỉ rõ vị trí <em>so le trong</em> (hoặc <em>đồng vị</em>) → Kết luận hai đường thẳng song song.'
+      : 'Hãy kéo thanh trượt góc tại B về đúng bằng <strong>' + aA + '°</strong> để hai đường thẳng trở lại vị trí song song!';
+
+    stepList.innerHTML =
+      '<div class="step-item active-cobalt"><span class="step-idx cobalt">B1</span><div>Xét đường thẳng cắt hai đường thẳng <span class="mono">' + (t2State.caseKey === 'lt2' ? 'AB, DC' : 'a, b') + '</span>.</div></div>' +
+      '<div class="step-item ' + (isParallel ? 'active-amber' : 'active-rose') + '"><span class="step-idx ' + (isParallel ? 'amber' : 'rose') + '">B2</span><div>So sánh cặp góc ở vị trí <strong>so le trong</strong>: <span class="mono">' + aA + '° ' + (isParallel ? '=' : '≠') + ' ' + aB + '°</span>.</div></div>' +
+      '<div class="step-item ' + (isParallel ? 'active-teal' : 'active-rose') + '"><span class="step-idx ' + (isParallel ? 'teal' : 'rose') + '">KL</span><div>' +
+        (isParallel
+          ? ('Vậy <span class="mono">' + (t2State.caseKey === 'lt2' ? 'AB // DC' : 'a // b') + '</span> (theo dấu hiệu nhận biết hai đường thẳng song song).')
+          : 'Hai đường thẳng không song song và sẽ cắt nhau khi kéo dài.') +
+      '</div></div>';
+  }
+
+  /* Sự kiện Tab 2 */
+  document.querySelectorAll('[data-t2case]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var key = btn.getAttribute('data-t2case');
+      t2State.caseKey = key;
+      document.querySelectorAll('[data-t2case]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      if (key === 'general') { t2State.angA = 60; t2State.angB = 60; }
+      else if (key === 'lt2') { t2State.angA = 45; t2State.angB = 45; }
+      else if (key === 'b37') { t2State.angA = 50; t2State.angB = 50; }
+      else if (key === 'b38') { t2State.angA = 90; t2State.angB = 90; }
+      else if (key === 'trap') { t2State.angA = 60; t2State.angB = 45; }
+
+      document.getElementById('t2AngleASlider').value = t2State.angA;
+      document.getElementById('t2AngleBSlider').value = t2State.angB;
+      renderTab2();
+    });
+  });
+
+  document.getElementById('t2AngleASlider').addEventListener('input', function(e) {
+    t2State.angA = parseInt(e.target.value, 10);
+    renderTab2();
+  });
+
+  document.getElementById('t2AngleBSlider').addEventListener('input', function(e) {
+    t2State.angB = parseInt(e.target.value, 10);
+    renderTab2();
+  });
+
+  /* ==========================================================================
+     TAB 3: VẼ HAI ĐƯỜNG THẲNG SONG SONG BẰNG Ê-KE & THƯỚC (TH1, TH2, BÀI 3.9–3.11)
+     ========================================================================== */
+  var t3State = {
+    task: 'th1',     // 'th1' | 'th2' | 'b310' | 'b311'
+    slidePct: 100    // 0..100
+  };
+
+  function renderTab3() {
+    var svg = document.getElementById('t3Svg');
+    var formulaBox = document.getElementById('t3FormulaBox');
+    var subNote = document.getElementById('t3SubNote');
+    var stepList = document.getElementById('t3StepList');
+    var badgeTag = document.getElementById('t3BadgeTag');
+    var canvasTitle = document.getElementById('t3CanvasTitle');
+
+    var pct = t3State.slidePct;
+    var reached = (pct >= 98);
+
+    if (pct === 0) {
+      document.getElementById('t3SlideChip').textContent = '0% (Bước 1: Đặt cạnh ê-ke trùng với đường thẳng a)';
+    } else if (!reached) {
+      document.getElementById('t3SlideChip').textContent = pct + '% (Bước 2: Đang trượt ê-ke dọc theo thước thẳng...)';
+    } else {
+      document.getElementById('t3SlideChip').textContent = '100% (Bước 3: Cạnh ê-ke đi qua A → Kẻ đường thẳng song song!)';
+    }
+
+    var html = '';
+    html += '<rect x="18" y="12" width="724" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+
+    var yBot = 212, yTop = 78;
+    var yCur = yBot - (pct / 100) * (yBot - yTop);
+
+    if (t3State.task === 'th1' || t3State.task === 'b311') {
+      /* THỰC HÀNH 1, BÀI 3.9 & BÀI 3.11: Trượt góc nhọn 60° của ê-ke dọc theo thước thẳng nghiêng 60° */
+      var isB311 = (t3State.task === 'b311');
+      canvasTitle.innerHTML = isB311
+        ? '<span class="title-indicator amber"></span>Bài 3.11 (Trang 49): Vẽ hai đoạn thẳng AB và MN sao cho AB // MN và AB = MN (= 4 cm)'
+        : '<span class="title-indicator cobalt"></span>Thực hành 1 &amp; Bài 3.9 (Trang 48–49): Dùng góc nhọn 60° của ê-ke và thước thẳng vẽ b // a qua A';
+      badgeTag.textContent = isB311 ? 'Bài 3.11 (Trang 49)' : 'Thực hành 1 & Bài 3.9 (Trang 48–49)';
+
+      // Thước thẳng đặt nghiêng 60° so với phương ngang (đi từ dưới-trái lên trên-phải)
+      // Tại yBot = 212 -> xBot = 220; Tại yTop = 78 (dy = 134) -> dx = 134 / tan(60°) ≈ 77.4 -> xTop = 297.4
+      var xBot = 220;
+      var xCur = xBot + ((yBot - yCur) / Math.tan(degToRad(60)));
+      var xTop = xBot + ((yBot - yTop) / Math.tan(degToRad(60)));
+
+      // Vẽ thước thẳng màu hổ phách cố định dọc theo đường nghiêng 60°
+      var rP1 = polarPt(xBot, yBot, 45, 240);
+      var rP2 = polarPt(xTop, yTop, 45, 60);
+      var nx = -22 * Math.cos(degToRad(30));
+      var ny = -22 * Math.sin(degToRad(30));
+      html += '<polygon points="' +
+        rP1.x.toFixed(1) + ',' + rP1.y.toFixed(1) + ' ' +
+        rP2.x.toFixed(1) + ',' + rP2.y.toFixed(1) + ' ' +
+        (rP2.x + nx).toFixed(1) + ',' + (rP2.y + ny).toFixed(1) + ' ' +
+        (rP1.x + nx).toFixed(1) + ',' + (rP1.y + ny).toFixed(1) +
+        '" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>';
+      html += '<text x="165" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">Thước thẳng</text>';
+
+      // Đường thẳng gốc a (hoặc đoạn MN) ở yBot = 212
+      if (isB311) {
+        html += '<line x1="110" y1="' + yBot + '" x2="640" y2="' + yBot + '" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,3"/>';
+        html += '<line x1="' + xBot + '" y1="' + yBot + '" x2="' + (xBot + 220) + '" y2="' + yBot + '" stroke="#0F172A" stroke-width="3.5"/>';
+        html += '<circle cx="' + xBot + '" cy="' + yBot + '" r="4.5" fill="#0B2B4D"/>';
+        html += '<circle cx="' + (xBot + 220) + '" cy="' + yBot + '" r="4.5" fill="#0B2B4D"/>';
+        html += '<text x="' + xBot + '" y="' + (yBot + 22) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2B4D">M</text>';
+        html += '<text x="' + (xBot + 220) + '" y="' + (yBot + 22) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2B4D">N (MN = 4 cm)</text>';
+      } else {
+        html += '<line x1="90" y1="' + yBot + '" x2="660" y2="' + yBot + '" stroke="#0F172A" stroke-width="2.8"/>';
+        html += '<text x="645" y="' + (yBot - 10) + '" font-size="14" font-weight="800" fill="#0B2B4D">a (hoặc d)</text>';
+      }
+
+      // Quạt góc 60° tại vị trí ban đầu (xBot, yBot)
+      html += '<path d="' + sectorPath(xBot, yBot, 44, 0, 60) + '" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>';
+      html += '<text x="' + (xBot + 54) + '" y="' + (yBot - 14) + '" font-size="11.5" font-weight="800" fill="#1D4ED8">60°</text>';
+
+      // Bóng mờ ê-ke tại vị trí ban đầu (nếu đã trượt đi)
+      if (pct > 0) {
+        var gP2 = { x: xBot + 170, y: yBot };
+        var gP3 = polarPt(xBot, yBot, 85, 60);
+        html += '<polygon points="' + xBot + ',' + yBot + ' ' + gP2.x + ',' + gP2.y + ' ' + gP3.x.toFixed(1) + ',' + gP3.y.toFixed(1) + '" fill="none" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="4,3"/>';
+      }
+
+      // Ê-ke tại vị trí trượt hiện tại (xCur, yCur): Đỉnh góc 60° tại (xCur, yCur), cạnh đáy ngang dài 170px, cạnh áp thước nghiêng 60° dài 85px
+      var eP2 = { x: xCur + 170, y: yCur };
+      var eP3 = polarPt(xCur, yCur, 85, 60);
+      html += '<polygon points="' + xCur.toFixed(1) + ',' + yCur.toFixed(1) + ' ' + eP2.x.toFixed(1) + ',' + eP2.y.toFixed(1) + ' ' + eP3.x.toFixed(1) + ',' + eP3.y.toFixed(1) + '" fill="rgba(219, 234, 254, 0.72)" stroke="#1D4ED8" stroke-width="2.4"/>';
+      html += '<path d="' + sectorPath(xCur, yCur, 40, 0, 60) + '" fill="#A7F3D0" stroke="#059669" stroke-width="2"/>';
+      html += '<text x="' + (xCur + 52).toFixed(1) + '" y="' + (yCur - 12).toFixed(1) + '" font-size="11.5" font-weight="800" fill="#065F46">60°</text>';
+
+      // Đường thẳng song song b (hoặc đoạn AB = 4 cm) tại yTop = 78 khi ê-ke trượt tới đích
+      if (reached) {
+        if (isB311) {
+          html += '<line x1="140" y1="' + yTop + '" x2="660" y2="' + yTop + '" stroke="#6EE7B7" stroke-width="1.8" stroke-dasharray="5,3"/>';
+          html += '<line x1="' + xTop.toFixed(1) + '" y1="' + yTop + '" x2="' + (xTop + 220).toFixed(1) + '" y2="' + yTop + '" stroke="#059669" stroke-width="3.6"/>';
+          html += '<circle cx="' + (xTop + 220).toFixed(1) + '" cy="' + yTop + '" r="5" fill="#059669"/>';
+          html += '<text x="' + (xTop + 220).toFixed(1) + '" y="' + (yTop - 12) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">B (AB = MN = 4 cm)</text>';
+        } else {
+          html += '<line x1="90" y1="' + yTop + '" x2="660" y2="' + yTop + '" stroke="#059669" stroke-width="3"/>';
+          html += '<text x="635" y="' + (yTop - 10) + '" font-size="14" font-weight="800" fill="#059669">b // a (hoặc d\' // d)</text>';
+        }
+      }
+
+      // Điểm A cho trước trên đường yTop
+      var ptAx = isB311 ? xTop : (xTop + 95);
+      html += '<circle cx="' + ptAx.toFixed(1) + '" cy="' + yTop + '" r="5.5" fill="#FF6036" stroke="#FFFFFF" stroke-width="1.5"/>';
+      html += '<text x="' + ptAx.toFixed(1) + '" y="' + (yTop - 12) + '" text-anchor="middle" font-size="13.5" font-weight="800" fill="#E11D48">Điểm A</text>';
+
+      svg.innerHTML = html;
+
+      formulaBox.style.borderColor = '#059669';
+      formulaBox.innerHTML = isB311
+        ? 'Hai góc đồng vị cùng bằng 60° ⇒ AB // MN &nbsp;và&nbsp; Đo độ dài AB = MN = 4 cm'
+        : 'Hai góc đồng vị tạo bởi ê-ke và thước thẳng cùng bằng 60° &nbsp;⇒&nbsp; Đường thẳng b // a';
+      subNote.className = 'callout teal';
+      subNote.innerHTML = isB311
+        ? '<strong>Bài 3.11 (Trang 49):</strong> Sau khi vạch đường thẳng đi qua <span class="mono">A</span> song song với <span class="mono">MN</span>, ta dùng thước có vạch chia lấy điểm <span class="mono">B</span> trên đường thẳng đó sao cho <span class="mono">AB = MN</span>.'
+        : '<strong>Giải thích Thực hành 1 (Trang 48):</strong> Vì góc nhọn <span class="mono">60°</span> của ê-ke không đổi khi trượt dọc theo thước thẳng, nên hai đường thẳng <span class="mono">a</span> và <span class="mono">b</span> tạo với mép thước hai góc <strong>đồng vị bằng nhau</strong> (<span class="mono">60°</span>) ⇒ <span class="mono">b // a</span>.';
+
+      stepList.innerHTML =
+        '<div class="step-item ' + (pct < 30 ? 'active-cobalt' : '') + '"><span class="step-idx cobalt">B1</span><div>Đặt ê-ke sao cho một cạnh của góc nhọn <span class="mono">60°</span> trùng với đường thẳng <span class="mono">a</span>, rồi áp sát thước thẳng vào cạnh kia của góc <span class="mono">60°</span>.</div></div>' +
+        '<div class="step-item ' + (pct >= 30 && pct < 98 ? 'active-amber' : '') + '"><span class="step-idx amber">B2</span><div>Giữ cố định thước thẳng, trượt ê-ke dọc theo mép thước thẳng cho tới khi cạnh góc <span class="mono">60°</span> đi qua điểm <span class="mono">A</span>.</div></div>' +
+        '<div class="step-item ' + (reached ? 'active-teal' : '') + '"><span class="step-idx teal">B3</span><div>Vạch đường thẳng <span class="mono">b</span> theo cạnh của ê-ke đi qua <span class="mono">A</span>, ta được <span class="mono">b // a</span> (vì có hai góc đồng vị cùng bằng <span class="mono">60°</span>).' + (isB311 ? ' Sau đó đo trên <span class="mono">b</span> đoạn <span class="mono">AB = MN</span>.' : '') + '</div></div>';
+
+    } else {
+      /* THỰC HÀNH 2 (TRANG 49) & BÀI 3.10 (TRANG 49): Dùng góc vuông 90° của ê-ke trượt dọc theo thước thẳng đứng */
+      var isB310 = (t3State.task === 'b310');
+      canvasTitle.innerHTML = isB310
+        ? '<span class="title-indicator teal"></span>Bài 3.10 (Trang 49): Cho hai điểm A và B → Vẽ hai đường thẳng a qua B và b qua A cùng vuông góc với AB'
+        : '<span class="title-indicator cobalt"></span>Thực hành 2 (Trang 49): Dùng góc vuông 90° của ê-ke trượt dọc theo thước thẳng để vẽ b // a';
+      badgeTag.textContent = isB310 ? 'Bài 3.10 (Trang 49)' : 'Thực hành 2 (Trang 49)';
+
+      var xRule = 235;
+      // Thước thẳng đặt thẳng đứng dọc theo x = 235
+      html += '<rect x="' + (xRule - 24) + '" y="26" width="24" height="232" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>';
+      html += '<text x="' + (xRule - 40) + '" y="145" text-anchor="end" font-size="11.5" font-weight="800" fill="#92400E">Thước thẳng (AB)</text>';
+
+      // Đường thẳng a ở dưới (yBot = 212)
+      html += '<line x1="110" y1="' + yBot + '" x2="660" y2="' + yBot + '" stroke="#0F172A" stroke-width="2.8"/>';
+      html += '<text x="640" y="' + (yBot - 10) + '" font-size="14" font-weight="800" fill="#0B2B4D">a</text>';
+      html += '<rect x="' + xRule + '" y="' + (yBot - 16) + '" width="16" height="16" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>';
+
+      if (isB310) {
+        html += '<circle cx="' + xRule + '" cy="' + yBot + '" r="5" fill="#1D4ED8"/>';
+        html += '<text x="' + (xRule + 22) + '" y="' + (yBot + 20) + '" font-size="13" font-weight="800" fill="#1D4ED8">Điểm B (a ⊥ AB tại B)</text>';
+      }
+
+      // Ê-ke vuông tại (xRule, yCur): cạnh ngang dài 165px, cạnh đứng dài 95px
+      html += '<polygon points="' + xRule + ',' + yCur + ' ' + (xRule + 165) + ',' + yCur + ' ' + xRule + ',' + (yCur - 95) + '" fill="rgba(219, 234, 254, 0.72)" stroke="#1D4ED8" stroke-width="2.4"/>';
+      html += '<rect x="' + xRule + '" y="' + (yCur - 16) + '" width="16" height="16" fill="#A7F3D0" stroke="#059669" stroke-width="2"/>';
+      html += '<text x="' + (xRule + 56) + '" y="' + (yCur - 10) + '" font-size="12" font-weight="800" fill="#065F46">Góc vuông 90°</text>';
+
+      // Đường thẳng b đi qua A ở yTop = 78 khi ê-ke tới đích
+      if (reached) {
+        html += '<line x1="110" y1="' + yTop + '" x2="660" y2="' + yTop + '" stroke="#059669" stroke-width="3"/>';
+        html += '<text x="635" y="' + (yTop - 10) + '" font-size="14" font-weight="800" fill="#059669">b // a</text>';
+      }
+
+      var ptAx2 = isB310 ? xRule : (xRule + 125);
+      html += '<circle cx="' + ptAx2 + '" cy="' + yTop + '" r="5.5" fill="#FF6036" stroke="#FFFFFF" stroke-width="1.5"/>';
+      html += '<text x="' + (ptAx2 + 10) + '" y="' + (yTop - 12) + '" font-size="13.5" font-weight="800" fill="#E11D48">Điểm A</text>';
+
+      svg.innerHTML = html;
+
+      formulaBox.style.borderColor = '#059669';
+      formulaBox.innerHTML = isB310
+        ? 'a ⊥ AB tại B (90°) và b ⊥ AB tại A (90°) &nbsp;⇒&nbsp; Hai góc đồng vị bằng 90° &nbsp;⇒&nbsp; a // b'
+        : 'Hai góc đồng vị tạo bởi góc vuông của ê-ke cùng bằng 90° &nbsp;⇒&nbsp; b // a';
+      subNote.className = 'callout teal';
+      subNote.innerHTML = isB310
+        ? '<strong>Bài 3.10 (Trang 49):</strong> Nối đường thẳng <span class="mono">AB</span>, sau đó dùng góc vuông của ê-ke vẽ đường thẳng <span class="mono">a ⊥ AB</span> tại <span class="mono">B</span> và đường thẳng <span class="mono">b ⊥ AB</span> tại <span class="mono">A</span> thì chắc chắn <span class="mono">a // b</span>.'
+        : '<strong>Thực hành 2 (Trang 49):</strong> Dùng góc vuông <span class="mono">90°</span> của ê-ke rất thuận tiện trong thực tế vì hai đường thẳng <span class="mono">a, b</span> cùng vuông góc với mép thước thẳng.';
+
+      stepList.innerHTML =
+        '<div class="step-item ' + (pct < 30 ? 'active-cobalt' : '') + '"><span class="step-idx cobalt">B1</span><div>Đặt một cạnh góc vuông của ê-ke trùng với đường thẳng <span class="mono">a</span>, áp thước thẳng sát vào cạnh góc vuông còn lại.</div></div>' +
+        '<div class="step-item ' + (pct >= 30 && pct < 98 ? 'active-amber' : '') + '"><span class="step-idx amber">B2</span><div>Trượt ê-ke dọc theo mép thước thẳng cho đến khi cạnh góc vuông đi qua điểm <span class="mono">A</span>.</div></div>' +
+        '<div class="step-item ' + (reached ? 'active-teal' : '') + '"><span class="step-idx teal">B3</span><div>Kẻ đường thẳng <span class="mono">b</span> theo cạnh góc vuông của ê-ke đi qua <span class="mono">A</span>, ta được <span class="mono">b // a</span> (vì cùng vuông góc với mép thước thẳng).</div></div>';
+    }
+  }
+
+  /* Sự kiện Tab 3 */
+  document.querySelectorAll('[data-t3task]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      t3State.task = btn.getAttribute('data-t3task');
+      t3State.slidePct = 100;
+      document.getElementById('t3SlideSlider').value = 100;
+      document.querySelectorAll('[data-t3task]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      document.querySelectorAll('[data-t3step]').forEach(function(b) {
+        b.classList.toggle('active', parseInt(b.getAttribute('data-t3step'), 10) === 100);
+      });
+      renderTab3();
+    });
+  });
+
+  document.getElementById('t3SlideSlider').addEventListener('input', function(e) {
+    t3State.slidePct = parseInt(e.target.value, 10);
+    document.querySelectorAll('[data-t3step]').forEach(function(b) {
+      b.classList.toggle('active', parseInt(b.getAttribute('data-t3step'), 10) === t3State.slidePct);
+    });
+    renderTab3();
+  });
+
+  document.querySelectorAll('[data-t3step]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      t3State.slidePct = parseInt(btn.getAttribute('data-t3step'), 10);
+      document.getElementById('t3SlideSlider').value = t3State.slidePct;
+      document.querySelectorAll('[data-t3step]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderTab3();
+    });
+  });
+
+  /* Khởi tạo cả 3 Tab khi mở trang */
+  renderTab1();
+  renderTab2();
+  renderTab3();
+</script>
+</body>
+</html>

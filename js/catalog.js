@@ -1,0 +1,37 @@
+/* Mục lục bài học MathLab / ScienceLab: đọc HP_LESSONS (js/lessons-data.js), lọc theo lớp và từ khóa. */
+(function () {
+  'use strict';
+  var lab = document.body.dataset.lab;               // 'mathlab' | 'sciencelab'
+  var all = (window.HP_LESSONS || {})[lab] || [];
+  var base = '../modules/hpedulearn/';
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var norm = function (s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase(); };
+  var grades = [6, 7, 8, 9].filter(function (g) { return all.some(function (x) { return x.lop === g; }); });
+  var cur = 0, k = '';
+
+  $('#tabs').innerHTML = '<button type="button" role="tab" data-g="0" aria-selected="true">Tất cả <small>' + all.length + '</small></button>' +
+    grades.map(function (g) { return '<button type="button" role="tab" data-g="' + g + '" aria-selected="false">Lớp ' + g + ' <small>' + all.filter(function (x) { return x.lop === g; }).length + '</small></button>'; }).join('');
+
+  function render() {
+    var list = all.filter(function (x) { return (!cur || x.lop === cur) && (!k || norm(x.ten + ' bai ' + x.bai).indexOf(k) > -1); });
+    var html = grades.filter(function (g) { return !cur || g === cur; }).map(function (g) {
+      var items = list.filter(function (x) { return x.lop === g; });
+      if (!items.length) return '';
+      return '<section class="grade"><h2>Lớp ' + g + '</h2><ol>' + items.map(function (x) {
+        var href = base + x.path.split('/').map(encodeURIComponent).join('/');
+        return '<li><a href="' + href + '"><span class="no">' + (x.bai ? 'Bài ' + x.bai : '') + '</span><span class="t">' + esc(x.ten) + '</span>' +
+          (x.thucHanh ? '<span class="pill">Thực hành</span>' : '') + '</a></li>';
+      }).join('') + '</ol></section>';
+    }).join('');
+    $('#list').innerHTML = html || '<p class="none">Không có bài nào khớp với từ khóa.</p>';
+  }
+  $('#tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    cur = +b.dataset.g;
+    document.querySelectorAll('#tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+    render();
+  });
+  $('#lq').addEventListener('input', function (e) { k = norm(e.target.value.trim()); render(); });
+  render();
+})();

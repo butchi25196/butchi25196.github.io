@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HPEduVerse · Mô phỏng và bảo tàng 3D cho học sinh THCS</title>
+<meta name="description" content="HPEduVerse do học sinh Trường PTNT TH&THCS Hướng Phùng, Quảng Trị xây dựng: mô phỏng Toán, Khoa học tự nhiên và các bảo tàng, không gian 3D cho học sinh lớp 6 đến lớp 9.">
+<meta name="theme-color" content="#0B2B4D">
+<link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE   một trường học giới thiệu sản phẩm của học sinh: câu ngắn, nói thẳng module làm được gì, số liệu có thật
+   IDEA    sơ đồ một tòa nhà hai cánh (Learn, Explore): mỗi module một "phòng" với hình riêng lấy từ chính nội dung của nó
+   PICTURE ảnh chụp thật của Hệ Mặt Trời 3D; sơ đồ thật: đồ thị hàm số, tia sáng phản xạ, dải 37 đoạn thuyết minh, trục thời gian địa chất
+   COLOUR  bộ nhận diện v1.3: Deep Navy #0B2B4D, Coral #FF6036, trắng; màu phẳng, không gradient
+   TYPE    Be Vietnam Pro 800 cho tiêu đề (gần nét chữ logo), 400/500 cho chữ thường
+   LAYOUT  mỗi phần một màn hình; mỗi phần một bố cục khác nhau, không lặp lưới thẻ */
+:root{--navy:#0B2B4D;--navy2:#071D34;--coral:#FF6036;--coral-ink:#C7401C;--ink:#0B2B4D;--ink2:#4A5F75;--line:#E1E6EB;--mist:#F3F5F6;--wrap:1240px;--pad:max(20px,4vw);--f:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;font:17px/1.6 var(--f);color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:#fff;padding:10px 14px;border-radius:6px}
+.skip:focus{left:12px}
+/* đầu trang */
+header.nav{position:fixed;inset:0 0 auto;z-index:50;height:64px;display:flex;align-items:center;transition:background .2s,border-color .2s;border-bottom:1px solid transparent}
+header.nav .wrap{display:flex;align-items:center;gap:28px;width:100%}
+header.nav .lg img{height:32px;display:block}
+header.nav .lg .w{display:block} header.nav .lg .n{display:none}
+header.nav nav{display:flex;gap:4px;margin-left:auto}
+header.nav nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;text-decoration:none;color:#D5DEE7;font-weight:500;font-size:15px;border-radius:8px;position:relative}
+header.nav nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:9px;height:2px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+header.nav nav a:hover::after{transform:scaleX(1)}
+header.nav.solid{background:#fff;border-color:var(--line)}
+header.nav.solid nav a{color:var(--ink2)} header.nav.solid .lg .w{display:none} header.nav.solid .lg .n{display:block}
+/* nút */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid currentColor;transition:transform .12s,background .15s,color .15s}
+.btn:hover{transform:translateY(-1px)} .btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.pri:hover{background:#F0532A;border-color:#F0532A}
+.link{font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .2s;padding-bottom:2px}
+.link:hover{background-size:100% 2px}
+/* phần */
+section{position:relative;min-height:100svh;padding:120px 0 96px;display:flex;align-items:flex-start}
+section>.wrap{width:100%}
+.dark{background:var(--navy);color:#fff}
+.mist{background:var(--mist)}
+h2{font-size:clamp(34px,4.2vw,56px)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--ink2);max-width:58ch;margin-top:16px}
+.dark .lead{color:#C2CEDA}
+.where{font-size:14px;font-weight:600;color:var(--coral-ink);margin-bottom:14px}
+.dark .where{color:var(--coral)}
+/* hero */
+.hero{padding-top:128px;padding-bottom:64px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:center;min-height:calc(100svh - 192px)}
+.hero h1{font-size:clamp(38px,4.4vw,62px)}
+.hero .lead{color:#C2CEDA}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .cta .btn:not(.pri){color:#fff;border-color:#3A5A7D}
+.hero .cta .btn:not(.pri):hover{border-color:#fff}
+.shot{border-radius:12px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);border:1px solid #1C3A5B;background:#030A14}
+.shot img{display:block;width:100%;height:auto}
+.hero .shot{width:min(860px,58vw);justify-self:start}
+[data-enter]{animation:enter .7s cubic-bezier(.2,.7,.2,1) both}
+[data-enter="2"]{animation-delay:.12s}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* Learn */
+.learn .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
+.labs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--navy)}
+.lab{padding:32px 40px 8px 0;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:start}
+.lab+.lab{padding-left:40px;padding-right:0;border-left:1px solid var(--line)}
+.lab h3{font-size:34px}
+.lab .grade{font-weight:600;color:var(--coral-ink);margin-top:6px}
+.lab p{color:var(--ink2);margin-top:14px;font-size:16px}
+.lab ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.lab li{font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.lab svg{width:100%;height:auto;display:block}
+/* Explore: Hệ Mặt Trời */
+.solar .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:start}
+.solar .facts{margin-top:28px;display:grid;gap:18px}
+.solar .facts p{border-left:3px solid var(--coral);padding-left:14px;color:#D5DEE7;font-size:16px}
+.solar .facts b{color:#fff}
+.solar .shot{margin-top:8px;transition:transform .25s}
+.solar a.shot:hover{transform:translateY(-2px)}
+/* Bảo tàng HCM */
+.hcm .wrap{display:grid;grid-template-rows:auto 1fr;gap:32px}
+.hcm .head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+.hcm .total{font-size:clamp(56px,7vw,96px);font-weight:800;line-height:.95;letter-spacing:-.03em}
+.hcm .total small{display:block;font-size:17px;font-weight:500;letter-spacing:0;color:var(--ink2);margin-top:10px;line-height:1.5}
+.ribbon{position:relative}
+.ribbon .bars{display:flex;align-items:flex-end;gap:4px;height:200px;border-bottom:2px solid var(--navy)}
+.ribbon .bars i{flex:1;background:var(--navy);border-radius:3px 3px 0 0;transition:background .15s;cursor:default;position:relative}
+.ribbon .bars i.gap{flex:.6;background:none}
+.ribbon .bars i.on,.ribbon .bars i:hover{background:var(--coral)}
+.ribbon .say{display:flex;justify-content:space-between;gap:20px;margin-top:14px;font-size:15px;color:var(--ink2);min-height:26px}
+.ribbon .say b{color:var(--ink)}
+.topics{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px;color:var(--ink2)}
+.topics span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:2px}
+/* Tiền sử và Vân Kiều */
+.two .wrap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0;align-items:stretch;padding:0}
+.two{padding:0;align-items:stretch}
+.two .wrap{max-width:none}
+.pre{padding:112px var(--pad) 72px max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)))}
+.vk{background:var(--coral);color:#fff;padding:112px max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad))) 96px 48px;display:flex;flex-direction:column}
+.vk h2{font-size:clamp(34px,3.6vw,52px)}
+.vk p{margin-top:16px;font-size:17px;max-width:34ch}
+.vk .where{color:#fff;opacity:.9}
+.vk .pat{margin-top:auto;padding-top:40px}
+.vk .pat svg{width:100%;height:auto;display:block}
+.time{margin-top:32px}
+.axis{position:relative;height:130px}
+.axis .seg{position:absolute;top:44px;height:44px;background:var(--navy);border-right:2px solid #fff}
+.axis .seg.alt{background:#24486E}
+.axis .seg.none{background:var(--mist)}
+.axis .seg:hover{background:var(--coral)}
+.axis .lbl{position:absolute;top:0;font-size:13px;font-weight:600;white-space:nowrap;transform:translateX(-50%)}
+.axis .yr{position:absolute;top:96px;font-size:12.5px;color:var(--ink2);transform:translateX(-50%);white-space:nowrap}
+.axis .kpg{position:absolute;top:30px;width:3px;height:72px;background:var(--coral)}
+.axis .now{position:absolute;right:0;top:110px;font-size:12.5px;color:var(--ink2)}
+.rooms{columns:2;column-gap:40px;margin-top:22px;padding:0;list-style:none;font-size:15px;color:var(--ink2)}
+.rooms li{break-inside:avoid;padding:5px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.rooms li b{color:var(--ink);font-weight:600}
+/* hướng phát triển */
+.next .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:start}
+.road{border-top:2px solid var(--navy)}
+.road a{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .2s}
+.road a:hover{padding-left:10px}
+.road h3{font-size:22px}
+.road p{color:var(--ink2);font-size:15px;margin-top:4px}
+.road .fit{font-size:14.5px;color:var(--ink2)}
+.road .fit b{display:block;color:var(--ink);font-weight:600}
+.road .st{font-size:13px;font-weight:700;color:var(--coral-ink);border:1.5px solid currentColor;border-radius:99px;padding:4px 10px;white-space:nowrap}
+/* chân trang */
+footer.closing{background:var(--navy2);color:#C2CEDA;padding:96px 0 40px}
+footer .row1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;padding-bottom:56px;border-bottom:1px solid #1C3A5B}
+footer .row1 img{height:56px;display:block;margin-bottom:24px}
+footer .slo{font-size:clamp(28px,3vw,40px);font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.1}
+footer .row2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;font-size:14px}
+footer nav{display:flex;gap:6px 22px;flex-wrap:wrap}
+footer nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+footer nav a:hover{color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:15px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+/* hẹp */
+@media(max-width:1023px){
+  .hero .wrap,.learn .top,.solar .wrap,.hcm .head,.next .grid{grid-template-columns:1fr;gap:32px}
+  .hero .shot{width:100%}
+  .labs{grid-template-columns:1fr}.lab,.lab+.lab{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .two .wrap{grid-template-columns:1fr}.pre{padding:96px var(--pad)}.vk{padding:96px var(--pad)}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  section{padding:96px 0 64px;min-height:auto}
+  .hero{min-height:100svh;padding-top:96px;padding-bottom:32px}.hero .wrap{min-height:0;gap:28px}.hero .lead{font-size:16px}
+  header.nav nav{display:none}
+  .lab{grid-template-columns:1fr}.lab svg{max-width:240px}
+  .ribbon .bars{gap:2px;height:180px}
+  .rooms{columns:1}
+  .road a{grid-template-columns:1fr;gap:10px}
+  footer .row1{grid-template-columns:1fr}
+  .axis .lbl.sm{display:none}.axis .yr:nth-of-type(2){display:none}
+  .cta .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#learn">Bỏ qua, tới các module</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="lg" href="#top" aria-label="HPEduVerse, về đầu trang"><img class="w" src="assets/logo-white.png" alt="HPEduVerse"><img class="n" src="assets/logo-navy.png" alt="HPEduVerse"></a>
+    <nav aria-label="Các phần"><a href="#learn">HPEdu Learn</a><a href="#explore">HPEdu Explore</a><a href="#phat-trien">Hướng phát triển</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero dark">
+    <div class="wrap">
+      <div data-enter>
+        <h1>Mô phỏng và bảo tàng 3D cho học sinh THCS</h1>
+        <p class="lead">Học sinh Trường PTNT TH&amp;THCS Hướng Phùng, Quảng Trị làm HPEduVerse để các bạn lớp 6 đến lớp 9 học Toán, Khoa học tự nhiên bằng mô phỏng và đi tham quan bảo tàng, Hệ Mặt Trời ngay trên trình duyệt.</p>
+        <div class="cta"><a class="btn pri" href="#learn">Vào HPEdu Learn</a><a class="btn" href="#explore">Vào HPEdu Explore</a></div>
+      </div>
+      <div class="shot" data-enter="2"><img src="assets/he-mat-troi-kham-pha.jpg" width="1440" height="900" alt="Màn hình Hệ Mặt Trời 3D: các hành tinh trên quỹ đạo và bảng thông tin Trái Đất"></div>
+    </div>
+  </section>
+
+  <section class="learn" id="learn">
+    <div class="wrap">
+      <div class="top">
+        <div><div class="where">Nhánh thứ nhất</div><h2>HPEdu Learn</h2></div>
+        <p class="lead" style="margin:0">Mô phỏng tương tác bám chương trình giáo dục phổ thông 2018 và sách Kết nối tri thức. Học sinh tự thay đổi số liệu, quan sát kết quả và rút ra kiến thức của bài học.</p>
+      </div>
+      <div class="labs">
+        <div class="lab">
+          <div><h3>MathLab</h3><div class="grade">Toán 6–9</div>
+            <p>Mô phỏng tương tác cho các bài Toán từ lớp 6 đến lớp 9: thay số liệu và thấy kết quả đổi ngay trên hình.</p>
+            <a class="btn pri" style="margin-top:22px" href="#" data-mod="mathlab">Mở MathLab</a></div>
+          <svg viewBox="0 0 220 220" role="img" aria-label="Đồ thị hàm số y bằng x bình phương trên lưới tọa độ">
+            <g stroke="#E1E6EB" stroke-width="1"><path d="M20 20v180M45 20v180M70 20v180M95 20v180M145 20v180M170 20v180M195 20v180M20 20h180M20 45h180M20 70h180M20 95h180M20 145h180M20 170h180M20 195h180"/></g>
+            <path d="M120 20v180M20 120h180" stroke="#0B2B4D" stroke-width="2"/>
+            <path d="M57.5 20 Q120 220 182.5 20" fill="none" stroke="#FF6036" stroke-width="3"/>
+            <circle cx="120" cy="120" r="5" fill="#FF6036"/><circle cx="170" cy="45" r="5" fill="#0B2B4D"/>
+            <text x="176" y="40" font-size="12" font-weight="700" fill="#0B2B4D">(2; 4)</text><text x="196" y="114" font-size="12" fill="#4A5F75">x</text><text x="126" y="30" font-size="12" fill="#4A5F75">y</text>
+          </svg>
+        </div>
+        <div class="lab">
+          <div><h3>ScienceLab</h3><div class="grade">Khoa học tự nhiên 6–9</div>
+            <p>Thí nghiệm ảo cho ba mạch nội dung của môn Khoa học tự nhiên, làm lại bao nhiêu lần cũng được, không tốn hóa chất hay dụng cụ.</p>
+            <ul><li>PhysicsLab</li><li>ChemLab</li><li>BioLab</li></ul>
+            <a class="btn pri" style="margin-top:22px" href="#" data-mod="sciencelab">Mở ScienceLab</a></div>
+          <svg viewBox="0 0 220 220" role="img" aria-label="Sơ đồ phản xạ ánh sáng trên gương phẳng: góc tới bằng góc phản xạ">
+            <rect x="20" y="168" width="180" height="10" fill="#0B2B4D"/><path d="M20 178l10 12M45 178l10 12M70 178l10 12M95 178l10 12M120 178l10 12M145 178l10 12M170 178l10 12" stroke="#0B2B4D" stroke-width="2"/>
+            <path d="M110 40v128" stroke="#4A5F75" stroke-width="1.5" stroke-dasharray="5 5"/>
+            <path d="M40 58 L110 168" stroke="#FF6036" stroke-width="3"/><path d="M110 168 L180 58" stroke="#FF6036" stroke-width="3"/>
+            <path d="M68 100l4 -12 6 11" fill="none" stroke="#FF6036" stroke-width="2.5"/><path d="M146 101l8 -12 1 13" fill="none" stroke="#FF6036" stroke-width="2.5"/>
+            <path d="M93 141 A30 30 0 0 1 110 138" fill="none" stroke="#0B2B4D" stroke-width="2"/><path d="M110 138 A30 30 0 0 1 127 141" fill="none" stroke="#0B2B4D" stroke-width="2"/>
+            <text x="84" y="132" font-size="13" font-weight="700" fill="#0B2B4D">i</text><text x="126" y="132" font-size="13" font-weight="700" fill="#0B2B4D">i′</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="solar dark" id="explore">
+    <div class="wrap">
+      <div>
+        <div class="where">HPEdu Explore · Thiên văn và hàng không vũ trụ</div>
+        <h2>Hệ Mặt Trời 3D</h2>
+        <p class="lead">Tám hành tinh chạy trên quỹ đạo tính theo phần tử quỹ đạo của JPL, chọn ngày bất kì từ năm 1800 đến 2050 để xem hành tinh ở đâu.</p>
+        <div class="facts">
+          <p>So với thư viện thiên văn Astronomy Engine, vị trí hành tinh lệch <b>tối đa 10,3 phút cung</b>.</p>
+          <p>Hướng dẫn viên thuyết minh qua <b>17 điểm dừng</b>, phụ đề chạy theo giọng đọc.</p>
+          <p>Hành trình <b>9 viên ngọc</b>: 9 trạm, ngân hàng 144 câu hỏi, đạt 8/10 thì nhận ngọc.</p>
+        </div>
+        <a class="btn pri" style="margin-top:32px" href="#" data-mod="he-mat-troi">Vào Hệ Mặt Trời 3D</a>
+      </div>
+      <a class="shot" href="#" data-mod="he-mat-troi" aria-label="Vào Hệ Mặt Trời 3D"><img src="assets/he-mat-troi-trang-chu.jpg" width="1440" height="900" loading="lazy" alt="Trang mở đầu của Hệ Mặt Trời 3D với Trái Đất và hai nút Du hành cùng hướng dẫn viên, Khám phá tự do"></a>
+    </div>
+  </section>
+
+  <section class="hcm" id="bao-tang">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="where">HPEdu Explore · Bảo tàng và di sản</div><h2>Bảo tàng Hồ Chí Minh 3D</h2>
+          <p class="lead">Đi qua các gian trưng bày về cuộc đời Bác, từ quê hương, tuổi trẻ, những năm tìm đường cứu nước đến các kỉ vật giản dị. Mỗi điểm dừng có lời thuyết minh riêng; cuối bảo tàng có câu hỏi trắc nghiệm.</p>
+          <a class="btn pri" style="margin-top:28px" href="#" data-mod="bao-tang-hcm">Vào bảo tàng</a></div>
+        <div class="total num" id="total"></div>
+      </div>
+      <div class="ribbon">
+        <div class="bars" id="bars" role="img" aria-label="37 đoạn thuyết minh, chiều cao mỗi cột là độ dài đoạn"></div>
+        <div class="say" id="say"><span>Rê chuột lên một cột để xem độ dài đoạn thuyết minh.</span></div>
+        <div class="topics" id="topics"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="two" id="tien-su">
+    <div class="wrap">
+      <div class="pre">
+        <div class="where">HPEdu Explore · Thế giới tiền sử</div>
+        <h2>Bảo tàng Tiền sử 3D</h2>
+        <p class="lead">Từ Sảnh Xoắn ốc Thời gian, mười một cổng mở vào mười một phòng, mỗi phòng một thời kì của sự sống, từ đáy biển kỷ Cambri đến hang người tiền sử.</p>
+        <div class="time">
+          <div class="axis" id="axis"></div>
+          <ul class="rooms" id="rooms"></ul>
+        </div>
+        <a class="btn pri" style="margin-top:32px" href="#" data-mod="tien-su">Vào bảo tàng tiền sử</a>
+      </div>
+      <div class="vk">
+        <div class="where">HPEdu Explore · Khám phá Hướng Phùng</div>
+        <h2>Văn hóa Vân Kiều</h2>
+        <p>Không gian 3D giới thiệu văn hóa của đồng bào Vân Kiều, cộng đồng gắn bó với vùng đất Hướng Phùng.</p>
+        <a class="btn" style="margin-top:28px;color:#fff;align-self:flex-start" href="#" data-mod="van-kieu">Vào không gian Vân Kiều</a>
+        <div class="pat" aria-hidden="true"><svg viewBox="0 0 320 60"><g fill="none" stroke="#fff" stroke-width="3"><path d="M0 30 L20 10 L40 30 L60 10 L80 30 L100 10 L120 30 L140 10 L160 30 L180 10 L200 30 L220 10 L240 30 L260 10 L280 30 L300 10 L320 30"/><path d="M0 50 L20 30 L40 50 L60 30 L80 50 L100 30 L120 50 L140 30 L160 50 L180 30 L200 50 L220 30 L240 50 L260 30 L280 50 L300 30 L320 50" opacity=".5"/></g></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next mist" id="phat-trien">
+    <div class="wrap grid">
+      <div>
+        <h2>Hướng phát triển</h2>
+        <p class="lead">Bốn module đang ở giai đoạn nguyên mẫu: đã chạy được phần lõi để nhóm thử, số liệu có nguồn, chỗ minh họa được ghi rõ. Mỗi module lấp một chỗ còn trống trong cấu trúc của HPEduVerse.</p>
+        <a class="link" style="display:inline-block;margin-top:24px" href="https://claude.ai/artifact/M2goqjQHpNd8czwtZqAJHL">Xem các bản nguyên mẫu</a>
+      </div>
+      <div class="road">
+        <a href="https://claude.ai/artifact/M2goqjQHpNd8czwtZqAJHL"><div><h3>GeoLab</h3><p>Ngày đêm, múi giờ theo vị trí Mặt Trời thật; biểu đồ khí hậu Đông Hà, Huế, Hà Nội</p></div><div class="fit"><b>HPEdu Learn</b>bước đầu của HistoryGeoLab, Lịch sử và Địa lí 6–9</div><span class="st">Nguyên mẫu</span></a>
+        <a href="https://claude.ai/artifact/M2goqjQHpNd8czwtZqAJHL"><div><h3>DataLab</h3><p>Điểm trước và sau khi học bằng mô phỏng, tính mức tiến bộ và khoảng tin cậy</p></div><div class="fit"><b>HPEdu Core</b>đánh giá và lưu tiến độ cho MathLab, ScienceLab</div><span class="st">Nguyên mẫu</span></a>
+        <a href="https://claude.ai/artifact/M2goqjQHpNd8czwtZqAJHL"><div><h3>Địa đạo Vịnh Mốc và Thành cổ Quảng Trị</h3><p>Ba tầng địa đạo đúng độ sâu; mặt bằng Thành cổ và 81 ngày đêm năm 1972</p></div><div class="fit"><b>HPEdu Explore</b>Bảo tàng và di sản, Lịch sử 9</div><span class="st">Nguyên mẫu</span></a>
+        <a href="https://claude.ai/artifact/M2goqjQHpNd8czwtZqAJHL"><div><h3>Cấu tạo Trái Đất và Thiên tai</h3><p>Các lớp Trái Đất đúng tỉ lệ; năng lượng động đất; cấp gió, cấp bão</p></div><div class="fit"><b>HPEdu Explore</b>Trái Đất và thiên nhiên, Địa lí 6</div><span class="st">Nguyên mẫu</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="closing">
+  <div class="wrap">
+    <div class="row1">
+      <div><img src="assets/logo-white.png" alt="HPEduVerse"><div class="slo">Khám phá tri thức – Kiến tạo tương lai</div></div>
+      <nav aria-label="Chân trang"><a href="#learn">HPEdu Learn</a><a href="#explore">HPEdu Explore</a><a href="#phat-trien">Hướng phát triển</a></nav>
+    </div>
+    <div class="row2"><span>© 2026 HPEduVerse · Trường PTNT TH&amp;THCS Hướng Phùng, Quảng Trị · hpeduverse.io.vn</span><span>Học sinh thực hiện, có sử dụng công cụ AI: Gemini, Claude, ChatGPT, ElevenLabs, Suno.</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+/* Danh mục module: anh Nghia gắn đường dẫn thật vào url khi tích hợp. Để trống thì nút báo chưa gắn. */
+const MODULES = {
+  'mathlab': { name: 'MathLab', url: '' }, 'sciencelab': { name: 'ScienceLab', url: '' },
+  'bao-tang-hcm': { name: 'Bảo tàng Hồ Chí Minh 3D', url: 'modules/bao-tang-hcm/' }, 'he-mat-troi': { name: 'Hệ Mặt Trời 3D', url: 'modules/he-mat-troi/index.html' },
+  'tien-su': { name: 'Bảo tàng Tiền sử 3D', url: '/hpeduverse-rotunda-of-life/' }, 'van-kieu': { name: 'Văn hóa Vân Kiều', url: '' } };
+document.querySelectorAll('[data-mod]').forEach(a => { const m = MODULES[a.dataset.mod]; if (m && m.url) { a.href = m.url; if (/^https?:/.test(m.url)) { a.target = "_blank"; a.rel = "noopener"; } } else a.addEventListener('click', e => { e.preventDefault(); toast(`${m.name}: đường dẫn sẽ gắn khi tích hợp module.`); }); });
+let tt; function toast(t) { let d = $('.toast'); if (!d) { d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); document.body.appendChild(d); } d.textContent = t; d.hidden = false; clearTimeout(tt); tt = setTimeout(() => d.hidden = true, 2600); }
+// đầu trang đổi nền khi rời phần đầu
+const nav = $('#nav'), hero = $('.hero');
+new IntersectionObserver(([e]) => nav.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-64px 0px 0px 0px' }).observe(hero);
+
+// ---------- Bảo tàng HCM: 37 đoạn thuyết minh, thời lượng thật (giây) đo từ tệp MP3 của nhóm ----------
+const NAR = [['00', 31.4, 'Mở đầu'], ['01', 30.51, 'Tượng Bác'], ['02', 22.05], ['10', 35.16, 'Mốc thời gian'], ['11', 27.32, 'Quê hương'], ['12', 17.4, 'Tuổi trẻ'], ['13', 25.08, 'Ra đi'], ['14', 20.11],
+  ['20', 28.6], ['21', 25.89], ['22', 20.61], ['23', 20.27], ['24', 23.88, 'Thành lập Đảng'], ['25', 16.67, 'Trở về'], ['30', 47.57, 'Tủ sách'], ['31', 20.77, 'Nhật ký'], ['32', 17.01, 'Thư gửi học sinh'],
+  ['40', 14.92, 'Trồng người'], ['41', 15.96], ['42', 13.09], ['43', 20.35], ['44', 14.45, 'Nhà sàn'], ['50', 22.99], ['51', 14.45], ['52', 10.27, 'Thư Trung thu'], ['53', 10.03],
+  ['60', 16.85], ['61', 17.4, 'Ba Đình'], ['70', 18.36, 'Rạp phim'], ['80', 15.96], ['81', 9.25, 'Kế hoạch nhỏ'], ['82', 11.0, 'Trắc nghiệm'], ['90', 12.28, 'Kỷ vật'], ['91', 25.23, 'Quần áo'], ['92', 18.83, 'Dép cao su'], ['93', 20.27, 'Va li mây'], ['99', 22.28, 'Lời kết']];
+const tot = NAR.reduce((s, x) => s + x[1], 0), mx = Math.max(...NAR.map(x => x[1])), vn = (x, d = 1) => x.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d });
+$('#total').innerHTML = `${NAR.length}<small>đoạn thuyết minh, tổng ${vn(tot / 60)} phút giọng đọc, đo từ chính các tệp âm thanh của bảo tàng.</small>`;
+let prev = NAR[0][0][0], html = '';
+NAR.forEach((n, i) => { if (n[0][0] !== prev) { html += '<i class="gap" aria-hidden="true"></i>'; prev = n[0][0]; } html += `<i data-i="${i}" style="height:${n[1] / mx * 100}%"></i>`; });
+$('#bars').innerHTML = html;
+['pointerover', 'click'].forEach(ev => $('#bars').addEventListener(ev, e => { const b = e.target.closest('[data-i]'); if (!b) return; const n = NAR[b.dataset.i];
+  $('#bars').querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  $('#say').innerHTML = `<span><b>Đoạn ${n[0]}${n[2] ? ' · ' + n[2] : ''}</b></span><span class="num">${vn(n[1])} giây</span>`; }));
+$('#topics').innerHTML = NAR.filter(n => n[2] && !['Mở đầu', 'Lời kết', 'Trắc nghiệm', 'Mốc thời gian'].includes(n[2])).map(n => `<span>${n[2]}</span>`).join('');
+
+// ---------- Bảo tàng Tiền sử: phòng trưng bày trên trục thời gian (triệu năm trước, ranh giới theo ICS) ----------
+const T0 = 538.8, x = t => (T0 - t) / T0 * 100;
+const SEG = [[538.8, 485.4, 'Cambri', 1], [485.4, 358.9, 'Ocđôvic – Đêvôn', 0, 'none'], [358.9, 298.9, 'Than Đá', 2], [298.9, 251.9, 'Permi', 3], [251.9, 201.4, 'Tam Điệp', 4], [201.4, 145, 'Jura', 5], [145, 66, 'Phấn Trắng', 6], [66, 0, 'Tân Sinh', 0, 'none']];
+let ax = '';
+SEG.forEach((s, i) => { ax += `<div class="seg ${s[4] || (i % 2 ? 'alt' : '')}" style="left:${x(s[0])}%;width:${x(s[1]) - x(s[0])}%" title="${s[2]}: ${vn(s[0])} – ${vn(s[1])} triệu năm trước"></div>`;
+  ax += `<span class="lbl${s[4] || ![1, 6].includes(s[3]) ? ' sm' : ''}" style="left:${(x(s[0]) + x(s[1])) / 2}%;${s[4] ? 'color:#4A5F75;font-weight:500' : ''}">${s[2]}</span>`; });
+[538.8, 251.9, 66].forEach(t => ax += `<span class="yr num" style="left:${x(t)}%${t === 538.8 ? ';transform:none' : ''}">${vn(t, t % 1 ? 1 : 0)} tr. năm</span>`);
+ax += `<span class="kpg" style="left:${x(66)}%" title="66 triệu năm trước: tiểu hành tinh va chạm, khủng long không phải chim tuyệt chủng"></span><span class="now">nay</span>`;
+$('#axis').innerHTML = ax;
+const ROOMS = [['Biển Cambri', '538,8–485,4'], ['Rừng Than Đá', '358,9–298,9'], ['Kỷ Permi', '298,9–251,9'], ['Kỷ Tam Điệp', '251,9–201,4'], ['Kỷ Jura', '201,4–145'], ['Kỷ Phấn Trắng', '145–66'],
+  ['Đại dương Tiền sử', 'Trung Sinh, Tân Sinh'], ['Bầu trời Trung Sinh', 'Jura – Phấn Trắng'], ['Ngày tận thế', '66'], ['Kỷ Băng Hà', '2,58–0,01'], ['Hang Người Tiền sử', 'khoảng 4 – 0,004']];
+$('#rooms').innerHTML = ROOMS.map(r => `<li><b>${r[0]}</b><span class="num">${r[1]}</span></li>`).join('');
+}
+</script>
+</body>
+</html>
