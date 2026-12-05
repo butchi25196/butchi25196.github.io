@@ -8,10 +8,11 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var norm = function (s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase(); };
   var grades = [6, 7, 8, 9].filter(function (g) { return all.some(function (x) { return x.lop === g; }); });
-  var cur = 0, k = '';
+  // Vào thẳng một lớp bằng địa chỉ #lop-7
+  var m = /lop-(\d)/.exec(location.hash), cur = m && grades.indexOf(+m[1]) > -1 ? +m[1] : 0, k = '';
 
-  $('#tabs').innerHTML = '<button type="button" role="tab" data-g="0" aria-selected="true">Tất cả <small>' + all.length + '</small></button>' +
-    grades.map(function (g) { return '<button type="button" role="tab" data-g="' + g + '" aria-selected="false">Lớp ' + g + ' <small>' + all.filter(function (x) { return x.lop === g; }).length + '</small></button>'; }).join('');
+  $('#tabs').innerHTML = '<button type="button" role="tab" data-g="0" aria-selected="' + (!cur) + '">Tất cả <small>' + all.length + '</small></button>' +
+    grades.map(function (g) { return '<button type="button" role="tab" data-g="' + g + '" aria-selected="' + (g === cur) + '">Lớp ' + g + ' <small>' + all.filter(function (x) { return x.lop === g; }).length + '</small></button>'; }).join('');
 
   function render() {
     var list = all.filter(function (x) { return (!cur || x.lop === cur) && (!k || norm(x.ten + ' bai ' + x.bai).indexOf(k) > -1); });
@@ -29,6 +30,7 @@
   $('#tabs').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     cur = +b.dataset.g;
+    history.replaceState(null, '', cur ? '#lop-' + cur : location.pathname);
     document.querySelectorAll('#tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
     render();
   });

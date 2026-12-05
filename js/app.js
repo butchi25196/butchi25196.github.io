@@ -15,41 +15,81 @@
     clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
 
-  /* Thẻ module */
-  function card(m) {
-    var ok = done(m);
-    var btn = ok
-      ? '<a class="open" href="' + esc(m.duongDan) + '" data-open="' + esc(m.id) + '" aria-label="Mở ' + esc(m.ten) + '">Mở <span aria-hidden="true">→</span></a>'
-      : '<button class="open" type="button" disabled aria-disabled="true" data-soon="' + esc(m.id) + '">Chưa mở</button>';
-    return '<li><article class="card' + (ok ? '' : ' is-soon') + '" data-id="' + esc(m.id) + '">' +
-      (ok ? '' : '<span class="badge-soon">Sắp ra mắt</span>') +
-      '<div class="thumb"><img src="' + esc(m.anh) + '" width="640" height="400" loading="lazy" decoding="async" alt=""></div>' +
+  var LESSONS = window.HP_LESSONS || {};
+  var ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* Lối vào theo lớp cho MathLab/ScienceLab: số bài thật từ lessons-data.js */
+  function gradeLinks(m) {
+    var ls = LESSONS[m.id]; if (!ls) return '';
+    return '<div class="grades" aria-label="Vào theo lớp">' + [6, 7, 8, 9].map(function (g) {
+      var n = ls.filter(function (x) { return x.lop === g; }).length;
+      return n ? '<a href="' + esc(m.duongDan) + '#lop-' + g + '">Lớp ' + g + ' <small>' + n + ' bài</small></a>' : '';
+    }).join('') + '</div>';
+  }
+
+  /* Thẻ lớn cho module đã hoàn thành: ảnh, 3 con số, 3 tính năng */
+  function featureCard(m) {
+    return '<li><article class="card fcard" data-id="' + esc(m.id) + '">' +
+      '<a class="thumb" href="' + esc(m.duongDan) + '" data-open="' + esc(m.id) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(m.anh) + '" width="640" height="400" loading="lazy" decoding="async" alt=""></a>' +
       '<div class="body">' +
-        '<div class="tags"><span class="tag">' + esc(m.loai) + '</span><span class="tag grade">' + esc(m.khoiLop) + '</span></div>' +
+        '<div class="tags"><span class="tag">' + esc(m.loai) + '</span><span class="tag grade">' + esc(m.khoiLop) + '</span><span class="tag grade">' + esc(m.mon) + '</span></div>' +
         '<h3>' + esc(m.ten) + '</h3>' +
         '<p class="desc">' + esc(m.moTa) + '</p>' +
-        '<div class="foot"><span class="status">' + (ok ? 'Đã hoàn thành' : 'Đang phát triển') + '</span>' + btn + '</div>' +
+        (m.soLieu ? '<dl class="nums">' + m.soLieu.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+        (m.tinhNang ? '<ul class="feats">' + m.tinhNang.map(function (t) { return '<li>' + ICON + '<span>' + esc(t) + '</span></li>'; }).join('') + '</ul>' : '') +
+        gradeLinks(m) +
+        '<div class="foot"><span class="status">Đã hoàn thành</span>' +
+        '<a class="open" href="' + esc(m.duongDan) + '" data-open="' + esc(m.id) + '" aria-label="Mở ' + esc(m.ten) + '">Mở <span aria-hidden="true">→</span></a></div>' +
+      '</div></article></li>';
+  }
+
+  /* Thẻ gọn cho module sắp ra mắt: mờ nhẹ, nút khóa, không liên kết */
+  function soonCard(m) {
+    return '<li><article class="card scard is-soon" data-id="' + esc(m.id) + '">' +
+      '<div class="thumb"><img src="' + esc(m.anh) + '" width="640" height="400" loading="lazy" decoding="async" alt=""></div>' +
+      '<div class="body"><span class="badge-soon">Sắp ra mắt</span>' +
+        '<h3>' + esc(m.ten) + '</h3><p class="desc">' + esc(m.moTa) + '</p>' +
+        '<div class="foot"><span class="tag grade">' + esc(m.khoiLop) + '</span><button class="open" type="button" disabled aria-disabled="true">Chưa mở</button></div>' +
       '</div></article></li>';
   }
 
   ['learn', 'explore'].forEach(function (g) {
     var list = MODS.filter(function (m) { return m.nhom === g; });
-    // Module hoàn thành đứng trước, sắp ra mắt đứng sau
-    list.sort(function (a, b) { return (done(b) ? 1 : 0) - (done(a) ? 1 : 0); });
-    $('[data-grid="' + g + '"]').innerHTML = list.map(card).join('');
-    var n = list.filter(done).length;
-    $('[data-count="' + g + '"]').textContent = n + ' đã hoàn thành · ' + (list.length - n) + ' sắp ra mắt';
+    $('[data-grid="' + g + '"]').innerHTML = list.filter(done).map(featureCard).join('');
+    var soon = list.filter(function (m) { return !done(m); });
+    $('[data-soon="' + g + '"]').innerHTML = soon.map(soonCard).join('');
+    $('[data-soon-title="' + g + '"]').hidden = !soon.length;
   });
 
-  /* Sơ đồ hệ sinh thái ở hero */
-  $('#eco').innerHTML = ['learn', 'explore'].map(function (g) {
-    var items = MODS.filter(function (m) { return m.nhom === g; }).map(function (m) {
-      return done(m)
-        ? '<li><a href="' + esc(m.duongDan) + '" data-open="' + esc(m.id) + '">' + esc(m.ten) + '<small>' + esc(m.loai) + '</small></a></li>'
-        : '<li><span>' + esc(m.ten) + '<small>Sắp ra mắt</small></span></li>';
-    }).join('');
-    return '<div class="eco-col ' + g + '"><h2><i></i>' + NHOM[g] + '</h2><ul class="eco-list">' + items + '</ul></div>';
-  }).join('');
+  /* Khối hai nhánh ngay dưới hero */
+  var TAG = { learn: 'Học tập tương tác', explore: 'Khám phá tri thức' };
+  var CAU = {
+    learn: 'Mô phỏng bám theo từng bài SGK. Học sinh tự kéo, đo, chỉnh thông số để hiểu khái niệm, rồi làm kiểm tra nhanh.',
+    explore: 'Bảo tàng và không gian 3D đi lại như thật: hiện vật, thuyết minh, hành trình câu hỏi và chứng nhận.'
+  };
+  var totalLessons = Object.keys(LESSONS).reduce(function (n, k) { return n + LESSONS[k].length; }, 0);
+  var countOk = function (g) { return MODS.filter(function (m) { return m.nhom === g && done(m); }).length; };
+  var countSoon = function (g) { return MODS.filter(function (m) { return m.nhom === g && !done(m); }).length; };
+  var BRANCH_NUMS = {
+    learn: [[totalLessons, 'trang mô phỏng'], ['6–9', 'khối lớp'], [countOk('learn'), 'phòng lab đang mở']],
+    explore: [[countOk('explore'), 'không gian 3D đang mở'], ['20', 'phòng trưng bày 3D'], [countSoon('explore'), 'không gian sắp ra mắt']]
+  };
+  ['learn', 'explore'].forEach(function (g) {
+    var list = MODS.filter(function (m) { return m.nhom === g; });
+    $('#branch-' + g).innerHTML = '<div class="branch-in">' +
+      '<div class="lockup"><p class="name">HPEdu ' + (g === 'learn' ? 'Learn' : 'Explore') + '</p><i></i><p>' + TAG[g] + '</p></div>' +
+      '<p class="say">' + CAU[g] + '</p>' +
+      '<dl class="nums">' + BRANCH_NUMS[g].map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<ul class="chips">' + list.map(function (m) {
+        return done(m) ? '<li><a href="' + esc(m.duongDan) + '" data-open="' + esc(m.id) + '">' + esc(m.ten) + '</a></li>' : '<li><span>' + esc(m.ten) + ' · sắp ra mắt</span></li>';
+      }).join('') + '</ul>' +
+      '<a class="btn ' + (g === 'learn' ? 'btn-navy' : 'btn-primary') + '" href="#' + g + '">Xem HPEdu ' + (g === 'learn' ? 'Learn' : 'Explore') + ' <span aria-hidden="true">↓</span></a>' +
+    '</div>';
+  });
+
+  /* Con số ở hero */
+  $('#hero-stats').innerHTML = [[totalLessons, 'trang mô phỏng Toán, KHTN'], [countOk('explore'), 'không gian 3D'], [MODS.filter(done).length, 'module đang dùng được']]
+    .map(function (x) { return '<li><b>' + x[0] + '</b> ' + esc(x[1]) + '</li>'; }).join('');
 
   /* Lộ trình */
   ['hoan-thanh', 'sap-ra-mat'].forEach(function (st) {
@@ -124,5 +164,5 @@
   if (c.email) rows.push('<li><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></li>');
   if (c.facebook) rows.push('<li><a href="' + esc(c.facebook) + '" rel="noopener">Facebook</a></li>');
   $('#contact').innerHTML = rows.join('');
-  $('#copyright').textContent = '© ' + new Date().getFullYear() + ' ' + SITE.ten + ' · Năm học ' + SITE.namHoc;
+  $('#copyright').textContent = '© ' + new Date().getFullYear() + ' ' + SITE.ten;
 })();

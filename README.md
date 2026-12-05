@@ -23,17 +23,23 @@ Phát hiện:
 - **Xung đột:** các module dùng chung một tên miền nên chung localStorage. Các module dùng tiền tố khác nhau (Hệ Mặt Trời `hpev:`, Vân Kiều `vk.`/`hpedu.vk`, ScienceLab `HPEDU_KHTN…`), chưa thấy trùng khóa trong phần đã dò. Bảo tàng HCM đã rút gọn mã nên chưa dò hết.
 - **Đường dẫn:** tất cả module dùng đường dẫn tương đối nên chạy được trong thư mục con. Riêng Bảo tàng HCM tải three.js từ cdnjs/jsdelivr, cần có mạng.
 
-## 2. Sơ đồ trang chủ
+## 2. Sơ đồ trang chủ (bản 2: hai nhánh rõ rệt)
 
 ```
 Header cố định: logo · Learn · Explore · Giới thiệu dự án · Liên hệ · ô tìm module (phím /)
-Hero (≤ nửa màn hình): tên, 1 câu, [Bắt đầu học] [Khám phá 3D] · sơ đồ 10 module (chỉ trên máy tính)
-HPEdu Learn   : 4 thẻ (2 hoàn thành, 2 sắp ra mắt)         → learn/mathlab.html, learn/sciencelab.html (mục lục bài)
-HPEdu Explore : 6 thẻ (4 hoàn thành, 2 sắp ra mắt)
-Giới thiệu dự án: mục tiêu nghiên cứu · nhóm tác giả · công nghệ và công cụ AI
-Lộ trình phát triển: Đã hoàn thành | Đang phát triển (tự sinh từ cấu hình)
-Footer: liên hệ · truy cập nhanh · © năm · năm học
+Hero (khoảng nửa màn hình): tên, 1 câu, 3 con số tổng, [Bắt đầu học] [Khám phá 3D] · 4 ảnh chụp module
+Hai nhánh, đặt cạnh nhau:
+  ┌ HPEdu Learn (nền sáng, nhấn coral) ┐┌ HPEdu Explore (nền navy, nhấn xanh) ┐
+  │ Học tập tương tác · 3 con số       ││ Khám phá tri thức · 3 con số         │
+  │ các module · nút vào khu Learn     ││ các module · nút vào khu Explore     │
+  └────────────────────────────────────┘└──────────────────────────────────────┘
+Khu HPEdu Learn (nền trắng): thẻ lớn MathLab, ScienceLab (3 con số, 3 tính năng, lối vào Lớp 6/7/8/9)
+                             → Sắp ra mắt: GeoLab, DataLab (thẻ gọn, mờ, nút khóa)
+Khu HPEdu Explore (nền navy): 4 thẻ lớn (3 con số, 3 tính năng) → Sắp ra mắt: Vịnh Mốc, Trái Đất
+Giới thiệu dự án · Lộ trình phát triển · Footer
 ```
+
+Mọi con số trên trang lấy từ dữ liệu thật: số bài đếm từ `js/lessons-data.js`; số phòng, hiện vật, đoạn thuyết minh, câu hỏi, mô hình lấy từ chính giao diện và tài liệu của từng module (ghi trong `soLieu` ở `js/modules.js`).
 
 ## 3. Cấu trúc thư mục
 
@@ -84,13 +90,25 @@ Khoảng cách theo bội số 8px (--s1 … --s10), bo góc 8/12px, một kiể
 5. Ảnh xem trước là ảnh chụp thật của từng module, WebP, lazy-loading, có kích thước cố định.
 6. Mọi module mở cùng tab; nút đổi sang "Đang mở…" khi bấm.
 7. Không ghi tên trường trên trang chủ.
+8. Bản 2: thêm khối hai nhánh Learn/Explore dưới hero; khu Learn nền trắng, khu Explore nền navy; module hoàn thành hiện thẻ lớn có số liệu, tính năng, lối vào theo lớp (mở thẳng mục lục `learn/mathlab.html#lop-7`); module sắp ra mắt gom vào hàng thẻ gọn riêng.
 
 ## 7. Thêm module mới / chuyển sang "hoàn thành"
 1. Chép module vào `modules/<id>/` (hoặc dùng repo riêng + GitHub Pages, đường dẫn `/<tên-repo>/`).
 2. Chụp ảnh màn hình, lưu `assets/thumbs/<id>.webp` cỡ 640×400.
 3. Mở `js/modules.js`:
-   - Module mới: thêm một khối `{ id, nhom, ten, loai, khoiLop, mon, moTa, anh, duongDan, trangThai }`.
+   - Module mới: thêm một khối `{ id, nhom, ten, loai, khoiLop, mon, moTa, soLieu, tinhNang, anh, duongDan, trangThai }`.
+     `soLieu` là 3 cặp [số, nhãn], `tinhNang` là 3 câu ngắn; chỉ ghi số liệu có thật.
    - Module đã có: đổi `trangThai: 'sap-ra-mat'` thành `'hoan-thanh'` và điền `duongDan`.
 4. Lưu lại. Thẻ, sơ đồ, lộ trình và tìm kiếm tự cập nhật.
 
 Thêm bài Learn: chép tệp vào `modules/hpedulearn/…` rồi thêm một dòng `{ lop, bai, ten, thucHanh, path }` vào `js/lessons-data.js`.
+
+## 9. Nút "Về trang chủ" trên mọi trang con (05/12/2026)
+
+- Tệp dùng chung: `js/ve-trang-chu.js`. Gắn bằng một dòng trước `</body>`:
+  `<script src="../../js/ve-trang-chu.js" data-home="../../index.html" data-pos="bl" defer></script>`
+  (đường dẫn tương đối tính từ trang con; với bài học sâu hơn thì thêm `../`).
+- Vị trí: `data-pos` = `bl` | `br` | `tl` | `tr`, lệch `data-x`/`data-y` (px); trên điện thoại (≤767px) dùng `data-pos-m`, `data-x-m`, `data-y-m`.
+- Đã gắn: 155 trang bài học HPEduLearn (71 Toán + 77 KHTN + 7 bản cũ KHTN 9), Hệ Mặt Trời (dưới trái, điện thoại cách đáy 84px để tránh thanh thời gian), Bảo tàng HCM (dưới trái; điện thoại góc trên phải), Văn hóa Vân Kiều và trang 404 của nó (dưới phải). Trang mục lục MathLab/ScienceLab có sẵn nút "← Trang chủ".
+- Chưa gắn: Bảo tàng Tiền sử (repo riêng hpeduverse-rotunda-of-life, cần sửa trong repo đó).
+- Đã bỏ dòng "Năm học 2026–2027" khỏi trang chủ (trường `namHoc` trong js/modules.js và chân trang).
