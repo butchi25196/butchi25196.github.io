@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse · MathLab — Toán 6 · KNTT · Bài 30: Làm tròn và ước lượng</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STRICT BRAND NAV vs. MATHLAB SUBJECT PALETTE
+       Flat Geometric Minimalist · ZERO Gradients · 100% Offline-First
+       ========================================================================= */
+    :root {
+      /* --- EXCLUSIVE TOP NAVIGATION BRAND TOKENS --- */
+      --nav-navy: #0B2B4D;
+      --nav-border: #163E68;
+      --nav-coral: #FF6036;
+      --nav-white: #FFFFFF;
+      --nav-muted: #CBD5E1;
+
+      /* --- MATHLAB WORKSPACE & SUBJECT PALETTE --- */
+      --bg-canvas: #F8FAFC;
+      --bg-sub: #F1F5F9;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+
+      /* Subject Accents */
+      --cobalt: #2563EB;
+      --cobalt-hover: #1D4ED8;
+      --cobalt-soft: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --rose: #E11D48;
+      --rose-dark: #BE123C;
+      --rose-soft: #FFF1F2;
+      --rose-border: #FECDD3;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      /* 24px × 24px technical graph paper via flat SVG pattern (ZERO gradients) */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%23E3EAF3' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 24px 24px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 1024px) {
+      html, body {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    button, input, select { font-family: inherit; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       2. TOP NAVIGATION BAR (56px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= */
+    .hpedu-nav {
+      flex-shrink: 0;
+      height: 56px;
+      background-color: var(--nav-navy);
+      color: var(--nav-white);
+      border-bottom: 2px solid var(--nav-border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .hpedu-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .hpedu-logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background-color: var(--nav-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-wordmark {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+      flex-shrink: 0;
+    }
+    .hpedu-wordmark .wm-coral { color: var(--nav-coral); }
+    .hpedu-wordmark .wm-white { color: var(--nav-white); }
+
+    .hpedu-nav-sep {
+      width: 1px;
+      height: 20px;
+      background-color: rgba(203, 213, 225, 0.34);
+      flex-shrink: 0;
+    }
+
+    .hpedu-lesson-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--nav-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hpedu-lesson-tag .hi-coral { color: var(--nav-coral); }
+
+    .hpedu-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hpedu-tabs::-webkit-scrollbar { display: none; }
+
+    .hpedu-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background-color: rgba(255, 255, 255, 0.07);
+      color: var(--nav-muted);
+      font-size: 0.79rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.13s ease, color 0.13s ease, border-color 0.13s ease;
+    }
+
+    .hpedu-tab:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--nav-white);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .hpedu-tab.active {
+      background-color: var(--nav-coral);
+      border-color: var(--nav-coral);
+      color: var(--nav-white);
+      font-weight: 700;
+    }
+
+    .hpedu-reset-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--nav-white);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hpedu-reset-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 1240px) {
+      .hpedu-lesson-tag { max-width: 215px; }
+    }
+
+    @media (max-width: 1023px) {
+      .hpedu-nav {
+        height: auto;
+        min-height: 56px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hpedu-nav-right { width: 100%; justify-content: space-between; }
+      .hpedu-tabs { flex: 1; }
+      .hpedu-tab { flex: 1 1 auto; padding: 8px 9px; font-size: 0.76rem; }
+      .hpedu-lesson-tag { max-width: none; font-size: 0.74rem; }
+    }
+
+    /* =========================================================================
+       3. FULL-VIEWPORT WORKSPACE (350px-385px LEFT CONTROLS + 1fr RIGHT STAGE)
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+    }
+
+    .tab-panel {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 1024px) {
+      .tab-panel {
+        grid-template-columns: clamp(345px, 29vw, 385px) 1fr;
+        overflow: hidden;
+      }
+    }
+
+    .ctrl-pane {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .stage-pane {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .ctrl-pane, .stage-pane {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #CBD5E1 transparent;
+      }
+    }
+
+    .sec-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 4px;
+    }
+
+    .divider {
+      height: 1.5px;
+      background-color: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. SHARED FLAT MATHLAB CONTROLS
+       ========================================================================= */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--bg-sub);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-group.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .seg-btn {
+      padding: 6px 5px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .seg-btn:hover:not(.active) { color: var(--cobalt); }
+    .seg-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+    .btn-emerald:hover:not(:disabled) { background-color: var(--emerald-dark); }
+
+    .btn-amber {
+      background-color: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+    .btn-amber:hover:not(:disabled) { background-color: var(--amber-dark); }
+
+    .btn-rose {
+      background-color: var(--rose);
+      border-color: var(--rose);
+      color: #FFFFFF;
+    }
+    .btn-rose:hover:not(:disabled) { background-color: var(--rose-dark); }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--cobalt-soft);
+      border-color: var(--cobalt);
+    }
+
+    .btn-ghost {
+      background-color: var(--bg-sub);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #E2E8F0;
+      color: var(--ink);
+    }
+
+    .btn-sm { padding: 5px 8px; font-size: 0.74rem; }
+
+    .pill {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+    .pill.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .preset-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .preset-stack .pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      text-align: left;
+    }
+    .pill .p-sub {
+      font-size: 0.68rem;
+      opacity: 0.85;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .param-box {
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .param-name {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .val-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      min-width: 44px;
+      text-align: center;
+    }
+    .val-pill.vp-indigo  { background-color: var(--indigo); }
+    .val-pill.vp-emerald { background-color: var(--emerald); }
+    .val-pill.vp-amber   { background-color: var(--amber); }
+    .val-pill.vp-rose    { background-color: var(--rose); }
+
+    .num-input-full {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-align: right;
+    }
+    .num-input-full:focus {
+      outline: none;
+      border-color: var(--cobalt);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      height: 6px;
+      margin: 0;
+    }
+
+    /* Hero Bar, Stage & Callout */
+    .hero-bar {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .hero-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .hp-emerald { background-color: var(--emerald); color: #FFFFFF; }
+    .hp-cobalt  { background-color: var(--cobalt); color: #FFFFFF; }
+    .hp-indigo  { background-color: var(--indigo); color: #FFFFFF; }
+    .hp-amber   { background-color: var(--amber); color: #FFFFFF; }
+    .hp-rose    { background-color: var(--rose); color: #FFFFFF; }
+
+    .svg-stage-wrap {
+      flex: 1;
+      min-height: 205px;
+      background-color: var(--bg-canvas);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    .callout {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.44;
+    }
+    .callout.is-emerald { border-color: var(--emerald-border); background-color: var(--emerald-soft); color: var(--emerald-dark); }
+    .callout.is-indigo  { border-color: var(--indigo-border); background-color: var(--indigo-soft); color: var(--indigo-dark); }
+    .callout.is-amber   { border-color: var(--amber-border); background-color: var(--amber-soft); color: var(--amber-dark); }
+    .callout.is-rose    { border-color: var(--rose-border); background-color: var(--rose-soft); color: var(--rose-dark); }
+
+    /* =========================================================================
+       5. TAB 1A: DIGIT SCANNER CARDS & TAB 1B: MULTI-LEVEL COMPARISON TABLE
+       ========================================================================= */
+    .digit-scanner-box {
+      flex-shrink: 0;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+    }
+
+    .digit-strip {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding: 4px 6px;
+    }
+
+    .d-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-width: 38px;
+      padding: 5px 6px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .d-card:hover { border-color: var(--cobalt); transform: translateY(-2px); }
+    .d-card.is-target {
+      border: 2.5px solid var(--cobalt);
+      background-color: var(--cobalt-soft);
+      box-shadow: 0 0 0 2px var(--cobalt-border);
+    }
+    .d-card.is-judge {
+      border: 2.5px solid var(--amber);
+      background-color: var(--amber-soft);
+      box-shadow: 0 0 0 2px var(--amber-border);
+    }
+    .d-card.is-dropped {
+      opacity: 0.45;
+      border-style: dashed;
+    }
+    .d-card.is-comma {
+      min-width: 22px;
+      border-color: var(--amber-border);
+      background-color: var(--amber-soft);
+      cursor: default;
+    }
+    .d-card.is-comma:hover { transform: none; }
+
+    .d-role {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      height: 13px;
+      line-height: 13px;
+      color: var(--ink-muted);
+    }
+    .d-card.is-target .d-role { color: var(--cobalt); }
+    .d-card.is-judge .d-role  { color: var(--amber-dark); }
+
+    .d-char {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .d-card.is-target .d-char { color: var(--cobalt); }
+    .d-card.is-judge .d-char  { color: var(--amber-dark); }
+
+    .d-place {
+      font-size: 0.61rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Multi-level Table (Tab 1B) */
+    .multi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .multi-table th, .multi-table td {
+      border: 1px solid var(--border-soft);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    .multi-table th {
+      background-color: var(--bg-sub);
+      font-weight: 800;
+      color: var(--ink-secondary);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+    .multi-table td.col-res {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      background-color: var(--emerald-soft);
+    }
+
+    /* =========================================================================
+       6. TAB 2: ESTIMATION WORKBENCH & ERROR DETECTOR
+       ========================================================================= */
+    .est-compare-grid {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    @media (min-width: 780px) {
+      .est-compare-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .est-card {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.82rem;
+    }
+    .est-card.ec-exact {
+      border-color: var(--emerald-border);
+      background-color: var(--emerald-soft);
+    }
+    .ec-head {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--cobalt);
+    }
+    .est-card.ec-exact .ec-head { color: var(--emerald-dark); }
+    .ec-line { font-weight: 700; color: var(--ink); }
+    .ec-big {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--cobalt);
+    }
+    .est-card.ec-exact .ec-big { color: var(--emerald-dark); }
+
+    .trap-detector-box {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--rose-border);
+      background-color: var(--rose-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .trap-q {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--rose-dark);
+    }
+
+    /* =========================================================================
+       7. TAB 3: SUPERMARKET RECEIPT & ITEMS
+       ========================================================================= */
+    .receipt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .receipt-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .receipt-item input[type="checkbox"] {
+      accent-color: var(--emerald);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       8. FIXED 1-LINE FOOTER (28px)
+       ========================================================================= */
+    .hpedu-footer {
+      flex-shrink: 0;
+      height: 28px;
+      background-color: var(--surface);
+      border-top: 1.5px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR (56px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= -->
+  <header class="hpedu-nav">
+    <div class="hpedu-brand">
+      <div class="hpedu-logo-badge" aria-hidden="true">
+        <!-- LOCKED OFFICIAL VECTOR LOGO: HP_Symbol_Navy_Coral -->
+        <svg viewBox="0 0 450 500" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 102 108 L 28 151 L 28 386 L 221 497 L 414 386 L 414 148 L 366 120 L 336 138 L 380 163 L 380 366 L 221 458 L 62 366 L 62 170 L 130 130 Z" fill="#0B2B4D" />
+          <polygon points="225,18 358,95 225,171 92,95" fill="#0B2B4D" />
+          <path d="M 320 110 L 332 103 L 335 152 L 338 158 L 340 190 L 316 190 L 318 158 L 321 152 Z" fill="#0B2B4D" />
+          <polygon points="151,148 221,188 221,231 151,191" fill="#FF6036" />
+          <polygon points="223,188 294,148 294,191 223,231" fill="#0B2B4D" />
+          <polygon points="88,187 126,165 126,284 179,284 179,227 216,249 216,437 179,415 179,324 126,324 126,383 88,361" fill="#0B2B4D" />
+          <path fill-rule="evenodd" d="M 224 249 L 330 199 L 360 217 L 360 321 L 329 348 L 263 348 L 263 414 L 224 436 Z M 272 269 L 321 241 L 321 307 L 272 307 Z" fill="#FF6036" />
+        </svg>
+      </div>
+      <span class="hpedu-wordmark"><span class="wm-coral">HPEdu</span><span class="wm-white">Verse</span></span>
+      <span class="hpedu-nav-sep" aria-hidden="true"></span>
+      <span class="hpedu-lesson-tag"><span class="hi-coral">MathLab</span> · Toán 6 · Bài 30: Làm tròn và ước lượng</span>
+    </div>
+
+    <div class="hpedu-nav-right">
+      <nav class="hpedu-tabs" role="tablist" aria-label="Các mô phỏng Bài 30">
+        <button type="button" role="tab" class="hpedu-tab active" data-tab="tab1" aria-selected="true">1. Làm tròn số nguyên &amp; thập phân</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab2" aria-selected="false">2. Ước lượng phép tính</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab3" aria-selected="false">3. Vận dụng thực tế</button>
+      </nav>
+      <button type="button" class="hpedu-reset-btn" id="globalResetBtn" title="Đặt lại toàn bộ bài học" aria-label="Đặt lại">↻</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       FULL-VIEWPORT WORKSPACE (MATHLAB SUBJECT PALETTE ONLY)
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: LÀM TRÒN SỐ NGUYÊN & SỐ THẬP PHÂN (HĐ1–4, VD1–2, LT1–2)
+         ======================================================================= -->
+    <section id="tab1" class="tab-panel" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 1">
+            <button type="button" class="seg-btn active t1-sub-btn" data-sub="scanner">1A. Soi hàng &amp; Trục số</button>
+            <button type="button" class="seg-btn t1-sub-btn" data-sub="multi">1B. Làm tròn nhiều cấp độ</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 1A: SINGLE PLACE ROUNDING SCANNER -->
+        <div id="t1CtrlScanner" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">1. Ví dụ chuẩn SGK (HĐ1–4, VD1–2, LT1–2 — tr. 35–36)</p>
+          <div class="preset-stack mono" id="t1Presets">
+            <button type="button" class="pill active" data-num="12456" data-place="2"><span>HĐ1 &amp; VD1: 12 456 → hàng trăm</span><span class="p-sub">≈ 12 500</span></button>
+            <button type="button" class="pill" data-num="365" data-place="1"><span>Số ngày năm: 365 → hàng chục</span><span class="p-sub">≈ 370</span></button>
+            <button type="button" class="pill" data-num="145.283" data-place="-1"><span>HĐ3 &amp; VD2: 145,283 → phần mười</span><span class="p-sub">≈ 145,3</span></button>
+            <button type="button" class="pill" data-num="-35.674" data-place="-2"><span>Số thập phân âm: −35,674 → phần trăm</span><span class="p-sub">≈ −35,67</span></button>
+            <button type="button" class="pill" data-num="3.14159" data-place="-2"><span>Số Pi: 3,14159 → hàng phần trăm</span><span class="p-sub">≈ 3,14</span></button>
+            <button type="button" class="pill" data-num="-0.685" data-place="-2"><span>Mốc 5 xét làm tròn: −0,685 → phần trăm</span><span class="p-sub">≈ −0,69</span></button>
+            <button type="button" class="pill" data-num="99.96" data-place="-1"><span>Nhớ sang hàng trái: 99,96 → phần mười</span><span class="p-sub">≈ 100,0</span></button>
+          </div>
+
+          <div class="param-box mono">
+            <div class="param-top">
+              <span class="param-name">Nhập số bất kì (nguyên hoặc thập phân):</span>
+            </div>
+            <input type="text" id="t1CustomInput" class="num-input-full" value="12 456" aria-label="Nhập số cần làm tròn" />
+          </div>
+
+          <div class="param-box">
+            <span class="param-name">2. Chọn hàng làm tròn (hoặc bấm trực tiếp ô chữ số):</span>
+            <div class="btn-row" id="t1PlaceBtns">
+              <button type="button" class="pill" data-p="3">Nghìn</button>
+              <button type="button" class="pill active" data-p="2">Trăm</button>
+              <button type="button" class="pill" data-p="1">Chục</button>
+              <button type="button" class="pill" data-p="0">Đơn vị</button>
+              <button type="button" class="pill" data-p="-1">Phần 10</button>
+              <button type="button" class="pill" data-p="-2">Phần 100</button>
+              <button type="button" class="pill" data-p="-3">Phần 1000</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-MODE 1B: MULTI-LEVEL ROUNDING -->
+        <div id="t1CtrlMulti" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Chọn đại lượng chuẩn SGK (tr. 35–37)</p>
+          <div class="preset-stack mono" id="t1MultiPresets">
+            <button type="button" class="pill active" data-mk="pop"><span>Dân số Việt Nam: 96 462 106 người</span><span class="p-sub">Mở đầu tr. 35</span></button>
+            <button type="button" class="pill" data-mk="pi"><span>Số Pi (π): 3,1415926</span><span class="p-sub">Ví dụ 2 · tr. 36</span></button>
+            <button type="button" class="pill" data-mk="rev"><span>Doanh thu: 1 487 650 000 đồng</span><span class="p-sub">Hàng triệu/nghìn</span></button>
+            <button type="button" class="pill" data-mk="neg"><span>Số thập phân âm: −284,7562</span><span class="p-sub">Bài 7.15 · tr. 37</span></button>
+          </div>
+
+          <div class="callout is-indigo" style="font-size:0.75rem; margin-top:auto;">
+            <strong>Ghi nhớ quy tắc làm tròn (SGK tr. 35–36):</strong><br />
+            • Nếu chữ số ngay bên phải hàng làm tròn <strong>&lt; 5</strong>: giữ nguyên chữ số hàng làm tròn.<br />
+            • Nếu chữ số ngay bên phải hàng làm tròn <strong>≥ 5</strong>: cộng thêm <strong>1</strong> vào chữ số hàng làm tròn.<br />
+            • Các chữ số sau hàng làm tròn: ở phần nguyên thay bằng <strong>0</strong>, ở phần thập phân thì <strong>bỏ đi</strong>.
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <!-- STAGE 1A -->
+        <div id="t1StageScanner" style="display:flex; flex-direction:column; gap:8px; flex:1; min-height:0;">
+          <div class="hero-bar mono">
+            <div class="hero-title" id="t1HeroTitle">Làm tròn 12 456 đến hàng trăm: 12 456 ≈ 12 500</div>
+            <span class="hero-pill hp-amber" id="t1HeroBadge">Chữ số xét = 5 (≥ 5) → Làm tròn lên (+1)</span>
+          </div>
+
+          <!-- Digit-by-Digit Highlighter Strip -->
+          <div class="digit-scanner-box mono">
+            <div style="font-size:0.72rem; font-weight:700; color:var(--ink-secondary);">
+              <span style="color:var(--cobalt); font-weight:800;">■ Xanh Cobalt: Hàng làm tròn</span> &nbsp;·&nbsp;
+              <span style="color:var(--amber-dark); font-weight:800;">■ Vàng Amber: Chữ số xét ngay bên phải</span>
+            </div>
+            <div class="digit-strip" id="t1DigitStrip"></div>
+          </div>
+
+          <!-- Zoomed Number Line SVG -->
+          <div class="svg-stage-wrap">
+            <svg id="t1LineSvg" class="stage-svg" viewBox="0 0 860 205" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trục số phóng đại minh họa làm tròn số"></svg>
+          </div>
+
+          <div class="callout is-emerald mono" id="t1Conclusion"></div>
+        </div>
+
+        <!-- STAGE 1B -->
+        <div id="t1StageMulti" class="hidden" style="display:flex; flex-direction:column; gap:8px; flex:1; min-height:0;">
+          <div class="hero-bar mono">
+            <div class="hero-title" id="t1MultiHero">So sánh làm tròn cùng một số ở 4 cấp độ chính xác khác nhau</div>
+            <span class="hero-pill hp-cobalt" id="t1MultiBadge">Dân số Việt Nam</span>
+          </div>
+
+          <div style="flex:1; display:flex; flex-direction:column; justify-content:center; overflow-x:auto;">
+            <table class="multi-table mono" id="t1MultiTable"></table>
+          </div>
+
+          <div class="callout is-teal mono" id="t1MultiNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: ƯỚC LƯỢNG KẾT QUẢ PHÉP TÍNH (HĐ5, VD3, LT3, BÀI 7.16–7.17)
+         ======================================================================= -->
+    <section id="tab2" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">1. Bài mẫu ước lượng chuẩn SGK (tr. 36–37)</p>
+          <div class="preset-stack mono" id="t2Presets">
+            <button type="button" class="pill active" data-key="add"><span>HĐ5a &amp; VD3: 298 + 503</span><span class="p-sub">Làm tròn hàng trăm</span></button>
+            <button type="button" class="pill" data-key="sub"><span>Hiệu số lớn: 7 892 − 3 115</span><span class="p-sub">Làm tròn hàng nghìn</span></button>
+            <button type="button" class="pill" data-key="mul"><span>LT3a (tr. 37): 49,2 · 3,8</span><span class="p-sub">≈ 50 · 4 = 200</span></button>
+            <button type="button" class="pill" data-key="div"><span>LT3b (tr. 37): 418 : 19</span><span class="p-sub">≈ 420 : 20 = 21</span></button>
+            <button type="button" class="pill" data-key="negmul"><span>Tích số âm: (−19,8) · 5,1</span><span class="p-sub">≈ (−20) · 5 = −100</span></button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Rounding Precision Selectors per Operand -->
+        <div class="param-box mono">
+          <div class="param-top">
+            <span class="param-name" style="color:var(--cobalt);">Hàng làm tròn số thứ nhất:</span>
+          </div>
+          <div class="seg-group cols-3" id="t2Place1Group">
+            <button type="button" class="seg-btn" data-p="0">Đơn vị</button>
+            <button type="button" class="seg-btn" data-p="1">Chục</button>
+            <button type="button" class="seg-btn active" data-p="2">Trăm / Nghìn</button>
+          </div>
+
+          <div class="param-top" style="margin-top:3px;">
+            <span class="param-name" style="color:var(--indigo);">Hàng làm tròn số thứ hai:</span>
+          </div>
+          <div class="seg-group cols-3" id="t2Place2Group">
+            <button type="button" class="seg-btn" data-p="0">Đơn vị</button>
+            <button type="button" class="seg-btn" data-p="1">Chục</button>
+            <button type="button" class="seg-btn active" data-p="2">Trăm / Nghìn</button>
+          </div>
+        </div>
+
+        <!-- Calculator Typo Detector (Bài 7.17 tr. 37) -->
+        <div class="trap-detector-box mono">
+          <div class="trap-q" id="t2TrapQuestion">🔍 Kiểm tra nhanh lỗi bấm máy (Bài 7.17):<br>Kết quả <strong>31,4 · 5,2 = 1 632,8</strong> đúng hay sai?</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" id="t2TrapRightBtn" style="flex:1;">Đúng</button>
+            <button type="button" class="btn btn-rose btn-sm" id="t2TrapWrongBtn" style="flex:1;">Sai (Nhầm dấu phẩy)</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t2NextTrapBtn" title="Câu hỏi tiếp">↻</button>
+          </div>
+          <div id="t2TrapFeedback" style="font-size:0.73rem; font-weight:700; color:var(--ink);"></div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar mono">
+          <div class="hero-title" id="t2HeroTitle">Ước lượng phép tính: 298 + 503 ≈ 300 + 500 = 800</div>
+          <span class="hero-pill hp-cobalt" id="t2HeroBadge">Sai số tuyệt đối: 1 (0,12%)</span>
+        </div>
+
+        <!-- Side-by-Side Exact vs Estimated Cards -->
+        <div class="est-compare-grid mono" id="t2CompareGrid"></div>
+
+        <!-- Visual Comparison Bar Chart SVG -->
+        <div class="svg-stage-wrap">
+          <svg id="t2StageSvg" class="stage-svg" viewBox="0 0 860 205" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ thanh so sánh kết quả ước lượng và kết quả chính xác"></svg>
+        </div>
+
+        <div class="callout is-emerald mono" id="t2Conclusion"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: VẬN DỤNG THỰC TẾ (MỞ ĐẦU, ĐI SIÊU THỊ TR. 37, TV INCH BÀI 7.19)
+         ======================================================================= -->
+    <section id="tab3" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">1. Chọn 1 trong 3 tình huống thực tế SGK (tr. 35–37)</p>
+          <div class="preset-stack mono" id="t3ScBtns">
+            <button type="button" class="pill active" data-sc="market">
+              <span>1. Đi siêu thị ước lượng tiền thanh toán</span>
+              <span class="p-sub">Vận dụng · tr. 37</span>
+            </button>
+            <button type="button" class="pill" data-sc="geo">
+              <span>2. Diện tích &amp; Dân số Việt Nam</span>
+              <span class="p-sub">Mở đầu &amp; Bài 7.18</span>
+            </button>
+            <button type="button" class="pill" data-sc="tv">
+              <span>3. Quy đổi đường chéo tivi (inch → cm)</span>
+              <span class="p-sub">Bài 7.19 · tr. 37</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SCENE 1: SUPERMARKET BASKET (VẬN DỤNG TR. 37) -->
+        <div id="t3CtrlMarket" style="display:flex; flex-direction:column; gap:7px;">
+          <div class="param-box mono">
+            <div class="param-top">
+              <span class="param-name">Số tiền mang theo:</span>
+            </div>
+            <div class="seg-group" id="t3CashGroup">
+              <button type="button" class="seg-btn active" data-cash="200000">200 000 đ</button>
+              <button type="button" class="seg-btn" data-cash="180000">180 000 đ</button>
+            </div>
+            <div class="param-top" style="margin-top:3px;">
+              <span class="param-name">Chiến thuật ước lượng giá:</span>
+            </div>
+            <div class="seg-group" id="t3RoundModeGroup">
+              <button type="button" class="seg-btn active" data-rm="nearest">Hàng chục nghìn</button>
+              <button type="button" class="seg-btn" data-rm="ceil">Làm tròn lên (an toàn)</button>
+            </div>
+          </div>
+
+          <div class="receipt-list mono" id="t3MarketItemsList"></div>
+        </div>
+
+        <!-- SCENE 2: VIETNAM AREA & POPULATION -->
+        <div id="t3CtrlGeo" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <div class="param-box mono">
+            <span class="param-name">Chọn bậc làm tròn số liệu địa lí:</span>
+            <div class="seg-group cols-3" id="t3GeoPlaceGroup">
+              <button type="button" class="seg-btn" data-gp="3">Hàng nghìn</button>
+              <button type="button" class="seg-btn active" data-gp="4">Chục nghìn</button>
+              <button type="button" class="seg-btn" data-gp="6">Hàng triệu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCENE 3: TV INCH TO CM CONVERTER (BÀI 7.19) -->
+        <div id="t3CtrlTv" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <div class="param-box mono">
+            <div class="param-top">
+              <span class="param-name">Kích thước màn hình tivi (inch):</span>
+              <span class="val-pill" id="t3TvInchVal">55 inch</span>
+            </div>
+            <div class="btn-row" id="t3TvSizeBtns">
+              <button type="button" class="pill" data-in="32">32"</button>
+              <button type="button" class="pill" data-in="43">43"</button>
+              <button type="button" class="pill active" data-in="55">55" (SGK)</button>
+              <button type="button" class="pill" data-in="65">65"</button>
+            </div>
+            <div class="param-top" style="margin-top:3px;">
+              <span class="param-name">Làm tròn kết quả (cm):</span>
+            </div>
+            <div class="seg-group" id="t3TvRoundGroup">
+              <button type="button" class="seg-btn active" data-tr="0">Hàng đơn vị</button>
+              <button type="button" class="seg-btn" data-tr="-1">Hàng phần mười</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar mono">
+          <div class="hero-title" id="t3HeroTitle">Vận dụng (SGK tr. 37): Ước lượng tổng tiền thanh toán tại siêu thị</div>
+          <span class="hero-pill hp-emerald" id="t3HeroBadge">Ước lượng: 190 000 đ ≤ 200 000 đ (Đủ tiền!)</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t3StageSvg" class="stage-svg" viewBox="0 0 860 275" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sân khấu tình huống thực tế làm tròn và ước lượng"></svg>
+        </div>
+
+        <div class="callout is-emerald mono" id="t3Conclusion"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FIXED 1-LINE FOOTER (28px) -->
+  <footer class="hpedu-footer">
+    HPEduVerse · MathLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT — ZERO EXTERNAL DEPENDENCIES · HPEDU CORE READY
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. SHARED ROUNDING ENGINE & HPEDU CORE EVENT BRIDGE
+         ===================================================================== */
+      const FILENAME = 'toan-06-kntt-b30-s01-lam-tron-va-uoc-luong.html';
+
+      function emitCoreEvent(action, detail) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'HPEDU_SIM_EVENT',
+              module: 'MathLab',
+              lesson: 'toan-06-kntt-b30-s01',
+              payload: { action, ...detail }
+            }, '*');
+          }
+        } catch (_) {
+          /* Safe standalone fallback */
+        }
+      }
+
+      // Standard Vietnamese textbook half-up rounding on magnitude, preserving sign!
+      // placePow: 3=nghìn, 2=trăm, 1=chục, 0=đơn vị, -1=phần mười, -2=phần trăm, -3=phần nghìn
+      function roundSgk(val, placePow) {
+        const sign = val < 0 ? -1 : 1;
+        const abs = Math.abs(val);
+        const factor = Math.pow(10, -placePow);
+        // Add tiny epsilon to avoid floating point issues like 2.675 * 100 = 267.49999999999994
+        const scaled = Math.floor(abs * factor + 0.5 + 1e-9);
+        const res = (scaled / factor) * sign;
+        return Object.is(res, -0) ? 0 : res;
+      }
+
+      function fmtDec(val, forceDecPlaces) {
+        const num = Number(val);
+        const isNeg = num < 0;
+        const abs = Math.abs(num);
+        const str = forceDecPlaces != null && forceDecPlaces > 0
+          ? abs.toFixed(forceDecPlaces)
+          : String(Math.round(abs * 1e6) / 1e6);
+        const parts = str.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        const joined = parts.length > 1 ? `${parts[0]},${parts[1]}` : parts[0];
+        return (isNeg && abs > 0) ? `−${joined}` : joined;
+      }
+
+      function parseVnNum(raw) {
+        const cleaned = String(raw || '')
+          .trim()
+          .replace(/−/g, '-')
+          .replace(/\s+/g, '')
+          .replace(/,/g, '.');
+        const v = parseFloat(cleaned);
+        return Number.isFinite(v) ? Math.max(-999999999, Math.min(999999999, v)) : 0;
+      }
+
+      const PLACE_NAMES = {
+        3: 'hàng nghìn',
+        2: 'hàng trăm',
+        1: 'hàng chục',
+        0: 'hàng đơn vị',
+        '-1': 'hàng phần mười',
+        '-2': 'hàng phần trăm',
+        '-3': 'hàng phần nghìn'
+      };
+
+      /* =====================================================================
+         1. TOP NAVIGATION TABS & GLOBAL RESET
+         ===================================================================== */
+      const TAB_IDS = ['tab1', 'tab2', 'tab3'];
+      let activeTab = 'tab1';
+
+      function switchTab(tabId) {
+        if (!TAB_IDS.includes(tabId)) return;
+        activeTab = tabId;
+
+        document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+          const on = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', String(on));
+        });
+        TAB_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+        emitCoreEvent('tab_change', { tabId });
+      }
+
+      document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* =====================================================================
+         2. TAB 1: LÀM TRÒN SỐ NGUYÊN & SỐ THẬP PHÂN (TR. 35–36)
+         ======================================================================= */
+      const MULTI_PRESETS = {
+        pop: {
+          title: 'Mở đầu (SGK tr. 35): Dân số Việt Nam năm 2019 là 96 462 106 người',
+          badge: '96 462 106 người',
+          val: 96462106,
+          levels: [
+            { p: 3, label: 'Hàng nghìn (1 000)' },
+            { p: 4, label: 'Hàng chục nghìn (10 000)' },
+            { p: 5, label: 'Hàng trăm nghìn (100 000)' },
+            { p: 6, label: 'Hàng triệu (1 000 000)' }
+          ],
+          note: '<strong>Nhận xét thực tế (SGK tr. 35):</strong> Tùy mục đích thông tin mà ta làm tròn dân số Việt Nam thành khoảng <strong>96 462 000 người</strong> (hàng nghìn) hoặc <strong>96 000 000 người</strong> (hàng triệu).'
+        },
+        pi: {
+          title: 'Ví dụ 2 (SGK tr. 36): Làm tròn số thập phân 3,1415926 ở nhiều hàng',
+          badge: '3,1415926',
+          val: 3.1415926,
+          levels: [
+            { p: 0, label: 'Hàng đơn vị' },
+            { p: -1, label: 'Hàng phần mười' },
+            { p: -2, label: 'Hàng phần trăm' },
+            { p: -3, label: 'Hàng phần nghìn' }
+          ],
+          note: '<strong>Lưu ý chữ số 0 tận cùng:</strong> Khi làm tròn số thập phân đến hàng nào thì bỏ đi các chữ số thập phân ở sau hàng đó.'
+        },
+        rev: {
+          title: 'Doanh thu cửa hàng trong năm: 1 487 650 000 đồng',
+          badge: '1 487 650 000 đ',
+          val: 1487650000,
+          levels: [
+            { p: 5, label: 'Hàng trăm nghìn' },
+            { p: 6, label: 'Hàng triệu' },
+            { p: 7, label: 'Hàng chục triệu' },
+            { p: 8, label: 'Hàng trăm triệu' }
+          ],
+          note: 'Làm tròn đến hàng triệu được <strong>1 488 000 000 đồng</strong> (vì chữ số hàng trăm nghìn là 6 ≥ 5).'
+        },
+        neg: {
+          title: 'Bài 7.15 (SGK tr. 37): Làm tròn số thập phân âm −284,7562',
+          badge: '−284,7562',
+          val: -284.7562,
+          levels: [
+            { p: 1, label: 'Hàng chục' },
+            { p: 0, label: 'Hàng đơn vị' },
+            { p: -1, label: 'Hàng phần mười' },
+            { p: -2, label: 'Hàng phần trăm' }
+          ],
+          note: '<strong>Làm tròn số âm (SGK tr. 36):</strong> Ta làm tròn phần số dương (284,7562) theo đúng quy tắc rồi giữ nguyên dấu "−" ở trước kết quả!'
+        }
+      };
+
+      const t1 = {
+        sub: 'scanner',       // 'scanner' | 'multi'
+        val: 12456,
+        place: 2,             // 3, 2, 1, 0, -1, -2, -3
+        multiKey: 'pop'
+      };
+
+      function renderT1() {
+        document.querySelectorAll('.t1-sub-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.sub === t1.sub));
+        document.getElementById('t1CtrlScanner').classList.toggle('hidden', t1.sub !== 'scanner');
+        document.getElementById('t1StageScanner').classList.toggle('hidden', t1.sub !== 'scanner');
+        document.getElementById('t1CtrlMulti').classList.toggle('hidden', t1.sub !== 'multi');
+        document.getElementById('t1StageMulti').classList.toggle('hidden', t1.sub !== 'multi');
+
+        if (t1.sub === 'scanner') renderT1Scanner();
+        else renderT1Multi();
+      }
+
+      function renderT1Scanner() {
+        const val = t1.val;
+        const p = t1.place;
+        const rounded = roundSgk(val, p);
+        const forceDec = p < 0 ? Math.abs(p) : 0;
+        const origStr = fmtDec(val);
+        const resStr = fmtDec(rounded, forceDec);
+
+        document.getElementById('t1CustomInput').value = origStr;
+        document.querySelectorAll('#t1PlaceBtns .pill').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.p) === p);
+        });
+        document.querySelectorAll('#t1Presets .pill').forEach((btn) => {
+          btn.classList.toggle('active', Math.abs(Number(btn.dataset.num) - val) < 1e-6 && Number(btn.dataset.place) === p);
+        });
+
+        // Determine the immediate right judging digit at place (p - 1)
+        const absVal = Math.abs(val);
+        const factorRight = Math.pow(10, -(p - 1));
+        const judgeDigit = Math.floor((absVal + 1e-9) * factorRight) % 10;
+        const isUp = judgeDigit >= 5;
+
+        document.getElementById('t1HeroTitle').innerHTML = `Làm tròn <span style="color:var(--cobalt);">${origStr}</span> đến ${PLACE_NAMES[p]}: <span style="color:var(--emerald-dark);">${origStr} ≈ ${resStr}</span>`;
+        const hBadge = document.getElementById('t1HeroBadge');
+        hBadge.className = `hero-pill ${isUp ? 'hp-amber' : 'hp-emerald'}`;
+        hBadge.textContent = isUp
+          ? `Chữ số xét = ${judgeDigit} (≥ 5) → Cộng thêm 1`
+          : `Chữ số xét = ${judgeDigit} (< 5) → Giữ nguyên`;
+
+        // Build Digit-by-Digit Highlighter Cards
+        const strip = document.getElementById('t1DigitStrip');
+        strip.innerHTML = '';
+
+        const isNeg = val < 0;
+        if (isNeg) {
+          const sCard = document.createElement('div');
+          sCard.className = 'd-card is-comma';
+          sCard.innerHTML = `<span class="d-role">Dấu</span><span class="d-char" style="color:var(--rose);">−</span><span class="d-place">Âm</span>`;
+          strip.appendChild(sCard);
+        }
+
+        // Pad integer and fractional digits cleanly so selected place p and judging place p-1 always exist!
+        const rawParts = String(Math.round(absVal * 1e5) / 1e5).split('.');
+        let intDigits = rawParts[0];
+        let fracDigits = rawParts[1] || '';
+
+        const minIntLen = Math.max(intDigits.length, p >= 0 ? p + 1 : 1);
+        intDigits = intDigits.padStart(minIntLen, '0');
+        const minFracLen = Math.max(fracDigits.length, p <= 0 ? Math.abs(p) + 1 : 0);
+        fracDigits = fracDigits.padEnd(minFracLen, '0');
+
+        const placeShort = {
+          5: 'Tr.nghìn', 4: 'Ch.nghìn', 3: 'Nghìn', 2: 'Trăm', 1: 'Chục', 0: 'Đơn vị',
+          '-1': 'Phần 10', '-2': 'Phần 100', '-3': 'Phần 1000', '-4': 'Ch.nghìn', '-5': 'Tr.nghìn'
+        };
+
+        // Render integer digits
+        for (let i = 0; i < intDigits.length; i++) {
+          const curPlace = intDigits.length - 1 - i;
+          const isTgt = curPlace === p;
+          const isJdg = curPlace === p - 1;
+          const isDrop = curPlace < p;
+
+          const card = document.createElement('div');
+          card.className = 'd-card' + (isTgt ? ' is-target' : '') + (isJdg ? ' is-judge' : '') + (isDrop ? ' is-dropped' : '');
+          card.title = `Bấm để làm tròn đến ${placeShort[curPlace] || ''}`;
+          card.innerHTML = `
+            <span class="d-role">${isTgt ? 'Làm tròn' : (isJdg ? 'Xét' : '')}</span>
+            <span class="d-char">${intDigits[i]}</span>
+            <span class="d-place">${placeShort[curPlace] || ''}</span>
+          `;
+          if (curPlace <= 3) {
+            card.addEventListener('click', () => { t1.place = curPlace; renderT1Scanner(); });
+          }
+          strip.appendChild(card);
+        }
+
+        // Render decimal comma and fractional digits if needed
+        if (fracDigits.length > 0) {
+          const cCard = document.createElement('div');
+          cCard.className = 'd-card is-comma';
+          cCard.innerHTML = `<span class="d-role"></span><span class="d-char">,</span><span class="d-place">Phẩy</span>`;
+          strip.appendChild(cCard);
+
+          for (let j = 0; j < fracDigits.length; j++) {
+            const curPlace = -(j + 1);
+            const isTgt = curPlace === p;
+            const isJdg = curPlace === p - 1;
+            const isDrop = curPlace < p;
+
+            const card = document.createElement('div');
+            card.className = 'd-card' + (isTgt ? ' is-target' : '') + (isJdg ? ' is-judge' : '') + (isDrop ? ' is-dropped' : '');
+            card.title = `Bấm để làm tròn đến ${placeShort[curPlace] || ''}`;
+            card.innerHTML = `
+              <span class="d-role">${isTgt ? 'Làm tròn' : (isJdg ? 'Xét' : '')}</span>
+              <span class="d-char">${fracDigits[j]}</span>
+              <span class="d-place">${placeShort[curPlace] || ''}</span>
+            `;
+            if (curPlace >= -3) {
+              card.addEventListener('click', () => { t1.place = curPlace; renderT1Scanner(); });
+            }
+            strip.appendChild(card);
+          }
+        }
+
+        // Render Zoomed Number Line SVG between the two neighboring round milestones!
+        renderT1LineSvg(val, rounded, p, forceDec, isUp);
+
+        // Conclusion Callout
+        const actionDesc = isUp
+          ? `vì chữ số xét ngay bên phải là <strong>${judgeDigit} ≥ 5</strong> nên ta <strong>cộng thêm 1</strong> vào chữ số ${PLACE_NAMES[p]}`
+          : `vì chữ số xét ngay bên phải là <strong>${judgeDigit} &lt; 5</strong> nên ta <strong>giữ nguyên</strong> chữ số ${PLACE_NAMES[p]}`;
+        const tailDesc = p > 0
+          ? ` và thay các chữ số ở hàng bên phải bằng <strong>0</strong>`
+          : ` và bỏ đi các chữ số thập phân ở sau hàng làm tròn`;
+
+        document.getElementById('t1Conclusion').innerHTML = `<strong>Kết luận:</strong> Khi làm tròn <strong>${origStr}</strong> đến <strong>${PLACE_NAMES[p]}</strong>, ${actionDesc}${tailDesc} ⇒ <strong>${origStr} ≈ ${resStr}</strong>.`;
+      }
+
+      function renderT1LineSvg(val, rounded, p, forceDec, isUp) {
+        const unit = Math.pow(10, p);
+        const lowMilestone = Math.floor((val + 1e-11) / unit) * unit;
+        const highMilestone = lowMilestone + unit;
+        const midPoint = lowMilestone + 0.5 * unit;
+
+        const x0 = 110, x1 = 750, yAxis = 132;
+        const vToX = (v) => x0 + ((v - lowMilestone) / unit) * (x1 - x0);
+        const xMid = vToX(midPoint);
+        const xVal = Math.max(x0, Math.min(x1, vToX(val)));
+        const xTarget = vToX(rounded);
+
+        let svg = `
+          <defs>
+            <marker id="arrSnap30" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+            </marker>
+          </defs>
+          <rect x="4" y="4" width="852" height="197" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <text x="430" y="26" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800" font-family="monospace">
+            Trục số phóng đại giữa hai mốc ${PLACE_NAMES[p]} liên tiếp (vạch giữa là ngưỡng 5)
+          </text>
+
+          <!-- Left Half (Round Down Zone) & Right Half (Round Up Zone) -->
+          <rect x="${x0}" y="${yAxis - 8}" width="${(xMid - x0).toFixed(1)}" height="16" fill="#EFF6FF" />
+          <rect x="${xMid.toFixed(1)}" y="${yAxis - 8}" width="${(x1 - xMid).toFixed(1)}" height="16" fill="#FFFBEB" />
+          <line x1="${x0 - 24}" y1="${yAxis}" x2="${x1 + 24}" y2="${yAxis}" stroke="#334155" stroke-width="2.6" />
+        `;
+
+        // 10 Sub-ticks between lowMilestone and highMilestone
+        for (let k = 0; k <= 10; k++) {
+          const tx = x0 + (k / 10) * (x1 - x0);
+          const isEnd = k === 0 || k === 10;
+          const isM = k === 5;
+          svg += `<line x1="${tx.toFixed(1)}" y1="${yAxis - (isEnd ? 14 : (isM ? 11 : 6))}" x2="${tx.toFixed(1)}" y2="${yAxis + (isEnd ? 14 : (isM ? 11 : 6))}" stroke="${isM ? '#D97706' : '#334155'}" stroke-width="${isEnd || isM ? 2.6 : 1.2}" />`;
+        }
+
+        // Low, Mid, High Labels
+        const lowStr = fmtDec(lowMilestone, forceDec);
+        const highStr = fmtDec(highMilestone, forceDec);
+        const midStr = fmtDec(midPoint, forceDec + 1);
+
+        svg += `
+          <text x="${x0}" y="${yAxis + 32}" text-anchor="middle" fill="#1D4ED8" font-size="12.5" font-weight="800" font-family="monospace">${lowStr}</text>
+          <text x="${xMid.toFixed(1)}" y="${yAxis + 30}" text-anchor="middle" fill="#B45309" font-size="11" font-weight="800" font-family="monospace">Ngưỡng giữa: ${midStr}</text>
+          <text x="${x1}" y="${yAxis + 32}" text-anchor="middle" fill="#1D4ED8" font-size="12.5" font-weight="800" font-family="monospace">${highStr}</text>
+        `;
+
+        // Snap Arc from actual value val to nearest rounded milestone
+        if (Math.abs(xTarget - xVal) > 4) {
+          svg += `<path d="M ${xVal.toFixed(1)} ${yAxis - 10} Q ${((xVal + xTarget) / 2).toFixed(1)} 44 ${xTarget.toFixed(1)} ${yAxis - 14}" fill="none" stroke="#059669" stroke-width="2.8" stroke-dasharray="5 3" marker-end="url(#arrSnap30)" />`;
+        }
+
+        // Actual Value Pin
+        svg += `
+          <circle cx="${xVal.toFixed(1)}" cy="${yAxis}" r="7.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2" />
+          <rect x="${(xVal - 48).toFixed(1)}" y="52" width="96" height="22" rx="11" fill="#2563EB" />
+          <text x="${xVal.toFixed(1)}" y="66.5" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="monospace">${fmtDec(val)}</text>
+
+          <!-- Target Rounded Milestone Ring -->
+          <circle cx="${xTarget.toFixed(1)}" cy="${yAxis}" r="11" fill="none" stroke="#059669" stroke-width="3" />
+        `;
+
+        document.getElementById('t1LineSvg').innerHTML = svg;
+      }
+
+      /* Mode 1B: Multi-level Rounding Table */
+      function renderT1Multi() {
+        const cfg = MULTI_PRESETS[t1.multiKey];
+        document.querySelectorAll('#t1MultiPresets .pill').forEach((p) => p.classList.toggle('active', p.dataset.mk === t1.multiKey));
+
+        document.getElementById('t1MultiHero').textContent = cfg.title;
+        document.getElementById('t1MultiBadge').textContent = `Số gốc: ${cfg.badge}`;
+
+        const tbl = document.getElementById('t1MultiTable');
+        let html = `
+          <thead>
+            <tr>
+              <th>Cấp độ hàng làm tròn</th>
+              <th>Chữ số xét ngay bên phải</th>
+              <th>Quy tắc áp dụng</th>
+              <th>Kết quả làm tròn</th>
+            </tr>
+          </thead>
+          <tbody>
+        `;
+
+        cfg.levels.forEach((lv) => {
+          const rVal = roundSgk(cfg.val, lv.p);
+          const forceDec = lv.p < 0 ? Math.abs(lv.p) : 0;
+          const factorRight = Math.pow(10, -(lv.p - 1));
+          const jdg = Math.floor((Math.abs(cfg.val) + 1e-9) * factorRight) % 10;
+          const up = jdg >= 5;
+
+          html += `
+            <tr>
+              <td style="font-weight:800; color:var(--cobalt);">${lv.label}</td>
+              <td>Chữ số <strong>${jdg}</strong> (${up ? '≥ 5' : '< 5'})</td>
+              <td style="color:${up ? 'var(--amber-dark)' : 'var(--ink-secondary)'}; font-weight:700;">${up ? 'Cộng thêm 1' : 'Giữ nguyên'}</td>
+              <td class="col-res">${fmtDec(rVal, forceDec)}</td>
+            </tr>
+          `;
+        });
+        html += '</tbody>';
+        tbl.innerHTML = html;
+
+        document.getElementById('t1MultiNote').innerHTML = cfg.note;
+      }
+
+      // Bind Tab 1 Events
+      document.querySelectorAll('.t1-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.sub = btn.dataset.sub; renderT1(); });
+      });
+      document.querySelectorAll('#t1Presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t1.val = Number(btn.dataset.num);
+          t1.place = Number(btn.dataset.place);
+          renderT1Scanner();
+        });
+      });
+      document.getElementById('t1CustomInput').addEventListener('change', (e) => {
+        t1.val = parseVnNum(e.target.value);
+        renderT1Scanner();
+      });
+      document.querySelectorAll('#t1PlaceBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.place = Number(btn.dataset.p); renderT1Scanner(); });
+      });
+      document.querySelectorAll('#t1MultiPresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.multiKey = btn.dataset.mk; renderT1Multi(); });
+      });
+
+      /* =====================================================================
+         3. TAB 2: ƯỚC LƯỢNG KẾT QUẢ PHÉP TÍNH (TR. 36–37)
+         ======================================================================= */
+      const EST_PRESETS = {
+        add:    { a: 298,   b: 503,  op: '+', p1: 2, p2: 2, note: 'Làm tròn cả hai số hạng đến hàng trăm (298 ≈ 300, 503 ≈ 500) giúp nhẩm ngay 300 + 500 = 800.' },
+        sub:    { a: 7892,  b: 3115, op: '−', p1: 3, p2: 3, note: 'Làm tròn đến hàng nghìn (7 892 ≈ 8 000, 3 115 ≈ 3 000) để ước lượng hiệu khoảng 5 000.' },
+        mul:    { a: 49.2,  b: 3.8,  op: '·', p1: 1, p2: 0, note: 'Luyện tập 3a (SGK tr. 37): Làm tròn 49,2 ≈ 50 và 3,8 ≈ 4 ⇒ Ước lượng tích ≈ 50 · 4 = 200.' },
+        div:    { a: 418,   b: 19,   op: ':', p1: 1, p2: 1, note: 'Luyện tập 3b (SGK tr. 37): Làm tròn 418 ≈ 420 và 19 ≈ 20 ⇒ Ước lượng thương ≈ 420 : 20 = 21.' },
+        negmul: { a: -19.8, b: 5.1,  op: '·', p1: 1, p2: 0, note: 'Làm tròn −19,8 ≈ −20 và 5,1 ≈ 5 ⇒ Ước lượng tích âm ≈ (−20) · 5 = −100.' }
+      };
+
+      const TRAP_QUESTIONS = [
+        { q: 'Bài 7.17a: Kết quả <strong>31,4 · 5,2 = 1 632,8</strong> đúng hay sai?', isWrong: true, fb: '<strong>Sai!</strong> Ước lượng: 31,4 · 5,2 ≈ 30 · 5 = 150, trong khi 1 632,8 lớn gấp 10 lần (đặt nhầm dấu phẩy; kết quả đúng là 163,28).' },
+        { q: 'Bài 7.17b: Kết quả <strong>298,5 + 402,1 = 700,6</strong> đúng hay sai?', isWrong: false, fb: '<strong>Hợp lí / Đúng!</strong> Ước lượng: 298,5 + 402,1 ≈ 300 + 400 = 700, rất sát với 700,6.' },
+        { q: 'Kiểm tra phép chia: <strong>812,4 : 19,8 = 4,103</strong> đúng hay sai?', isWrong: true, fb: '<strong>Sai!</strong> Ước lượng: 812,4 : 19,8 ≈ 800 : 20 = 40, nên kết quả 4,103 bị lệch dấu phẩy!' }
+      ];
+
+      const t2 = {
+        presetKey: 'add',
+        a: 298,
+        b: 503,
+        op: '+',
+        p1: 2,
+        p2: 2,
+        trapIdx: 0
+      };
+
+      function evalOp(x, y, op) {
+        if (op === '+') return x + y;
+        if (op === '−') return x - y;
+        if (op === '·') return x * y;
+        return y !== 0 ? x / y : 0;
+      }
+
+      function renderT2() {
+        const { a, b, op, p1, p2 } = t2;
+        document.querySelectorAll('#t2Presets .pill').forEach((p) => p.classList.toggle('active', p.dataset.key === t2.presetKey));
+        document.querySelectorAll('#t2Place1Group .seg-btn').forEach((btn) => {
+          const bp = Number(btn.dataset.p);
+          btn.classList.toggle('active', bp === p1 || (bp === 2 && p1 >= 2));
+        });
+        document.querySelectorAll('#t2Place2Group .seg-btn').forEach((btn) => {
+          const bp = Number(btn.dataset.p);
+          btn.classList.toggle('active', bp === p2 || (bp === 2 && p2 >= 2));
+        });
+
+        const ra = roundSgk(a, p1);
+        const rb = roundSgk(b, p2);
+        const exactVal = evalOp(a, b, op);
+        const estVal = evalOp(ra, rb, op);
+        const absErr = Math.abs(exactVal - estVal);
+        const pctErr = Math.abs(exactVal) > 1e-9 ? (absErr / Math.abs(exactVal)) * 100 : 0;
+
+        const exprOrig = `${fmtDec(a)} ${op} ${fmtDec(b)}`;
+        const exprEst = `${fmtDec(ra)} ${op} ${fmtDec(rb)}`;
+
+        document.getElementById('t2HeroTitle').innerHTML = `Ước lượng: <span style="color:var(--cobalt);">${exprOrig}</span> ≈ <span style="color:var(--indigo);">${exprEst}</span> = <span style="color:var(--emerald-dark);">${fmtDec(estVal)}</span>`;
+        document.getElementById('t2HeroBadge').textContent = `Sai số: ${fmtDec(absErr)} (${pctErr.toFixed(1).replace('.', ',')}%)`;
+
+        document.getElementById('t2CompareGrid').innerHTML = `
+          <div class="est-card">
+            <span class="ec-head">1. Kết quả ước lượng (Tính nhẩm nhanh)</span>
+            <div class="ec-line">${fmtDec(a)} ≈ <strong>${fmtDec(ra)}</strong> (${PLACE_NAMES[p1]}) &nbsp;|&nbsp; ${fmtDec(b)} ≈ <strong>${fmtDec(rb)}</strong> (${PLACE_NAMES[p2]})</div>
+            <div class="ec-big">Ước lượng: ${exprEst} = ${fmtDec(estVal)}</div>
+          </div>
+          <div class="est-card ec-exact">
+            <span class="ec-head">2. Kết quả chính xác (Đối chiếu độ lệch)</span>
+            <div class="ec-line">Phép tính gốc: ${exprOrig}</div>
+            <div class="ec-big">Chính xác: ${fmtDec(exactVal)}</div>
+          </div>
+        `;
+
+        // Render SVG Comparison Bars (860 × 205)
+        const maxBarVal = Math.max(1, Math.abs(exactVal), Math.abs(estVal)) * 1.15;
+        const bx0 = 160, bw = 540;
+        const wEst = (Math.abs(estVal) / maxBarVal) * bw;
+        const wEx = (Math.abs(exactVal) / maxBarVal) * bw;
+
+        const svg = `
+          <rect x="4" y="4" width="852" height="197" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <text x="430" y="28" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800" font-family="monospace">
+            Biểu đồ đối chiếu độ lớn: Kết quả ước lượng so với Kết quả chính xác
+          </text>
+
+          <text x="148" y="76" text-anchor="end" fill="#1D4ED8" font-size="12.5" font-weight="800" font-family="monospace">Ước lượng</text>
+          <rect x="${bx0}" y="52" width="${bw}" height="38" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4" />
+          <rect x="${bx0}" y="52" width="${Math.max(6, wEst).toFixed(1)}" height="38" rx="5" fill="#2563EB" />
+          <text x="${(bx0 + wEst + 12).toFixed(1)}" y="76" fill="#1D4ED8" font-size="13" font-weight="800" font-family="monospace">${fmtDec(estVal)}</text>
+
+          <text x="148" y="138" text-anchor="end" fill="#047857" font-size="12.5" font-weight="800" font-family="monospace">Chính xác</text>
+          <rect x="${bx0}" y="114" width="${bw}" height="38" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.4" />
+          <rect x="${bx0}" y="114" width="${Math.max(6, wEx).toFixed(1)}" height="38" rx="5" fill="#059669" />
+          <text x="${(bx0 + wEx + 12).toFixed(1)}" y="138" fill="#047857" font-size="13" font-weight="800" font-family="monospace">${fmtDec(exactVal)}</text>
+
+          <text x="430" y="182" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700" font-family="monospace">
+            Độ lệch tuyệt đối = |${fmtDec(exactVal)} − ${fmtDec(estVal)}| = ${fmtDec(absErr)} (${pctErr.toFixed(1).replace('.', ',')}%)
+          </text>
+        `;
+        document.getElementById('t2StageSvg').innerHTML = svg;
+
+        const presetObj = EST_PRESETS[t2.presetKey];
+        document.getElementById('t2Conclusion').innerHTML = presetObj
+          ? `<strong>Nhận xét (SGK tr. 36–37):</strong> ${presetObj.note}`
+          : `Ước lượng kết quả phép tính <strong>${exprOrig}</strong> là <strong>${fmtDec(estVal)}</strong> (chênh lệch ${fmtDec(absErr)} so với giá trị đúng ${fmtDec(exactVal)}).`;
+
+        // Render Trap Question
+        const tq = TRAP_QUESTIONS[t2.trapIdx];
+        document.getElementById('t2TrapQuestion').innerHTML = `🔍 Kiểm tra nhanh lỗi bấm máy (Bài 7.17):<br>${tq.q}`;
+      }
+
+      // Bind Tab 2 Events
+      document.querySelectorAll('#t2Presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cfg = EST_PRESETS[btn.dataset.key];
+          t2.presetKey = btn.dataset.key;
+          t2.a = cfg.a; t2.b = cfg.b; t2.op = cfg.op;
+          t2.p1 = cfg.p1; t2.p2 = cfg.p2;
+          renderT2();
+        });
+      });
+      document.querySelectorAll('#t2Place1Group .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          let p = Number(btn.dataset.p);
+          if (p === 2 && Math.abs(t2.a) >= 2000) p = 3;
+          t2.p1 = p; t2.presetKey = ''; renderT2();
+        });
+      });
+      document.querySelectorAll('#t2Place2Group .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          let p = Number(btn.dataset.p);
+          if (p === 2 && Math.abs(t2.b) >= 2000) p = 3;
+          t2.p2 = p; t2.presetKey = ''; renderT2();
+        });
+      });
+      document.getElementById('t2TrapRightBtn').addEventListener('click', () => {
+        const tq = TRAP_QUESTIONS[t2.trapIdx];
+        const fb = document.getElementById('t2TrapFeedback');
+        fb.style.color = !tq.isWrong ? 'var(--emerald-dark)' : 'var(--rose-dark)';
+        fb.innerHTML = !tq.isWrong ? tq.fb : '✕ Chưa đúng! Hãy ước lượng nhanh trước khi tin vào màn hình máy tính!';
+      });
+      document.getElementById('t2TrapWrongBtn').addEventListener('click', () => {
+        const tq = TRAP_QUESTIONS[t2.trapIdx];
+        const fb = document.getElementById('t2TrapFeedback');
+        fb.style.color = tq.isWrong ? 'var(--emerald-dark)' : 'var(--rose-dark)';
+        fb.innerHTML = tq.isWrong ? tq.fb : '✕ Thực ra phép tính này hợp lí! ' + tq.fb;
+      });
+      document.getElementById('t2NextTrapBtn').addEventListener('click', () => {
+        t2.trapIdx = (t2.trapIdx + 1) % TRAP_QUESTIONS.length;
+        document.getElementById('t2TrapFeedback').textContent = '';
+        renderT2();
+      });
+
+      /* =====================================================================
+         4. TAB 3: VẬN DỤNG THỰC TẾ (TR. 35–37)
+         ======================================================================= */
+      const MARKET_ITEMS = [
+        { name: '1. Hộp sữa tươi 1 lít',  price: 34900, checked: true },
+        { name: '2. Túi gạo ST25 2 kg',   price: 48500, checked: true },
+        { name: '3. Khay trứng gà 10 quả', price: 29500, checked: true },
+        { name: '4. Chai dầu ăn thực vật', price: 58900, checked: true },
+        { name: '5. Gói bánh quy bơ',     price: 24500, checked: false }
+      ];
+
+      const t3 = {
+        sc: 'market',         // 'market' | 'geo' | 'tv'
+        cash: 200000,
+        roundMode: 'nearest', // 'nearest' | 'ceil'
+        geoPlace: 4,          // 3, 4, 6
+        tvInch: 55,
+        tvRoundPlace: 0       // 0 | -1
+      };
+
+      function renderT3() {
+        document.querySelectorAll('#t3ScBtns .pill').forEach((p) => p.classList.toggle('active', p.dataset.sc === t3.sc));
+        document.getElementById('t3CtrlMarket').classList.toggle('hidden', t3.sc !== 'market');
+        document.getElementById('t3CtrlGeo').classList.toggle('hidden', t3.sc !== 'geo');
+        document.getElementById('t3CtrlTv').classList.toggle('hidden', t3.sc !== 'tv');
+
+        if (t3.sc === 'market') renderT3Market();
+        else if (t3.sc === 'geo') renderT3Geo();
+        else renderT3Tv();
+      }
+
+      /* Scene 1: Supermarket Shopping Estimation (Vận dụng tr. 37) */
+      function renderT3Market() {
+        document.querySelectorAll('#t3CashGroup .seg-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.cash) === t3.cash));
+        document.querySelectorAll('#t3RoundModeGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.rm === t3.roundMode));
+
+        const listHost = document.getElementById('t3MarketItemsList');
+        listHost.innerHTML = '';
+
+        let exactTotal = 0;
+        let estTotal = 0;
+
+        MARKET_ITEMS.forEach((it, idx) => {
+          const rPrice = t3.roundMode === 'ceil'
+            ? Math.ceil(it.price / 10000) * 10000
+            : roundSgk(it.price, 4);
+
+          if (it.checked) {
+            exactTotal += it.price;
+            estTotal += rPrice;
+          }
+
+          const row = document.createElement('label');
+          row.className = 'receipt-item';
+          row.innerHTML = `
+            <span style="display:inline-flex; align-items:center; gap:6px;">
+              <input type="checkbox" ${it.checked ? 'checked' : ''} />
+              <span>${it.name}</span>
+            </span>
+            <span style="color:var(--cobalt);">${fmtDec(it.price)} đ <span style="color:var(--ink-muted); font-size:0.68rem;">(≈${fmtDec(rPrice / 1000)}k)</span></span>
+          `;
+          row.querySelector('input').addEventListener('change', (e) => {
+            MARKET_ITEMS[idx].checked = e.target.checked;
+            renderT3Market();
+          });
+          listHost.appendChild(row);
+        });
+
+        const enough = estTotal <= t3.cash;
+        document.getElementById('t3HeroTitle').innerHTML = `Vận dụng (tr. 37): Đi siêu thị mang <span style="color:var(--cobalt);">${fmtDec(t3.cash)} đồng</span>`;
+        const badge = document.getElementById('t3HeroBadge');
+        badge.className = `hero-pill ${enough ? 'hp-emerald' : 'hp-rose'}`;
+        badge.textContent = enough
+          ? `✓ Ước lượng: ${fmtDec(estTotal)} đ ≤ ${fmtDec(t3.cash)} đ (Đủ tiền!)`
+          : `⚠ Ước lượng: ${fmtDec(estTotal)} đ > ${fmtDec(t3.cash)} đ (Có thể thiếu tiền!)`;
+
+        // Render Receipt + Cash Budget Gauge SVG (860 × 275)
+        const maxScale = Math.max(t3.cash, estTotal, exactTotal) * 1.12;
+        const bx0 = 390, bw = 430;
+        const wCash = (t3.cash / maxScale) * bw;
+        const wEst = (estTotal / maxScale) * bw;
+        const wExact = (exactTotal / maxScale) * bw;
+
+        const svg = `
+          <rect x="4" y="4" width="852" height="267" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <!-- Left: Supermarket Receipt Card -->
+          <rect x="24" y="20" width="330" height="235" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" />
+          <text x="189" y="46" text-anchor="middle" fill="#B45309" font-size="13" font-weight="800" font-family="monospace">PHIẾU TÍNH TIỀN ƯỚC LƯỢNG</text>
+          <line x1="42" y1="58" x2="336" y2="58" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4 3" />
+
+          <text x="44" y="88" fill="#0F172A" font-size="12.5" font-weight="700" font-family="monospace">Tiền mang theo:</text>
+          <text x="334" y="88" text-anchor="end" fill="#1D4ED8" font-size="13.5" font-weight="800" font-family="monospace">${fmtDec(t3.cash)} đ</text>
+
+          <text x="44" y="124" fill="#0F172A" font-size="12.5" font-weight="700" font-family="monospace">Tổng ước lượng:</text>
+          <text x="334" y="124" text-anchor="end" fill="${enough ? '#0F766E' : '#BE123C'}" font-size="13.5" font-weight="800" font-family="monospace">${fmtDec(estTotal)} đ</text>
+
+          <text x="44" y="160" fill="#0F172A" font-size="12.5" font-weight="700" font-family="monospace">Hóa đơn thực tế:</text>
+          <text x="334" y="160" text-anchor="end" fill="#475569" font-size="13.5" font-weight="800" font-family="monospace">${fmtDec(exactTotal)} đ</text>
+
+          <line x1="42" y1="180" x2="336" y2="180" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4 3" />
+          <rect x="44" y="196" width="290" height="38" rx="8" fill="${enough ? '#059669' : '#E11D48'}" />
+          <text x="189" y="220" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800" font-family="monospace">
+            ${enough ? `✓ An tâm thanh toán (dư ~${fmtDec(t3.cash - exactTotal)} đ)` : '⚠ Nên bỏ bớt món hoặc mang thêm tiền!'}
+          </text>
+
+          <!-- Right: Visual Cash Budget Comparison Bars -->
+          <text x="${bx0}" y="42" fill="#0F172A" font-size="12.5" font-weight="800" font-family="monospace">So sánh trực quan với ngân sách mang theo:</text>
+
+          <text x="${bx0}" y="72" fill="#1D4ED8" font-size="11.5" font-weight="800" font-family="monospace">Tiền mặt hiện có: ${fmtDec(t3.cash)} đ</text>
+          <rect x="${bx0}" y="80" width="${wCash.toFixed(1)}" height="32" rx="6" fill="#2563EB" />
+
+          <text x="${bx0}" y="138" fill="${enough ? '#0F766E' : '#BE123C'}" font-size="11.5" font-weight="800" font-family="monospace">Tổng ước lượng (${t3.roundMode === 'ceil' ? 'làm tròn lên' : 'gần nhất'}): ${fmtDec(estTotal)} đ</text>
+          <rect x="${bx0}" y="146" width="${wEst.toFixed(1)}" height="32" rx="6" fill="${enough ? '#059669' : '#E11D48'}" />
+
+          <text x="${bx0}" y="204" fill="#475569" font-size="11.5" font-weight="800" font-family="monospace">Tổng thanh toán thực tế: ${fmtDec(exactTotal)} đ</text>
+          <rect x="${bx0}" y="212" width="${wExact.toFixed(1)}" height="32" rx="6" fill="#64748B" />
+        `;
+
+        t3StageSvg.innerHTML = svg;
+        document.getElementById('t3Conclusion').innerHTML = `<strong>Mẹo đi siêu thị (Vận dụng tr. 37):</strong> Khi cần chắc chắn không bị thiếu tiền ở quầy thu ngân, ta thường <strong>làm tròn lên</strong> giá từng mặt hàng rồi cộng nhẩm nhanh!`;
+      }
+
+      /* Scene 2: Vietnam Area & Population (Mở đầu & Bài 7.18) */
+      function renderT3Geo() {
+        const p = t3.geoPlace;
+        document.querySelectorAll('#t3GeoPlaceGroup .seg-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.gp) === p));
+
+        const areaOrig = 331212;
+        const popOrig = 96462106;
+        const areaR = roundSgk(areaOrig, p);
+        const popR = roundSgk(popOrig, p);
+
+        document.getElementById('t3HeroTitle').innerHTML = `Mở đầu &amp; Bài 7.18: Làm tròn Diện tích &amp; Dân số Việt Nam đến <span style="color:var(--cobalt);">${PLACE_NAMES[p]}</span>`;
+        document.getElementById('t3HeroBadge').textContent = `Diện tích ≈ ${fmtDec(areaR)} km² · Dân số ≈ ${fmtDec(popR)} người`;
+
+        const svg = `
+          <rect x="4" y="4" width="852" height="267" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <text x="430" y="38" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800" font-family="monospace">
+            SỐ LIỆU ĐỊA LÍ VIỆT NAM — LÀM TRÒN ĐẾN ${PLACE_NAMES[p].toUpperCase()}
+          </text>
+
+          <!-- Card 1: Area -->
+          <rect x="44" y="64" width="366" height="176" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2" />
+          <text x="227" y="96" text-anchor="middle" fill="#1D4ED8" font-size="13.5" font-weight="800" font-family="monospace">DIỆN TÍCH ĐẤT LIỀN VIỆT NAM</text>
+          <text x="227" y="132" text-anchor="middle" fill="#475569" font-size="14" font-weight="700" font-family="monospace">Số liệu chính xác: 331 212 km²</text>
+          <rect x="74" y="156" width="306" height="54" rx="8" fill="#1D4ED8" />
+          <text x="227" y="189" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800" font-family="monospace">≈ ${fmtDec(areaR)} km²</text>
+
+          <!-- Card 2: Population -->
+          <rect x="450" y="64" width="366" height="176" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+          <text x="633" y="96" text-anchor="middle" fill="#0F766E" font-size="13.5" font-weight="800" font-family="monospace">DÂN SỐ VIỆT NAM (NĂM 2019)</text>
+          <text x="633" y="132" text-anchor="middle" fill="#475569" font-size="14" font-weight="700" font-family="monospace">Số liệu chính xác: 96 462 106 người</text>
+          <rect x="480" y="156" width="306" height="54" rx="8" fill="#0D9488" />
+          <text x="633" y="189" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800" font-family="monospace">≈ ${fmtDec(popR)} người</text>
+        `;
+
+        t3StageSvg.innerHTML = svg;
+        document.getElementById('t3Conclusion').innerHTML = `<strong>Ý nghĩa của làm tròn số (SGK tr. 35):</strong> Các con số thống kê lớn như diện tích (<strong>331 212 km² ≈ ${fmtDec(areaR)} km²</strong>) hay dân số (<strong>96 462 106 người ≈ ${fmtDec(popR)} người</strong>) khi làm tròn giúp người đọc dễ nhớ và dễ so sánh hơn!`;
+      }
+
+      /* Scene 3: TV Screen Diagonal Inch to Cm Converter (Bài 7.19, tr. 37) */
+      function renderT3Tv() {
+        const inch = t3.tvInch;
+        const rPlace = t3.tvRoundPlace;
+        document.getElementById('t3TvInchVal').textContent = `${inch} inch`;
+        document.querySelectorAll('#t3TvSizeBtns .pill').forEach((p) => p.classList.toggle('active', Number(p.dataset.in) === inch));
+        document.querySelectorAll('#t3TvRoundGroup .seg-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.tr) === rPlace));
+
+        const exactCm = inch * 2.54;
+        const roundCm = roundSgk(exactCm, rPlace);
+        const forceDec = rPlace < 0 ? 1 : 0;
+
+        document.getElementById('t3HeroTitle').innerHTML = `Bài 7.19 (SGK tr. 37): Quy đổi màn hình tivi <span style="color:var(--cobalt);">${inch} inch</span> sang xăng-ti-mét (1 inch ≈ 2,54 cm)`;
+        document.getElementById('t3HeroBadge').textContent = `${inch} · 2,54 = ${fmtDec(exactCm, 2)} cm ≈ ${fmtDec(roundCm, forceDec)} cm`;
+
+        // Draw Flat Vector 16:9 TV Screen + Diagonal Measuring Ruler
+        const tvW = 240 + (inch - 32) * 3.2;
+        const tvH = tvW * (9 / 16);
+        const tx = 60, ty = 136 - tvH / 2;
+
+        const svg = `
+          <rect x="4" y="4" width="852" height="267" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+
+          <!-- Flat Vector 16:9 TV Frame -->
+          <rect x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" width="${tvW.toFixed(1)}" height="${tvH.toFixed(1)}" rx="8" fill="#0F172A" stroke="#334155" stroke-width="3" />
+          <rect x="${(tx + 8).toFixed(1)}" y="${(ty + 8).toFixed(1)}" width="${(tvW - 16).toFixed(1)}" height="${(tvH - 16).toFixed(1)}" rx="4" fill="#EFF6FF" />
+          <!-- TV Stand -->
+          <rect x="${(tx + tvW / 2 - 24).toFixed(1)}" y="${(ty + tvH).toFixed(1)}" width="48" height="14" fill="#475569" />
+          <rect x="${(tx + tvW / 2 - 54).toFixed(1)}" y="${(ty + tvH + 14).toFixed(1)}" width="108" height="7" rx="3" fill="#334155" />
+
+          <!-- Diagonal Measurement Line -->
+          <line x1="${(tx + 10).toFixed(1)}" y1="${(ty + tvH - 10).toFixed(1)}" x2="${(tx + tvW - 10).toFixed(1)}" y2="${(ty + 10).toFixed(1)}" stroke="#D97706" stroke-width="3" stroke-dasharray="6 4" />
+          <rect x="${(tx + tvW / 2 - 56).toFixed(1)}" y="${(ty + tvH / 2 - 14).toFixed(1)}" width="112" height="28" rx="14" fill="#D97706" />
+          <text x="${(tx + tvW / 2).toFixed(1)}" y="${(ty + tvH / 2 + 4).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="monospace">${inch} inch</text>
+
+          <!-- Right Conversion Card -->
+          <rect x="454" y="34" width="374" height="206" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+          <text x="641" y="64" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="800" font-family="monospace">QUY ĐỔI ĐƯỜNG CHÉO MÀN HÌNH</text>
+
+          <rect x="478" y="84" width="326" height="44" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4" />
+          <text x="641" y="111" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="800" font-family="monospace">${inch} · 2,54 = ${fmtDec(exactCm, 2)} (cm)</text>
+
+          <rect x="478" y="144" width="326" height="54" rx="8" fill="#059669" />
+          <text x="641" y="167" text-anchor="middle" fill="#ECFDF5" font-size="11" font-weight="700" font-family="monospace">Làm tròn đến ${PLACE_NAMES[rPlace]}:</text>
+          <text x="641" y="188" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800" font-family="monospace">≈ ${fmtDec(roundCm, forceDec)} cm</text>
+        `;
+
+        t3StageSvg.innerHTML = svg;
+        document.getElementById('t3Conclusion').innerHTML = `<strong>Lời giải Bài 7.19 (SGK tr. 37):</strong> Đường chéo màn hình tivi <strong>${inch} inch</strong> dài <strong>${inch} · 2,54 = ${fmtDec(exactCm, 2)} cm</strong>. Làm tròn đến <strong>${PLACE_NAMES[rPlace]}</strong> ta được khoảng <strong>${fmtDec(roundCm, forceDec)} cm</strong>.`;
+      }
+
+      // Bind Tab 3 Events
+      document.querySelectorAll('#t3ScBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.sc = btn.dataset.sc; renderT3(); });
+      });
+      document.querySelectorAll('#t3CashGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.cash = Number(btn.dataset.cash); renderT3Market(); });
+      });
+      document.querySelectorAll('#t3RoundModeGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.roundMode = btn.dataset.rm; renderT3Market(); });
+      });
+      document.querySelectorAll('#t3GeoPlaceGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.geoPlace = Number(btn.dataset.gp); renderT3Geo(); });
+      });
+      document.querySelectorAll('#t3TvSizeBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.tvInch = Number(btn.dataset.in); renderT3Tv(); });
+      });
+      document.querySelectorAll('#t3TvRoundGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.tvRoundPlace = Number(btn.dataset.tr); renderT3Tv(); });
+      });
+
+      /* =====================================================================
+         5. HPEDU CORE PUBLIC API & INITIALIZATION
+         ===================================================================== */
+      function resetAllModules() {
+        t1.sub = 'scanner'; t1.val = 12456; t1.place = 2; t1.multiKey = 'pop';
+        renderT1();
+
+        t2.presetKey = 'add'; t2.a = 298; t2.b = 503; t2.op = '+'; t2.p1 = 2; t2.p2 = 2;
+        t2.trapIdx = 0;
+        document.getElementById('t2TrapFeedback').textContent = '';
+        renderT2();
+
+        t3.sc = 'market'; t3.cash = 200000; t3.roundMode = 'nearest';
+        MARKET_ITEMS.forEach((it, i) => { it.checked = i < 4; });
+        t3.geoPlace = 4; t3.tvInch = 55; t3.tvRoundPlace = 0;
+        renderT3();
+
+        switchTab('tab1');
+        emitCoreEvent('reset_all', {});
+      }
+
+      document.getElementById('globalResetBtn').addEventListener('click', resetAllModules);
+
+      window.HPEduSimAPI = {
+        getInfo() {
+          return {
+            brand: 'HPEduVerse',
+            branch: 'HPEdu Learn',
+            module: 'MathLab',
+            grade: 6,
+            book: 'Kết nối tri thức với cuộc sống (Tập 2)',
+            lesson: 'toan-06-kntt-b30-s01',
+            filename: FILENAME,
+            title: 'Bài 30: Làm tròn và ước lượng',
+            tabs: TAB_IDS,
+            currentTab
+          };
+        },
+        setTab(tabId) {
+          switchTab(tabId);
+        },
+        reset() {
+          resetAllModules();
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderT1();
+          renderT2();
+          renderT3();
+        } catch (err) {
+          console.error('MathLab Bai 30 init error:', err);
+        }
+      });
+    })();
+  </script>
+<script src="../../../js/ve-trang-chu.js" data-home="../../../index.html" data-pos="bl" defer></script>
+</body>
+</html>

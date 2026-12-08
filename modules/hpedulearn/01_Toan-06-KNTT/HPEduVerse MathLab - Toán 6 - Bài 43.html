@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse MathLab · Toán 6 (KNTT) — Bài 43: Xác suất thực nghiệm</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STRICT BRAND NAV vs. MATHLAB SUBJECT PALETTE
+       Flat Geometric Minimalist · ZERO Gradients · 100% Offline-First
+       ========================================================================= */
+    :root {
+      /* --- EXCLUSIVE NAVIGATION BRAND TOKENS (#0B2B4D & #FF6036) --- */
+      --nav-navy: #0B2B4D;
+      --nav-border: #163A5F;
+      --nav-coral: #FF6036;
+      --nav-white: #FFFFFF;
+      --nav-muted: #CBD5E1;
+
+      /* --- MATHLAB WORKSPACE & SUBJECT PALETTE --- */
+      --bg-canvas: #F8FAFC;
+      --bg-sub: #F1F5F9;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --ink-muted: #64748B;
+
+      /* Primary Events / Frequencies / Curves — Cobalt Blue */
+      --cobalt: #2563EB;
+      --cobalt-dark: #1D4ED8;
+      --cobalt-soft: #DBEAFE;
+      --cobalt-tint: #EFF6FF;
+
+      /* Reference Benchmarks / Total Trials — Amber */
+      --amber: #D97706;
+      --amber-bright: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-tint: #FFFBEB;
+
+      /* Verified Convergence / Favorable Outcomes — Emerald */
+      --emerald: #059669;
+      --emerald-bright: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #D1FAE5;
+      --emerald-tint: #ECFDF5;
+
+      /* Boundary / Alerts / Zero-Frequency — Rose */
+      --rose: #E11D48;
+      --rose-dark: #BE123C;
+      --rose-soft: #FFE4E6;
+      --rose-tint: #FFF1F2;
+
+      /* Secondary Accent — Indigo */
+      --indigo: #4338CA;
+      --indigo-soft: #E0E7FF;
+      --indigo-tint: #EEF2FF;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      /* Flat 24px × 24px technical graph grid (ZERO gradients) */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%23E3EAF3' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 24px 24px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 1024px) {
+      html, body {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       2. TOP NAVIGATION BAR (48px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= */
+    .hpedu-nav {
+      flex-shrink: 0;
+      height: 48px;
+      background-color: var(--nav-navy);
+      color: var(--nav-white);
+      border-bottom: 2px solid var(--nav-border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    .hpedu-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    /* Locked White Badge with HP_Symbol_Navy_Coral ONLY */
+    .hpedu-logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background-color: var(--nav-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-wordmark {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+      flex-shrink: 0;
+    }
+    .hpedu-wordmark .wm-coral { color: var(--nav-coral); }
+    .hpedu-wordmark .wm-white { color: var(--nav-white); }
+
+    .hpedu-nav-sep {
+      width: 1px;
+      height: 18px;
+      background-color: rgba(203, 213, 225, 0.34);
+      flex-shrink: 0;
+    }
+
+    .hpedu-lesson-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--nav-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hpedu-lesson-tag .hi-coral { color: var(--nav-coral); }
+
+    .hpedu-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hpedu-tabs::-webkit-scrollbar { display: none; }
+
+    .hpedu-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background-color: rgba(255, 255, 255, 0.07);
+      color: var(--nav-muted);
+      font-size: 0.77rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .hpedu-tab:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--nav-white);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .hpedu-tab.active {
+      background-color: var(--nav-coral);
+      border-color: var(--nav-coral);
+      color: var(--nav-white);
+      font-weight: 700;
+    }
+
+    .hpedu-reset-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--nav-white);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hpedu-reset-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 1320px) {
+      .hpedu-lesson-tag { max-width: 210px; }
+    }
+
+    @media (max-width: 1023px) {
+      .hpedu-nav {
+        height: auto;
+        min-height: 48px;
+        padding: 7px 10px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .hpedu-nav-right { width: 100%; justify-content: space-between; }
+      .hpedu-tabs { flex: 1; }
+      .hpedu-tab { flex: 1 1 auto; padding: 7px 8px; font-size: 0.74rem; }
+      .hpedu-lesson-tag { max-width: none; font-size: 0.72rem; }
+    }
+
+    /* =========================================================================
+       3. FULL-VIEWPORT WORKSPACE (LEFT CONTROLS + RIGHT INTERACTIVE STAGE)
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px;
+    }
+
+    .tab-panel {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 1024px) {
+      .tab-panel {
+        grid-template-columns: clamp(335px, 28.5vw, 395px) 1fr;
+        overflow: hidden;
+      }
+    }
+
+    .ctrl-pane {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-height: 0;
+    }
+
+    .stage-pane {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-height: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .ctrl-pane, .stage-pane {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #CBD5E1 transparent;
+      }
+    }
+
+    .sec-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 3px;
+    }
+
+    .divider {
+      height: 1.5px;
+      background-color: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. SHARED FLAT MATHLAB CONTROLS
+       ========================================================================= */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--bg-sub);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-group.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .seg-btn {
+      padding: 5px 4px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .seg-btn:hover:not(.active) {
+      color: var(--cobalt);
+    }
+    .seg-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cobalt-dark);
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background-color: var(--emerald-dark);
+    }
+
+    .btn-amber {
+      background-color: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+    .btn-amber:hover:not(:disabled) {
+      background-color: var(--amber-dark);
+    }
+
+    .btn-rose {
+      background-color: var(--rose);
+      border-color: var(--rose);
+      color: #FFFFFF;
+    }
+    .btn-rose:hover:not(:disabled) {
+      background-color: var(--rose-dark);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--cobalt-tint);
+    }
+
+    .btn-ghost {
+      background-color: var(--bg-sub);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #E2E8F0;
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      padding: 5px 8px;
+      font-size: 0.71rem;
+    }
+
+    .pill {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.71rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-tint);
+    }
+    .pill.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .preset-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .preset-stack .pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      text-align: left;
+    }
+    .pill .p-sub {
+      font-size: 0.66rem;
+      opacity: 0.85;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .param-box {
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .param-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .val-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      min-width: 44px;
+      text-align: center;
+    }
+    .val-pill.vp-amber   { background-color: var(--amber); }
+    .val-pill.vp-emerald { background-color: var(--emerald); }
+    .val-pill.vp-rose    { background-color: var(--rose); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      height: 6px;
+      margin: 0;
+    }
+
+    /* Hero Bar, Stage & Callout */
+    .hero-bar {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+    }
+
+    .hero-title {
+      font-size: 0.89rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .hp-emerald { background-color: var(--emerald); color: #FFFFFF; }
+    .hp-cobalt  { background-color: var(--cobalt); color: #FFFFFF; }
+    .hp-indigo  { background-color: var(--indigo); color: #FFFFFF; }
+    .hp-amber   { background-color: var(--amber); color: #FFFFFF; }
+    .hp-rose    { background-color: var(--rose); color: #FFFFFF; }
+
+    .svg-stage-wrap {
+      flex: 1;
+      min-height: 210px;
+      background-color: var(--bg-canvas);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    .callout {
+      flex-shrink: 0;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt);
+      background-color: var(--cobalt-tint);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .callout.is-emerald { border-color: var(--emerald); background-color: var(--emerald-tint); color: var(--emerald-dark); }
+    .callout.is-indigo  { border-color: var(--indigo); background-color: var(--indigo-tint); color: var(--indigo-dark); }
+    .callout.is-amber   { border-color: var(--amber); background-color: var(--amber-tint); color: var(--amber-dark); }
+    .callout.is-rose    { border-color: var(--rose); background-color: var(--rose-tint); color: var(--rose-dark); }
+
+    /* =========================================================================
+       5. FORMULA PIPELINE STRIP, STATS CARDS & TABLES
+       ========================================================================= */
+    .formula-bar {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 720px) {
+      .formula-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .f-card {
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .f-card.fc-cobalt  { border-color: var(--cobalt); background-color: var(--cobalt-tint); }
+    .f-card.fc-amber   { border-color: var(--amber); background-color: var(--amber-tint); }
+    .f-card.fc-emerald { border-color: var(--emerald); background-color: var(--emerald-tint); }
+    .f-card.fc-rose    { border-color: var(--rose); background-color: var(--rose-tint); }
+
+    .fc-lbl {
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .fc-val {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .f-card.fc-cobalt .fc-val  { color: var(--cobalt); }
+    .f-card.fc-amber .fc-val   { color: var(--amber-dark); }
+    .f-card.fc-emerald .fc-val { color: var(--emerald-dark); }
+    .f-card.fc-rose .fc-val    { color: var(--rose-dark); }
+
+    .math-table-wrap {
+      flex: 1;
+      min-height: 185px;
+      overflow: auto;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: #FFFFFF;
+    }
+    .math-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    .math-table th, .math-table td {
+      border: 1px solid var(--border-soft);
+      padding: 7px 10px;
+      text-align: left;
+    }
+    .math-table th {
+      background-color: var(--bg-sub);
+      font-weight: 800;
+      color: var(--ink-secondary);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+    }
+    .math-table tr.is-selected td {
+      background-color: var(--emerald-tint);
+      font-weight: 800;
+    }
+    .math-table tbody tr {
+      cursor: pointer;
+    }
+    .math-table tbody tr:hover td {
+      background-color: var(--cobalt-tint);
+    }
+
+    .quiz-opts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .quiz-opt-btn {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.12s ease;
+    }
+    .quiz-opt-btn:hover {
+      border-color: var(--cobalt);
+      background-color: var(--cobalt-tint);
+    }
+    .quiz-opt-btn.is-correct {
+      border-color: var(--emerald);
+      background-color: var(--emerald-tint);
+      color: var(--emerald-dark);
+    }
+    .quiz-opt-btn.is-wrong {
+      border-color: var(--rose);
+      background-color: var(--rose-tint);
+      color: var(--rose-dark);
+    }
+
+    /* =========================================================================
+       6. FIXED 1-LINE FOOTER (24px)
+       ========================================================================= */
+    .hpedu-footer {
+      flex-shrink: 0;
+      height: 24px;
+      background-color: var(--surface);
+      border-top: 1.5px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR (48px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= -->
+  <header class="hpedu-nav">
+    <div class="hpedu-brand">
+      <div class="hpedu-logo-badge" aria-hidden="true">
+        <!-- LOCKED OFFICIAL VECTOR LOGO: HP_Symbol_Navy_Coral (Flat Geometric SVG, ZERO gradients) -->
+        <svg viewBox="0 0 100 112" width="26" height="28" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 23 24 L 6 34 L 6 86 L 50 110 L 94 86 L 94 33 L 83 27 L 76 31 L 86 37 L 86 81 L 50 101 L 14 81 L 14 38 L 29 29 Z" fill="#0B2B4D" />
+          <polygon points="50,4 81,21 50,38 19,21" fill="#0B2B4D" />
+          <path d="M 72 24 L 75 23 L 76 34 L 77 36 L 78 43 L 71 43 L 72 36 L 73 34 Z" fill="#0B2B4D" />
+          <polygon points="34,33 49.5,42 49.5,51.5 34,42.5" fill="#FF6036" />
+          <polygon points="50.5,42 66,33 66,42.5 50.5,51.5" fill="#0B2B4D" />
+          <polygon points="20,41 29,36 29,63 40,63 40,51 49,56 49,97 40,92 40,72 29,72 29,85 20,80" fill="#0B2B4D" />
+          <path fill-rule="evenodd" d="M 51 56 L 75 45 L 82 49 L 82 72 L 75 78 L 60 78 L 60 92 L 51 97 Z M 62 60 L 73 54 L 73 69 L 62 69 Z" fill="#FF6036" />
+        </svg>
+      </div>
+      <span class="hpedu-wordmark"><span class="wm-coral">HPEdu</span><span class="wm-white">Verse</span></span>
+      <span class="hpedu-nav-sep" aria-hidden="true"></span>
+      <span class="hpedu-lesson-tag"><span class="hi-coral">MathLab</span> · Toán 6 KNTT · Bài 43: Xác suất thực nghiệm (tr. 92–96)</span>
+    </div>
+
+    <div class="hpedu-nav-right">
+      <nav class="hpedu-tabs" role="tablist" aria-label="Các mô phỏng Bài 43">
+        <button type="button" role="tab" class="hpedu-tab active" data-tab="tab1" aria-selected="true">1. Công thức Xác suất thực nghiệm</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab2" aria-selected="false">2. Quy luật số lớn &amp; Phân phối</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab3" aria-selected="false">3. Ứng dụng &amp; Luyện tập</button>
+      </nav>
+      <button type="button" class="hpedu-reset-btn" id="globalResetBtn" title="Đặt lại toàn bộ bài học" aria-label="Đặt lại">↻</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       FULL-VIEWPORT WORKSPACE (LEFT CONTROLS + RIGHT INTERACTIVE STAGE)
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: KHÁI NIỆM & CÔNG THỨC XÁC SUẤT THỰC NGHIỆM (TR. 92–94)
+         ======================================================================= -->
+    <section id="tab1" class="tab-panel" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 1">
+            <button type="button" class="seg-btn active t1-sub-btn" data-sub="1a">1A. Phòng thí nghiệm trực tiếp</button>
+            <button type="button" class="seg-btn t1-sub-btn" data-sub="1b">1B. Bảng số liệu SGK</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 1A: LIVE COIN / DIE LAB -->
+        <div id="t1Ctrl1A" style="display:flex; flex-direction:column; gap:6px;">
+          <p class="sec-label">Chọn phép thử &amp; Sự kiện quan tâm (Mở đầu, HĐ1–2):</p>
+          <div class="preset-stack mono" id="t1LabPresets">
+            <button type="button" class="pill active" data-lk="coin_N"><span>Tung đồng xu: Xuất hiện mặt Ngửa (N)</span><span class="p-sub">Mốc: 0,5</span></button>
+            <button type="button" class="pill" data-lk="coin_S"><span>Tung đồng xu: Xuất hiện mặt Sấp (S)</span><span class="p-sub">Mốc: 0,5</span></button>
+            <button type="button" class="pill" data-lk="die_6"><span>Gieo xúc xắc: Xuất hiện mặt 6 chấm</span><span class="p-sub">Mốc: 1/6 ≈ 0,167</span></button>
+            <button type="button" class="pill" data-lk="die_even"><span>Gieo xúc xắc: Xuất hiện mặt chẵn (2, 4, 6)</span><span class="p-sub">Mốc: 0,5</span></button>
+            <button type="button" class="pill" data-lk="die_gt4"><span>Gieo xúc xắc: Số chấm lớn hơn 4 (5, 6)</span><span class="p-sub">Mốc: 1/3 ≈ 0,333</span></button>
+          </div>
+
+          <div class="param-box">
+            <span class="param-name">Thực hiện phép thử ngẫu nhiên:</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="t1Add1Btn" style="flex:1;">+1 lần</button>
+              <button type="button" class="btn btn-emerald btn-sm" id="t1Add10Btn" style="flex:1;">+10 lần</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-amber btn-sm" id="t1Add100Btn" style="flex:1;">+100 lần</button>
+              <button type="button" class="btn btn-outline btn-sm" id="t1Add500Btn" style="flex:1;">+500 lần</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="t1Reset1ABtn" title="Đặt lại">↺</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-MODE 1B: TEXTBOOK TABLES (VD1, LT1, BÀI 10.8) -->
+        <div id="t1Ctrl1B" class="hidden" style="display:flex; flex-direction:column; gap:6px;">
+          <p class="sec-label">Bảng dữ liệu chuẩn SGK (tr. 93–94, 96):</p>
+          <div class="preset-stack mono" id="t1TablePresets">
+            <button type="button" class="pill active" data-tk="vd1"><span>Ví dụ 1 (tr. 93): Tung đồng xu 20 lần</span><span>11 lần N · 9 lần S</span></button>
+            <button type="button" class="pill" data-tk="lt1"><span>Luyện tập 1 (tr. 93): Gieo xúc xắc 50 lần</span><span>6 mặt 1..6</span></button>
+            <button type="button" class="pill" data-tk="b108"><span>Bài 10.8 (tr. 96): Rút thẻ số (1..5) 40 lần</span><span>5 loại thẻ</span></button>
+          </div>
+        </div>
+
+        <div class="callout is-indigo" style="font-size:0.73rem; margin-top:auto;">
+          <strong>Công thức Xác suất thực nghiệm (SGK tr. 93):</strong><br />
+          Nếu thực hiện một phép thử <strong>n</strong> lần và thấy sự kiện E xảy ra <strong>k</strong> lần thì xác suất thực nghiệm của sự kiện E bằng:<br />
+          <strong style="font-size:0.84rem; color:var(--cobalt);">P<sub>tn</sub> = k / n</strong> &nbsp;(luôn thỏa mãn <strong>0 ≤ k/n ≤ 1</strong>).
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar mono">
+          <div class="hero-title" id="t1HeroTitle">Tung đồng xu cân đối — Sự kiện: "Xuất hiện mặt Ngửa (N)"</div>
+          <span class="hero-pill hp-cobalt" id="t1HeroBadge">P_tn = k / n = 0 / 0</span>
+        </div>
+
+        <!-- Live Formula Breakdown Strip -->
+        <div class="formula-bar mono" id="t1FormulaBar"></div>
+
+        <!-- STAGE 1A: SPLIT BAR (k vs n-k) + CONVERGENCE CURVE SVG -->
+        <div id="t1Stage1A" class="svg-stage-wrap">
+          <svg id="t1LabSvg" class="stage-svg" viewBox="0 0 860 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ tần số và đường cong xác suất thực nghiệm"></svg>
+        </div>
+
+        <!-- STAGE 1B: TEXTBOOK FREQUENCY TABLE INSPECTOR -->
+        <div id="t1Stage1B" class="hidden math-table-wrap mono">
+          <table class="math-table" id="t1SgkTable"></table>
+        </div>
+
+        <div class="callout is-emerald mono" id="t1Conclusion"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: QUY LUẬT SỐ LỚN & PHÂN TÍCH PHÂN PHỐI (HĐ3, VD2, LT2, 10.9–10.10)
+         ======================================================================= -->
+    <section id="tab2" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 2">
+            <button type="button" class="seg-btn active t2-sub-btn" data-sub="2a">2A. Đường cong hội tụ số lớn</button>
+            <button type="button" class="seg-btn t2-sub-btn" data-sub="2b">2B. Bảng phân phối &amp; Túi bóng</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 2A: CONVERGENCE CURVE -->
+        <div id="t2Ctrl2A" style="display:flex; flex-direction:column; gap:6px;">
+          <p class="sec-label">Chọn chuỗi thí nghiệm (HĐ3 &amp; Ví dụ 2 — tr. 94):</p>
+          <div class="preset-stack mono" id="t2ConvPresets">
+            <button type="button" class="pill active" data-ck="coin"><span>HĐ3 (tr. 94): Tung đồng xu (Mặt Ngửa N)</span><span class="p-sub">Hội tụ về 0,5</span></button>
+            <button type="button" class="pill" data-ck="die6"><span>Ví dụ 2 (tr. 94): Gieo xúc xắc (Mặt 6 chấm)</span><span class="p-sub">Hội tụ về 1/6</span></button>
+          </div>
+
+          <div class="param-box">
+            <span class="param-name">Điều khiển mô phỏng n = 10 → 1 000 lần:</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="t2PlayConvBtn" style="flex:1;">▶ Chạy mô phỏng hội tụ</button>
+              <button type="button" class="btn btn-outline btn-sm" id="t2NewSampleBtn">🎲 Mẫu ngẫu nhiên mới</button>
+            </div>
+          </div>
+
+          <div class="callout is-amber" style="font-size:0.73rem; margin-top:auto;">
+            <strong>Nhận xét Quy luật số lớn (SGK tr. 94):</strong><br />
+            Khi số lần thực hiện thí nghiệm <strong>n càng lớn</strong>, xác suất thực nghiệm của sự kiện càng <strong>ổn định</strong> và xấp xỉ gần với một giá trị xác định (xác suất lí thuyết).
+          </div>
+        </div>
+
+        <!-- SUB-MODE 2B: FULL DISTRIBUTION TABLE (BÀI 10.9 & LT2) -->
+        <div id="t2Ctrl2B" class="hidden" style="display:flex; flex-direction:column; gap:6px;">
+          <p class="sec-label">Bài toán phân tích bảng tần số (LT2 &amp; Bài 10.9):</p>
+          <div class="preset-stack mono" id="t2DistPresets">
+            <button type="button" class="pill active" data-dk="bag109"><span>Bài 10.9 (tr. 96): Rút bóng trong túi 100 lần</span><span>Xanh, Đỏ, Vàng</span></button>
+            <button type="button" class="pill" data-dk="die50"><span>Luyện tập 2 (tr. 95): Gieo xúc xắc 60 lần</span><span>6 mặt 1..6</span></button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-emerald btn-sm" id="t2SimBagBtn" style="flex:1;">🎲 Rút hoàn lại 100 lần mới</button>
+          </div>
+
+          <div class="callout is-indigo" style="font-size:0.73rem; margin-top:auto;">
+            <strong>Tính chất tổng xác suất (SGK tr. 95):</strong><br />
+            Tổng các xác suất thực nghiệm của tất cả các kết quả có thể luôn bằng <strong>1 (hay 100%)</strong>. Kết quả nào có xác suất thực nghiệm lớn nhất thường có số lượng nhiều nhất trong túi!
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar mono">
+          <div class="hero-title" id="t2HeroTitle">HĐ3 (SGK tr. 94): Xác suất thực nghiệm xuất hiện mặt Ngửa (N) khi n tăng từ 10 đến 1 000</div>
+          <span class="hero-pill hp-emerald" id="t2HeroBadge">Tại n = 1 000: P_tn = 0,504 (≈ 0,5)</span>
+        </div>
+
+        <!-- STAGE 2A: CONVERGENCE LINE CHART -->
+        <div id="t2Stage2A" class="svg-stage-wrap">
+          <svg id="t2ConvSvg" class="stage-svg" viewBox="0 0 860 325" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị hội tụ xác suất thực nghiệm khi n tăng lớn"></svg>
+        </div>
+
+        <!-- STAGE 2B: FULL DISTRIBUTION TABLE -->
+        <div id="t2Stage2B" class="hidden math-table-wrap mono">
+          <table class="math-table" id="t2DistTable"></table>
+        </div>
+
+        <div class="callout is-emerald mono" id="t2Conclusion"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: ỨNG DỤNG THỰC TẾ & LUYỆN TẬP TỔNG HỢP (TR. 95–96)
+         ======================================================================= -->
+    <section id="tab3" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 3">
+            <button type="button" class="seg-btn active t3-sub-btn" data-sub="3a">3A. Ứng dụng dự báo thực tế</button>
+            <button type="button" class="seg-btn t3-sub-btn" data-sub="3b">3B. Thử thách 5 câu hỏi SGK</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 3A: REAL WORLD QUALITY & SPORTS FORECASTING -->
+        <div id="t3Ctrl3A" style="display:flex; flex-direction:column; gap:6px;">
+          <p class="sec-label">Chọn bài toán thực tế (Vận dụng tr. 95 &amp; Bài 10.11–13):</p>
+          <div class="preset-stack mono" id="t3AppPresets">
+            <button type="button" class="pill active" data-ak="factory"><span>Vận dụng (tr. 95): Kiểm tra 200 sản phẩm</span><span>6 phế phẩm → Lô 5 000</span></button>
+            <button type="button" class="pill" data-ak="basket"><span>Bài 10.11: Ném bóng rổ 40 lần trúng 28 lần</span><span>Dự đoán 60 lần ném</span></button>
+            <button type="button" class="pill" data-ak="traffic"><span>Bài 10.12: Khảo sát 150 lượt xe qua ngã tư</span><span>45 xe buýt → 1 000 lượt</span></button>
+          </div>
+
+          <div class="param-box mono">
+            <div class="param-top">
+              <span class="param-name" style="color:var(--cobalt);">Cỡ mẫu kiểm tra n:</span>
+              <span class="val-pill" id="t3SampleNVal">200</span>
+            </div>
+            <input type="range" id="t3SampleNSlider" min="40" max="400" step="20" value="200" />
+
+            <div class="param-top" style="margin-top:3px;">
+              <span class="param-name" style="color:var(--amber-dark);">Số lần sự kiện xảy ra k:</span>
+              <span class="val-pill vp-amber" id="t3EventKVal">6</span>
+            </div>
+            <input type="range" id="t3EventKSlider" min="0" max="200" step="1" value="6" />
+
+            <div class="param-top" style="margin-top:3px;">
+              <span class="param-name" style="color:var(--emerald-dark);">Quy mô dự báo N:</span>
+              <span class="val-pill vp-emerald" id="t3TargetNVal">5 000</span>
+            </div>
+            <input type="range" id="t3TargetNSlider" min="60" max="10000" step="20" value="5000" />
+          </div>
+        </div>
+
+        <!-- SUB-MODE 3B: 5-QUESTION QUIZ NAVIGATION -->
+        <div id="t3Ctrl3B" class="hidden" style="display:flex; flex-direction:column; gap:6px;">
+          <p class="sec-label">Danh sách 5 câu hỏi luyện tập chuẩn SGK Bài 43:</p>
+          <div class="preset-stack mono" id="t3QuizNav"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="t3ResetQuizBtn" style="margin-top:auto;">↺ Làm lại toàn bộ 5 câu</button>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar mono">
+          <div class="hero-title" id="t3HeroTitle">Vận dụng (SGK tr. 95): Kiểm tra chất lượng sản phẩm &amp; Ước lượng lô hàng</div>
+          <span class="hero-pill hp-amber" id="t3HeroBadge">P_tn(phế phẩm) = 6 / 200 = 0,03 (3%)</span>
+        </div>
+
+        <!-- STAGE 3A: REAL WORLD FORECAST VISUALIZER -->
+        <div id="t3Stage3A" class="svg-stage-wrap">
+          <svg id="t3AppSvg" class="stage-svg" viewBox="0 0 860 325" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ ước lượng thực tế bằng xác suất thực nghiệm"></svg>
+        </div>
+
+        <!-- STAGE 3B: INTERACTIVE 5-QUESTION QUIZ -->
+        <div id="t3Stage3B" class="hidden" style="display:flex; flex-direction:column; gap:9px; flex:1; justify-content:center; padding:8px;">
+          <div class="param-box" style="padding:12px 14px; background:#FFFFFF;">
+            <div style="font-size:0.74rem; font-weight:800; color:var(--cobalt); text-transform:uppercase;" id="t3QNumLbl">Câu hỏi 1 / 5</div>
+            <div style="font-size:0.95rem; font-weight:800; color:var(--ink); margin:4px 0 8px;" id="t3QText"></div>
+            <div class="quiz-opts-grid mono" id="t3QOptsGrid"></div>
+          </div>
+        </div>
+
+        <div class="callout is-emerald mono" id="t3Conclusion"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FIXED 1-LINE FOOTER (24px) -->
+  <footer class="hpedu-footer">
+    HPEduVerse · MathLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT — ZERO EXTERNAL LIBS · 100% OFFLINE-FIRST
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. SHARED FORMATTING & HPEDU CORE EVENT BRIDGE
+         ===================================================================== */
+      const FILENAME = 'toan-06-kntt-b43-s01-xac-suat-thuc-nghiem.html';
+
+      function emitCoreEvent(action, detail) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'HPEDU_SIM_EVENT',
+              module: 'MathLab',
+              lesson: 'toan-06-kntt-b43-s01',
+              payload: { action, ...detail }
+            }, '*');
+          }
+        } catch (_) {
+          /* Safe standalone fallback */
+        }
+      }
+
+      function gcd2(a, b) {
+        let x = Math.abs(Math.trunc(a));
+        let y = Math.abs(Math.trunc(b));
+        while (y !== 0) { const t = x % y; x = y; y = t; }
+        return x || 1;
+      }
+
+      function fmtInt(val) {
+        return String(Math.round(Number(val))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function fmtDec(val, decimals) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return '0';
+        const d = decimals != null ? decimals : 3;
+        const rounded = Math.round(n * Math.pow(10, d)) / Math.pow(10, d);
+        const parts = String(rounded).split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        return parts.length > 1 ? `${parts[0]},${parts[1]}` : parts[0];
+      }
+
+      function formatProbTriple(k, n) {
+        if (n <= 0) return { frac: '0', dec: '0', pct: '0%' };
+        if (k === 0) return { frac: `0/${n} = 0`, dec: '0', pct: '0%' };
+        if (k === n) return { frac: `${n}/${n} = 1`, dec: '1', pct: '100%' };
+        const g = gcd2(k, n);
+        const sk = k / g, sn = n / g;
+        const fracStr = g > 1 ? `${k}/${n} = ${sk}/${sn}` : `${k}/${n}`;
+        const p = k / n;
+        return {
+          frac: fracStr,
+          dec: fmtDec(p, 3),
+          pct: `${fmtDec(p * 100, 1)}%`
+        };
+      }
+
+      /* =====================================================================
+         1. TOP NAVIGATION TABS & GLOBAL RESET
+         ===================================================================== */
+      const TAB_IDS = ['tab1', 'tab2', 'tab3'];
+      let activeTab = 'tab1';
+
+      function stopAllTimers() {
+        if (t2.animTimer) {
+          clearInterval(t2.animTimer);
+          t2.animTimer = null;
+        }
+      }
+
+      function switchTab(tabId) {
+        if (!TAB_IDS.includes(tabId)) return;
+        stopAllTimers();
+        activeTab = tabId;
+
+        document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+          const on = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', String(on));
+        });
+        TAB_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+        emitCoreEvent('tab_change', { tabId });
+      }
+
+      document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* =====================================================================
+         2. TAB 1: KHÁI NIỆM & CÔNG THỨC XÁC SUẤT THỰC NGHIỆM (TR. 92–94)
+         ======================================================================= */
+      const LAB_SPECS = {
+        coin_N: {
+          title: 'Tung đồng xu cân đối — Sự kiện: "Xuất hiện mặt Ngửa (N)"',
+          theo: 0.5,
+          theoLbl: '0,5 (50%)',
+          sample: () => (Math.random() < 0.5)
+        },
+        coin_S: {
+          title: 'Tung đồng xu cân đối — Sự kiện: "Xuất hiện mặt Sấp (S)"',
+          theo: 0.5,
+          theoLbl: '0,5 (50%)',
+          sample: () => (Math.random() < 0.5)
+        },
+        die_6: {
+          title: 'Gieo xúc xắc 6 mặt — Sự kiện: "Xuất hiện mặt 6 chấm"',
+          theo: 1 / 6,
+          theoLbl: '1/6 ≈ 0,167',
+          sample: () => (Math.floor(Math.random() * 6) + 1 === 6)
+        },
+        die_even: {
+          title: 'Gieo xúc xắc 6 mặt — Sự kiện: "Xuất hiện mặt chẵn (2, 4, 6)"',
+          theo: 0.5,
+          theoLbl: '0,5 (50%)',
+          sample: () => ((Math.floor(Math.random() * 6) + 1) % 2 === 0)
+        },
+        die_gt4: {
+          title: 'Gieo xúc xắc 6 mặt — Sự kiện: "Số chấm lớn hơn 4 (5, 6)"',
+          theo: 1 / 3,
+          theoLbl: '1/3 ≈ 0,333',
+          sample: () => ((Math.floor(Math.random() * 6) + 1) > 4)
+        }
+      };
+
+      const SGK_TABLES_1B = {
+        vd1: {
+          title: 'Ví dụ 1 (SGK tr. 93): Tung đồng xu cân đối 20 lần liên tiếp',
+          totalN: 20,
+          colHeader: 'Mặt xuất hiện',
+          rows: [
+            { label: 'Mặt Ngửa (N)', k: 11 },
+            { label: 'Mặt Sấp (S)',  k: 9 }
+          ]
+        },
+        lt1: {
+          title: 'Luyện tập 1 (SGK tr. 93): Gieo một con xúc xắc 50 lần',
+          totalN: 50,
+          colHeader: 'Mặt xúc xắc',
+          rows: [
+            { label: 'Mặt 1 chấm', k: 8 },
+            { label: 'Mặt 2 chấm', k: 7 },
+            { label: 'Mặt 3 chấm', k: 9 },
+            { label: 'Mặt 4 chấm', k: 8 },
+            { label: 'Mặt 5 chấm', k: 10 },
+            { label: 'Mặt 6 chấm', k: 8 }
+          ]
+        },
+        b108: {
+          title: 'Bài 10.8 (SGK tr. 96): Rút thẻ ghi số từ 1 đến 5 (40 lần hoàn lại)',
+          totalN: 40,
+          colHeader: 'Thẻ số rút được',
+          rows: [
+            { label: 'Thẻ số 1', k: 7 },
+            { label: 'Thẻ số 2', k: 9 },
+            { label: 'Thẻ số 3', k: 8 },
+            { label: 'Thẻ số 4', k: 10 },
+            { label: 'Thẻ số 5', k: 6 }
+          ]
+        }
+      };
+
+      const t1 = {
+        sub: '1a',            // '1a' | '1b'
+        labKey: 'coin_N',
+        n: 0,
+        k: 0,
+        historyPts: [],       // array of { n, p }
+        // 1B
+        tblKey: 'vd1',
+        selRowIdx: 0
+      };
+
+      function runLabTrials(count) {
+        const spec = LAB_SPECS[t1.labKey];
+        for (let i = 0; i < count; i++) {
+          t1.n++;
+          if (spec.sample()) t1.k++;
+          if (t1.n <= 40 || t1.n % 5 === 0 || i === count - 1) {
+            t1.historyPts.push({ n: t1.n, p: t1.k / t1.n });
+            if (t1.historyPts.length > 90) t1.historyPts.shift();
+          }
+        }
+        renderT1();
+      }
+
+      function renderT1() {
+        document.querySelectorAll('.t1-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t1.sub));
+        document.getElementById('t1Ctrl1A').classList.toggle('hidden', t1.sub !== '1a');
+        document.getElementById('t1Stage1A').classList.toggle('hidden', t1.sub !== '1a');
+        document.getElementById('t1Ctrl1B').classList.toggle('hidden', t1.sub !== '1b');
+        document.getElementById('t1Stage1B').classList.toggle('hidden', t1.sub !== '1b');
+
+        if (t1.sub === '1a') renderT1A();
+        else renderT1B();
+      }
+
+      function renderT1A() {
+        const spec = LAB_SPECS[t1.labKey];
+        document.querySelectorAll('#t1LabPresets .pill').forEach((p) => p.classList.toggle('active', p.dataset.lk === t1.labKey));
+
+        const pr = formatProbTriple(t1.k, t1.n);
+        document.getElementById('t1HeroTitle').textContent = spec.title;
+        const badge = document.getElementById('t1HeroBadge');
+        badge.className = `hero-pill ${t1.n > 0 ? 'hp-emerald' : 'hp-cobalt'}`;
+        badge.textContent = t1.n > 0 ? `P_tn = ${t1.k} / ${t1.n} = ${pr.dec} (${pr.pct})` : 'Bấm +1, +10 hoặc +100 lần để thử';
+
+        document.getElementById('t1FormulaBar').innerHTML = `
+          <div class="f-card fc-amber"><span class="fc-lbl">Tổng số lần thử (n)</span><span class="fc-val">${fmtInt(t1.n)}</span></div>
+          <div class="f-card fc-emerald"><span class="fc-lbl">Số lần xảy ra (k)</span><span class="fc-val">${fmtInt(t1.k)}</span></div>
+          <div class="f-card fc-cobalt"><span class="fc-lbl">Phân số k / n</span><span class="fc-val">${pr.frac}</span></div>
+          <div class="f-card fc-cobalt"><span class="fc-lbl">Thập phân / %</span><span class="fc-val">${pr.dec} (${pr.pct})</span></div>
+        `;
+
+        // Render SVG: Left (k vs n-k Bars) + Right (Live Convergence Line Chart)
+        const svgEl = document.getElementById('t1LabSvg');
+        const notK = t1.n - t1.k;
+        const maxBar = Math.max(1, t1.n);
+        const hK = (t1.k / maxBar) * 165;
+        const hNot = (notK / maxBar) * 165;
+
+        let svg = `
+          <rect x="4" y="4" width="852" height="272" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+
+          <!-- Left Box: k vs (n - k) -->
+          <rect x="18" y="16" width="270" height="248" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+          <text x="153" y="38" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">Số lần Xảy ra (k) vs Không (n−k)</text>
+          <line x1="44" y1="224" x2="262" y2="224" stroke="#334155" stroke-width="1.8" />
+
+          <rect x="74" y="${(224 - hK).toFixed(1)}" width="54" height="${hK.toFixed(1)}" fill="#059669" stroke="#0F172A" stroke-width="1.1" />
+          <text x="101" y="${(218 - hK).toFixed(1)}" text-anchor="middle" fill="#047857" font-size="12" font-weight="800" font-family="monospace">${t1.k}</text>
+          <text x="101" y="242" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">Xảy ra (k)</text>
+
+          <rect x="174" y="${(224 - hNot).toFixed(1)}" width="54" height="${hNot.toFixed(1)}" fill="#94A3B8" stroke="#0F172A" stroke-width="1.1" />
+          <text x="201" y="${(218 - hNot).toFixed(1)}" text-anchor="middle" fill="#475569" font-size="12" font-weight="800" font-family="monospace">${notK}</text>
+          <text x="201" y="242" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">Không (n−k)</text>
+
+          <!-- Right Box: Real-time Convergence Chart -->
+          <rect x="304" y="16" width="538" height="248" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+          <text x="573" y="38" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">Biến thiên Xác suất thực nghiệm P_tn = k/n theo số lần thử n</text>
+        `;
+
+        const pL = 356, pR = 816, pT = 54, pB = 224, pW = pR - pL, pH = pB - pT;
+        [0, 0.25, 0.5, 0.75, 1.0].forEach((yv) => {
+          const yy = pB - yv * pH;
+          svg += `
+            <line x1="${pL}" y1="${yy.toFixed(1)}" x2="${pR}" y2="${yy.toFixed(1)}" stroke="${yv === 0 ? '#334155' : '#E2E8F0'}" stroke-width="${yv === 0 ? 1.8 : 1}" />
+            <text x="${pL - 6}" y="${(yy + 4).toFixed(1)}" text-anchor="end" fill="#475569" font-size="10.5" font-weight="800" font-family="monospace">${fmtDec(yv, 2)}</text>
+          `;
+        });
+        svg += `<line x1="${pL}" y1="${pB}" x2="${pL}" y2="${pT}" stroke="#334155" stroke-width="1.8" />`;
+
+        // Theoretical Benchmark Dashed Line (Amber)
+        const yTheo = pB - spec.theo * pH;
+        svg += `
+          <line x1="${pL}" y1="${yTheo.toFixed(1)}" x2="${pR}" y2="${yTheo.toFixed(1)}" stroke="#D97706" stroke-width="2" stroke-dasharray="6 4" />
+          <text x="${pR}" y="${(yTheo - 5).toFixed(1)}" text-anchor="end" fill="#B45309" font-size="10.5" font-weight="800" font-family="monospace">Mốc lí thuyết: ${spec.theoLbl}</text>
+        `;
+
+        if (t1.historyPts.length > 0) {
+          const pts = t1.historyPts;
+          const poly = pts.map((pt, idx) => {
+            const x = pts.length === 1 ? pL + pW * 0.5 : pL + (idx / (pts.length - 1)) * pW;
+            const y = pB - pt.p * pH;
+            return `${x.toFixed(1)},${y.toFixed(1)}`;
+          }).join(' ');
+          svg += `<polyline points="${poly}" fill="none" stroke="#2563EB" stroke-width="2.6" />`;
+
+          const lastPt = pts[pts.length - 1];
+          const lx = pts.length === 1 ? pL + pW * 0.5 : pR;
+          const ly = pB - lastPt.p * pH;
+          svg += `<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6" />`;
+        }
+
+        svgEl.innerHTML = svg;
+
+        const concl = document.getElementById('t1Conclusion');
+        concl.className = 'callout is-emerald mono';
+        concl.innerHTML = t1.n === 0
+          ? 'Hãy bấm các nút <strong>+1 lần</strong>, <strong>+10 lần</strong> hoặc <strong>+100 lần</strong> bên trái để quan sát tỉ số <strong>P_tn = k/n</strong> tiến sát về đường mốc lí thuyết!'
+          : `<strong>Kết quả sau n = ${fmtInt(t1.n)} lần thử:</strong> Sự kiện xảy ra <strong>k = ${fmtInt(t1.k)} lần</strong> ⇒ <strong>P_tn = ${pr.frac} = ${pr.dec} (${pr.pct})</strong>.`;
+      }
+
+      function renderT1B() {
+        const tblData = SGK_TABLES_1B[t1.tblKey];
+        document.querySelectorAll('#t1TablePresets .pill').forEach((p) => p.classList.toggle('active', p.dataset.tk === t1.tblKey));
+
+        t1.selRowIdx = Math.min(tblData.rows.length - 1, Math.max(0, t1.selRowIdx));
+        const activeRow = tblData.rows[t1.selRowIdx];
+        const pr = formatProbTriple(activeRow.k, tblData.totalN);
+
+        document.getElementById('t1HeroTitle').textContent = tblData.title;
+        document.getElementById('t1HeroBadge').className = 'hero-pill hp-emerald';
+        document.getElementById('t1HeroBadge').textContent = `${activeRow.label}: P_tn = ${activeRow.k}/${tblData.totalN} = ${pr.dec}`;
+
+        document.getElementById('t1FormulaBar').innerHTML = `
+          <div class="f-card fc-amber"><span class="fc-lbl">Tổng số lần (n)</span><span class="fc-val">${tblData.totalN}</span></div>
+          <div class="f-card fc-emerald"><span class="fc-lbl">Số lần ${activeRow.label} (k)</span><span class="fc-val">${activeRow.k}</span></div>
+          <div class="f-card fc-cobalt"><span class="fc-lbl">Xác suất thực nghiệm</span><span class="fc-val">${pr.frac}</span></div>
+          <div class="f-card fc-cobalt"><span class="fc-lbl">Thập phân / %</span><span class="fc-val">${pr.dec} (${pr.pct})</span></div>
+        `;
+
+        const tbl = document.getElementById('t1SgkTable');
+        tbl.innerHTML = `
+          <thead>
+            <tr>
+              <th>${tblData.colHeader}</th>
+              <th>Số lần xuất hiện (k)</th>
+              <th>Xác suất thực nghiệm (k / ${tblData.totalN})</th>
+              <th>Số thập phân</th>
+              <th>Tỉ lệ %</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tblData.rows.map((rw, idx) => {
+              const rPr = formatProbTriple(rw.k, tblData.totalN);
+              return `
+                <tr class="${idx === t1.selRowIdx ? 'is-selected' : ''}" data-ridx="${idx}">
+                  <td style="font-weight:800;">${rw.label}</td>
+                  <td style="font-weight:800; color:var(--cobalt);">${rw.k}</td>
+                  <td>${rPr.frac}</td>
+                  <td>${rPr.dec}</td>
+                  <td>${rPr.pct}</td>
+                </tr>
+              `;
+            }).join('')}
+            <tr style="background-color:var(--bg-sub);">
+              <td style="font-weight:800;">TỔNG CỘNG</td>
+              <td style="font-weight:800; color:var(--emerald-dark);">${tblData.totalN}</td>
+              <td style="font-weight:800;">${tblData.totalN}/${tblData.totalN} = 1</td>
+              <td style="font-weight:800;">1</td>
+              <td style="font-weight:800;">100%</td>
+            </tr>
+          </tbody>
+        `;
+
+        tbl.querySelectorAll('tbody tr[data-ridx]').forEach((tr) => {
+          tr.addEventListener('click', () => {
+            t1.selRowIdx = Number(tr.dataset.ridx);
+            renderT1B();
+          });
+        });
+
+        document.getElementById('t1Conclusion').className = 'callout is-emerald mono';
+        document.getElementById('t1Conclusion').innerHTML =
+          `<strong>Phép tính cho "${activeRow.label}":</strong> P_tn = <strong>${activeRow.k} / ${tblData.totalN} = ${pr.dec} (${pr.pct})</strong>. (Bấm vào từng dòng trong bảng để tính cho các mặt/thẻ khác).`;
+      }
+
+      // Bind Tab 1 Events
+      document.querySelectorAll('.t1-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.sub = btn.dataset.sub; renderT1(); });
+      });
+      document.querySelectorAll('#t1LabPresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t1.labKey = btn.dataset.lk;
+          t1.n = 0; t1.k = 0; t1.historyPts = [];
+          renderT1A();
+        });
+      });
+      document.getElementById('t1Add1Btn').addEventListener('click', () => runLabTrials(1));
+      document.getElementById('t1Add10Btn').addEventListener('click', () => runLabTrials(10));
+      document.getElementById('t1Add100Btn').addEventListener('click', () => runLabTrials(100));
+      document.getElementById('t1Add500Btn').addEventListener('click', () => runLabTrials(500));
+      document.getElementById('t1Reset1ABtn').addEventListener('click', () => {
+        t1.n = 0; t1.k = 0; t1.historyPts = []; renderT1A();
+      });
+
+      document.querySelectorAll('#t1TablePresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t1.tblKey = btn.dataset.tk; t1.selRowIdx = 0; renderT1B();
+        });
+      });
+
+      /* =====================================================================
+         3. TAB 2: QUY LUẬT SỐ LỚN & PHÂN TÍCH PHÂN PHỐI (TR. 94–96)
+         ======================================================================= */
+      const CONV_STAGES = [10, 20, 50, 100, 200, 500, 1000];
+
+      const t2 = {
+        sub: '2a',            // '2a' | '2b'
+        convKey: 'coin',      // 'coin' | 'die6'
+        convSeries: [0.60, 0.45, 0.52, 0.49, 0.51, 0.498, 0.502],
+        visibleSteps: 7,
+        animTimer: null,
+        // 2B Distribution
+        distKey: 'bag109',    // 'bag109' | 'die50'
+        bagCounts: [48, 33, 19], // Xanh, Đỏ, Vàng out of 100
+        dieCounts: [9, 11, 10, 8, 12, 10] // out of 60
+      };
+
+      function generateRandomConvSeries(kind) {
+        const prob = kind === 'coin' ? 0.5 : (1 / 6);
+        let k = 0, n = 0;
+        const out = [];
+        CONV_STAGES.forEach((targetN) => {
+          while (n < targetN) {
+            n++;
+            if (Math.random() < prob) k++;
+          }
+          out.push(Math.round((k / n) * 1000) / 1000);
+        });
+        t2.convSeries = out;
+      }
+
+      function renderT2() {
+        document.querySelectorAll('.t2-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t2.sub));
+        document.getElementById('t2Ctrl2A').classList.toggle('hidden', t2.sub !== '2a');
+        document.getElementById('t2Stage2A').classList.toggle('hidden', t2.sub !== '2a');
+        document.getElementById('t2Ctrl2B').classList.toggle('hidden', t2.sub !== '2b');
+        document.getElementById('t2Stage2B').classList.toggle('hidden', t2.sub !== '2b');
+
+        if (t2.sub === '2a') renderT2A();
+        else renderT2B();
+      }
+
+      function renderT2A() {
+        document.querySelectorAll('#t2ConvPresets .pill').forEach((p) => p.classList.toggle('active', p.dataset.ck === t2.convKey));
+
+        const isCoin = t2.convKey === 'coin';
+        const theo = isCoin ? 0.5 : (1 / 6);
+        const theoTxt = isCoin ? '0,5 (50%)' : '1/6 ≈ 0,167';
+        const lastIdx = Math.max(0, t2.visibleSteps - 1);
+        const lastN = CONV_STAGES[lastIdx];
+        const lastP = t2.convSeries[lastIdx];
+
+        document.getElementById('t2HeroTitle').textContent = isCoin
+          ? 'HĐ3 (SGK tr. 94): Xác suất thực nghiệm mặt Ngửa (N) khi n tăng từ 10 → 1 000'
+          : 'Ví dụ 2 (SGK tr. 94): Xác suất thực nghiệm mặt 6 chấm khi n tăng từ 10 → 1 000';
+        document.getElementById('t2HeroBadge').className = 'hero-pill hp-emerald';
+        document.getElementById('t2HeroBadge').textContent = `Tại n = ${fmtInt(lastN)}: P_tn = ${fmtDec(lastP, 3)} (Mốc: ${theoTxt})`;
+
+        // Draw Multi-Point Convergence Chart SVG (860 × 325)
+        const svgEl = document.getElementById('t2ConvSvg');
+        const pL = 94, pR = 805, pT = 50, pB = 266, pW = pR - pL, pH = pB - pT;
+        const maxY = isCoin ? 1.0 : 0.5;
+
+        let svg = `
+          <rect x="4" y="4" width="852" height="317" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <text x="430" y="28" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800" font-family="system-ui, sans-serif">
+            SỰ HỘI TỤ CỦA XÁC SUẤT THỰC NGHIỆM KHI SỐ LẦN THỬ n TĂNG LỚN
+          </text>
+        `;
+
+        const yTicks = isCoin ? [0, 0.25, 0.5, 0.75, 1.0] : [0, 0.1, 0.2, 0.3, 0.4, 0.5];
+        yTicks.forEach((yv) => {
+          const yy = pB - (yv / maxY) * pH;
+          svg += `
+            <line x1="${pL}" y1="${yy.toFixed(1)}" x2="${pR}" y2="${yy.toFixed(1)}" stroke="${yv === 0 ? '#334155' : '#E2E8F0'}" stroke-width="${yv === 0 ? 2 : 1}" />
+            <text x="${pL - 10}" y="${(yy + 4).toFixed(1)}" text-anchor="end" fill="#475569" font-size="11" font-weight="800" font-family="monospace">${fmtDec(yv, 2)}</text>
+          `;
+        });
+        svg += `<line x1="${pL}" y1="${pB}" x2="${pL}" y2="${pT - 10}" stroke="#334155" stroke-width="2" />`;
+
+        // Benchmark Line (Amber)
+        const yTheo = pB - (theo / maxY) * pH;
+        svg += `
+          <line x1="${pL}" y1="${yTheo.toFixed(1)}" x2="${pR}" y2="${yTheo.toFixed(1)}" stroke="#D97706" stroke-width="2.4" stroke-dasharray="7 4" />
+          <rect x="${pR - 185}" y="${(yTheo - 24).toFixed(1)}" width="180" height="20" rx="5" fill="#D97706" />
+          <text x="${pR - 95}" y="${(yTheo - 10.5).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" font-family="monospace">Mốc lí thuyết: ${theoTxt}</text>
+        `;
+
+        // X-axis stations & Curve points
+        const coords = [];
+        CONV_STAGES.forEach((nVal, idx) => {
+          const x = pL + (idx / (CONV_STAGES.length - 1)) * pW;
+          svg += `
+            <line x1="${x.toFixed(1)}" y1="${pB}" x2="${x.toFixed(1)}" y2="${pB + 6}" stroke="#334155" stroke-width="1.6" />
+            <text x="${x.toFixed(1)}" y="${pB + 22}" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800" font-family="monospace">n=${fmtInt(nVal)}</text>
+          `;
+          if (idx < t2.visibleSteps) {
+            const pVal = t2.convSeries[idx];
+            const y = pB - Math.min(1, pVal / maxY) * pH;
+            coords.push({ x, y, pVal, nVal });
+          }
+        });
+
+        if (coords.length > 1) {
+          const poly = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+          svg += `<polyline points="${poly}" fill="none" stroke="#2563EB" stroke-width="3" />`;
+        }
+
+        coords.forEach((c) => {
+          svg += `
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="2" />
+            <text x="${c.x.toFixed(1)}" y="${(c.y - 10).toFixed(1)}" text-anchor="middle" fill="#1D4ED8" font-size="11" font-weight="800" font-family="monospace">${fmtDec(c.pVal, 3)}</text>
+          `;
+        });
+
+        svgEl.innerHTML = svg;
+
+        document.getElementById('t2Conclusion').className = 'callout is-emerald mono';
+        document.getElementById('t2Conclusion').innerHTML =
+          `<strong>Kết luận Quy luật số lớn:</strong> Khi n nhỏ (n = 10, 20), xác suất thực nghiệm dao động mạnh; khi n lớn (n = 500, 1 000), đường gấp khúc hội tụ sát đường mốc <strong>${theoTxt}</strong>.`;
+      }
+
+      function renderT2B() {
+        document.querySelectorAll('#t2DistPresets .pill').forEach((p) => p.classList.toggle('active', p.dataset.dk === t2.distKey));
+        const isBag = t2.distKey === 'bag109';
+        const tbl = document.getElementById('t2DistTable');
+
+        if (isBag) {
+          const labels = ['Bóng Xanh', 'Bóng Đỏ', 'Bóng Vàng'];
+          const tot = t2.bagCounts.reduce((a, b) => a + b, 0);
+          const maxK = Math.max(...t2.bagCounts);
+          const bestLabel = labels[t2.bagCounts.indexOf(maxK)];
+
+          document.getElementById('t2HeroTitle').textContent = 'Bài 10.9 (SGK tr. 96): Rút hoàn lại 1 quả bóng trong túi 100 lần';
+          document.getElementById('t2HeroBadge').className = 'hero-pill hp-cobalt';
+          document.getElementById('t2HeroBadge').textContent = `Dự đoán nhiều nhất: ${bestLabel} (${maxK}%)`;
+
+          tbl.innerHTML = `
+            <thead>
+              <tr><th>Màu bóng rút được</th><th>Số lần xuất hiện (k)</th><th>Xác suất thực nghiệm</th><th>Tỉ lệ %</th></tr>
+            </thead>
+            <tbody>
+              ${labels.map((lbl, i) => {
+                const k = t2.bagCounts[i];
+                const pr = formatProbTriple(k, tot);
+                return `
+                  <tr class="${k === maxK ? 'is-selected' : ''}">
+                    <td style="font-weight:800;">${lbl}</td>
+                    <td style="font-weight:800; color:var(--cobalt);">${k}</td>
+                    <td>${pr.frac} = <strong>${pr.dec}</strong></td>
+                    <td>${pr.pct}</td>
+                  </tr>
+                `;
+              }).join('')}
+              <tr style="background-color:var(--bg-sub);">
+                <td style="font-weight:800;">TỔNG CỘNG</td>
+                <td style="font-weight:800; color:var(--emerald-dark);">${tot}</td>
+                <td style="font-weight:800;">100/100 = 1</td>
+                <td style="font-weight:800;">100%</td>
+              </tr>
+            </tbody>
+          `;
+
+          document.getElementById('t2Conclusion').className = 'callout is-emerald mono';
+          document.getElementById('t2Conclusion').innerHTML =
+            `<strong>Giải đáp Bài 10.9 (tr. 96):</strong> Vì <strong>${bestLabel}</strong> có xác suất thực nghiệm cao nhất (<strong>${maxK}%</strong>) nên ta dự đoán trong túi có <strong>${bestLabel} nhiều nhất</strong>.`;
+        } else {
+          const tot = t2.dieCounts.reduce((a, b) => a + b, 0);
+          document.getElementById('t2HeroTitle').textContent = 'Luyện tập 2 (SGK tr. 95): Bảng phân phối xác suất thực nghiệm gieo xúc xắc 60 lần';
+          document.getElementById('t2HeroBadge').className = 'hero-pill hp-emerald';
+          document.getElementById('t2HeroBadge').textContent = 'Tổng xác suất 6 mặt = 1 (100%)';
+
+          tbl.innerHTML = `
+            <thead>
+              <tr><th>Mặt xúc xắc</th><th>Số lần (k)</th><th>Xác suất thực nghiệm</th><th>Số thập phân</th></tr>
+            </thead>
+            <tbody>
+              ${t2.dieCounts.map((k, i) => {
+                const pr = formatProbTriple(k, tot);
+                return `
+                  <tr>
+                    <td style="font-weight:800;">Mặt ${i + 1} chấm</td>
+                    <td style="font-weight:800; color:var(--cobalt);">${k}</td>
+                    <td>${pr.frac}</td>
+                    <td>${pr.dec}</td>
+                  </tr>
+                `;
+              }).join('')}
+              <tr style="background-color:var(--bg-sub);">
+                <td style="font-weight:800;">TỔNG CỘNG</td>
+                <td style="font-weight:800; color:var(--emerald-dark);">${tot}</td>
+                <td style="font-weight:800;">60/60 = 1</td>
+                <td style="font-weight:800;">1</td>
+              </tr>
+            </tbody>
+          `;
+
+          document.getElementById('t2Conclusion').className = 'callout is-indigo mono';
+          document.getElementById('t2Conclusion').innerHTML =
+            '<strong>Nhận xét:</strong> Tổng xác suất thực nghiệm của cả 6 mặt xúc xắc luôn bằng <strong>1</strong>; mỗi mặt dao động quanh 1/6 ≈ 0,167.';
+        }
+      }
+
+      // Bind Tab 2 Events
+      document.querySelectorAll('.t2-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { stopAllTimers(); t2.sub = btn.dataset.sub; renderT2(); });
+      });
+      document.querySelectorAll('#t2ConvPresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAllTimers();
+          t2.convKey = btn.dataset.ck;
+          generateRandomConvSeries(t2.convKey);
+          t2.visibleSteps = CONV_STAGES.length;
+          renderT2A();
+        });
+      });
+      document.getElementById('t2PlayConvBtn').addEventListener('click', () => {
+        stopAllTimers();
+        t2.visibleSteps = 1;
+        renderT2A();
+        t2.animTimer = setInterval(() => {
+          if (t2.visibleSteps >= CONV_STAGES.length) {
+            stopAllTimers();
+            return;
+          }
+          t2.visibleSteps++;
+          renderT2A();
+        }, 320);
+      });
+      document.getElementById('t2NewSampleBtn').addEventListener('click', () => {
+        stopAllTimers();
+        generateRandomConvSeries(t2.convKey);
+        t2.visibleSteps = CONV_STAGES.length;
+        renderT2A();
+      });
+
+      document.querySelectorAll('#t2DistPresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t2.distKey = btn.dataset.dk; renderT2B(); });
+      });
+      document.getElementById('t2SimBagBtn').addEventListener('click', () => {
+        if (t2.distKey === 'bag109') {
+          let b = 0, r = 0, y = 0;
+          for (let i = 0; i < 100; i++) {
+            const u = Math.random();
+            if (u < 0.5) b++;
+            else if (u < 0.8) r++;
+            else y++;
+          }
+          t2.bagCounts = [b, r, y];
+        } else {
+          const arr = [0, 0, 0, 0, 0, 0];
+          for (let i = 0; i < 60; i++) arr[Math.floor(Math.random() * 6)]++;
+          t2.dieCounts = arr;
+        }
+        renderT2B();
+      });
+
+      /* =====================================================================
+         4. TAB 3: ỨNG DỤNG THỰC TẾ & THỬ THÁCH 5 CÂU HỎI (TR. 95–96)
+         ======================================================================= */
+      const APP_PRESETS_3A = {
+        factory: {
+          title: 'Vận dụng (SGK tr. 95): Kiểm tra 200 sản phẩm phát hiện 6 phế phẩm → Dự báo lô 5 000 sản phẩm',
+          eventName: 'Phế phẩm',
+          compName: 'Sản phẩm đạt chuẩn',
+          unit: 'sản phẩm',
+          n: 200,
+          k: 6,
+          targetN: 5000
+        },
+        basket: {
+          title: 'Bài 10.11 (SGK tr. 96): Ném bóng vào rổ 40 lần trúng 28 lần → Dự đoán 60 lần ném',
+          eventName: 'Quả ném trúng rổ',
+          compName: 'Quả ném trượt',
+          unit: 'quả',
+          n: 40,
+          k: 28,
+          targetN: 60
+        },
+        traffic: {
+          title: 'Bài 10.12 (SGK tr. 96): Khảo sát 150 lượt xe qua ngã tư có 45 xe buýt → Dự đoán 1 000 lượt',
+          eventName: 'Xe buýt',
+          compName: 'Phương tiện khác',
+          unit: 'lượt xe',
+          n: 150,
+          k: 45,
+          targetN: 1000
+        }
+      };
+
+      const QUIZ_5 = [
+        {
+          q: 'Câu 1: Gieo một con xúc xắc 40 lần liên tiếp, có 10 lần xuất hiện mặt 5 chấm. Xác suất thực nghiệm của sự kiện "Xuất hiện mặt 5 chấm" bằng bao nhiêu?',
+          opts: ['A. 10/40 = 0,25', 'B. 5/40 = 0,125', 'C. 30/40 = 0,75', 'D. 1/6 ≈ 0,167'],
+          ansIdx: 0,
+          explain: 'Áp dụng công thức P_tn = k / n = 10 / 40 = 1/4 = 0,25 (hay 25%).'
+        },
+        {
+          q: 'Câu 2: Tung đồng xu 50 lần thấy xuất hiện mặt Sấp 22 lần. Xác suất thực nghiệm của sự kiện "Xuất hiện mặt Ngửa" là bao nhiêu?',
+          opts: ['A. 22/50 = 0,44', 'B. 28/50 = 0,56', 'C. 25/50 = 0,50', 'D. 28/22'],
+          ansIdx: 1,
+          explain: 'Số lần xuất hiện mặt Ngửa là k = 50 − 22 = 28 lần ⇒ P_tn = 28 / 50 = 0,56 (hay 56%).'
+        },
+        {
+          q: 'Câu 3: Khi số lần thực hiện thí nghiệm n ngày càng lớn thì xác suất thực nghiệm của một sự kiện có đặc điểm gì?',
+          opts: ['A. Luôn tăng dần tới 1', 'B. Luôn giảm dần về 0', 'C. Ổn định và xấp xỉ một số xác định', 'D. Không thay đổi từ lần đầu'],
+          ansIdx: 2,
+          explain: 'Theo nhận xét SGK tr. 94 (Quy luật số lớn), khi n càng lớn thì xác suất thực nghiệm càng ổn định và xấp xỉ gần một giá trị xác định.'
+        },
+        {
+          q: 'Câu 4 (Vận dụng tr. 95): Kiểm tra 200 sản phẩm thấy có 6 phế phẩm. Trong lô 5 000 sản phẩm cùng loại, ước tính có khoảng bao nhiêu sản phẩm đạt chuẩn?',
+          opts: ['A. 150 sản phẩm', 'B. 4 850 sản phẩm', 'C. 4 994 sản phẩm', 'D. 4 700 sản phẩm'],
+          ansIdx: 1,
+          explain: 'Xác suất thực nghiệm phế phẩm là 6/200 = 0,03 ⇒ Ước tính phế phẩm: 5 000 · 0,03 = 150 ⇒ Số đạt chuẩn: 5 000 − 150 = 4 850 sản phẩm.'
+        },
+        {
+          q: 'Câu 5: Giá trị của xác suất thực nghiệm P_tn = k / n luôn nằm trong phạm vi nào?',
+          opts: ['A. Lớn hơn 1', 'B. Từ −1 đến 1', 'C. Từ 0 đến 1 (0 ≤ P_tn ≤ 1)', 'D. Luôn bằng 0,5'],
+          ansIdx: 2,
+          explain: 'Vì 0 ≤ k ≤ n nên 0 ≤ k/n ≤ 1 (bằng 0 với sự kiện không thể và bằng 1 với sự kiện chắc chắn).'
+        }
+      ];
+
+      const t3 = {
+        sub: '3a',            // '3a' | '3b'
+        appKey: 'factory',
+        sampleN: 200,
+        eventK: 6,
+        targetN: 5000,
+        // 3B Quiz
+        qIdx: 0,
+        userAnswers: {}       // qIdx -> chosenOptIdx
+      };
+
+      function renderT3() {
+        document.querySelectorAll('.t3-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t3.sub));
+        document.getElementById('t3Ctrl3A').classList.toggle('hidden', t3.sub !== '3a');
+        document.getElementById('t3Stage3A').classList.toggle('hidden', t3.sub !== '3a');
+        document.getElementById('t3Ctrl3B').classList.toggle('hidden', t3.sub !== '3b');
+        document.getElementById('t3Stage3B').classList.toggle('hidden', t3.sub !== '3b');
+
+        if (t3.sub === '3a') renderT3A();
+        else renderT3B();
+      }
+
+      function renderT3A() {
+        const cfg = APP_PRESETS_3A[t3.appKey];
+        document.querySelectorAll('#t3AppPresets .pill').forEach((p) => p.classList.toggle('active', p.dataset.ak === t3.appKey));
+
+        t3.eventK = Math.min(t3.sampleN, Math.max(0, t3.eventK));
+        document.getElementById('t3SampleNVal').textContent = fmtInt(t3.sampleN);
+        document.getElementById('t3SampleNSlider').value = String(t3.sampleN);
+        document.getElementById('t3EventKVal').textContent = fmtInt(t3.eventK);
+        const kSl = document.getElementById('t3EventKSlider');
+        kSl.max = String(t3.sampleN);
+        kSl.value = String(t3.eventK);
+        document.getElementById('t3TargetNVal').textContent = fmtInt(t3.targetN);
+        document.getElementById('t3TargetNSlider').value = String(t3.targetN);
+
+        const pEvent = t3.eventK / t3.sampleN;
+        const estEvent = Math.round(t3.targetN * pEvent);
+        const estComp = t3.targetN - estEvent;
+        const pr = formatProbTriple(t3.eventK, t3.sampleN);
+
+        document.getElementById('t3HeroTitle').textContent = cfg.title;
+        document.getElementById('t3HeroBadge').className = 'hero-pill hp-amber';
+        document.getElementById('t3HeroBadge').textContent = `P_tn(${cfg.eventName}) = ${pr.frac} = ${pr.dec} (${pr.pct})`;
+
+        // Render Forecasting Pipeline SVG (860 × 325)
+        const svgEl = document.getElementById('t3AppSvg');
+        const svg = `
+          <rect x="4" y="4" width="852" height="317" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <text x="430" y="34" text-anchor="middle" fill="#0F172A" font-size="13.5" font-weight="800" font-family="system-ui, sans-serif">
+            SƠ ĐỒ DỰ BÁO TỪ XÁC SUẤT THỰC NGHIỆM (CỠ MẪU n = ${fmtInt(t3.sampleN)} → QUY MÔ N = ${fmtInt(t3.targetN)})
+          </text>
+
+          <!-- Step 1 Card -->
+          <rect x="36" y="64" width="240" height="196" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8" />
+          <text x="156" y="92" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="system-ui, sans-serif">1. TÍNH P_tn TRÊN MẪU</text>
+          <text x="156" y="138" text-anchor="middle" fill="#0F172A" font-size="18" font-weight="800" font-family="monospace">${t3.eventK} / ${t3.sampleN}</text>
+          <text x="156" y="172" text-anchor="middle" fill="#1D4ED8" font-size="20" font-weight="800" font-family="monospace">= ${pr.dec} (${pr.pct})</text>
+          <text x="156" y="212" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700" font-family="system-ui, sans-serif">Tỉ lệ ${cfg.eventName}</text>
+
+          <text x="296" y="168" text-anchor="middle" fill="#D97706" font-size="24" font-weight="800" font-family="monospace">→</text>
+
+          <!-- Step 2 Card -->
+          <rect x="316" y="64" width="248" height="196" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" />
+          <text x="440" y="92" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800" font-family="system-ui, sans-serif">2. ƯỚC LƯỢNG ${cfg.eventName.toUpperCase()}</text>
+          <text x="440" y="136" text-anchor="middle" fill="#0F172A" font-size="13.5" font-weight="800" font-family="monospace">${fmtInt(t3.targetN)} · ${pr.dec}</text>
+          <text x="440" y="176" text-anchor="middle" fill="#B45309" font-size="22" font-weight="800" font-family="monospace">≈ ${fmtInt(estEvent)}</text>
+          <text x="440" y="212" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700" font-family="system-ui, sans-serif">${cfg.unit}</text>
+
+          <text x="584" y="168" text-anchor="middle" fill="#059669" font-size="24" font-weight="800" font-family="monospace">→</text>
+
+          <!-- Step 3 Card -->
+          <rect x="604" y="64" width="224" height="196" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2" />
+          <text x="716" y="92" text-anchor="middle" fill="#047857" font-size="12" font-weight="800" font-family="system-ui, sans-serif">3. PHẦN CÒN LẠI</text>
+          <text x="716" y="136" text-anchor="middle" fill="#0F172A" font-size="13.5" font-weight="800" font-family="monospace">${fmtInt(t3.targetN)} − ${fmtInt(estEvent)}</text>
+          <text x="716" y="176" text-anchor="middle" fill="#047857" font-size="22" font-weight="800" font-family="monospace">≈ ${fmtInt(estComp)}</text>
+          <text x="716" y="212" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700" font-family="system-ui, sans-serif">${cfg.compName}</text>
+        `;
+        svgEl.innerHTML = svg;
+
+        document.getElementById('t3Conclusion').className = 'callout is-emerald mono';
+        document.getElementById('t3Conclusion').innerHTML =
+          `<strong>Dự báo thực tế:</strong> Với xác suất thực nghiệm <strong>${pr.dec} (${pr.pct})</strong>, trong <strong>${fmtInt(t3.targetN)} ${cfg.unit}</strong> ước tính có khoảng <strong>${fmtInt(estEvent)} ${cfg.eventName}</strong> và <strong>${fmtInt(estComp)} ${cfg.compName}</strong>.`;
+      }
+
+      function renderT3B() {
+        const navHost = document.getElementById('t3QuizNav');
+        navHost.innerHTML = '';
+        let score = 0;
+        QUIZ_5.forEach((item, idx) => {
+          const picked = t3.userAnswers[idx];
+          const isDone = picked !== undefined;
+          const isOk = isDone && picked === item.ansIdx;
+          if (isOk) score++;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `pill ${t3.qIdx === idx ? 'active' : ''}`;
+          btn.innerHTML = `<span>Câu ${idx + 1}</span><span class="p-sub">${!isDone ? 'Chưa làm' : (isOk ? '✓ Đúng' : '✕ Sai')}</span>`;
+          btn.addEventListener('click', () => { t3.qIdx = idx; renderT3B(); });
+          navHost.appendChild(btn);
+        });
+
+        const curQ = QUIZ_5[t3.qIdx];
+        const chosen = t3.userAnswers[t3.qIdx];
+
+        document.getElementById('t3HeroTitle').textContent = 'Thử thách 5 câu hỏi trắc nghiệm chuẩn SGK Bài 43';
+        document.getElementById('t3HeroBadge').className = 'hero-pill hp-emerald';
+        document.getElementById('t3HeroBadge').textContent = `Điểm hiện tại: ${score} / 5 câu đúng`;
+
+        document.getElementById('t3QNumLbl').textContent = `Câu hỏi ${t3.qIdx + 1} / 5`;
+        document.getElementById('t3QText').textContent = curQ.q;
+
+        const grid = document.getElementById('t3QOptsGrid');
+        grid.innerHTML = '';
+        curQ.opts.forEach((optTxt, oIdx) => {
+          let cls = 'quiz-opt-btn';
+          if (chosen !== undefined) {
+            if (oIdx === curQ.ansIdx) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = cls;
+          btn.textContent = optTxt;
+          btn.addEventListener('click', () => {
+            t3.userAnswers[t3.qIdx] = oIdx;
+            renderT3B();
+          });
+          grid.appendChild(btn);
+        });
+
+        const concl = document.getElementById('t3Conclusion');
+        if (chosen === undefined) {
+          concl.className = 'callout is-indigo mono';
+          concl.innerHTML = 'Hãy chọn một phương án A, B, C hoặc D ở khung phía trên để xem lời giải chi tiết!';
+        } else {
+          const ok = chosen === curQ.ansIdx;
+          concl.className = `callout ${ok ? 'is-emerald' : 'is-rose'} mono`;
+          concl.innerHTML = `${ok ? '<strong>✓ Chính xác!</strong>' : '<strong>✕ Chưa đúng!</strong>'} ${curQ.explain}`;
+        }
+      }
+
+      // Bind Tab 3 Events
+      document.querySelectorAll('.t3-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.sub = btn.dataset.sub; renderT3(); });
+      });
+      document.querySelectorAll('#t3AppPresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cfg = APP_PRESETS_3A[btn.dataset.ak];
+          t3.appKey = btn.dataset.ak;
+          t3.sampleN = cfg.n;
+          t3.eventK = cfg.k;
+          t3.targetN = cfg.targetN;
+          renderT3A();
+        });
+      });
+      document.getElementById('t3SampleNSlider').addEventListener('input', (e) => { t3.sampleN = Number(e.target.value); renderT3A(); });
+      document.getElementById('t3EventKSlider').addEventListener('input', (e) => { t3.eventK = Number(e.target.value); renderT3A(); });
+      document.getElementById('t3TargetNSlider').addEventListener('input', (e) => { t3.targetN = Number(e.target.value); renderT3A(); });
+      document.getElementById('t3ResetQuizBtn').addEventListener('click', () => { t3.userAnswers = {}; t3.qIdx = 0; renderT3B(); });
+
+      /* =====================================================================
+         5. HPEDU CORE PUBLIC API & INITIALIZATION
+         ===================================================================== */
+      function resetAllModules() {
+        stopAllTimers();
+
+        t1.sub = '1a'; t1.labKey = 'coin_N'; t1.n = 0; t1.k = 0; t1.historyPts = [];
+        t1.tblKey = 'vd1'; t1.selRowIdx = 0;
+        renderT1();
+
+        t2.sub = '2a'; t2.convKey = 'coin';
+        t2.convSeries = [0.60, 0.45, 0.52, 0.49, 0.51, 0.498, 0.502];
+        t2.visibleSteps = 7;
+        t2.distKey = 'bag109'; t2.bagCounts = [48, 33, 19]; t2.dieCounts = [9, 11, 10, 8, 12, 10];
+        renderT2();
+
+        t3.sub = '3a'; t3.appKey = 'factory'; t3.sampleN = 200; t3.eventK = 6; t3.targetN = 5000;
+        t3.qIdx = 0; t3.userAnswers = {};
+        renderT3();
+
+        switchTab('tab1');
+        emitCoreEvent('reset_all', {});
+      }
+
+      document.getElementById('globalResetBtn').addEventListener('click', resetAllModules);
+
+      window.HPEduSimAPI = {
+        getInfo() {
+          return {
+            brand: 'HPEduVerse',
+            branch: 'HPEdu Learn',
+            module: 'MathLab',
+            grade: 6,
+            book: 'Kết nối tri thức với cuộc sống (Tập 2)',
+            lesson: 'toan-06-kntt-b43-s01',
+            filename: FILENAME,
+            title: 'Bài 43: Xác suất thực nghiệm',
+            tabs: TAB_IDS,
+            currentTab
+          };
+        },
+        setTab(tabId) {
+          switchTab(tabId);
+        },
+        reset() {
+          resetAllModules();
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderT1();
+          renderT2();
+          renderT3();
+        } catch (err) {
+          console.error('MathLab Bai 43 init error:', err);
+        }
+      });
+    })();
+  </script>
+<script src="../../../js/ve-trang-chu.js" data-home="../../../index.html" data-pos="bl" defer></script>
+</body>
+</html>

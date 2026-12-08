@@ -1,0 +1,3167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse · MathLab — Toán 6 · Bài 12: Bội chung. Bội chung nhỏ nhất</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STRICT BRAND NAV vs. MATHLAB SUBJECT PALETTE
+       100% Offline-First · Full-Viewport 100vw × 100dvh · Zero External CDNs
+       ========================================================================= */
+    :root {
+      /* --- EXCLUSIVE NAVIGATION MENU BRAND TOKENS (NEVER USED OUTSIDE .hpedu-nav) --- */
+      --nav-navy: #0B2B4D;
+      --nav-coral: #FF6036;
+      --nav-white: #FFFFFF;
+      --nav-muted: #E2E8F0;
+
+      /* --- MATHLAB WORKSPACE & SUBJECT PALETTE --- */
+      --bg-canvas: #F4F7FB;
+      --bg-grid: #E6EDF6;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+
+      /* Primary Math — Royal Cobalt */
+      --cobalt: #1D4ED8;
+      --cobalt-hover: #1E40AF;
+      --cobalt-soft: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+
+      /* Match / BCNN / Positive — Emerald Teal */
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      /* Object 2 / Unique Prime Factors — Indigo */
+      --indigo: #4F46E5;
+      --indigo-dark: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      /* Object 3 / Milestones / Special Note — Amber */
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      /* Warning / Subtracted / Counter-Example — Rose */
+      --rose: #DC2626;
+      --rose-dark: #B91C1C;
+      --rose-soft: #FEF2F2;
+      --rose-border: #FECACA;
+
+      --slate-soft: #F1F5F9;
+
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 960px) {
+      html, body {
+        width: 100%;
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    button, input { font-family: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       2. TOP NAVIGATION BAR (54px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= */
+    .hpedu-nav {
+      flex-shrink: 0;
+      height: 54px;
+      background-color: var(--nav-navy);
+      color: var(--nav-white);
+      border-bottom: 1px solid #071E38;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 50;
+    }
+
+    .hpedu-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Locked White Badge (34×34, radius 7px, padding 3px) with HP_Symbol_Navy_Coral */
+    .hpedu-logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background-color: var(--nav-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-wordmark {
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+    }
+    .hpedu-wordmark .wm-coral { color: var(--nav-coral); }
+    .hpedu-wordmark .wm-white { color: var(--nav-white); }
+
+    .hpedu-nav-sep {
+      width: 1px;
+      height: 18px;
+      background-color: rgba(226, 232, 240, 0.3);
+    }
+
+    .hpedu-breadcrumb {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--nav-muted);
+      white-space: nowrap;
+    }
+
+    .hpedu-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hpedu-tabs::-webkit-scrollbar { display: none; }
+
+    .hpedu-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--nav-muted);
+      font-size: 0.81rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .hpedu-tab:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.17);
+      color: var(--nav-white);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .hpedu-tab.active {
+      background-color: var(--nav-coral);
+      border-color: var(--nav-coral);
+      color: var(--nav-white);
+      font-weight: 700;
+    }
+
+    @media (max-width: 959px) {
+      .hpedu-nav {
+        height: auto;
+        min-height: 54px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hpedu-tabs { width: 100%; }
+      .hpedu-tab { flex: 1 1 auto; padding: 8px 10px; font-size: 0.78rem; }
+      .hpedu-breadcrumb { font-size: 0.74rem; }
+    }
+
+    /* =========================================================================
+       3. FULL-VIEWPORT WORKSPACE (330px CONTROLS + 1fr STAGE)
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+    }
+
+    .tab-panel {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 960px) {
+      .tab-panel {
+        grid-template-columns: 330px 1fr;
+        overflow: hidden;
+      }
+    }
+
+    .ctrl-pane {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .stage-pane {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 0;
+    }
+
+    @media (min-width: 960px) {
+      .ctrl-pane, .stage-pane {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #CBD5E1 transparent;
+      }
+    }
+
+    .sec-label {
+      font-size: 0.71rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 5px;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. SHARED FLAT MATHLAB CONTROLS (ZERO BRAND COLORS, ZERO BUTTON GRADIENTS)
+       ========================================================================= */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-group.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-group.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .seg-btn {
+      padding: 6px 5px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.13s ease, color 0.13s ease;
+    }
+    .seg-btn:hover:not(.active) { color: var(--cobalt); }
+    .seg-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+    }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-teal:hover:not(:disabled) { background-color: var(--teal-dark); }
+
+    .btn-indigo {
+      background-color: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+    .btn-indigo:hover:not(:disabled) { background-color: var(--indigo-dark); }
+
+    .btn-amber {
+      background-color: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+    .btn-amber:hover:not(:disabled) { background-color: var(--amber-dark); }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--cobalt-soft);
+      border-color: var(--cobalt);
+    }
+
+    .btn-ghost {
+      background-color: var(--slate-soft);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #E2E8F0;
+      color: var(--ink);
+    }
+
+    .btn-sm { padding: 5px 9px; font-size: 0.75rem; }
+
+    .pill {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+    .pill.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Parameter Box */
+    .param-box {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .param-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dot-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+
+    .stepper button {
+      width: 26px;
+      height: 24px;
+      border: none;
+      background-color: var(--slate-soft);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stepper button:hover:not(:disabled) {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .stepper span {
+      min-width: 34px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+      padding: 0 5px;
+    }
+
+    .num-input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 800;
+      outline: none;
+    }
+    .num-input:focus {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px var(--cobalt-soft);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      height: 6px;
+      margin: 0;
+    }
+
+    /* Hero Bar, SVG Stage & Callout */
+    .hero-bar {
+      flex-shrink: 0;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+    }
+
+    .hero-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .hp-teal   { background-color: var(--teal); color: #FFFFFF; }
+    .hp-cobalt { background-color: var(--cobalt); color: #FFFFFF; }
+    .hp-amber  { background-color: var(--amber); color: #FFFFFF; }
+    .hp-indigo { background-color: var(--indigo); color: #FFFFFF; }
+    .hp-rose   { background-color: var(--rose); color: #FFFFFF; }
+
+    .svg-stage-wrap {
+      flex: 1;
+      min-height: 230px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    .callout {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      color: var(--ink);
+      font-size: 0.81rem;
+      font-weight: 500;
+      line-height: 1.44;
+    }
+    .callout.is-teal {
+      border-color: var(--teal-border);
+      background-color: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+    .callout.is-amber {
+      border-color: var(--amber-border);
+      background-color: var(--amber-soft);
+      color: var(--amber-dark);
+    }
+    .callout.is-indigo {
+      border-color: var(--indigo-border);
+      background-color: var(--indigo-soft);
+      color: var(--indigo-dark);
+    }
+    .callout.is-rose {
+      border-color: var(--rose-border);
+      background-color: var(--rose-soft);
+      color: var(--rose-dark);
+    }
+
+    /* =========================================================================
+       5. TAB 1: MULTIPLE SETS PANEL & CYCLE MILESTONE CHIPS
+       ========================================================================= */
+    .sets-panel {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-canvas);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .set-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+    }
+
+    .set-lbl {
+      min-width: 82px;
+      font-weight: 800;
+      color: var(--ink-secondary);
+    }
+
+    .m-chip {
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+    .m-chip.is-zero {
+      background-color: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-dark);
+    }
+    .m-chip.is-common {
+      background-color: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+    .m-chip.is-lcm {
+      background-color: var(--teal);
+      border-color: var(--teal-dark);
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+    .m-chip.is-cur {
+      box-shadow: 0 0 0 2px var(--amber);
+    }
+
+    .milestone-strip {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-canvas);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ms-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ms-chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .ms-chip:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+    .ms-chip.reached {
+      background-color: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+    .ms-chip.active {
+      background-color: var(--teal);
+      border-color: var(--teal-dark);
+      color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       6. TAB 2: STEP BUTTONS & RESULT GRID
+       ========================================================================= */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .step-btn {
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.13s ease;
+    }
+    .step-btn:hover {
+      border-color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+    .step-btn.done {
+      background-color: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal-dark);
+    }
+    .step-btn.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .res-grid-2 {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    @media (min-width: 720px) {
+      .res-grid-2 { grid-template-columns: 1.1fr 1fr; }
+    }
+
+    .res-card {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--teal);
+      background-color: var(--teal-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .res-card.rc-blue {
+      border-color: var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+    }
+    .res-card-lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .res-card-eq {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      word-break: break-word;
+    }
+    .res-card.rc-blue .res-card-eq { color: var(--cobalt); }
+    .res-card-eq sup { font-size: 0.68em; vertical-align: super; line-height: 0; }
+
+    /* =========================================================================
+       7. TAB 3: VERTICAL FRACTIONS & DERIVATION BAR
+       ========================================================================= */
+    .frac-in-card {
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .frac-in-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .frac-sm-in {
+      width: 54px;
+      padding: 5px 6px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+    .frac-sm-in:focus {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 2px var(--cobalt-soft);
+    }
+
+    .frac-v {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      margin: 0 3px;
+    }
+    .frac-v .fn {
+      border-bottom: 2px solid currentColor;
+      padding: 0 5px 2px;
+      font-weight: 800;
+    }
+    .frac-v .fd {
+      padding: 2px 5px 0;
+      font-weight: 800;
+    }
+
+    .sgk-eq-strip {
+      flex-shrink: 0;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       8. SLIM 1-LINE FOOTER (30px) — NEUTRAL MATHLAB
+       ========================================================================= */
+    .hpedu-footer {
+      flex-shrink: 0;
+      height: 30px;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR (54px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= -->
+  <header class="hpedu-nav">
+    <div class="hpedu-brand">
+      <div class="hpedu-logo-badge" aria-hidden="true">
+        <!-- LOCKED SINGLE VECTOR LOGO: HP_Symbol_Navy_Coral (viewBox 0 0 100 112) -->
+        <svg viewBox="0 0 100 112" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+          <!-- Open-top Hexagon Frame (Navy) -->
+          <path d="M 23 24 L 6 34 L 6 86 L 50 110 L 94 86 L 94 33 L 83 27 L 76 31 L 86 37 L 86 81 L 50 101 L 14 81 L 14 38 L 29 29 Z" fill="#0B2B4D" />
+          <!-- Mortarboard Cap Top Diamond (Navy) -->
+          <polygon points="50,4 81,21 50,38 19,21" fill="#0B2B4D" />
+          <!-- Right Tassel (Navy) -->
+          <path d="M 72 24 L 75 23 L 76 34 L 77 36 L 78 43 L 71 43 L 72 36 L 73 34 Z" fill="#0B2B4D" />
+          <!-- Cap Base Split: Left Coral, Right Navy -->
+          <polygon points="34,33 49.5,42 49.5,51.5 34,42.5" fill="#FF6036" />
+          <polygon points="50.5,42 66,33 66,42.5 50.5,51.5" fill="#0B2B4D" />
+          <!-- Blocky Geometric H (Navy) -->
+          <polygon points="20,41 29,36 29,63 40,63 40,51 49,56 49,97 40,92 40,72 29,72 29,85 20,80" fill="#0B2B4D" />
+          <!-- Blocky Geometric P (Coral, aligned with H inside hexagon) -->
+          <path fill-rule="evenodd" d="M 51 56 L 75 45 L 82 49 L 82 72 L 75 78 L 60 78 L 60 92 L 51 97 Z M 62 60 L 73 54 L 73 69 L 62 69 Z" fill="#FF6036" />
+        </svg>
+      </div>
+      <span class="hpedu-wordmark"><span class="wm-coral">HPEdu</span><span class="wm-white">Verse</span></span>
+      <span class="hpedu-nav-sep" aria-hidden="true"></span>
+      <span class="hpedu-breadcrumb">MathLab ▸ Toán 6 ▸ Bài 12: BC &amp; BCNN</span>
+    </div>
+
+    <nav class="hpedu-tabs" role="tablist" aria-label="Các mô phỏng Bài 12">
+      <button type="button" role="tab" class="hpedu-tab active" data-tab="explore" aria-selected="true">1. Khám phá BC &amp; BCNN</button>
+      <button type="button" role="tab" class="hpedu-tab" data-tab="prime" aria-selected="false">2. Tìm BCNN bằng TSNT</button>
+      <button type="button" role="tab" class="hpedu-tab" data-tab="fraction" aria-selected="false">3. Quy đồng &amp; Phân số</button>
+    </nav>
+  </header>
+
+  <!-- =========================================================================
+       FULL-VIEWPORT MAIN WORKSPACE (MATHLAB SUBJECT PALETTE ONLY)
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: KHÁM PHÁ BC & BCNN (1A: BÀN TIỆC MAI | 1B: CHU KÌ THỰC TẾ)
+         ======================================================================= -->
+    <section id="tab-explore" class="tab-panel" role="tabpanel">
+      <!-- LEFT CONTROLS (330px) -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ khám phá</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 1">
+            <button type="button" class="seg-btn active t1-mode-btn" data-mode="party">1A. Bàn tiệc Mai</button>
+            <button type="button" class="seg-btn t1-mode-btn" data-mode="cycle">1B. Chu kì thực tế</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- MODE 1A CONTROLS: PARTY TABLE -->
+        <div id="t1CtrlParty" style="display:flex; flex-direction:column; gap:9px;">
+          <div>
+            <p class="sec-label">Bài mẫu chuẩn SGK (tr. 49–50 &amp; 53)</p>
+            <div class="btn-row tabular" id="t1PartyPresets">
+              <button type="button" class="pill active" data-a="4" data-b="6">4 &amp; 6 (Mai)</button>
+              <button type="button" class="pill" data-a="6" data-b="9">6 &amp; 9 (HĐ1–3)</button>
+              <button type="button" class="pill" data-a="7" data-b="21">7 &amp; 21 (Đặc biệt)</button>
+              <button type="button" class="pill" data-a="6" data-b="8">6 &amp; 8 (LT 1a)</button>
+              <button type="button" class="pill" data-a="2" data-b="7">2 &amp; 7 (2.42)</button>
+            </div>
+          </div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name"><i class="dot-swatch" style="background:var(--cobalt);"></i>Gói A (Đĩa): a cái/gói</span>
+              <div class="stepper tabular">
+                <button type="button" id="t1ADec" aria-label="Giảm a">−</button>
+                <span id="t1AVal">4</span>
+                <button type="button" id="t1AInc" aria-label="Tăng a">+</button>
+              </div>
+            </div>
+            <input type="range" id="t1ASlider" min="2" max="15" value="4" />
+          </div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name"><i class="dot-swatch" style="background:var(--indigo);"></i>Gói B (Cốc): b cái/gói</span>
+              <div class="stepper tabular">
+                <button type="button" id="t1BDec" aria-label="Giảm b">−</button>
+                <span id="t1BVal">6</span>
+                <button type="button" id="t1BInc" aria-label="Tăng b">+</button>
+              </div>
+            </div>
+            <input type="range" id="t1BSlider" min="2" max="24" value="6" />
+          </div>
+
+          <div class="divider"></div>
+
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="t1AddPackA" style="flex:1;">+1 Gói A (Đĩa)</button>
+              <button type="button" class="btn btn-indigo" id="t1AddPackB" style="flex:1;">+1 Gói B (Cốc)</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-teal" id="t1AutoLcmBtn" style="flex:1;">⚡ Tự xếp đến BCNN</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="t1PartyResetBtn">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div class="callout is-amber tabular" id="t1PartyNote" style="font-size:0.77rem;">
+            <strong>Mở đầu (SGK tr. 49):</strong> Cửa hàng chỉ bán theo gói (4 đĩa/gói, 6 cốc/gói). Hãy thêm gói sao cho số đĩa bằng số cốc ít nhất!
+          </div>
+        </div>
+
+        <!-- MODE 1B CONTROLS: REAL-WORLD CYCLES -->
+        <div id="t1CtrlCycle" class="hidden" style="display:flex; flex-direction:column; gap:9px;">
+          <div>
+            <p class="sec-label">Chọn chu kì thực tế SGK (tr. 52–54)</p>
+            <div class="seg-group cols-3" role="group" aria-label="Chọn mô hình chu kì">
+              <button type="button" class="seg-btn active t1-cyc-btn" data-cyc="bus">Bến xe Mỹ Đình</button>
+              <button type="button" class="seg-btn t1-cyc-btn" data-cyc="lights">3 Đèn 6–8–10s</button>
+              <button type="button" class="seg-btn t1-cyc-btn" data-cyc="canchi">Lịch Can Chi</button>
+            </div>
+          </div>
+
+          <!-- Cycle 1: Bus Station Controls -->
+          <div id="t1CycBusCtrl" style="display:flex; flex-direction:column; gap:8px;">
+            <div class="param-box tabular">
+              <div class="param-top">
+                <span class="param-name">Đồng hồ bến xe (10:35 → 22:00)</span>
+                <span style="font-weight:800; color:var(--cobalt); font-size:0.86rem;" id="t1BusClockTxt">10:35</span>
+              </div>
+              <input type="range" id="t1BusSlider" min="0" max="685" value="0" />
+            </div>
+
+            <div>
+              <p class="sec-label">Tốc độ tua mô phỏng</p>
+              <div class="seg-group cols-3 tabular" id="t1BusSpeedGroup">
+                <button type="button" class="seg-btn active" data-spd="1">×1</button>
+                <button type="button" class="seg-btn" data-spd="4">×4</button>
+                <button type="button" class="seg-btn" data-spd="12">×12</button>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="t1BusPlayBtn" style="flex:1;">▶ Chạy bến xe</button>
+              <button type="button" class="btn btn-teal btn-sm" id="t1BusNextSyncBtn">Tới mốc gặp →</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="t1BusResetBtn">↺</button>
+            </div>
+
+            <div class="callout" style="font-size:0.77rem;">
+              <strong>Thử thách nhỏ (SGK tr. 52):</strong> Xe 16 (<strong>15p</strong>), Xe 34 (<strong>9p</strong>), Xe 30 (<strong>10p</strong>) cùng xuất bến lúc <strong>10:35</strong> ⇒ <strong>BCNN(15, 9, 10) = 90 phút</strong> (1 giờ 30 phút).
+            </div>
+          </div>
+
+          <!-- Cycle 2: Decorative Lights Controls -->
+          <div id="t1CycLightCtrl" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+            <div class="param-box tabular">
+              <div class="param-top">
+                <span class="param-name">Thời gian t (0 → 120 giây)</span>
+                <span style="font-weight:800; color:var(--cobalt); font-size:0.86rem;" id="t1LightClockTxt">06:00:00 (0s)</span>
+              </div>
+              <input type="range" id="t1LightSlider" min="0" max="120" value="0" />
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="t1LightPlayBtn" style="flex:1;">▶ Bật chuỗi đèn</button>
+              <button type="button" class="btn btn-teal btn-sm" id="t1LightJumpBtn">Tới 120s</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="t1LightResetBtn">↺</button>
+            </div>
+
+            <div class="callout" style="font-size:0.77rem;">
+              <strong>Ví dụ 3 (SGK tr. 54):</strong> 3 đèn sáng cùng lúc 06:00:00 với chu kì <strong>6s</strong>, <strong>8s</strong>, <strong>10s</strong> ⇒ <strong>BCNN(6, 8, 10) = 120 giây = 2 phút</strong> (cùng sáng lại lúc 06:02:00).
+            </div>
+          </div>
+
+          <!-- Cycle 3: Can Chi Gears Controls -->
+          <div id="t1CycCanChiCtrl" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+            <div class="param-box tabular">
+              <div class="param-top">
+                <span class="param-name">Số năm đã quay (0 → 60 năm)</span>
+                <span style="font-weight:800; color:var(--cobalt); font-size:0.86rem;" id="t1GearYearTxt">Năm 0</span>
+              </div>
+              <input type="range" id="t1GearSlider" min="0" max="60" value="0" />
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="t1GearStepBtn" style="flex:1;">Quay +1 năm</button>
+              <button type="button" class="btn btn-teal" id="t1GearPlayBtn" style="flex:1;">▶ Tự quay</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="t1GearResetBtn">↺</button>
+            </div>
+
+            <div class="callout is-amber" style="font-size:0.77rem;">
+              <strong>Em có biết? (SGK tr. 53):</strong> 10 Can lặp sau mỗi <strong>10 năm</strong>, 12 Chi lặp sau mỗi <strong>12 năm</strong> ⇒ Tên năm âm lịch lặp lại sau đúng <strong>BCNN(10, 12) = 60 năm</strong>!
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT VISUAL STAGE -->
+      <div class="stage-pane">
+        <!-- STAGE 1A: PARTY TABLE -->
+        <div id="t1StageParty" style="display:flex; flex-direction:column; gap:9px; flex:1; min-height:0;">
+          <div class="hero-bar tabular">
+            <div class="hero-title" id="t1PartyHero">Bàn tiệc của Mai: 0 đĩa (0 gói) và 0 cốc (0 gói)</div>
+            <span class="hero-pill hp-cobalt" id="t1PartyBadge">Hãy thêm gói A &amp; gói B</span>
+          </div>
+
+          <div class="svg-stage-wrap">
+            <svg id="t1PartySvg" class="stage-svg" viewBox="0 0 880 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bàn tiệc xếp gói đĩa và gói cốc"></svg>
+          </div>
+
+          <div id="t1SpecialNote" class="callout is-amber tabular hidden"></div>
+
+          <!-- 3 Synchronized Multiple Sets Strips -->
+          <div class="sets-panel tabular" id="t1SetsPanel"></div>
+        </div>
+
+        <!-- STAGE 1B: REAL-WORLD CYCLES -->
+        <div id="t1StageCycle" class="hidden" style="display:flex; flex-direction:column; gap:9px; flex:1; min-height:0;">
+          <div class="hero-bar tabular">
+            <div class="hero-title" id="t1CycleHero">Bến xe Mỹ Đình — 3 tuyến xe 16, 34, 30 xuất bến lúc 10:35</div>
+            <span class="hero-pill hp-teal" id="t1CycleBadge">BCNN(15, 9, 10) = 90 phút</span>
+          </div>
+
+          <div class="svg-stage-wrap">
+            <svg id="t1CycleSvg" class="stage-svg" viewBox="0 0 880 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mô phỏng chu kì thực tế BCNN"></svg>
+          </div>
+
+          <div class="milestone-strip tabular" id="t1CycleStrip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: TÌM BCNN BẰNG PHÂN TÍCH THỪA SỐ NGUYÊN TỐ (SGK TR. 50–51)
+         ======================================================================= -->
+    <section id="tab-prime" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS (330px) -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">1. Số lượng số tự nhiên</p>
+          <div class="seg-group" role="group" aria-label="Chọn 2 hoặc 3 số">
+            <button type="button" class="seg-btn active t2-cnt-btn" data-cnt="2">2 số</button>
+            <button type="button" class="seg-btn t2-cnt-btn" data-cnt="3">3 số</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="sec-label">2. Bài mẫu chuẩn SGK (tr. 50–52)</p>
+          <div class="btn-row tabular" id="t2Presets">
+            <button type="button" class="pill active" data-nums="75,90" data-lim="1000">75 &amp; 90 (tr. 51)</button>
+            <button type="button" class="pill" data-nums="18,24,40" data-lim="900">18, 24 &amp; 40 (VD3–4)</button>
+            <button type="button" class="pill" data-nums="9,15" data-lim="200">9 &amp; 15 (? tr. 51)</button>
+            <button type="button" class="pill" data-nums="15,54" data-lim="1000">15 &amp; 54 (LT 2)</button>
+            <button type="button" class="pill" data-nums="8,9,72" data-lim="300">8, 9 &amp; 72 (LT 1b)</button>
+          </div>
+        </div>
+
+        <div class="param-box">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+            <div>
+              <label for="t2InA" class="sec-label" style="display:block; color:var(--cobalt);">Số 1 (2–500)</label>
+              <input type="number" id="t2InA" class="num-input tabular" min="2" max="500" value="75" />
+            </div>
+            <div>
+              <label for="t2InB" class="sec-label" style="display:block; color:var(--indigo-dark);">Số 2 (2–500)</label>
+              <input type="number" id="t2InB" class="num-input tabular" min="2" max="500" value="90" />
+            </div>
+            <div id="t2InCWrap" class="hidden" style="grid-column:1 / -1;">
+              <label for="t2InC" class="sec-label" style="display:block; color:var(--amber-dark);">Số 3 (2–500)</label>
+              <input type="number" id="t2InC" class="num-input tabular" min="2" max="500" value="40" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="t2ApplyBtn">Phân tích số đã nhập</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+          <p class="sec-label">3. Quy trình 3 bước tìm BCNN (SGK tr. 51)</p>
+          <div class="step-list" id="t2StepBtns">
+            <button type="button" class="step-btn done" data-step="1"><span>Bước 1: Phân tích TSNT</span><span>✓</span></button>
+            <button type="button" class="step-btn done" data-step="2"><span>Bước 2: Chọn TSNT chung &amp; riêng</span><span>✓</span></button>
+            <button type="button" class="step-btn active" data-step="3"><span>Bước 3: Số mũ LỚN NHẤT → BCNN</span><span>★</span></button>
+          </div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button type="button" class="btn btn-outline btn-sm" id="t2NextStepBtn" style="flex:1;">Bước tiếp →</button>
+            <button type="button" class="btn btn-teal btn-sm" id="t2ShowAllBtn">Hiện hết</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t2ResetStepBtn">↺</button>
+          </div>
+        </div>
+
+        <div class="param-box">
+          <div class="param-top">
+            <label for="t2LimInput" class="param-name">Lọc Bội chung nhỏ hơn:</label>
+            <input type="number" id="t2LimInput" class="frac-sm-in tabular" style="width:76px;" min="10" max="50000" value="1000" />
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT VISUAL STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t2HeroTitle">Ma trận khối 3D Isometric — Tìm BCNN(75, 90)</div>
+          <span class="hero-pill hp-teal" id="t2HeroBadge">BCNN(75, 90) = 450</span>
+        </div>
+
+        <!-- Isometric 3D Block Stacks Matrix SVG -->
+        <div class="svg-stage-wrap">
+          <svg id="t2MatrixSvg" class="stage-svg" viewBox="0 0 860 330" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ma trận chồng khối lập phương 3D tìm BCNN"></svg>
+        </div>
+
+        <!-- Bottom Results: BCNN Formula + BC Filtered List -->
+        <div class="res-grid-2 tabular">
+          <div class="res-card">
+            <span class="res-card-lbl" style="color:var(--teal-dark);">Kết quả Bội chung nhỏ nhất (BCNN)</span>
+            <div class="res-card-eq" id="t2LcmEq"></div>
+          </div>
+          <div class="res-card rc-blue">
+            <span class="res-card-lbl" style="color:var(--cobalt);" id="t2BcTitle">Tìm Bội chung nhỏ hơn 1 000 từ BCNN (tr. 51)</span>
+            <div class="res-card-eq" id="t2BcList"></div>
+          </div>
+        </div>
+
+        <div class="callout is-teal tabular" id="t2ExplainBar"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: QUY ĐỒNG MẪU & CỘNG TRỪ PHÂN SỐ (SGK TR. 52–53)
+         ======================================================================= -->
+    <section id="tab-fraction" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS (330px) -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">1. Ví dụ chuẩn SGK (tr. 52)</p>
+          <div class="btn-row tabular" id="t3Presets">
+            <button type="button" class="pill active" data-key="q58">5/8 &amp; 7/12 (tr. 52)</button>
+            <button type="button" class="pill" data-key="add14">1/4 + 1/6 (VD 6a)</button>
+            <button type="button" class="pill" data-key="sub11">11/12 − 3/8 (VD 6b)</button>
+            <button type="button" class="pill" data-key="q79">7/9 &amp; 4/15 (? tr. 52)</button>
+            <button type="button" class="pill" data-key="vd5">3/8, 5/9, 1/6 (VD 5)</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="sec-label">2. Chế độ thao tác</p>
+          <div class="seg-group cols-4" role="group" aria-label="Chọn phép tính phân số">
+            <button type="button" class="seg-btn active t3-op-btn" data-op="lcd">Quy đồng</button>
+            <button type="button" class="seg-btn t3-op-btn" data-op="add">Cộng (+)</button>
+            <button type="button" class="seg-btn t3-op-btn" data-op="sub">Trừ (−)</button>
+            <button type="button" class="seg-btn t3-op-btn" data-op="lcd3">3 phân số</button>
+          </div>
+        </div>
+
+        <!-- Fraction Inputs -->
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div class="frac-in-card tabular">
+            <span class="param-name"><i class="dot-swatch" style="background:var(--cobalt);"></i>Phân số 1</span>
+            <div class="frac-in-pair">
+              <input type="number" id="t3N1" class="frac-sm-in" min="1" max="24" value="5" aria-label="Tử số 1" />
+              <span style="font-weight:800; color:var(--ink-muted);">/</span>
+              <input type="number" id="t3D1" class="frac-sm-in" min="2" max="24" value="8" aria-label="Mẫu số 1" />
+            </div>
+          </div>
+
+          <div class="frac-in-card tabular">
+            <span class="param-name"><i class="dot-swatch" style="background:var(--indigo);"></i>Phân số 2</span>
+            <div class="frac-in-pair">
+              <input type="number" id="t3N2" class="frac-sm-in" min="1" max="24" value="7" aria-label="Tử số 2" />
+              <span style="font-weight:800; color:var(--ink-muted);">/</span>
+              <input type="number" id="t3D2" class="frac-sm-in" min="2" max="24" value="12" aria-label="Mẫu số 2" />
+            </div>
+          </div>
+
+          <div id="t3F3Card" class="frac-in-card tabular hidden">
+            <span class="param-name"><i class="dot-swatch" style="background:var(--amber);"></i>Phân số 3</span>
+            <div class="frac-in-pair">
+              <input type="number" id="t3N3" class="frac-sm-in" min="1" max="24" value="1" aria-label="Tử số 3" />
+              <span style="font-weight:800; color:var(--ink-muted);">/</span>
+              <input type="number" id="t3D3" class="frac-sm-in" min="2" max="24" value="6" aria-label="Mẫu số 3" />
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+          <p class="sec-label">3. So sánh chọn Mẫu chung (MC)</p>
+          <div class="seg-group" role="group" aria-label="So sánh chọn mẫu chung">
+            <button type="button" class="seg-btn active t3-mc-btn" data-mc="lcm">BCNN (Tối ưu)</button>
+            <button type="button" class="seg-btn t3-mc-btn" data-mc="prod">Tích các mẫu</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="sec-label">4. Trình chiếu từng bước trực quan</p>
+          <div class="step-list" id="t3StepBtns">
+            <button type="button" class="step-btn done" data-step="1"><span>Bước 1: Phân số gốc</span><span>1</span></button>
+            <button type="button" class="step-btn active" data-step="2"><span>Bước 2: Chia vạch quy đồng</span><span>2</span></button>
+            <button type="button" class="step-btn" data-step="3" id="t3Step3Btn"><span>Bước 3: Ghép / Trừ kết quả</span><span>3</span></button>
+          </div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button type="button" class="btn btn-primary btn-sm" id="t3NextBtn" style="flex:1;">Bước tiếp →</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t3ResetBtn">↺ Đặt lại</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT VISUAL STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t3HeroTitle">Quy đồng mẫu hai phân số 5/8 và 7/12</div>
+          <span class="hero-pill hp-teal" id="t3HeroBadge">MC = BCNN(8, 12) = 24</span>
+        </div>
+
+        <!-- High-Precision Fraction Ruler Strips SVG -->
+        <div class="svg-stage-wrap">
+          <svg id="t3FracSvg" class="stage-svg" viewBox="0 0 860 325" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thước băng phân số quy đồng và cộng trừ"></svg>
+        </div>
+
+        <!-- SGK Formatted Equation Bar -->
+        <div class="sgk-eq-strip tabular" id="t3EqStrip"></div>
+
+        <!-- Concise Comparison / Rule Callout -->
+        <div class="callout is-teal tabular" id="t3ExplainBar"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SLIM 1-LINE FOOTER (30px) -->
+  <footer class="hpedu-footer">
+    HPEduVerse · MathLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT — ZERO EXTERNAL DEPENDENCIES · HPEDU CORE READY
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. MATH HELPERS & HPEDU CORE EVENT BRIDGE
+         ===================================================================== */
+      const LESSON_ID = 'toan-06-kntt-b12-s01';
+      const FILE_NAME = 'toan-06-kntt-b12-s01-boi-chung-boi-chung-nho-nhat.html';
+
+      function emitCoreEvent(action, detail) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'HPEDU_SIM_EVENT',
+              module: 'MathLab',
+              lesson: LESSON_ID,
+              payload: { action, ...detail }
+            }, '*');
+          }
+        } catch (_) {
+          /* Standalone fallback */
+        }
+      }
+
+      function gcd2(a, b) {
+        let x = Math.abs(Math.trunc(a));
+        let y = Math.abs(Math.trunc(b));
+        while (y !== 0) { const t = x % y; x = y; y = t; }
+        return x || 1;
+      }
+
+      function lcm2(a, b) {
+        if (!a || !b) return 0;
+        return Math.abs(Math.trunc((a / gcd2(a, b)) * b));
+      }
+
+      function lcmArr(arr) {
+        return arr.reduce((acc, v) => lcm2(acc, v));
+      }
+
+      function primeFactorMap(n) {
+        const map = new Map();
+        let cur = Math.trunc(n);
+        for (let p = 2; p * p <= cur; p++) {
+          while (cur % p === 0) {
+            map.set(p, (map.get(p) || 0) + 1);
+            cur = Math.floor(cur / p);
+          }
+        }
+        if (cur > 1) map.set(cur, (map.get(cur) || 0) + 1);
+        return map;
+      }
+
+      function formatFactorMapText(map) {
+        const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+        const toSup = (e) => String(e).split('').map((c) => SUP[c] || c).join('');
+        const parts = [];
+        map.forEach((e, p) => parts.push(e > 1 ? `${p}${toSup(e)}` : `${p}`));
+        return parts.join(' · ');
+      }
+
+      function fmtNum(n) {
+        return String(Math.trunc(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function fmtClockHHMM(startMin, offsetMin) {
+        const total = startMin + Math.floor(offsetMin);
+        const hh = Math.floor(total / 60) % 24;
+        const mm = total % 60;
+        return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+      }
+
+      function fmtClock06Sec(sec) {
+        const s = Math.floor(sec);
+        const mm = Math.floor(s / 60);
+        const ss = s % 60;
+        return `06:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+      }
+
+      function fracV(num, den, col) {
+        const st = col ? ` style="color:${col};"` : '';
+        return `<span class="frac-v"${st}><span class="fn">${num}</span><span class="fd">${den}</span></span>`;
+      }
+
+      /* =====================================================================
+         1. TOP NAVIGATION TABS & ANIMATION CLEANUP
+         ===================================================================== */
+      const TAB_IDS = ['explore', 'prime', 'fraction'];
+      let currentTab = 'explore';
+
+      function stopAllAnimations() {
+        stopPartyAuto();
+        stopBusAnim();
+        stopLightAnim();
+        stopGearAnim();
+        stopFracAnim();
+      }
+
+      function switchTab(tabId) {
+        if (!TAB_IDS.includes(tabId)) return;
+        stopAllAnimations();
+        currentTab = tabId;
+        document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+          const active = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        TAB_IDS.forEach((id) => {
+          const el = document.getElementById(`tab-${id}`);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+        emitCoreEvent('tab_change', { tabId });
+      }
+
+      document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* =====================================================================
+         2. TAB 1A: BÀN TIỆC SINH NHẬT CỦA MAI (SGK TR. 49–50)
+         ===================================================================== */
+      const t1 = {
+        mode: 'party',      // 'party' | 'cycle'
+        a: 4,
+        b: 6,
+        packsA: 3,
+        packsB: 2,
+        partyTimer: null,
+        // Mode 1B: Cycles
+        cyc: 'bus',         // 'bus' | 'lights' | 'canchi'
+        // Bus
+        busMin: 0,          // 0..685 (10:35 -> 22:00)
+        busSpeed: 1,
+        busPlaying: false,
+        busRaf: null,
+        busLastTs: 0,
+        // Lights
+        lightSec: 0,        // 0..120
+        lightPlaying: false,
+        lightRaf: null,
+        lightLastTs: 0,
+        // Can Chi Gears
+        gearYear: 0,        // target integer year 0..60
+        gearAnimYear: 0,    // smoothly interpolated float year for rotation
+        gearPlaying: false,
+        gearRaf: null,
+        gearLastTs: 0
+      };
+
+      const t1PartyHero = document.getElementById('t1PartyHero');
+      const t1PartyBadge = document.getElementById('t1PartyBadge');
+      const t1PartySvg = document.getElementById('t1PartySvg');
+      const t1SpecialNote = document.getElementById('t1SpecialNote');
+      const t1SetsPanel = document.getElementById('t1SetsPanel');
+      const t1PartyNote = document.getElementById('t1PartyNote');
+
+      function stopPartyAuto() {
+        if (t1.partyTimer) {
+          clearInterval(t1.partyTimer);
+          t1.partyTimer = null;
+        }
+      }
+
+      function renderParty() {
+        const a = t1.a;
+        const b = t1.b;
+        const L = lcm2(a, b);
+        const totA = t1.packsA * a;
+        const totB = t1.packsB * b;
+        const matched = totA > 0 && totA === totB;
+        const isLcmMatch = matched && totA === L;
+
+        // Sync Controls
+        document.getElementById('t1AVal').textContent = String(a);
+        document.getElementById('t1BVal').textContent = String(b);
+        document.getElementById('t1ASlider').value = String(a);
+        document.getElementById('t1BSlider').value = String(b);
+        document.getElementById('t1ADec').disabled = a <= 2;
+        document.getElementById('t1AInc').disabled = a >= 15;
+        document.getElementById('t1BDec').disabled = b <= 2;
+        document.getElementById('t1BInc').disabled = b >= 24;
+
+        document.querySelectorAll('#t1PartyPresets .pill').forEach((p) => {
+          p.classList.toggle('active', Number(p.dataset.a) === a && Number(p.dataset.b) === b);
+        });
+
+        // Hero Bar
+        t1PartyHero.innerHTML = `
+          <span>Đĩa (gói ${a}): <strong style="color:var(--cobalt);">${totA} cái</strong> (${t1.packsA} gói)</span>
+          <span style="color:var(--ink-muted);">·</span>
+          <span>Cốc (gói ${b}): <strong style="color:var(--indigo-dark);">${totB} cái</strong> (${t1.packsB} gói)</span>
+        `;
+
+        if (isLcmMatch) {
+          t1PartyBadge.className = 'hero-pill hp-teal';
+          t1PartyBadge.textContent = `★ BẰNG NHAU! BCNN(${a}, ${b}) = ${L}`;
+        } else if (matched) {
+          const k = totA / L;
+          t1PartyBadge.className = 'hero-pill hp-teal';
+          t1PartyBadge.textContent = `✓ BẰNG NHAU! Bội chung thứ ${k} (= ${totA})`;
+        } else if (totA === 0 && totB === 0) {
+          t1PartyBadge.className = 'hero-pill hp-cobalt';
+          t1PartyBadge.textContent = 'Bấm +1 Gói A / +1 Gói B để xếp';
+        } else {
+          const diff = Math.abs(totA - totB);
+          t1PartyBadge.className = 'hero-pill hp-amber';
+          t1PartyBadge.textContent = totA < totB ? `Đĩa ít hơn cốc ${diff} cái` : `Cốc ít hơn đĩa ${diff} cái`;
+        }
+
+        // Special Case Note (when one divides the other, e.g., 7 & 21)
+        const big = Math.max(a, b);
+        const small = Math.min(a, b);
+        if (big % small === 0) {
+          t1SpecialNote.classList.remove('hidden');
+          t1SpecialNote.innerHTML = `<strong>Trường hợp đặc biệt (SGK tr. 50):</strong> Vì <strong>${big} ⋮ ${small}</strong> nên <strong>BCNN(${a}, ${b}) = ${big}</strong> (chính là số lớn hơn)!`;
+        } else {
+          t1SpecialNote.classList.add('hidden');
+        }
+
+        // Context note in sidebar
+        if (a === 4 && b === 6) {
+          t1PartyNote.innerHTML = '<strong>Mở đầu (SGK tr. 49):</strong> Mai mua ít nhất <strong>12 cái mỗi loại</strong> = <strong>3 gói đĩa</strong> (4 cái) và <strong>2 gói cốc</strong> (6 cái).';
+        } else if (a === 6 && b === 9) {
+          t1PartyNote.innerHTML = '<strong>HĐ1–3 &amp; Vận dụng (tr. 49–50):</strong> Máy A (6 tháng) &amp; Máy B (9 tháng) cùng bảo dưỡng lại sau ít nhất <strong>18 tháng</strong>.';
+        } else if (a === 2 && b === 7) {
+          t1PartyNote.innerHTML = '<strong>Bài 2.42 (SGK tr. 53):</strong> Hà đi dạo (2 ngày) &amp; tắm cún (7 ngày) lặp lại cùng ngày sau ít nhất <strong>14 ngày</strong>.';
+        } else {
+          t1PartyNote.innerHTML = `Cần ít nhất <strong>${L / a} gói A</strong> (${a} cái) và <strong>${L / b} gói B</strong> (${b} cái) để có cùng <strong>${L}</strong> cái mỗi loại.`;
+        }
+
+        // Draw Realistic Party Table SVG
+        renderPartyTableSvg(a, b, L, totA, totB, matched, isLcmMatch);
+
+        // Render 3 Synchronized Multiple Sets Strips
+        renderMultipleSets(a, b, L, totA, totB);
+      }
+
+      function renderPartyTableSvg(a, b, L, totA, totB, matched, isLcmMatch) {
+        const x0 = 98;
+        const xRight = 836;
+        const rulerW = xRight - x0; // 738px
+        // Dynamic display span that comfortably fits L and current totals
+        const maxDisplay = Math.max(L, totA, totB, 12);
+        const pxPerUnit = rulerW / maxDisplay;
+        const tickStep = maxDisplay <= 20 ? 1 : (maxDisplay <= 36 ? 2 : (maxDisplay <= 72 ? 6 : Math.ceil(maxDisplay / 12)));
+
+        let svg = `
+          <defs>
+            <!-- Soft Warm Party Tablecloth with Subtle Checkered Texture -->
+            <pattern id="tableCloth" width="28" height="28" patternUnits="userSpaceOnUse">
+              <rect width="28" height="28" fill="#FAF7F2" />
+              <rect width="14" height="14" fill="#F1ECE1" opacity="0.55" />
+              <rect x="14" y="14" width="14" height="14" fill="#F1ECE1" opacity="0.55" />
+            </pattern>
+            <!-- Metallic Ruler Top -->
+            <linearGradient id="rulerMetal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#E2E8F0" />
+            </linearGradient>
+            <!-- Ceramic/Paper Plate Shading -->
+            <radialGradient id="plateGrad" cx="38%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="72%" stop-color="#EFF6FF" />
+              <stop offset="100%" stop-color="#BFDBFE" />
+            </radialGradient>
+            <!-- Paper Cup Body Shading -->
+            <linearGradient id="cupGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#C7D2FE" />
+              <stop offset="35%" stop-color="#EEF2FF" />
+              <stop offset="100%" stop-color="#818CF8" />
+            </linearGradient>
+          </defs>
+
+          <!-- Table Surface -->
+          <rect x="8" y="8" width="864" height="284" rx="12" fill="url(#tableCloth)" stroke="#D6CCB8" stroke-width="2" />
+
+          <!-- Ruler Track at Top (y=18..48) -->
+          <rect x="${x0 - 8}" y="18" width="${rulerW + 16}" height="30" rx="6" fill="url(#rulerMetal)" stroke="#94A3B8" stroke-width="1.3" />
+          <text x="48" y="38" text-anchor="middle" fill="#475569" font-size="11" font-weight="800" font-family="Inter, sans-serif">Số lượng</text>
+        `;
+
+        // Ruler ticks
+        for (let m = 0; m <= maxDisplay; m++) {
+          const tx = x0 + m * pxPerUnit;
+          const isLcmTick = m > 0 && m % L === 0;
+          const major = m === 0 || m === maxDisplay || isLcmTick || m % tickStep === 0;
+          if (major) {
+            svg += `<line x1="${tx.toFixed(1)}" y1="48" x2="${tx.toFixed(1)}" y2="36" stroke="${isLcmTick ? '#0D9488' : '#475569'}" stroke-width="${isLcmTick ? 2.2 : 1.3}" />`;
+            if (m === 0 || m === maxDisplay || isLcmTick || (xRight - tx) > 22) {
+              svg += `<text x="${tx.toFixed(1)}" y="32" text-anchor="middle" fill="${isLcmTick ? '#0F766E' : '#0F172A'}" font-size="${isLcmTick ? 11 : 10}" font-weight="800" font-family="Inter, sans-serif">${m}</text>`;
+            }
+          } else if (pxPerUnit >= 10) {
+            svg += `<line x1="${tx.toFixed(1)}" y1="48" x2="${tx.toFixed(1)}" y2="42" stroke="#94A3B8" stroke-width="0.9" />`;
+          }
+        }
+
+        // Faint vertical guide at BCNN
+        const xLcm = x0 + L * pxPerUnit;
+        svg += `<line x1="${xLcm.toFixed(1)}" y1="50" x2="${xLcm.toFixed(1)}" y2="282" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.45" />`;
+
+        // Row Track Backgrounds
+        const yRowA = 74;
+        const yRowB = 180;
+        const rowH = 74;
+
+        svg += `
+          <!-- Row A Label -->
+          <rect x="16" y="${yRowA + 10}" width="72" height="54" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6" />
+          <text x="52" y="${yRowA + 31}" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Đĩa giấy</text>
+          <text x="52" y="${yRowA + 50}" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Gói ${a} cái</text>
+          <rect x="${x0}" y="${yRowA}" width="${rulerW}" height="${rowH}" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#DBEAFE" stroke-width="1.3" />
+
+          <!-- Row B Label -->
+          <rect x="16" y="${yRowB + 10}" width="72" height="54" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.6" />
+          <text x="52" y="${yRowB + 31}" text-anchor="middle" fill="#4338CA" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Cốc giấy</text>
+          <text x="52" y="${yRowB + 50}" text-anchor="middle" fill="#4F46E5" font-size="11" font-weight="700" font-family="Inter, sans-serif">Gói ${b} cái</text>
+          <rect x="${x0}" y="${yRowB}" width="${rulerW}" height="${rowH}" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#E0E7FF" stroke-width="1.3" />
+        `;
+
+        // Draw Row A: Packs of Paper Plates (Cobalt)
+        if (t1.packsA === 0) {
+          svg += `<text x="${x0 + 18}" y="${yRowA + 42}" fill="#94A3B8" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Chưa có gói đĩa nào — bấm "+1 Gói A (Đĩa)" ở cột trái...</text>`;
+        } else {
+          for (let p = 0; p < t1.packsA; p++) {
+            const px = x0 + p * a * pxPerUnit + 2;
+            const pw = Math.max(14, a * pxPerUnit - 4);
+            const cum = (p + 1) * a;
+            const isHit = matched && cum === totA;
+
+            svg += `
+              <g>
+                <rect x="${(px + 2).toFixed(1)}" y="${yRowA + 8}" width="${pw.toFixed(1)}" height="${rowH - 14}" rx="7" fill="rgba(29,78,216,0.12)" />
+                <rect x="${px.toFixed(1)}" y="${yRowA + 5}" width="${pw.toFixed(1)}" height="${rowH - 14}" rx="7" fill="#EFF6FF" fill-opacity="0.92" stroke="${isHit ? '#0D9488' : '#1D4ED8'}" stroke-width="${isHit ? 2.2 : 1.7}" />
+            `;
+            // Draw individual plates inside the pack (cleanly spaced or stacked if narrow)
+            const drawPlates = Math.min(a, Math.max(1, Math.floor((pw - 10) / 14)));
+            const rPlate = Math.min(18, Math.max(7, (pw - 12) / (drawPlates * 2.15)));
+            const innerStep = (pw - 10) / drawPlates;
+            for (let i = 0; i < drawPlates; i++) {
+              const cx = px + 5 + (i + 0.5) * innerStep;
+              const cy = yRowA + 34;
+              svg += `
+                <ellipse cx="${cx.toFixed(1)}" cy="${(cy + rPlate * 0.72).toFixed(1)}" rx="${(rPlate * 0.85).toFixed(1)}" ry="${(rPlate * 0.25).toFixed(1)}" fill="rgba(15,23,42,0.12)" />
+                <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rPlate.toFixed(1)}" fill="url(#plateGrad)" stroke="#1D4ED8" stroke-width="1.2" />
+                <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(rPlate * 0.62).toFixed(1)}" fill="none" stroke="#93C5FD" stroke-width="1" />
+              `;
+            }
+            // Cumulative count pill on bottom-right of pack
+            const badgeX = px + pw - 14;
+            svg += `
+                <rect x="${(badgeX - 12).toFixed(1)}" y="${yRowA + rowH - 22}" width="26" height="17" rx="5" fill="${isHit ? '#0D9488' : '#1D4ED8'}" />
+                <text x="${(badgeX + 1).toFixed(1)}" y="${yRowA + rowH - 10}" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800" font-family="Inter, sans-serif">${cum}</text>
+              </g>
+            `;
+          }
+        }
+
+        // Draw Row B: Packs of Paper Cups (Indigo)
+        if (t1.packsB === 0) {
+          svg += `<text x="${x0 + 18}" y="${yRowB + 42}" fill="#94A3B8" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">Chưa có gói cốc nào — bấm "+1 Gói B (Cốc)" ở cột trái...</text>`;
+        } else {
+          for (let p = 0; p < t1.packsB; p++) {
+            const px = x0 + p * b * pxPerUnit + 2;
+            const pw = Math.max(14, b * pxPerUnit - 4);
+            const cum = (p + 1) * b;
+            const isHit = matched && cum === totB;
+
+            svg += `
+              <g>
+                <rect x="${(px + 2).toFixed(1)}" y="${yRowB + 8}" width="${pw.toFixed(1)}" height="${rowH - 14}" rx="7" fill="rgba(79,70,229,0.12)" />
+                <rect x="${px.toFixed(1)}" y="${yRowB + 5}" width="${pw.toFixed(1)}" height="${rowH - 14}" rx="7" fill="#EEF2FF" fill-opacity="0.92" stroke="${isHit ? '#0D9488' : '#4F46E5'}" stroke-width="${isHit ? 2.2 : 1.7}" />
+            `;
+            // Draw individual paper cups (trapezoid body + rim) inside pack
+            const drawCups = Math.min(b, Math.max(1, Math.floor((pw - 10) / 14)));
+            const cupTopW = Math.min(20, Math.max(8, (pw - 14) / drawCups - 4));
+            const cupBotW = cupTopW * 0.72;
+            const cupH = Math.min(32, Math.max(18, cupTopW * 1.55));
+            const innerStep = (pw - 10) / drawCups;
+
+            for (let i = 0; i < drawCups; i++) {
+              const cx = px + 5 + (i + 0.5) * innerStep;
+              const cyTop = yRowB + 36 - cupH / 2;
+              const cyBot = cyTop + cupH;
+              svg += `
+                <ellipse cx="${cx.toFixed(1)}" cy="${(cyBot + 2).toFixed(1)}" rx="${(cupBotW * 0.55).toFixed(1)}" ry="2.6" fill="rgba(15,23,42,0.14)" />
+                <polygon points="${(cx - cupTopW / 2).toFixed(1)},${cyTop.toFixed(1)} ${(cx + cupTopW / 2).toFixed(1)},${cyTop.toFixed(1)} ${(cx + cupBotW / 2).toFixed(1)},${cyBot.toFixed(1)} ${(cx - cupBotW / 2).toFixed(1)},${cyBot.toFixed(1)}" fill="url(#cupGrad)" stroke="#4338CA" stroke-width="1.1" />
+                <ellipse cx="${cx.toFixed(1)}" cy="${cyTop.toFixed(1)}" rx="${(cupTopW / 2 + 1).toFixed(1)}" ry="2.6" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.1" />
+              `;
+            }
+            const badgeX = px + pw - 14;
+            svg += `
+                <rect x="${(badgeX - 12).toFixed(1)}" y="${yRowB + rowH - 22}" width="26" height="17" rx="5" fill="${isHit ? '#0D9488' : '#4F46E5'}" />
+                <text x="${(badgeX + 1).toFixed(1)}" y="${yRowB + rowH - 10}" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800" font-family="Inter, sans-serif">${cum}</text>
+              </g>
+            `;
+          }
+        }
+
+        // Laser Vertical Alignment Guide when Matched (totA === totB > 0)
+        if (matched) {
+          const xMatch = x0 + totA * pxPerUnit;
+          const lblTxt = isLcmMatch ? `★ BẰNG NHAU! BCNN(${a}, ${b}) = ${L}` : `✓ BẰNG NHAU! Bội chung = ${totA}`;
+          const pillW = Math.min(276, lblTxt.length * 7.6 + 24);
+          const pillX = Math.max(x0, Math.min(xRight - pillW, xMatch - pillW / 2));
+
+          svg += `
+            <line x1="${xMatch.toFixed(1)}" y1="48" x2="${xMatch.toFixed(1)}" y2="278" stroke="#0D9488" stroke-width="3.2" />
+            <circle cx="${xMatch.toFixed(1)}" cy="${yRowA + rowH / 2}" r="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="2" />
+            <circle cx="${xMatch.toFixed(1)}" cy="${yRowB + rowH / 2}" r="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="2" />
+            <rect x="${pillX.toFixed(1)}" y="149" width="${pillW.toFixed(1)}" height="28" rx="14" fill="#0D9488" />
+            <text x="${(pillX + pillW / 2).toFixed(1)}" y="167" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800" font-family="Inter, sans-serif">${lblTxt}</text>
+          `;
+        }
+
+        t1PartySvg.innerHTML = svg;
+      }
+
+      function renderMultipleSets(a, b, L, totA, totB) {
+        const cap = Math.max(L * 3, 24);
+        const multsA = [];
+        for (let x = 0; x <= cap && multsA.length < 11; x += a) multsA.push(x);
+        const multsB = [];
+        for (let x = 0; x <= cap && multsB.length < 11; x += b) multsB.push(x);
+        const bcList = [0, L, L * 2, L * 3];
+
+        const chipify = (arr, curVal) => arr.map((v) => {
+          const cls = 'm-chip'
+            + (v === 0 ? ' is-zero' : (v === L ? ' is-lcm' : (v % L === 0 ? ' is-common' : '')))
+            + (curVal > 0 && v === curVal ? ' is-cur' : '');
+          return `<span class="${cls}">${v}${v === L ? ' ★' : ''}</span>`;
+        }).join('') + '<span style="color:var(--ink-muted); font-weight:700;">...</span>';
+
+        t1SetsPanel.innerHTML = `
+          <div class="set-row"><span class="set-lbl" style="color:var(--cobalt);">B(${a}) = {</span>${chipify(multsA, totA)}<span style="font-weight:800; color:var(--cobalt);">}</span></div>
+          <div class="set-row"><span class="set-lbl" style="color:var(--indigo-dark);">B(${b}) = {</span>${chipify(multsB, totB)}<span style="font-weight:800; color:var(--indigo-dark);">}</span></div>
+          <div class="set-row" style="border-top:1px solid var(--border-soft); padding-top:4px;">
+            <span class="set-lbl" style="color:var(--teal-dark);">BC(${a}, ${b}) = {</span>
+            ${chipify(bcList, totA === totB ? totA : -1)}
+            <span style="font-weight:800; color:var(--teal-dark);">}</span>
+            <span style="margin-left:auto; font-size:0.74rem; font-weight:700; color:var(--amber-dark);">* Số 0 là BC nhưng BCNN phải khác 0 ⇒ BCNN = ${L}</span>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         3. TAB 1B: CHU KÌ THỰC TẾ (BẾN XE MỸ ĐÌNH | 3 ĐÈN | LỊCH CAN CHI)
+         ===================================================================== */
+      const CAN_LIST = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỉ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+      const CHI_LIST = ['Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+      const BUS_START_MIN = 10 * 60 + 35; // 10:35
+      const BUS_MAX_MIN = 685;            // 22:00 (11h25m = 685 min)
+      const BUS_SYNCS = [0, 90, 180, 270, 360, 450, 540, 630]; // 10:35 -> 21:05
+
+      const t1CycleHero = document.getElementById('t1CycleHero');
+      const t1CycleBadge = document.getElementById('t1CycleBadge');
+      const t1CycleSvg = document.getElementById('t1CycleSvg');
+      const t1CycleStrip = document.getElementById('t1CycleStrip');
+      const t1BusPlayBtn = document.getElementById('t1BusPlayBtn');
+      const t1LightPlayBtn = document.getElementById('t1LightPlayBtn');
+      const t1GearPlayBtn = document.getElementById('t1GearPlayBtn');
+
+      function stopBusAnim() {
+        t1.busPlaying = false;
+        if (t1.busRaf) { cancelAnimationFrame(t1.busRaf); t1.busRaf = null; }
+        t1BusPlayBtn.textContent = '▶ Chạy bến xe';
+      }
+
+      function stopLightAnim() {
+        t1.lightPlaying = false;
+        if (t1.lightRaf) { cancelAnimationFrame(t1.lightRaf); t1.lightRaf = null; }
+        t1LightPlayBtn.textContent = '▶ Bật chuỗi đèn';
+      }
+
+      function stopGearAnim() {
+        t1.gearPlaying = false;
+        if (t1.gearRaf) { cancelAnimationFrame(t1.gearRaf); t1.gearRaf = null; }
+        t1GearPlayBtn.textContent = '▶ Tự quay';
+      }
+
+      function renderCycle() {
+        document.querySelectorAll('.t1-cyc-btn').forEach((b) => b.classList.toggle('active', b.dataset.cyc === t1.cyc));
+        document.getElementById('t1CycBusCtrl').classList.toggle('hidden', t1.cyc !== 'bus');
+        document.getElementById('t1CycLightCtrl').classList.toggle('hidden', t1.cyc !== 'lights');
+        document.getElementById('t1CycCanChiCtrl').classList.toggle('hidden', t1.cyc !== 'canchi');
+
+        if (t1.cyc === 'bus') renderBusStage();
+        else if (t1.cyc === 'lights') renderLightsStage();
+        else renderCanChiStage();
+      }
+
+      /* --- CYCLE 1: BẾN XE MỸ ĐÌNH --- */
+      function busVectorSvg(x, y, bodyCol, routeNum) {
+        return `
+          <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+            <ellipse cx="38" cy="39" rx="34" ry="4" fill="rgba(15,23,42,0.22)" />
+            <!-- Bus Body -->
+            <rect x="0" y="4" width="76" height="32" rx="7" fill="${bodyCol}" stroke="#0F172A" stroke-width="1.2" />
+            <!-- Windows -->
+            <rect x="6" y="9" width="14" height="12" rx="2.5" fill="#E0F2FE" />
+            <rect x="24" y="9" width="14" height="12" rx="2.5" fill="#E0F2FE" />
+            <rect x="42" y="9" width="14" height="12" rx="2.5" fill="#E0F2FE" />
+            <path d="M 60 9 L 71 9 L 74 21 L 60 21 Z" fill="#BAE6FD" />
+            <!-- Route Badge -->
+            <rect x="6" y="23" width="26" height="10" rx="3" fill="#FFFFFF" />
+            <text x="19" y="31" text-anchor="middle" fill="${bodyCol}" font-size="8.5" font-weight="800" font-family="Inter, sans-serif">${routeNum}</text>
+            <!-- Headlight -->
+            <rect x="73" y="25" width="4" height="5" rx="1" fill="#FDE68A" />
+            <!-- Wheels -->
+            <circle cx="17" cy="36" r="6" fill="#1E293B" stroke="#E2E8F0" stroke-width="1.8" />
+            <circle cx="60" cy="36" r="6" fill="#1E293B" stroke="#E2E8F0" stroke-width="1.8" />
+          </g>
+        `;
+      }
+
+      function renderBusStage() {
+        const m = t1.busMin;
+        const mInt = Math.round(m);
+        const clockStr = fmtClockHHMM(BUS_START_MIN, mInt);
+        const isSync = (mInt % 90 === 0);
+
+        document.getElementById('t1BusClockTxt').textContent = `${clockStr} (+${mInt}p)`;
+        document.getElementById('t1BusSlider').value = String(mInt);
+        document.querySelectorAll('#t1BusSpeedGroup .seg-btn').forEach((b) => {
+          b.classList.toggle('active', Number(b.dataset.spd) === t1.busSpeed);
+        });
+
+        t1CycleHero.innerHTML = `Bến xe Mỹ Đình · Đồng hồ: <strong style="color:var(--cobalt);">${clockStr}</strong> <span style="font-size:0.84rem; color:var(--ink-muted);">(+${mInt} phút từ 10:35)</span>`;
+        t1CycleBadge.className = `hero-pill ${isSync ? 'hp-teal' : 'hp-cobalt'}`;
+        t1CycleBadge.textContent = isSync ? `★ CẢ 3 XE CÙNG XUẤT BẾN LÚC ${clockStr}!` : 'Chu kì gặp lại: BCNN(15, 9, 10) = 90 phút';
+
+        const lanes = [
+          { num: 'Xe 16', period: 15, col: '#1D4ED8', y: 62 },
+          { num: 'Xe 34', period: 9,  col: '#4F46E5', y: 144 },
+          { num: 'Xe 30', period: 10, col: '#D97706', y: 226 }
+        ];
+
+        const gateX = 152;
+        const roadEndX = 846;
+        const roadW = roadEndX - gateX;
+
+        let svg = `
+          <!-- Station Backdrop -->
+          <rect x="8" y="8" width="864" height="304" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6" />
+
+          <!-- Left Terminal Platform -->
+          <rect x="16" y="18" width="136" height="284" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+          <rect x="26" y="28" width="116" height="26" rx="6" fill="#1D4ED8" />
+          <text x="84" y="45" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">BẾN XE MỸ ĐÌNH</text>
+
+          <!-- Station Sync Lamp -->
+          <rect x="26" y="264" width="116" height="28" rx="7" fill="${isSync ? '#F0FDFA' : '#F8FAFC'}" stroke="${isSync ? '#0D9488' : '#CBD5E1'}" stroke-width="1.6" />
+          <circle cx="42" cy="278" r="6" fill="${isSync ? '#0D9488' : '#CBD5E1'}" />
+          <text x="90" y="282" text-anchor="middle" fill="${isSync ? '#0F766E' : '#64748B'}" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">${isSync ? 'ĐỒNG BỘ!' : 'Đang chạy'}</text>
+        `;
+
+        lanes.forEach((ln) => {
+          const phase = (m % ln.period) / ln.period; // 0..1
+          const trips = Math.floor(m / ln.period);
+          const atGate = (mInt % ln.period === 0);
+          const busX = gateX + 12 + phase * (roadW - 102);
+
+          svg += `
+            <!-- Asphalt Lane -->
+            <rect x="${gateX}" y="${ln.y}" width="${roadW}" height="62" rx="8" fill="#334155" />
+            <line x1="${gateX + 12}" y1="${ln.y + 31}" x2="${roadEndX - 12}" y2="${ln.y + 31}" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="16 14" opacity="0.45" />
+            <!-- Gate Departure Bar -->
+            <rect x="${gateX}" y="${ln.y + 4}" width="6" height="54" rx="2" fill="${atGate ? '#0D9488' : '#94A3B8'}" />
+
+            <!-- Lane Info on Platform -->
+            <rect x="26" y="${ln.y + 6}" width="116" height="50" rx="7" fill="#F8FAFC" stroke="${ln.col}" stroke-width="1.6" />
+            <text x="84" y="${ln.y + 24}" text-anchor="middle" fill="${ln.col}" font-size="12" font-weight="800" font-family="Inter, sans-serif">${ln.num} (${ln.period}p)</text>
+            <text x="84" y="${ln.y + 43}" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">Chuyến #${trips + 1}${atGate ? ' · Xuất!' : ''}</text>
+
+            ${busVectorSvg(busX, ln.y + 11, ln.col, ln.num.replace('Xe ', ''))}
+          `;
+        });
+
+        // Sync Banner Flash on Gate
+        if (isSync) {
+          svg += `
+            <line x1="${gateX + 3}" y1="54" x2="${gateX + 3}" y2="292" stroke="#0D9488" stroke-width="3.5" />
+            <rect x="${gateX + 18}" y="20" width="290" height="28" rx="14" fill="#0D9488" />
+            <text x="${gateX + 163}" y="38" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800" font-family="Inter, sans-serif">★ 3 tuyến cùng xuất bến lúc ${clockStr}!</text>
+          `;
+        } else {
+          const nextSync = Math.ceil(mInt / 90) * 90;
+          const wait = nextSync - mInt;
+          svg += `
+            <rect x="${gateX + 18}" y="20" width="324" height="28" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+            <text x="${gateX + 180}" y="38" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">${nextSync <= BUS_MAX_MIN ? `Còn ${wait} phút nữa cùng xuất bến (${fmtClockHHMM(BUS_START_MIN, nextSync)})` : 'Đã qua lần cùng xuất bến cuối trong ngày (21:05)'}</text>
+          `;
+        }
+
+        t1CycleSvg.innerHTML = svg;
+
+        // Bottom Timeline Chips (8 exact timestamps from 10:35 to 21:05)
+        let chipsHtml = `<div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="sec-label" style="margin:0;">Các thời điểm 3 xe xuất bến cùng lúc (10:35 → 22:00, cách nhau 90 phút — bấm để nhảy tới):</span>
+          <span style="font-size:0.75rem; font-weight:800; color:var(--teal-dark);">8 mốc (7 lần lặp lại)</span>
+        </div><div class="ms-chips">`;
+
+        BUS_SYNCS.forEach((sMin) => {
+          const tStr = fmtClockHHMM(BUS_START_MIN, sMin);
+          const cls = 'ms-chip' + (Math.abs(mInt - sMin) <= 1 ? ' active' : (mInt > sMin ? ' reached' : ''));
+          chipsHtml += `<button type="button" class="${cls}" data-bmin="${sMin}">${tStr}${sMin === 0 ? ' (Đầu)' : ''}</button>`;
+        });
+        chipsHtml += '</div>';
+        t1CycleStrip.innerHTML = chipsHtml;
+
+        t1CycleStrip.querySelectorAll('[data-bmin]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            stopBusAnim();
+            t1.busMin = Number(btn.dataset.bmin);
+            renderBusStage();
+          });
+        });
+      }
+
+      /* --- CYCLE 2: 3 ĐÈN TRANG TRÍ (VD3 TR. 54) --- */
+      function renderLightsStage() {
+        const s = t1.lightSec;
+        const sInt = Math.round(s);
+        const clockStr = fmtClock06Sec(sInt);
+        const lamps = [
+          { name: 'Đèn 1', period: 6,  col: '#1D4ED8', glow: '#93C5FD', x: 220 },
+          { name: 'Đèn 2', period: 8,  col: '#4F46E5', glow: '#A5B4FC', x: 440 },
+          { name: 'Đèn 3', period: 10, col: '#D97706', glow: '#FDE68A', x: 660 }
+        ];
+        const allOn = (sInt % 120 === 0);
+
+        document.getElementById('t1LightClockTxt').textContent = `${clockStr} (${sInt}s)`;
+        document.getElementById('t1LightSlider').value = String(sInt);
+
+        t1CycleHero.innerHTML = `3 Đèn trang trí · Đồng hồ: <strong style="color:var(--cobalt);">${clockStr}</strong> (${sInt} giây)`;
+        t1CycleBadge.className = `hero-pill ${allOn ? 'hp-teal' : 'hp-indigo'}`;
+        t1CycleBadge.textContent = allOn
+          ? (sInt === 0 ? '★ Cả 3 đèn cùng sáng lúc 06:00:00' : '★ CẢ 3 ĐÈN CÙNG SÁNG LẠI LÚC 06:02:00!')
+          : 'BCNN(6, 8, 10) = 120 giây = 2 phút';
+
+        let svg = `
+          <rect x="8" y="8" width="864" height="304" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6" />
+          <!-- Overhead Cable -->
+          <path d="M 36 32 Q 220 56 440 38 Q 660 56 844 32" fill="none" stroke="#475569" stroke-width="3" />
+        `;
+
+        lamps.forEach((lp) => {
+          const rem = s % lp.period;
+          const isLit = (sInt % lp.period === 0) || (t1.lightPlaying && (rem < 0.7 || rem > lp.period - 0.35));
+          const cy = 112;
+
+          svg += `
+            <line x1="${lp.x}" y1="43" x2="${lp.x}" y2="74" stroke="#475569" stroke-width="2.6" />
+            <!-- Bulb Socket -->
+            <rect x="${lp.x - 13}" y="70" width="26" height="14" rx="3" fill="#64748B" />
+            <!-- Glowing Halo Rings when Lit -->
+            ${isLit ? `
+              <circle cx="${lp.x}" cy="${cy}" r="50" fill="${lp.glow}" opacity="0.28" />
+              <circle cx="${lp.x}" cy="${cy}" r="36" fill="${lp.glow}" opacity="0.52" />
+            ` : ''}
+            <!-- Round LED Bulb -->
+            <circle cx="${lp.x}" cy="${cy}" r="26" fill="${isLit ? lp.col : '#E2E8F0'}" stroke="${isLit ? lp.col : '#94A3B8'}" stroke-width="2.4" />
+            <circle cx="${lp.x - 8}" cy="${cy - 8}" r="6" fill="#FFFFFF" opacity="${isLit ? '0.65' : '0.45'}" />
+            <!-- Label Pill -->
+            <rect x="${lp.x - 66}" y="152" width="132" height="24" rx="6" fill="${isLit ? lp.col : '#FFFFFF'}" stroke="${lp.col}" stroke-width="1.4" />
+            <text x="${lp.x}" y="168" text-anchor="middle" fill="${isLit ? '#FFFFFF' : lp.col}" font-size="11" font-weight="800" font-family="Inter, sans-serif">${lp.name}: ${lp.period}s${isLit ? ' · SÁNG!' : ''}</text>
+          `;
+        });
+
+        // Synchronized 0s -> 120s Timeline Below
+        const tx0 = 84, txEnd = 824, tw = txEnd - tx0;
+        const secToX = (sec) => tx0 + (sec / 120) * tw;
+
+        svg += `<rect x="24" y="194" width="832" height="106" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+        lamps.forEach((lp, idx) => {
+          const ly = 216 + idx * 24;
+          svg += `
+            <text x="74" y="${ly + 4}" text-anchor="end" fill="${lp.col}" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">${lp.name}</text>
+            <line x1="${tx0}" y1="${ly}" x2="${txEnd}" y2="${ly}" stroke="#E2E8F0" stroke-width="2" />
+          `;
+          for (let sec = 0; sec <= 120; sec += lp.period) {
+            const x = secToX(sec);
+            const passed = sec <= sInt;
+            svg += `<circle cx="${x.toFixed(1)}" cy="${ly}" r="${sec === 0 || sec === 120 ? 5.2 : 3.4}" fill="${passed ? lp.col : '#CBD5E1'}" />`;
+          }
+        });
+
+        // Playhead line on timeline
+        const curX = secToX(s);
+        svg += `
+          <line x1="${curX.toFixed(1)}" y1="202" x2="${curX.toFixed(1)}" y2="278" stroke="${allOn ? '#0D9488' : '#DC2626'}" stroke-width="2.4" />
+          <text x="${tx0}" y="292" text-anchor="middle" fill="#475569" font-size="10" font-weight="800" font-family="Inter, sans-serif">0s (06:00)</text>
+          <text x="${secToX(60).toFixed(1)}" y="292" text-anchor="middle" fill="#475569" font-size="10" font-weight="700" font-family="Inter, sans-serif">60s (06:01)</text>
+          <text x="${txEnd}" y="292" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">120s (06:02) ★</text>
+        `;
+
+        t1CycleSvg.innerHTML = svg;
+
+        // Bottom strip
+        t1CycleStrip.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:0.8rem;">
+            <span><strong>Lời giải VD3 (SGK tr. 54):</strong> 6 = 2·3 ; 8 = 2³ ; 10 = 2·5 ⇒ <strong>BCNN(6, 8, 10) = 2³·3·5 = 120 giây = 2 phút</strong>.</span>
+            <span style="font-weight:800; color:var(--teal-dark);">Cùng phát sáng lại lúc: 06 giờ 02 phút</span>
+          </div>
+        `;
+      }
+
+      /* --- CYCLE 3: LỊCH CAN CHI 60 NĂM (INTERLOCKING GEARS) --- */
+      function buildGearPath(numTeeth, rOuter, rRoot, phaseDeg) {
+        const pts = [];
+        const step = (2 * Math.PI) / numTeeth;
+        const ph = (phaseDeg * Math.PI) / 180;
+        for (let i = 0; i < numTeeth; i++) {
+          const base = i * step + ph;
+          const a1 = base - step * 0.24;
+          const a2 = base - step * 0.14;
+          const a3 = base + step * 0.14;
+          const a4 = base + step * 0.24;
+          pts.push([rRoot * Math.cos(a1), rRoot * Math.sin(a1)]);
+          pts.push([rOuter * Math.cos(a2), rOuter * Math.sin(a2)]);
+          pts.push([rOuter * Math.cos(a3), rOuter * Math.sin(a3)]);
+          pts.push([rRoot * Math.cos(a4), rRoot * Math.sin(a4)]);
+        }
+        return 'M ' + pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L ') + ' Z';
+      }
+
+      function renderCanChiStage() {
+        const yFloat = t1.gearAnimYear;
+        const yInt = Math.round(yFloat);
+        const canIdx = ((yInt % 10) + 10) % 10;
+        const chiIdx = ((yInt % 12) + 12) % 12;
+        const yearName = `${CAN_LIST[canIdx]} ${CHI_LIST[chiIdx]}`;
+        const isRepeat = yInt === 60;
+
+        document.getElementById('t1GearYearTxt').textContent = `Năm thứ ${yInt}`;
+        document.getElementById('t1GearSlider').value = String(yInt);
+
+        t1CycleHero.innerHTML = `Lịch Can Chi (60 năm) · Năm thứ <strong style="color:var(--cobalt);">${yInt}</strong>: <strong style="color:var(--teal-dark);">${yearName}</strong>`;
+        t1CycleBadge.className = `hero-pill ${isRepeat ? 'hp-teal' : (canIdx === 0 || chiIdx === 0 ? 'hp-amber' : 'hp-indigo')}`;
+        t1CycleBadge.textContent = isRepeat
+          ? '★ LẶP LẠI GIÁP TÍ! BCNN(10, 12) = 60 năm'
+          : (yInt === 0 ? 'Khởi điểm: Năm 0 — Giáp Tí' : (canIdx === 0 ? `Lặp Can Giáp (bội 10)` : (chiIdx === 0 ? `Lặp Chi Tí (bội 12)` : 'BCNN(10, 12) = 60 năm')));
+
+        // Interlocking Pitch Radii: 10 teeth (R=88) and 12 teeth (R=105.6) => exact center distance 193.6
+        const cx1 = 236, cy = 166, rPitch1 = 88;
+        const cx2 = 430, rPitch2 = 106; // center dist = 194
+        const rot1Deg = -yFloat * 36;
+        const rot2Deg = +yFloat * 30;
+
+        const gear1Path = buildGearPath(10, rPitch1 + 12, rPitch1 - 9, 0);
+        const gear2Path = buildGearPath(12, rPitch2 + 12, rPitch2 - 9, 15); // +15deg half-pitch offset so teeth mesh!
+
+        let svg = `
+          <rect x="8" y="8" width="864" height="304" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6" />
+
+          <!-- LEFT GEAR: 10 CAN (Cobalt) -->
+          <g transform="translate(${cx1}, ${cy})">
+            <g transform="rotate(${rot1Deg.toFixed(2)})">
+              <path d="${gear1Path}" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2" stroke-linejoin="round" />
+              <circle cx="0" cy="0" r="64" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" />
+              <circle cx="0" cy="0" r="24" fill="#1D4ED8" />
+            </g>
+            <text x="0" y="-4" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">10</text>
+            <text x="0" y="10" text-anchor="middle" fill="#DBEAFE" font-size="9.5" font-weight="700" font-family="Inter, sans-serif">CAN</text>
+          </g>
+
+          <!-- RIGHT GEAR: 12 CHI (Indigo) -->
+          <g transform="translate(${cx2}, ${cy})">
+            <g transform="rotate(${rot2Deg.toFixed(2)})">
+              <path d="${gear2Path}" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.2" stroke-linejoin="round" />
+              <circle cx="0" cy="0" r="80" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.5" />
+              <circle cx="0" cy="0" r="24" fill="#4F46E5" />
+            </g>
+            <text x="0" y="-4" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">12</text>
+            <text x="0" y="10" text-anchor="middle" fill="#E0E7FF" font-size="9.5" font-weight="700" font-family="Inter, sans-serif">CHI</text>
+          </g>
+        `;
+
+        // Draw Always-Upright Labels on Gear 1 (10 Can)
+        CAN_LIST.forEach((name, i) => {
+          const ang = ((i * 36 + rot1Deg) * Math.PI) / 180;
+          const lx = cx1 + Math.cos(ang) * 51;
+          const ly = cy + Math.sin(ang) * 51;
+          const isMesh = i === canIdx;
+          svg += `
+            <rect x="${(lx - 18).toFixed(1)}" y="${(ly - 9).toFixed(1)}" width="36" height="18" rx="4" fill="${isMesh ? '#1D4ED8' : '#FFFFFF'}" fill-opacity="${isMesh ? '1' : '0.88'}" stroke="${isMesh ? '#1E3A8A' : '#93C5FD'}" stroke-width="${isMesh ? 1.4 : 0.9}" />
+            <text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" fill="${isMesh ? '#FFFFFF' : '#1E3A8A'}" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">${name}</text>
+          `;
+        });
+
+        // Draw Always-Upright Labels on Gear 2 (12 Chi)
+        CHI_LIST.forEach((name, j) => {
+          const ang = ((180 - j * 30 + rot2Deg) * Math.PI) / 180;
+          const lx = cx2 + Math.cos(ang) * 65;
+          const ly = cy + Math.sin(ang) * 65;
+          const isMesh = j === chiIdx;
+          svg += `
+            <rect x="${(lx - 18).toFixed(1)}" y="${(ly - 9).toFixed(1)}" width="36" height="18" rx="4" fill="${isMesh ? '#4F46E5' : '#FFFFFF'}" fill-opacity="${isMesh ? '1' : '0.88'}" stroke="${isMesh ? '#312E81' : '#A5B4FC'}" stroke-width="${isMesh ? 1.4 : 0.9}" />
+            <text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" fill="${isMesh ? '#FFFFFF' : '#312E81'}" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">${name}</text>
+          `;
+        });
+
+        // Meshing Window Highlight Ring at x = 324, y = 166
+        svg += `
+          <rect x="266" y="148" width="116" height="36" rx="18" fill="none" stroke="${isRepeat ? '#0D9488' : '#D97706'}" stroke-width="2.6" stroke-dasharray="5 3" />
+
+          <!-- Right Readout & Convergence Card -->
+          <rect x="572" y="28" width="280" height="264" rx="10" fill="#FFFFFF" stroke="${isRepeat ? '#0D9488' : '#CBD5E1'}" stroke-width="${isRepeat ? 2.2 : 1.5}" />
+          <rect x="586" y="40" width="252" height="26" rx="6" fill="${isRepeat ? '#F0FDFA' : '#EFF6FF'}" />
+          <text x="712" y="57" text-anchor="middle" fill="${isRepeat ? '#0F766E' : '#1D4ED8'}" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">CỬA SỔ ĐỌC NĂM ÂM LỊCH</text>
+
+          <text x="712" y="96" text-anchor="middle" fill="#64748B" font-size="12" font-weight="700" font-family="Inter, sans-serif">Năm thứ ${yInt}</text>
+          <text x="712" y="132" text-anchor="middle" fill="${isRepeat ? '#0F766E' : '#0F172A'}" font-size="28" font-weight="800" font-family="Inter, sans-serif">${yearName}</text>
+
+          <rect x="596" y="150" width="110" height="34" rx="7" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.3" />
+          <text x="651" y="165" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" font-family="Inter, sans-serif">Can (${canIdx + 1}/10)</text>
+          <text x="651" y="179" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">${CAN_LIST[canIdx]}</text>
+
+          <rect x="718" y="150" width="110" height="34" rx="7" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3" />
+          <text x="773" y="165" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="700" font-family="Inter, sans-serif">Chi (${chiIdx + 1}/12)</text>
+          <text x="773" y="179" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="800" font-family="Inter, sans-serif">${CHI_LIST[chiIdx]}</text>
+
+          <!-- Progress to 60 -->
+          <text x="596" y="210" fill="#475569" font-size="11" font-weight="700" font-family="Inter, sans-serif">Chu kì Giáp Tí (0 → 60 năm):</text>
+          <rect x="596" y="218" width="232" height="14" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+          <rect x="596" y="218" width="${Math.max(8, (yInt / 60) * 232).toFixed(1)}" height="14" rx="7" fill="${isRepeat ? '#0D9488' : '#1D4ED8'}" />
+          <text x="712" y="256" text-anchor="middle" fill="${isRepeat ? '#0F766E' : '#475569'}" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">
+            ${isRepeat ? '✓ Đủ 6 vòng Can & 5 vòng Chi = 60 năm!' : `Còn ${60 - yInt} năm nữa lặp lại Giáp Tí`}
+          </text>
+          <text x="712" y="276" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">BCNN(10, 12) = 60</text>
+        `;
+
+        t1CycleSvg.innerHTML = svg;
+
+        // Milestone convergence strip for Giáp (10,20,30,40,50,60) and Tí (12,24,36,48,60)
+        const giaps = [10, 20, 30, 40, 50, 60];
+        const tis = [12, 24, 36, 48, 60];
+        const makeChips = (arr, colCls) => arr.map((yr) => {
+          const is60 = yr === 60;
+          const cls = 'ms-chip' + (yInt === yr ? ' active' : (yInt > yr ? ' reached' : ''));
+          return `<button type="button" class="${cls}" data-gyear="${yr}">${yr}${is60 ? ' ★' : ''}</button>`;
+        }).join('');
+
+        t1CycleStrip.innerHTML = `
+          <div class="set-row"><span class="set-lbl" style="color:var(--cobalt); min-width:116px;">Năm Giáp (⋮10):</span><div class="ms-chips">${makeChips(giaps)}</div></div>
+          <div class="set-row"><span class="set-lbl" style="color:var(--indigo-dark); min-width:116px;">Năm Tí (⋮12):</span><div class="ms-chips">${makeChips(tis)}</div></div>
+        `;
+        t1CycleStrip.querySelectorAll('[data-gyear]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            stopGearAnim();
+            t1.gearYear = Number(btn.dataset.gyear);
+            t1.gearAnimYear = t1.gearYear;
+            renderCanChiStage();
+          });
+        });
+      }
+
+      function animateGearTo(targetYr) {
+        stopGearAnim();
+        t1.gearYear = Math.max(0, Math.min(60, targetYr));
+        const startY = t1.gearAnimYear;
+        const t0 = performance.now();
+        const dur = 320;
+        function frame(now) {
+          const u = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - u, 3);
+          t1.gearAnimYear = startY + (t1.gearYear - startY) * ease;
+          renderCanChiStage();
+          if (u < 1) t1.gearRaf = requestAnimationFrame(frame);
+          else { t1.gearAnimYear = t1.gearYear; t1.gearRaf = null; renderCanChiStage(); }
+        }
+        t1.gearRaf = requestAnimationFrame(frame);
+      }
+
+      // Bind Tab 1 Events
+      document.querySelectorAll('.t1-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAllAnimations();
+          t1.mode = btn.dataset.mode;
+          document.querySelectorAll('.t1-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === t1.mode));
+          document.getElementById('t1CtrlParty').classList.toggle('hidden', t1.mode !== 'party');
+          document.getElementById('t1StageParty').classList.toggle('hidden', t1.mode !== 'party');
+          document.getElementById('t1CtrlCycle').classList.toggle('hidden', t1.mode !== 'cycle');
+          document.getElementById('t1StageCycle').classList.toggle('hidden', t1.mode !== 'cycle');
+          if (t1.mode === 'party') renderParty();
+          else renderCycle();
+          emitCoreEvent('tab1_mode', { mode: t1.mode });
+        });
+      });
+
+      document.querySelectorAll('#t1PartyPresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopPartyAuto();
+          t1.a = Number(btn.dataset.a);
+          t1.b = Number(btn.dataset.b);
+          const L = lcm2(t1.a, t1.b);
+          t1.packsA = L / t1.a;
+          t1.packsB = L / t1.b;
+          renderParty();
+        });
+      });
+
+      function onPartyParamChange() {
+        stopPartyAuto();
+        t1.packsA = 1;
+        t1.packsB = 1;
+        renderParty();
+      }
+      document.getElementById('t1ASlider').addEventListener('input', (e) => { t1.a = Number(e.target.value); onPartyParamChange(); });
+      document.getElementById('t1BSlider').addEventListener('input', (e) => { t1.b = Number(e.target.value); onPartyParamChange(); });
+      document.getElementById('t1ADec').addEventListener('click', () => { if (t1.a > 2) { t1.a--; onPartyParamChange(); } });
+      document.getElementById('t1AInc').addEventListener('click', () => { if (t1.a < 15) { t1.a++; onPartyParamChange(); } });
+      document.getElementById('t1BDec').addEventListener('click', () => { if (t1.b > 2) { t1.b--; onPartyParamChange(); } });
+      document.getElementById('t1BInc').addEventListener('click', () => { if (t1.b < 24) { t1.b++; onPartyParamChange(); } });
+
+      document.getElementById('t1AddPackA').addEventListener('click', () => {
+        stopPartyAuto();
+        const maxP = Math.max(12, Math.ceil((lcm2(t1.a, t1.b) * 2) / t1.a));
+        if (t1.packsA < maxP) { t1.packsA++; renderParty(); }
+      });
+      document.getElementById('t1AddPackB').addEventListener('click', () => {
+        stopPartyAuto();
+        const maxP = Math.max(12, Math.ceil((lcm2(t1.a, t1.b) * 2) / t1.b));
+        if (t1.packsB < maxP) { t1.packsB++; renderParty(); }
+      });
+      document.getElementById('t1PartyResetBtn').addEventListener('click', () => {
+        stopPartyAuto();
+        t1.packsA = 0; t1.packsB = 0;
+        renderParty();
+      });
+      document.getElementById('t1AutoLcmBtn').addEventListener('click', () => {
+        stopPartyAuto();
+        t1.packsA = 0; t1.packsB = 0;
+        renderParty();
+        const L = lcm2(t1.a, t1.b);
+        t1.partyTimer = setInterval(() => {
+          const totA = t1.packsA * t1.a;
+          const totB = t1.packsB * t1.b;
+          if (totA === L && totB === L) {
+            stopPartyAuto();
+            emitCoreEvent('party_lcm_reached', { a: t1.a, b: t1.b, lcm: L });
+            return;
+          }
+          if (totA <= totB) t1.packsA++;
+          else t1.packsB++;
+          renderParty();
+        }, 320);
+      });
+
+      // Cycle submode switches
+      document.querySelectorAll('.t1-cyc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopBusAnim(); stopLightAnim(); stopGearAnim();
+          t1.cyc = btn.dataset.cyc;
+          renderCycle();
+          emitCoreEvent('tab1_cycle_select', { cycle: t1.cyc });
+        });
+      });
+
+      // Bus events
+      document.getElementById('t1BusSlider').addEventListener('input', (e) => {
+        stopBusAnim();
+        t1.busMin = Number(e.target.value);
+        renderBusStage();
+      });
+      document.querySelectorAll('#t1BusSpeedGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.busSpeed = Number(btn.dataset.spd); renderBusStage(); });
+      });
+      t1BusPlayBtn.addEventListener('click', () => {
+        if (t1.busPlaying) { stopBusAnim(); return; }
+        if (t1.busMin >= BUS_MAX_MIN) t1.busMin = 0;
+        t1.busPlaying = true;
+        t1.busLastTs = performance.now();
+        t1BusPlayBtn.textContent = '⏸ Tạm dừng';
+        function tick(now) {
+          if (!t1.busPlaying) return;
+          const dt = (now - t1.busLastTs) / 1000;
+          t1.busLastTs = now;
+          t1.busMin = Math.min(BUS_MAX_MIN, t1.busMin + dt * 4.5 * t1.busSpeed);
+          renderBusStage();
+          if (t1.busMin >= BUS_MAX_MIN) { stopBusAnim(); return; }
+          t1.busRaf = requestAnimationFrame(tick);
+        }
+        t1.busRaf = requestAnimationFrame(tick);
+      });
+      document.getElementById('t1BusNextSyncBtn').addEventListener('click', () => {
+        stopBusAnim();
+        const cur = Math.floor(t1.busMin);
+        const next = BUS_SYNCS.find((m) => m > cur);
+        t1.busMin = next !== undefined ? next : 0;
+        renderBusStage();
+      });
+      document.getElementById('t1BusResetBtn').addEventListener('click', () => {
+        stopBusAnim(); t1.busMin = 0; renderBusStage();
+      });
+
+      // Lights events
+      document.getElementById('t1LightSlider').addEventListener('input', (e) => {
+        stopLightAnim();
+        t1.lightSec = Number(e.target.value);
+        renderLightsStage();
+      });
+      t1LightPlayBtn.addEventListener('click', () => {
+        if (t1.lightPlaying) { stopLightAnim(); return; }
+        if (t1.lightSec >= 120) t1.lightSec = 0;
+        t1.lightPlaying = true;
+        t1.lightLastTs = performance.now();
+        t1LightPlayBtn.textContent = '⏸ Tạm dừng';
+        function tick(now) {
+          if (!t1.lightPlaying) return;
+          const dt = (now - t1.lightLastTs) / 1000;
+          t1.lightLastTs = now;
+          t1.lightSec = Math.min(120, t1.lightSec + dt * 6);
+          renderLightsStage();
+          if (t1.lightSec >= 120) { stopLightAnim(); return; }
+          t1.lightRaf = requestAnimationFrame(tick);
+        }
+        t1.lightRaf = requestAnimationFrame(tick);
+      });
+      document.getElementById('t1LightJumpBtn').addEventListener('click', () => { stopLightAnim(); t1.lightSec = 120; renderLightsStage(); });
+      document.getElementById('t1LightResetBtn').addEventListener('click', () => { stopLightAnim(); t1.lightSec = 0; renderLightsStage(); });
+
+      // Can Chi Gears events
+      document.getElementById('t1GearSlider').addEventListener('input', (e) => {
+        stopGearAnim();
+        t1.gearYear = Number(e.target.value);
+        t1.gearAnimYear = t1.gearYear;
+        renderCanChiStage();
+      });
+      document.getElementById('t1GearStepBtn').addEventListener('click', () => {
+        const next = t1.gearYear >= 60 ? 0 : t1.gearYear + 1;
+        animateGearTo(next);
+      });
+      t1GearPlayBtn.addEventListener('click', () => {
+        if (t1.gearPlaying) { stopGearAnim(); return; }
+        if (t1.gearYear >= 60) { t1.gearYear = 0; t1.gearAnimYear = 0; }
+        t1.gearPlaying = true;
+        t1.gearLastTs = performance.now();
+        t1GearPlayBtn.textContent = '⏸ Dừng quay';
+        function tick(now) {
+          if (!t1.gearPlaying) return;
+          const dt = (now - t1.gearLastTs) / 1000;
+          t1.gearLastTs = now;
+          t1.gearAnimYear = Math.min(60, t1.gearAnimYear + dt * 4.8);
+          t1.gearYear = Math.round(t1.gearAnimYear);
+          renderCanChiStage();
+          if (t1.gearAnimYear >= 60) {
+            t1.gearAnimYear = 60; t1.gearYear = 60;
+            stopGearAnim();
+            renderCanChiStage();
+            emitCoreEvent('canchi_60_reached', {});
+            return;
+          }
+          t1.gearRaf = requestAnimationFrame(tick);
+        }
+        t1.gearRaf = requestAnimationFrame(tick);
+      });
+      document.getElementById('t1GearResetBtn').addEventListener('click', () => {
+        stopGearAnim(); t1.gearYear = 0; t1.gearAnimYear = 0; renderCanChiStage();
+      });
+
+      /* =====================================================================
+         4. TAB 2: TÌM BCNN BẰNG PHÂN TÍCH TSNT (SVG 3D ISOMETRIC MATRIX)
+         ===================================================================== */
+      const t2 = {
+        cnt: 2,
+        nums: [75, 90],
+        step: 3,       // 1..3
+        limit: 1000
+      };
+
+      const t2InA = document.getElementById('t2InA');
+      const t2InB = document.getElementById('t2InB');
+      const t2InC = document.getElementById('t2InC');
+      const t2InCWrap = document.getElementById('t2InCWrap');
+      const t2LimInput = document.getElementById('t2LimInput');
+      const t2HeroTitle = document.getElementById('t2HeroTitle');
+      const t2HeroBadge = document.getElementById('t2HeroBadge');
+      const t2MatrixSvg = document.getElementById('t2MatrixSvg');
+      const t2LcmEq = document.getElementById('t2LcmEq');
+      const t2BcTitle = document.getElementById('t2BcTitle');
+      const t2BcList = document.getElementById('t2BcList');
+      const t2ExplainBar = document.getElementById('t2ExplainBar');
+
+      function drawIsoPrimeStack(cx, baseY, prime, exp, blockH, pal) {
+        const w = 38;
+        const dx = 7;
+        const dy = 5;
+        let g = '';
+        for (let i = 0; i < exp; i++) {
+          const y = baseY - (i + 1) * (blockH + 2);
+          const x = cx - w / 2;
+          g += `
+            <polygon points="${x},${y} ${x + dx},${y - dy} ${x + w + dx},${y - dy} ${x + w},${y}" fill="${pal.top}" stroke="${pal.stroke}" stroke-width="0.9" stroke-linejoin="round" />
+            <rect x="${x}" y="${y}" width="${w}" height="${blockH}" rx="2" fill="${pal.front}" stroke="${pal.stroke}" stroke-width="0.9" />
+            <polygon points="${x + w},${y} ${x + w + dx},${y - dy} ${x + w + dx},${y + blockH - dy} ${x + w},${y + blockH}" fill="${pal.side}" stroke="${pal.stroke}" stroke-width="0.9" stroke-linejoin="round" />
+            ${blockH >= 12 ? `<text x="${x + w / 2}" y="${y + blockH - 3}" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">${prime}</text>` : ''}
+          `;
+        }
+        return g;
+      }
+
+      const ISO_PAL = {
+        cobalt: { top: '#93C5FD', front: '#2563EB', side: '#1E40AF', stroke: '#1E3A8A' },
+        indigo: { top: '#A5B4FC', front: '#4F46E5', side: '#3730A3', stroke: '#312E81' },
+        teal:   { top: '#5EEAD4', front: '#0D9488', side: '#0F766E', stroke: '#115E59' },
+        amber:  { top: '#FDE68A', front: '#D97706', side: '#B45309', stroke: '#92400E' }
+      };
+
+      function renderT2() {
+        const nums = t2.nums;
+        const maps = nums.map((n) => primeFactorMap(n));
+        const allPrimesSet = new Set();
+        maps.forEach((m) => m.forEach((_, p) => allPrimesSet.add(p)));
+        const primes = Array.from(allPrimesSet).sort((a, b) => a - b);
+
+        const cols = primes.map((p) => {
+          const exps = maps.map((m) => m.get(p) || 0);
+          const isCommon = exps.every((e) => e > 0);
+          const maxExp = Math.max(...exps);
+          return { p, exps, isCommon, maxExp };
+        });
+
+        const lcmVal = lcmArr(nums);
+        const listStr = nums.join(', ');
+
+        // Sync Left Controls
+        document.querySelectorAll('.t2-cnt-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.cnt) === t2.cnt));
+        t2InCWrap.classList.toggle('hidden', t2.cnt !== 3);
+        t2InA.value = String(nums[0]);
+        t2InB.value = String(nums[1]);
+        if (t2.cnt === 3) t2InC.value = String(nums[2]);
+        t2LimInput.value = String(t2.limit);
+
+        const curKey = nums.join(',');
+        document.querySelectorAll('#t2Presets .pill').forEach((p) => p.classList.toggle('active', p.dataset.nums === curKey));
+
+        document.querySelectorAll('#t2StepBtns .step-btn').forEach((b) => {
+          const s = Number(b.dataset.step);
+          b.classList.toggle('active', s === t2.step);
+          b.classList.toggle('done', s < t2.step);
+        });
+        document.getElementById('t2NextStepBtn').disabled = t2.step >= 3;
+
+        // Hero Bar
+        t2HeroTitle.textContent = `Ma trận khối 3D Isometric — Tìm BCNN(${listStr})`;
+        t2HeroBadge.className = `hero-pill ${t2.step === 3 ? 'hp-teal' : 'hp-cobalt'}`;
+        t2HeroBadge.textContent = t2.step === 3 ? `★ BCNN(${listStr}) = ${fmtNum(lcmVal)}` : `Đang ở Bước ${t2.step} / 3`;
+
+        // Render Dynamic Pure-SVG 3D Isometric Matrix
+        renderT2MatrixSvg(nums, maps, cols, lcmVal);
+
+        // Bottom Result Cards
+        if (t2.step < 3) {
+          t2LcmEq.innerHTML = `<span style="color:var(--ink-muted); font-size:0.88rem;">Chuyển sang Bước 3 để chốt tích BCNN(${listStr})</span>`;
+          t2BcTitle.textContent = `Tìm Bội chung nhỏ hơn ${fmtNum(t2.limit)} từ BCNN`;
+          t2BcList.innerHTML = `<span style="color:var(--ink-muted); font-size:0.86rem;">Đang chờ kết quả BCNN...</span>`;
+        } else {
+          const powParts = cols.map((c) => (c.maxExp > 1 ? `${c.p}<sup>${c.maxExp}</sup>` : `${c.p}`)).join(' · ');
+          const valParts = cols.map((c) => Math.pow(c.p, c.maxExp)).join(' · ');
+          t2LcmEq.innerHTML = `BCNN(${listStr}) = ${powParts} = ${valParts} = <strong>${fmtNum(lcmVal)}</strong>`;
+
+          t2BcTitle.textContent = `Các Bội chung nhỏ hơn ${fmtNum(t2.limit)} (Bội của ${fmtNum(lcmVal)})`;
+          const bcs = [];
+          for (let x = 0; x < t2.limit && bcs.length < 10; x += lcmVal) bcs.push(fmtNum(x));
+          const hasMore = (bcs.length * lcmVal) < t2.limit;
+          t2BcList.textContent = `{ ${bcs.join('; ')}${hasMore ? '; ...' : ''} }`;
+        }
+
+        // Concise Explanation Bar
+        if (t2.step === 1) {
+          t2ExplainBar.className = 'callout tabular';
+          t2ExplainBar.innerHTML = `<strong>Bước 1 (Phân tích ra TSNT):</strong> Mỗi chồng khối lập phương biểu diễn một luỹ thừa của thừa số nguyên tố (số tầng = số mũ). Bấm <strong>Bước 2</strong> để chọn cả thừa số chung và riêng.`;
+        } else if (t2.step === 2) {
+          const commons = cols.filter((c) => c.isCommon).map((c) => c.p);
+          const uniques = cols.filter((c) => !c.isCommon).map((c) => c.p);
+          t2ExplainBar.className = 'callout is-indigo tabular';
+          t2ExplainBar.innerHTML = `<strong>Bước 2 (Chọn TSNT chung &amp; riêng):</strong> Chung: <strong>${commons.length ? commons.join(', ') : 'không có'}</strong> · Riêng: <strong>${uniques.length ? uniques.join(', ') : 'không có'}</strong>. <em>Khác với ƯCLN, BCNN lấy CẢ thừa số chung và riêng!</em>`;
+        } else {
+          const maxNum = Math.max(...nums);
+          const specialDiv = nums.every((v) => maxNum % v === 0);
+          t2ExplainBar.className = 'callout is-teal tabular';
+          t2ExplainBar.innerHTML = `<strong>Bước 3 (Lấy số mũ LỚN NHẤT ở mỗi cột):</strong> Chọn chồng khối cao nhất ở từng cơ số rồi nhân tích được <strong>BCNN(${listStr}) = ${fmtNum(lcmVal)}</strong>.`
+            + (specialDiv ? ` <em>(Kiểm chứng nhận xét đặc biệt: ${maxNum} là bội của các số còn lại nên BCNN = ${maxNum}!)</em>` : '');
+        }
+      }
+
+      function renderT2MatrixSvg(nums, maps, cols, lcmVal) {
+        const leftW = 166;
+        const colW = Math.max(122, Math.min(185, Math.floor(670 / Math.max(1, cols.length))));
+        const vbW = Math.max(840, leftW + cols.length * colW + 30);
+        const startX = Math.max(leftW + 10, (vbW - (leftW + cols.length * colW)) / 2 + leftW);
+        const rowHeadX = startX - leftW + 8;
+
+        const numRows = nums.length;
+        const headerH = 54;
+        const rowH = numRows === 3 ? 82 : 102;
+        const summaryH = t2.step === 3 ? 66 : 16;
+        const vbH = headerH + numRows * rowH + summaryH + 16;
+
+        t2MatrixSvg.setAttribute('viewBox', `0 0 ${vbW} ${vbH}`);
+
+        let svg = `
+          <rect x="4" y="4" width="${vbW - 8}" height="${vbH - 8}" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <text x="${rowHeadX + 6}" y="34" fill="#64748B" font-size="11" font-weight="800" font-family="Inter, sans-serif">SỐ &amp; PHÂN TÍCH</text>
+        `;
+
+        // Column Headers
+        cols.forEach((ci, cIdx) => {
+          const cx = startX + cIdx * colW + colW / 2;
+          const xBox = startX + cIdx * colW + 5;
+          const wBox = colW - 10;
+
+          let hFill = '#F8FAFC', hStroke = '#CBD5E1', tagHtml = '';
+          if (t2.step >= 2) {
+            if (ci.isCommon) {
+              hFill = '#F0FDFA'; hStroke = '#0D9488';
+              tagHtml = `<rect x="${cx - 32}" y="32" width="64" height="17" rx="8.5" fill="#0D9488" /><text x="${cx}" y="44" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">CHUNG ✓</text>`;
+            } else {
+              hFill = '#EEF2FF'; hStroke = '#4F46E5';
+              tagHtml = `<rect x="${cx - 32}" y="32" width="64" height="17" rx="8.5" fill="#4F46E5" /><text x="${cx}" y="44" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">RIÊNG ✓</text>`;
+            }
+          }
+
+          svg += `
+            <rect x="${xBox}" y="10" width="${wBox}" height="42" rx="8" fill="${hFill}" stroke="${hStroke}" stroke-width="1.5" />
+            <text x="${cx}" y="27" text-anchor="middle" fill="#0F172A" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">Cơ số ${ci.p}</text>
+            ${tagHtml}
+          `;
+        });
+
+        // Rows for Each Number
+        const rowCols = ['#1D4ED8', '#4F46E5', '#D97706'];
+        const rowPals = [ISO_PAL.cobalt, ISO_PAL.indigo, ISO_PAL.amber];
+
+        nums.forEach((n, rIdx) => {
+          const yTop = headerH + 6 + rIdx * rowH;
+          const cellH = rowH - 8;
+
+          // Row Left Header Card
+          svg += `
+            <rect x="${rowHeadX}" y="${yTop}" width="${leftW - 18}" height="${cellH}" rx="8" fill="#F8FAFC" stroke="${rowCols[rIdx]}" stroke-width="1.6" />
+            <text x="${rowHeadX + 12}" y="${yTop + cellH / 2 - 4}" fill="${rowCols[rIdx]}" font-size="18" font-weight="800" font-family="Inter, sans-serif">${n}</text>
+            <text x="${rowHeadX + 12}" y="${yTop + cellH / 2 + 15}" fill="#475569" font-size="11" font-weight="700" font-family="Inter, sans-serif">= ${formatFactorMapText(maps[rIdx])}</text>
+          `;
+
+          // Cells per Prime Column
+          cols.forEach((ci, cIdx) => {
+            const e = ci.exps[rIdx];
+            const xBox = startX + cIdx * colW + 5;
+            const wBox = colW - 10;
+            const cx = xBox + wBox / 2;
+
+            if (e === 0) {
+              svg += `
+                <rect x="${xBox}" y="${yTop}" width="${wBox}" height="${cellH}" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4" />
+                <text x="${cx}" y="${yTop + cellH / 2 + 5}" text-anchor="middle" fill="#94A3B8" font-size="15" font-weight="700" font-family="Inter, sans-serif">—</text>
+              `;
+            } else {
+              const isMaxWinner = t2.step === 3 && e === ci.maxExp;
+              const cellBg = isMaxWinner ? '#FFFBEB' : '#FFFFFF';
+              const cellStroke = isMaxWinner ? '#D97706' : (t2.step >= 2 ? (ci.isCommon ? '#99F6E4' : '#C7D2FE') : '#CBD5E1');
+              const blockH = ci.maxExp >= 6 ? 8 : (ci.maxExp >= 4 ? 10 : (numRows === 3 ? 12 : 14));
+              const stackBaseY = yTop + cellH - 22;
+              const pal = isMaxWinner ? ISO_PAL.amber : (t2.step >= 2 ? (ci.isCommon ? ISO_PAL.teal : ISO_PAL.indigo) : rowPals[rIdx]);
+
+              const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+              const powLabel = e > 1 ? `${ci.p}${SUP[e] || e}` : `${ci.p}`;
+
+              svg += `
+                <rect x="${xBox}" y="${yTop}" width="${wBox}" height="${cellH}" rx="8" fill="${cellBg}" stroke="${cellStroke}" stroke-width="${isMaxWinner ? 2.4 : 1.4}" />
+                ${drawIsoPrimeStack(cx, stackBaseY, ci.p, e, blockH, pal)}
+                <text x="${cx}" y="${yTop + cellH - 6}" text-anchor="middle" fill="${isMaxWinner ? '#B45309' : '#0F172A'}" font-size="12" font-weight="800" font-family="Inter, sans-serif">${powLabel}</text>
+              `;
+
+              // Height Ruler Marker on Winner Stack at Step 3
+              if (isMaxWinner) {
+                const topY = stackBaseY - e * (blockH + 2) - 4;
+                svg += `
+                  <line x1="${xBox + 8}" y1="${topY}" x2="${xBox + wBox - 8}" y2="${topY}" stroke="#D97706" stroke-width="1.6" stroke-dasharray="3 2" />
+                  <rect x="${xBox + wBox - 46}" y="${yTop + 4}" width="42" height="16" rx="4" fill="#D97706" />
+                  <text x="${xBox + wBox - 25}" y="${yTop + 15}" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800" font-family="Inter, sans-serif">CAO #1</text>
+                `;
+              }
+            }
+          });
+        });
+
+        // Summary Row at Bottom (Step 3)
+        if (t2.step === 3) {
+          const ySum = headerH + 10 + numRows * rowH;
+          svg += `
+            <rect x="${rowHeadX}" y="${ySum}" width="${leftW - 18}" height="48" rx="8" fill="#0D9488" />
+            <text x="${rowHeadX + (leftW - 18) / 2}" y="${ySum + 21}" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">CHỌN MŨ LỚN NHẤT</text>
+            <text x="${rowHeadX + (leftW - 18) / 2}" y="${ySum + 38}" text-anchor="middle" fill="#CCFBF1" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">BCNN = ${fmtNum(lcmVal)}</text>
+          `;
+
+          const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+          cols.forEach((ci, cIdx) => {
+            const xBox = startX + cIdx * colW + 5;
+            const wBox = colW - 10;
+            const cx = xBox + wBox / 2;
+            const powTxt = ci.maxExp > 1 ? `${ci.p}${SUP[ci.maxExp] || ci.maxExp}` : `${ci.p}`;
+            const val = Math.pow(ci.p, ci.maxExp);
+
+            svg += `
+              <rect x="${xBox}" y="${ySum}" width="${wBox}" height="48" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+              <text x="${cx}" y="${ySum + 22}" text-anchor="middle" fill="#0F766E" font-size="15" font-weight="800" font-family="Inter, sans-serif">${powTxt}</text>
+              <text x="${cx}" y="${ySum + 39}" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">(= ${val})</text>
+            `;
+            if (cIdx < cols.length - 1) {
+              svg += `<text x="${xBox + wBox + 5}" y="${ySum + 28}" text-anchor="middle" fill="#0D9488" font-size="18" font-weight="800" font-family="Inter, sans-serif">·</text>`;
+            }
+          });
+        }
+
+        t2MatrixSvg.innerHTML = svg;
+      }
+
+      // Bind Tab 2 Events
+      document.querySelectorAll('.t2-cnt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cnt = Number(btn.dataset.cnt);
+          t2.cnt = cnt;
+          if (cnt === 3 && t2.nums.length < 3) t2.nums = [t2.nums[0], t2.nums[1], Number(t2InC.value) || 40];
+          else if (cnt === 2 && t2.nums.length > 2) t2.nums = [t2.nums[0], t2.nums[1]];
+          renderT2();
+        });
+      });
+
+      document.querySelectorAll('#t2Presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const arr = btn.dataset.nums.split(',').map(Number);
+          t2.cnt = arr.length;
+          t2.nums = arr;
+          t2.limit = Number(btn.dataset.lim) || 1000;
+          t2.step = 3;
+          renderT2();
+          emitCoreEvent('tab2_preset', { nums: arr, lcm: lcmArr(arr) });
+        });
+      });
+
+      document.getElementById('t2ApplyBtn').addEventListener('click', () => {
+        const a = Math.max(2, Math.min(500, Math.trunc(Number(t2InA.value) || 2)));
+        const b = Math.max(2, Math.min(500, Math.trunc(Number(t2InB.value) || 2)));
+        if (t2.cnt === 3) {
+          const c = Math.max(2, Math.min(500, Math.trunc(Number(t2InC.value) || 2)));
+          t2.nums = [a, b, c];
+        } else {
+          t2.nums = [a, b];
+        }
+        t2.step = 1;
+        renderT2();
+      });
+
+      document.querySelectorAll('#t2StepBtns .step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t2.step = Number(btn.dataset.step); renderT2(); });
+      });
+      document.getElementById('t2NextStepBtn').addEventListener('click', () => { if (t2.step < 3) { t2.step++; renderT2(); } });
+      document.getElementById('t2ShowAllBtn').addEventListener('click', () => { t2.step = 3; renderT2(); });
+      document.getElementById('t2ResetStepBtn').addEventListener('click', () => { t2.step = 1; renderT2(); });
+      t2LimInput.addEventListener('input', () => {
+        t2.limit = Math.max(10, Math.min(50000, Math.trunc(Number(t2LimInput.value) || 1000)));
+        renderT2();
+      });
+
+      /* =====================================================================
+         5. TAB 3: QUY ĐỒNG MẪU & CỘNG TRỪ PHÂN SỐ (SGK TR. 52–53)
+         ===================================================================== */
+      const T3_PRESETS = {
+        q58:   { op: 'lcd',  f: [[5, 8], [7, 12], [1, 6]] },
+        add14: { op: 'add',  f: [[1, 4], [1, 6], [1, 6]] },
+        sub11: { op: 'sub',  f: [[11, 12], [3, 8], [1, 6]] },
+        q79:   { op: 'lcd',  f: [[7, 9], [4, 15], [1, 6]] },
+        vd5:   { op: 'lcd3', f: [[3, 8], [5, 9], [1, 6]] }
+      };
+
+      const t3 = {
+        presetKey: 'q58',
+        op: 'lcd',        // 'lcd' | 'add' | 'sub' | 'lcd3'
+        mcMode: 'lcm',    // 'lcm' | 'prod'
+        step: 2,          // 1, 2, 3
+        subdivT: 1,       // 0..1 smooth animation when entering step 2
+        rafId: null,
+        n1: 5, d1: 8,
+        n2: 7, d2: 12,
+        n3: 1, d3: 6
+      };
+
+      const t3HeroTitle = document.getElementById('t3HeroTitle');
+      const t3HeroBadge = document.getElementById('t3HeroBadge');
+      const t3FracSvg = document.getElementById('t3FracSvg');
+      const t3EqStrip = document.getElementById('t3EqStrip');
+      const t3ExplainBar = document.getElementById('t3ExplainBar');
+      const t3Step3Btn = document.getElementById('t3Step3Btn');
+
+      function stopFracAnim() {
+        if (t3.rafId) { cancelAnimationFrame(t3.rafId); t3.rafId = null; }
+      }
+
+      function animateSubdiv(toT) {
+        stopFracAnim();
+        const fromT = t3.subdivT;
+        const t0 = performance.now();
+        const dur = 480;
+        function tick(now) {
+          const u = Math.min(1, (now - t0) / dur);
+          const ease = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+          t3.subdivT = fromT + (toT - fromT) * ease;
+          renderT3SvgOnly();
+          if (u < 1) t3.rafId = requestAnimationFrame(tick);
+          else { t3.subdivT = toT; t3.rafId = null; renderT3SvgOnly(); }
+        }
+        t3.rafId = requestAnimationFrame(tick);
+      }
+
+      function getT3ActiveFractions() {
+        const list = [
+          { n: t3.n1, d: t3.d1, col: '#1D4ED8', soft: '#EFF6FF', name: 'PS 1' },
+          { n: t3.n2, d: t3.d2, col: '#4F46E5', soft: '#EEF2FF', name: 'PS 2' }
+        ];
+        if (t3.op === 'lcd3') {
+          list.push({ n: t3.n3, d: t3.d3, col: '#D97706', soft: '#FFFBEB', name: 'PS 3' });
+        }
+        return list;
+      }
+
+      function renderT3SvgOnly() {
+        const fracs = getT3ActiveFractions();
+        const dens = fracs.map((f) => f.d);
+        const lcmVal = lcmArr(dens);
+        const prodVal = dens.reduce((a, b) => a * b, 1);
+        const mc = t3.mcMode === 'lcm' ? lcmVal : prodVal;
+        const showResultRow = (t3.op === 'add' || t3.op === 'sub') && t3.step === 3;
+
+        const x0 = 112;
+        const barW = 556; // exact 1-unit ruler length
+        const barH = fracs.length === 3 || showResultRow ? 46 : 56;
+        const rowGap = fracs.length === 3 || showResultRow ? 34 : 52;
+        const yStart = 46;
+
+        let svg = `
+          <defs>
+            <linearGradient id="rulerWood" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#F1F5F9" />
+            </linearGradient>
+            <pattern id="subHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="8" height="8" fill="#FEF2F2" />
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#DC2626" stroke-width="2.2" />
+            </pattern>
+          </defs>
+
+          <!-- Background Frame -->
+          <rect x="6" y="6" width="848" height="313" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <text x="${x0}" y="26" fill="#64748B" font-size="11" font-weight="800" font-family="Inter, sans-serif">0</text>
+          <text x="${x0 + barW / 2}" y="26" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" font-family="Inter, sans-serif">Thanh học cụ độ dài chuẩn = 1 đơn vị</text>
+          <text x="${x0 + barW}" y="26" text-anchor="end" fill="#64748B" font-size="11" font-weight="800" font-family="Inter, sans-serif">1</text>
+        `;
+
+        // Vertical Alignment Guide Lines across ALL bars at Step >= 2
+        if (t3.subdivT > 0.08 && mc <= 72) {
+          const guideOp = (t3.subdivT * 0.25).toFixed(2);
+          const yBotGuide = yStart + (fracs.length + (showResultRow ? 1 : 0)) * (barH + rowGap) - rowGap + 6;
+          const stepG = mc > 36 ? 2 : 1;
+          for (let k = stepG; k < mc; k += stepG) {
+            const gx = x0 + (k / mc) * barW;
+            svg += `<line x1="${gx.toFixed(1)}" y1="${yStart - 6}" x2="${gx.toFixed(1)}" y2="${yBotGuide}" stroke="#0D9488" stroke-width="0.9" stroke-dasharray="3 3" opacity="${guideOp}" />`;
+          }
+        }
+
+        // Draw each fraction bar
+        fracs.forEach((f, idx) => {
+          const y = yStart + idx * (barH + rowGap);
+          const mult = mc / f.d;
+          const newN = f.n * mult;
+          const filledW = Math.min(barW, (f.n / f.d) * barW);
+
+          svg += `
+            <!-- Left Original Fraction Label -->
+            <rect x="16" y="${y + 4}" width="82" height="${barH - 8}" rx="7" fill="${f.soft}" stroke="${f.col}" stroke-width="1.5" />
+            <text x="57" y="${y + barH / 2 + 5}" text-anchor="middle" fill="${f.col}" font-size="14.5" font-weight="800" font-family="Inter, sans-serif">${f.n} / ${f.d}</text>
+
+            <!-- Bar Track (1 unit) -->
+            <rect x="${x0}" y="${y}" width="${barW}" height="${barH}" rx="7" fill="url(#rulerWood)" stroke="#64748B" stroke-width="1.6" />
+            <!-- Shaded Value Area (stays constant width!) -->
+            <rect x="${x0}" y="${y}" width="${filledW.toFixed(1)}" height="${barH}" rx="6" fill="${f.col}" />
+            <!-- Top glossy rim -->
+            <line x1="${x0 + 4}" y1="${y + 2}" x2="${x0 + barW - 4}" y2="${y + 2}" stroke="#FFFFFF" stroke-width="1.4" opacity="0.45" />
+          `;
+
+          // Coarse original divisions (always visible)
+          for (let k = 1; k < f.d; k++) {
+            const cx = x0 + (k / f.d) * barW;
+            const inFill = k < f.n;
+            svg += `<line x1="${cx.toFixed(1)}" y1="${y + 1}" x2="${cx.toFixed(1)}" y2="${y + barH - 1}" stroke="${inFill ? '#FFFFFF' : '#475569'}" stroke-width="2" opacity="${inFill ? 0.92 : 0.6}" />`;
+          }
+
+          // Fine subdivided cuts (smoothly fade in via t3.subdivT)
+          if (t3.subdivT > 0.04 && mult > 1) {
+            const op = (t3.subdivT * 0.82).toFixed(2);
+            if (mc <= 72) {
+              for (let k = 1; k < mc; k++) {
+                if (k % mult === 0) continue; // already drawn as coarse cut
+                const fx = x0 + (k / mc) * barW;
+                const inFill = k < newN;
+                svg += `<line x1="${fx.toFixed(1)}" y1="${y + 2}" x2="${fx.toFixed(1)}" y2="${y + barH - 2}" stroke="${inFill ? '#FFFFFF' : '#0D9488'}" stroke-width="1.1" stroke-dasharray="3 2" opacity="${op}" />`;
+              }
+            } else {
+              // Dense cap when product MC > 72
+              const maxLines = 48;
+              for (let k = 1; k < maxLines; k++) {
+                const fx = x0 + (k / maxLines) * barW;
+                svg += `<line x1="${fx.toFixed(1)}" y1="${y + 3}" x2="${fx.toFixed(1)}" y2="${y + barH - 3}" stroke="#94A3B8" stroke-width="0.7" opacity="${(t3.subdivT * 0.45).toFixed(2)}" />`;
+              }
+            }
+          }
+
+          // Right-side multiplier & new fraction card
+          const rx = x0 + barW + 14;
+          if (t3.step >= 2) {
+            svg += `
+              <rect x="${rx}" y="${y + 2}" width="164" height="${barH - 4}" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
+              <text x="${rx + 82}" y="${y + barH / 2 - 3}" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">Thừa số phụ: × ${mult}</text>
+              <text x="${rx + 82}" y="${y + barH / 2 + 13}" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="800" font-family="Inter, sans-serif">= ${newN} / ${mc}</text>
+            `;
+          } else {
+            svg += `
+              <rect x="${rx}" y="${y + 4}" width="164" height="${barH - 8}" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+              <text x="${rx + 82}" y="${y + barH / 2 + 4}" text-anchor="middle" fill="#64748B" font-size="11" font-weight="700" font-family="Inter, sans-serif">Chia ${f.d} phần (lấy ${f.n})</text>
+            `;
+          }
+        });
+
+        // Step 3 Result Bar for Addition or Subtraction
+        if (showResultRow) {
+          const yRes = yStart + 2 * (barH + rowGap);
+          const aNew = t3.n1 * (mc / t3.d1);
+          const bNew = t3.n2 * (mc / t3.d2);
+
+          if (t3.op === 'add') {
+            const sumN = aNew + bNew;
+            const gRes = gcd2(sumN, mc);
+            const simpN = sumN / gRes, simpD = mc / gRes;
+
+            svg += `
+              <rect x="16" y="${yRes + 4}" width="82" height="${barH - 8}" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" />
+              <text x="57" y="${yRes + barH / 2 + 5}" text-anchor="middle" fill="#0F766E" font-size="13.5" font-weight="800" font-family="Inter, sans-serif">Tổng (+)</text>
+            `;
+
+            if (sumN <= mc) {
+              const wA = (aNew / mc) * barW;
+              const wB = (bNew / mc) * barW;
+              svg += `
+                <rect x="${x0}" y="${yRes}" width="${barW}" height="${barH}" rx="7" fill="url(#rulerWood)" stroke="#0D9488" stroke-width="1.8" />
+                <rect x="${x0}" y="${yRes}" width="${wA.toFixed(1)}" height="${barH}" rx="5" fill="#1D4ED8" />
+                <rect x="${(x0 + wA).toFixed(1)}" y="${yRes}" width="${wB.toFixed(1)}" height="${barH}" rx="4" fill="#4F46E5" />
+              `;
+              if (mc <= 72) {
+                for (let k = 1; k < mc; k++) {
+                  const kx = x0 + (k / mc) * barW;
+                  svg += `<line x1="${kx.toFixed(1)}" y1="${yRes + 1}" x2="${kx.toFixed(1)}" y2="${yRes + barH - 1}" stroke="${k < sumN ? '#FFFFFF' : '#94A3B8'}" stroke-width="1.2" opacity="0.8" />`;
+                }
+              }
+            } else {
+              // Result > 1: split visually into 1 whole + remainder part inside barW
+              const unitW = barW * 0.48;
+              const remN = sumN - mc;
+              const remW = Math.min(unitW, (remN / mc) * unitW);
+              svg += `
+                <rect x="${x0}" y="${yRes}" width="${unitW.toFixed(1)}" height="${barH}" rx="6" fill="#0D9488" stroke="#0F766E" stroke-width="1.8" />
+                <text x="${(x0 + unitW / 2).toFixed(1)}" y="${yRes + barH / 2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800" font-family="Inter, sans-serif">1 đơn vị (${mc}/${mc})</text>
+                <text x="${(x0 + unitW + 12).toFixed(1)}" y="${yRes + barH / 2 + 5}" text-anchor="middle" fill="#0F766E" font-size="14" font-weight="800" font-family="Inter, sans-serif">+</text>
+                <rect x="${(x0 + unitW + 24).toFixed(1)}" y="${yRes}" width="${unitW.toFixed(1)}" height="${barH}" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6" />
+                <rect x="${(x0 + unitW + 24).toFixed(1)}" y="${yRes}" width="${remW.toFixed(1)}" height="${barH}" rx="5" fill="#4F46E5" />
+                <text x="${(x0 + unitW + 24 + unitW / 2).toFixed(1)}" y="${yRes + barH / 2 + 5}" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">+ ${remN}/${mc}</text>
+              `;
+            }
+
+            const rx = x0 + barW + 14;
+            svg += `
+              <rect x="${rx}" y="${yRes + 2}" width="164" height="${barH - 4}" rx="7" fill="#0D9488" />
+              <text x="${rx + 82}" y="${yRes + barH / 2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800" font-family="Inter, sans-serif">= ${sumN}/${mc}${gRes > 1 ? ` = ${simpN}/${simpD}` : ''}</text>
+            `;
+          } else {
+            // Subtraction
+            const validSub = aNew >= bNew;
+            const diffN = aNew - bNew;
+            const gRes = diffN > 0 ? gcd2(diffN, mc) : 1;
+            const simpN = diffN / gRes, simpD = mc / gRes;
+
+            svg += `
+              <rect x="16" y="${yRes + 4}" width="82" height="${barH - 8}" rx="7" fill="${validSub ? '#F0FDFA' : '#FEF2F2'}" stroke="${validSub ? '#0D9488' : '#DC2626'}" stroke-width="1.8" />
+              <text x="57" y="${yRes + barH / 2 + 5}" text-anchor="middle" fill="${validSub ? '#0F766E' : '#B91C1C'}" font-size="13.5" font-weight="800" font-family="Inter, sans-serif">Hiệu (−)</text>
+            `;
+
+            if (validSub) {
+              const wKeep = (diffN / mc) * barW;
+              const wCut = (bNew / mc) * barW;
+              svg += `
+                <rect x="${x0}" y="${yRes}" width="${barW}" height="${barH}" rx="7" fill="url(#rulerWood)" stroke="#0D9488" stroke-width="1.8" />
+                ${wKeep > 0 ? `<rect x="${x0}" y="${yRes}" width="${wKeep.toFixed(1)}" height="${barH}" rx="5" fill="#0D9488" />` : ''}
+                <rect x="${(x0 + wKeep).toFixed(1)}" y="${yRes}" width="${wCut.toFixed(1)}" height="${barH}" rx="4" fill="url(#subHatch)" stroke="#DC2626" stroke-width="1.6" />
+              `;
+              if (mc <= 72) {
+                for (let k = 1; k < mc; k++) {
+                  const kx = x0 + (k / mc) * barW;
+                  svg += `<line x1="${kx.toFixed(1)}" y1="${yRes + 1}" x2="${kx.toFixed(1)}" y2="${yRes + barH - 1}" stroke="${k < diffN ? '#FFFFFF' : '#94A3B8'}" stroke-width="1.2" opacity="0.8" />`;
+                }
+              }
+              const rx = x0 + barW + 14;
+              svg += `
+                <rect x="${rx}" y="${yRes + 2}" width="164" height="${barH - 4}" rx="7" fill="#0D9488" />
+                <text x="${rx + 82}" y="${yRes + barH / 2 + 5}" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800" font-family="Inter, sans-serif">= ${diffN === 0 ? '0' : `${diffN}/${mc}${gRes > 1 ? ` = ${simpN}/${simpD}` : ''}`}</text>
+              `;
+            } else {
+              svg += `
+                <rect x="${x0}" y="${yRes}" width="${barW + 178}" height="${barH}" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6" />
+                <text x="${x0 + (barW + 178) / 2}" y="${yRes + barH / 2 + 5}" text-anchor="middle" fill="#B91C1C" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">✕ Phân số 1 (${aNew}/${mc}) nhỏ hơn phân số 2 (${bNew}/${mc}) — hãy tăng phân số 1!</text>
+              `;
+            }
+          }
+        }
+
+        t3FracSvg.innerHTML = svg;
+      }
+
+      function renderT3() {
+        // Clamp numerators cleanly <= denominators (or allow up to 24)
+        t3.d1 = Math.max(2, Math.min(24, Math.trunc(t3.d1) || 2));
+        t3.d2 = Math.max(2, Math.min(24, Math.trunc(t3.d2) || 2));
+        t3.d3 = Math.max(2, Math.min(24, Math.trunc(t3.d3) || 2));
+        t3.n1 = Math.max(1, Math.min(t3.d1, Math.trunc(t3.n1) || 1));
+        t3.n2 = Math.max(1, Math.min(t3.d2, Math.trunc(t3.n2) || 1));
+        t3.n3 = Math.max(1, Math.min(t3.d3, Math.trunc(t3.n3) || 1));
+
+        const isCalc = t3.op === 'add' || t3.op === 'sub';
+        const maxStep = isCalc ? 3 : 2;
+        if (t3.step > maxStep) t3.step = maxStep;
+
+        // Sync Controls
+        document.querySelectorAll('#t3Presets .pill').forEach((p) => p.classList.toggle('active', p.dataset.key === t3.presetKey));
+        document.querySelectorAll('.t3-op-btn').forEach((b) => b.classList.toggle('active', b.dataset.op === t3.op));
+        document.querySelectorAll('.t3-mc-btn').forEach((b) => b.classList.toggle('active', b.dataset.mc === t3.mcMode));
+        document.getElementById('t3F3Card').classList.toggle('hidden', t3.op !== 'lcd3');
+        t3Step3Btn.classList.toggle('hidden', !isCalc);
+
+        document.getElementById('t3N1').value = String(t3.n1);
+        document.getElementById('t3D1').value = String(t3.d1);
+        document.getElementById('t3N2').value = String(t3.n2);
+        document.getElementById('t3D2').value = String(t3.d2);
+        document.getElementById('t3N3').value = String(t3.n3);
+        document.getElementById('t3D3').value = String(t3.d3);
+
+        document.querySelectorAll('#t3StepBtns .step-btn').forEach((b) => {
+          const s = Number(b.dataset.step);
+          b.classList.toggle('active', s === t3.step);
+          b.classList.toggle('done', s < t3.step);
+        });
+        document.getElementById('t3NextBtn').disabled = t3.step >= maxStep;
+
+        const fracs = getT3ActiveFractions();
+        const dens = fracs.map((f) => f.d);
+        const lcmVal = lcmArr(dens);
+        const prodVal = dens.reduce((a, b) => a * b, 1);
+        const mc = t3.mcMode === 'lcm' ? lcmVal : prodVal;
+
+        // Hero Bar
+        const titleMap = {
+          lcd:  `Quy đồng mẫu hai phân số ${t3.n1}/${t3.d1} và ${t3.n2}/${t3.d2}`,
+          add:  `Cộng hai phân số khác mẫu: ${t3.n1}/${t3.d1} + ${t3.n2}/${t3.d2}`,
+          sub:  `Trừ hai phân số khác mẫu: ${t3.n1}/${t3.d1} − ${t3.n2}/${t3.d2}`,
+          lcd3: `Quy đồng mẫu ba phân số: ${t3.n1}/${t3.d1}, ${t3.n2}/${t3.d2} và ${t3.n3}/${t3.d3}`
+        };
+        t3HeroTitle.textContent = titleMap[t3.op];
+        t3HeroBadge.className = `hero-pill ${t3.mcMode === 'lcm' ? 'hp-teal' : 'hp-amber'}`;
+        t3HeroBadge.textContent = t3.mcMode === 'lcm'
+          ? `MC tối ưu = BCNN(${dens.join(', ')}) = ${lcmVal}`
+          : `MC theo tích = ${dens.join(' · ')} = ${prodVal}`;
+
+        // Render SVG Bars
+        renderT3SvgOnly();
+
+        // SGK Derivation Strip
+        if (t3.op === 'lcd' || t3.op === 'lcd3') {
+          const items = fracs.map((f) => {
+            const m = mc / f.d;
+            return `${fracV(f.n, f.d, f.col)} = ${fracV(`${f.n}·${m}`, `${f.d}·${m}`)} = ${fracV(f.n * m, mc, '#0F766E')}`;
+          });
+          t3EqStrip.innerHTML = items.join('<span style="color:var(--border); margin:0 6px;">|</span>');
+        } else {
+          const m1 = mc / t3.d1, m2 = mc / t3.d2;
+          const aNew = t3.n1 * m1, bNew = t3.n2 * m2;
+          const sym = t3.op === 'add' ? '+' : '−';
+          const resN = t3.op === 'add' ? aNew + bNew : aNew - bNew;
+
+          if (t3.op === 'sub' && resN < 0) {
+            t3EqStrip.innerHTML = `<span style="color:var(--rose-dark);">Không trừ được trong tập số không âm vì ${aNew}/${mc} &lt; ${bNew}/${mc}.</span>`;
+          } else {
+            const gRes = resN > 0 ? gcd2(resN, mc) : 1;
+            const simpPart = resN === 0
+              ? ` = <span style="color:var(--teal-dark); font-size:1.1rem;">0</span>`
+              : (gRes > 1 ? ` = ${fracV(resN / gRes, mc / gRes, '#0F766E')} <span style="font-size:0.78rem; color:var(--teal-dark);">(rút gọn)</span>` : '');
+
+            t3EqStrip.innerHTML = `
+              ${fracV(t3.n1, t3.d1, '#1D4ED8')} ${sym} ${fracV(t3.n2, t3.d2, '#4F46E5')}
+              = ${fracV(aNew, mc, '#1D4ED8')} ${sym} ${fracV(bNew, mc, '#4F46E5')}
+              = ${fracV(resN, mc, '#0F766E')}${simpPart}
+            `;
+          }
+        }
+
+        // Smart Comparison Callout
+        if (t3.mcMode === 'prod' && prodVal > lcmVal) {
+          t3ExplainBar.className = 'callout is-amber tabular';
+          t3ExplainBar.innerHTML = `<strong>So sánh (Chú ý SGK tr. 52):</strong> Chọn tích các mẫu phải chia tới <strong>${prodVal} ô nhỏ</strong> (gấp <strong>${prodVal / lcmVal} lần</strong> so với dùng <strong>BCNN = ${lcmVal}</strong>). Vì vậy ta nên chọn <strong>MC = BCNN</strong> để tính gọn nhất!`;
+        } else if (t3.mcMode === 'lcm' && prodVal > lcmVal) {
+          t3ExplainBar.className = 'callout is-teal tabular';
+          t3ExplainBar.innerHTML = `<strong>Lợi ích của BCNN:</strong> Chọn <strong>MC = BCNN(${dens.join(', ')}) = ${lcmVal}</strong> gọn hơn <strong>${prodVal / lcmVal} lần</strong> so với lấy tích các mẫu (${prodVal}).`;
+        } else {
+          t3ExplainBar.className = 'callout is-teal tabular';
+          t3ExplainBar.innerHTML = `Các mẫu số <strong>${dens.join(', ')}</strong> đôi một nguyên tố cùng nhau nên <strong>BCNN(${dens.join(', ')}) = ${lcmVal}</strong> trùng với tích các mẫu.`;
+        }
+      }
+
+      function setT3Step(newStep) {
+        t3.step = newStep;
+        if (newStep === 1) {
+          t3.subdivT = 0;
+          renderT3();
+        } else if (newStep === 2) {
+          t3.subdivT = 0;
+          renderT3();
+          animateSubdiv(1);
+        } else {
+          t3.subdivT = 1;
+          renderT3();
+          emitCoreEvent('tab3_step3_complete', { op: t3.op, mcMode: t3.mcMode });
+        }
+      }
+
+      // Bind Tab 3 Events
+      document.querySelectorAll('#t3Presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopFracAnim();
+          const cfg = T3_PRESETS[btn.dataset.key];
+          t3.presetKey = btn.dataset.key;
+          t3.op = cfg.op;
+          t3.n1 = cfg.f[0][0]; t3.d1 = cfg.f[0][1];
+          t3.n2 = cfg.f[1][0]; t3.d2 = cfg.f[1][1];
+          t3.n3 = cfg.f[2][0]; t3.d3 = cfg.f[2][1];
+          t3.mcMode = 'lcm';
+          setT3Step(cfg.op === 'add' || cfg.op === 'sub' ? 3 : 2);
+        });
+      });
+
+      document.querySelectorAll('.t3-op-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopFracAnim();
+          t3.presetKey = '';
+          t3.op = btn.dataset.op;
+          const isCalc = t3.op === 'add' || t3.op === 'sub';
+          setT3Step(isCalc ? 3 : 2);
+        });
+      });
+
+      document.querySelectorAll('.t3-mc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t3.mcMode = btn.dataset.mc;
+          renderT3();
+        });
+      });
+
+      ['t3N1', 't3D1', 't3N2', 't3D2', 't3N3', 't3D3'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', () => {
+          t3.presetKey = '';
+          t3.n1 = Number(document.getElementById('t3N1').value);
+          t3.d1 = Number(document.getElementById('t3D1').value);
+          t3.n2 = Number(document.getElementById('t3N2').value);
+          t3.d2 = Number(document.getElementById('t3D2').value);
+          t3.n3 = Number(document.getElementById('t3N3').value);
+          t3.d3 = Number(document.getElementById('t3D3').value);
+          renderT3();
+        });
+      });
+
+      document.querySelectorAll('#t3StepBtns .step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setT3Step(Number(btn.dataset.step)));
+      });
+      document.getElementById('t3NextBtn').addEventListener('click', () => {
+        const maxS = (t3.op === 'add' || t3.op === 'sub') ? 3 : 2;
+        if (t3.step < maxS) setT3Step(t3.step + 1);
+      });
+      document.getElementById('t3ResetBtn').addEventListener('click', () => setT3Step(1));
+
+      /* =====================================================================
+         6. HPEDU CORE PUBLIC API & INITIALIZATION
+         ===================================================================== */
+      window.HPEduSimAPI = {
+        getInfo() {
+          return {
+            brand: 'HPEduVerse',
+            branch: 'HPEdu Learn',
+            module: 'MathLab',
+            grade: 6,
+            book: 'Kết nối tri thức với cuộc sống (Tập 1)',
+            lesson: LESSON_ID,
+            file: FILE_NAME,
+            title: 'Bài 12: Bội chung. Bội chung nhỏ nhất',
+            tabs: ['explore', 'prime', 'fraction'],
+            currentTab
+          };
+        },
+        setTab(tabId) {
+          switchTab(tabId);
+        },
+        reset() {
+          stopAllAnimations();
+
+          // Reset Tab 1
+          t1.mode = 'party';
+          t1.a = 4; t1.b = 6; t1.packsA = 3; t1.packsB = 2;
+          t1.cyc = 'bus'; t1.busMin = 0; t1.busSpeed = 1;
+          t1.lightSec = 0; t1.gearYear = 0; t1.gearAnimYear = 0;
+          document.querySelectorAll('.t1-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === 'party'));
+          document.getElementById('t1CtrlParty').classList.remove('hidden');
+          document.getElementById('t1StageParty').classList.remove('hidden');
+          document.getElementById('t1CtrlCycle').classList.add('hidden');
+          document.getElementById('t1StageCycle').classList.add('hidden');
+          renderParty();
+
+          // Reset Tab 2
+          t2.cnt = 2; t2.nums = [75, 90]; t2.step = 3; t2.limit = 1000;
+          renderT2();
+
+          // Reset Tab 3
+          t3.presetKey = 'q58'; t3.op = 'lcd'; t3.mcMode = 'lcm';
+          t3.n1 = 5; t3.d1 = 8; t3.n2 = 7; t3.d2 = 12; t3.n3 = 1; t3.d3 = 6;
+          t3.step = 2; t3.subdivT = 1;
+          renderT3();
+
+          switchTab('explore');
+          emitCoreEvent('reset_all', {});
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        renderParty();
+        renderT2();
+        renderT3();
+      });
+    })();
+  </script>
+<script src="../../../js/ve-trang-chu.js" data-home="../../../index.html" data-pos="bl" defer></script>
+</body>
+</html>

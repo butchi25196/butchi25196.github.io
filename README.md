@@ -7,8 +7,8 @@ Mở trực tiếp bằng đúp chuột (file://) thì các module 3D không ch�
 
 | Module | Công nghệ | Điểm vào | Ghi chú |
 |---|---|---|---|
-| MathLab | HTML tĩnh, mỗi bài 1 tệp, CSS/JS viết liền | `modules/hpedulearn/0x_Toan-…/…html`, `Toan 9/01_Toan_9_KNTT/…` | 71 trang: Toán 6 (4), Toán 7 (44, có bài thực hành s02), Toán 8 (19), Toán 9 (4) |
-| ScienceLab | như trên | `modules/hpedulearn/KHTN 6/`, `KHTN 7/`, `KHTN8/`, `KHTN9/` | 77 trang: KHTN 6 (53), 7 (5), 8 (10), 9 (9) |
+| MathLab | HTML tĩnh, mỗi bài 1 tệp, CSS/JS viết liền | `modules/hpedulearn/0x_Toan-…/…html`, `Toan 9/01_Toan_9_KNTT/…` | 124 trang: Toán 6 (40), Toán 7 (44, có bài thực hành s02), Toán 8 (36), Toán 9 (4) |
+| ScienceLab | như trên | `modules/hpedulearn/KHTN 6/`, `KHTN 7/`, `KHTN8/`, `KHTN9/` | 78 trang: KHTN 6 (53), 7 (5), 8 (10), 9 (10) |
 | Bảo tàng HCM 3D | three.js r128 (CDN), GLB | `modules/bao-tang-hcm/index.html` | 64 GLB, 112 MB |
 | Hệ Mặt Trời 3D | three.js r128 (kèm sẵn), glTF | `modules/he-mat-troi/index.html` | 13 MB |
 | Bảo tàng Tiền sử 3D | Vite + three 0.160, GLB | `/hpeduverse-rotunda-of-life/` | repo riêng, GitHub Pages, ~605 MB |
@@ -112,3 +112,20 @@ Thêm bài Learn: chép tệp vào `modules/hpedulearn/…` rồi thêm một d�
 - Đã gắn: 155 trang bài học HPEduLearn (71 Toán + 77 KHTN + 7 bản cũ KHTN 9), Hệ Mặt Trời (dưới trái, điện thoại cách đáy 84px để tránh thanh thời gian), Bảo tàng HCM (dưới trái; điện thoại góc trên phải), Văn hóa Vân Kiều và trang 404 của nó (dưới phải). Trang mục lục MathLab/ScienceLab có sẵn nút "← Trang chủ".
 - Chưa gắn: Bảo tàng Tiền sử (repo riêng hpeduverse-rotunda-of-life, cần sửa trong repo đó).
 - Đã bỏ dòng "Năm học 2026–2027" khỏi trang chủ (trường `namHoc` trong js/modules.js và chân trang).
+
+## 10. Cập nhật 07/12/2026: HPEduLearn mới và Văn hóa Vân Kiều V6.5
+
+- `modules/hpedulearn/`: thay bằng zip HPEduLearn mới (giải nén giữ tên tiếng Việt). Các bài cũ không đổi nội dung. Thêm vào mục lục 54 bài: Toán 6 Bài 1–43 (36 bài, thư mục `01_Toan-06-KNTT/`), Toán 8 Bài 20–25, 27–31, 34–39 (17 bài, thư mục `New/`), KHTN 9 Bài 42 (`New/`).
+- Bản trùng không đưa vào mục lục (tệp vẫn giữ): Toán 6 Bài 34 bản mới (đã có bản T06_C08_B34), `New/Toán 6 ▸ Bài 1.html` và `New/Toán 6 · Bài 10.html` (đã có bản trong `01_Toan-06-KNTT/`), 4 tệp T06_C08 ở gốc thư mục Toán 6 (trùng byte với thư mục con).
+- `modules/van-kieu/`: build từ mã nguồn V6.5.1 bằng `node tools/v6/build-production.mjs`; mô hình std/lite và bản thu từ điển lấy từ bản V6 cũ (mã nguồn không kèm). Logo trong module đã trỏ về https://hpeduverse.io.vn.
+- 08/12: Nghia gửi male-costume.glb (sha256 khớp manifest) và tieng-cong.mp3. Bản tiêu chuẩn/nhẹ sinh bằng `scripts/toi-uu-mo-hinh.mjs --only VK_COSTUME_001` (gltf-transform 4.5): 300.050 / 80.009 tam giác, kích thước trùng từng byte với số ghi trong model-runtime.json. Đã build lại production; màn Trang phục và Nhạc cụ không còn lỗi 404.
+- Nút "Về trang chủ" đã gắn lại cho mọi HTML trong hai module.
+
+## 11. Mục lục bài học có ảnh xem trước (08/12/2026)
+
+- Vấn đề của bản cũ: 202 bài chỉ là danh sách chữ hai cột, các bài trông giống nhau, khó nhận ra bài cần tìm khi lướt.
+- Giải pháp: mỗi bài một thẻ có ảnh chụp chính phần mô phỏng của bài (không dùng ảnh minh họa chung). Giữ nguyên tab lớp, ô tìm kiếm, địa chỉ `#lop-N`, thang chữ và màu.
+- Ảnh: `assets/thumbs/lessons/*.webp`, 480×300, tổng khoảng 2 MB cho 202 ảnh (trung bình 10 KB), tải lười (`loading="lazy"`). Trường `anh` trong `js/lessons-data.js`. 196/202 ảnh cắt quanh canvas/svg mô phỏng, 6 bài không có canvas/svg lớn nên lấy cả màn đầu.
+- Chụp lại khi sửa bài: `node tools/chup-anh-bai-hoc.mjs assets/thumbs/lessons` (xem đầu tệp). Bài mới chưa có ảnh vẫn hiện thẻ chữ như cũ.
+- Bố cục: lưới tự co 4 cột (≥1200px), 3, 2 cột trên điện thoại; tiêu đề tối đa 3 dòng; tắt hiệu ứng khi người dùng chọn giảm chuyển động.
+

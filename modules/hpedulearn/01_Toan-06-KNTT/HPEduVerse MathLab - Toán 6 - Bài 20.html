@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse · MathLab — Toán 6 · Bài 20: Chu vi và diện tích của một số tứ giác đã học</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STRICT BRAND NAV vs. MATHLAB SUBJECT PALETTE
+       Flat Geometric Minimalist · ZERO CSS/SVG Gradients · 100% Offline-First
+       ========================================================================= */
+    :root {
+      /* --- EXCLUSIVE TOP NAVIGATION BRAND TOKENS (NEVER USED IN WORKSPACE) --- */
+      --nav-navy: #0B2B4D;
+      --nav-coral: #FF6036;
+      --nav-white: #FFFFFF;
+      --nav-muted: #CBD5E1;
+
+      /* --- MATHLAB WORKSPACE & SUBJECT PALETTE --- */
+      --bg-canvas: #F4F7FB;
+      --bg-grid: #E6EDF6;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+
+      /* Primary Math — Royal Cobalt */
+      --cobalt: #1D4ED8;
+      --cobalt-hover: #1E40AF;
+      --cobalt-soft: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+
+      /* Verified / Area / Result — Emerald Teal */
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      /* Secondary Component / Cut Piece — Indigo */
+      --indigo: #4F46E5;
+      --indigo-dark: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      /* Altitude / Measurement / Highlight — Amber */
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      /* Cut Lines / Alert / Rose Garden — Rose */
+      --rose: #DC2626;
+      --rose-dark: #B91C1C;
+      --rose-soft: #FEF2F2;
+      --rose-border: #FECACA;
+
+      --slate-soft: #F1F5F9;
+
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      /* 24px × 24px technical graph paper via inline SVG pattern (ZERO gradients) */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%23E6EDF6' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 24px 24px;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 960px) {
+      html, body {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    button, input { font-family: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       2. TOP NAVIGATION BAR (56px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= */
+    .hpedu-nav {
+      flex-shrink: 0;
+      height: 56px;
+      background-color: var(--nav-navy);
+      color: var(--nav-white);
+      border-bottom: 1px solid #071E38;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .hpedu-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    /* Locked White Badge (34×34px, radius 8px) containing HP_Symbol_Navy_Coral */
+    .hpedu-logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: var(--nav-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-wordmark {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+      flex-shrink: 0;
+    }
+    .hpedu-wordmark .wm-coral { color: var(--nav-coral); }
+    .hpedu-wordmark .wm-white { color: var(--nav-white); }
+
+    .hpedu-nav-sep {
+      width: 1px;
+      height: 18px;
+      background-color: rgba(203, 213, 225, 0.34);
+      flex-shrink: 0;
+    }
+
+    .hpedu-breadcrumb {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--nav-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hpedu-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hpedu-tabs::-webkit-scrollbar { display: none; }
+
+    .hpedu-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(255, 255, 255, 0.07);
+      color: var(--nav-muted);
+      font-size: 0.81rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .hpedu-tab:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--nav-white);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .hpedu-tab.active {
+      background-color: var(--nav-coral);
+      border-color: var(--nav-coral);
+      color: var(--nav-white);
+      font-weight: 700;
+    }
+
+    .hpedu-reset-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--nav-white);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .hpedu-reset-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 1120px) {
+      .hpedu-breadcrumb { max-width: 195px; }
+    }
+
+    @media (max-width: 959px) {
+      .hpedu-nav {
+        height: auto;
+        min-height: 56px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hpedu-nav-right { width: 100%; justify-content: space-between; }
+      .hpedu-tabs { flex: 1; }
+      .hpedu-tab { flex: 1 1 auto; padding: 8px 9px; font-size: 0.77rem; }
+      .hpedu-breadcrumb { max-width: none; font-size: 0.74rem; }
+    }
+
+    /* =========================================================================
+       3. FULL-VIEWPORT WORKSPACE (~31% LEFT CONTROLS + ~69% RIGHT STAGE)
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+    }
+
+    .tab-panel {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 960px) {
+      .tab-panel {
+        grid-template-columns: minmax(305px, min(31vw, 390px)) 1fr;
+        overflow: hidden;
+      }
+    }
+
+    .ctrl-pane {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 0;
+    }
+
+    .stage-pane {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    @media (min-width: 960px) {
+      .ctrl-pane, .stage-pane {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #CBD5E1 transparent;
+      }
+    }
+
+    .sec-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 5px;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. SHARED MATHLAB CONTROLS (ZERO BRAND NAVY/CORAL, ZERO GRADIENTS)
+       ========================================================================= */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-group.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .seg-btn {
+      padding: 6px 5px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.13s ease, color 0.13s ease;
+    }
+    .seg-btn:hover:not(.active) { color: var(--cobalt); }
+    .seg-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease, transform 0.1s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-teal:hover:not(:disabled) { background-color: var(--teal-dark); }
+
+    .btn-indigo {
+      background-color: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+    .btn-indigo:hover:not(:disabled) { background-color: var(--indigo-dark); }
+
+    .btn-amber {
+      background-color: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+    .btn-amber:hover:not(:disabled) { background-color: var(--amber-dark); }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--cobalt-soft);
+      border-color: var(--cobalt);
+    }
+
+    .btn-ghost {
+      background-color: var(--slate-soft);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #E2E8F0;
+      color: var(--ink);
+    }
+
+    .btn-sm { padding: 5px 8px; font-size: 0.74rem; }
+
+    .pill {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+    .pill.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .preset-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .preset-stack .pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      text-align: left;
+    }
+    .pill .p-sub {
+      font-size: 0.68rem;
+      opacity: 0.82;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Parameter Control Box */
+    .param-box {
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .param-name {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .val-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      min-width: 50px;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      height: 6px;
+      margin: 0;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .toggle-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Hero Bar, SVG Stage & Callout */
+    .hero-bar {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .hero-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .hp-teal   { background-color: var(--teal); color: #FFFFFF; }
+    .hp-cobalt { background-color: var(--cobalt); color: #FFFFFF; }
+    .hp-indigo { background-color: var(--indigo); color: #FFFFFF; }
+    .hp-amber  { background-color: var(--amber); color: #FFFFFF; }
+    .hp-rose   { background-color: var(--rose); color: #FFFFFF; }
+
+    .svg-stage-wrap {
+      flex: 1;
+      min-height: 245px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    .callout {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.44;
+    }
+    .callout.is-teal   { border-color: var(--teal-border); background-color: var(--teal-soft); color: var(--teal-dark); }
+    .callout.is-indigo { border-color: var(--indigo-border); background-color: var(--indigo-soft); color: var(--indigo-dark); }
+    .callout.is-amber  { border-color: var(--amber-border); background-color: var(--amber-soft); color: var(--amber-dark); }
+    .callout.is-rose   { border-color: var(--rose-border); background-color: var(--rose-soft); color: var(--rose-dark); }
+
+    /* =========================================================================
+       5. TAB 2: DUAL FORMULA CARDS (CHU VI C & DIỆN TÍCH S)
+       ========================================================================= */
+    .dual-calc-grid {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    @media (min-width: 740px) {
+      .dual-calc-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .calc-card {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.81rem;
+    }
+    .calc-card.c-area {
+      border-color: var(--teal);
+      background-color: var(--teal-soft);
+    }
+    .calc-head {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--cobalt);
+    }
+    .calc-card.c-area .calc-head { color: var(--teal-dark); }
+    .calc-formula {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .calc-result {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--cobalt);
+    }
+    .calc-card.c-area .calc-result { color: var(--teal-dark); }
+
+    /* =========================================================================
+       6. TAB 3: SOLUTION LEDGER CARD
+       ========================================================================= */
+    .sol-box {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--teal);
+      background-color: var(--teal-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.81rem;
+      color: var(--ink);
+    }
+    .sol-box .sol-main {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    /* =========================================================================
+       7. FIXED 1-LINE FOOTER (28px)
+       ========================================================================= */
+    .hpedu-footer {
+      flex-shrink: 0;
+      height: 28px;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR (56px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= -->
+  <header class="hpedu-nav">
+    <div class="hpedu-brand">
+      <div class="hpedu-logo-badge" aria-hidden="true">
+        <!-- LOCKED OFFICIAL VECTOR LOGO: HP_Symbol_Navy_Coral (viewBox 0 0 100 112) -->
+        <svg viewBox="0 0 100 112" width="28" height="30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 23 24 L 6 34 L 6 86 L 50 110 L 94 86 L 94 33 L 83 27 L 76 31 L 86 37 L 86 81 L 50 101 L 14 81 L 14 38 L 29 29 Z" fill="#0B2B4D" />
+          <polygon points="50,4 81,21 50,38 19,21" fill="#0B2B4D" />
+          <path d="M 72 24 L 75 23 L 76 34 L 77 36 L 78 43 L 71 43 L 72 36 L 73 34 Z" fill="#0B2B4D" />
+          <polygon points="34,33 49.5,42 49.5,51.5 34,42.5" fill="#FF6036" />
+          <polygon points="50.5,42 66,33 66,42.5 50.5,51.5" fill="#0B2B4D" />
+          <polygon points="20,41 29,36 29,63 40,63 40,51 49,56 49,97 40,92 40,72 29,72 29,85 20,80" fill="#0B2B4D" />
+          <path fill-rule="evenodd" d="M 51 56 L 75 45 L 82 49 L 82 72 L 75 78 L 60 78 L 60 92 L 51 97 Z M 62 60 L 73 54 L 73 69 L 62 69 Z" fill="#FF6036" />
+        </svg>
+      </div>
+      <span class="hpedu-wordmark"><span class="wm-coral">HPEdu</span><span class="wm-white">Verse</span></span>
+      <span class="hpedu-nav-sep" aria-hidden="true"></span>
+      <span class="hpedu-breadcrumb">MathLab ▸ Toán 6 (KNTT) ▸ Bài 20: Chu vi và diện tích tứ giác</span>
+    </div>
+
+    <div class="hpedu-nav-right">
+      <nav class="hpedu-tabs" role="tablist" aria-label="Các mô phỏng Bài 20">
+        <button type="button" role="tab" class="hpedu-tab active" data-tab="tab1" aria-selected="true">1. Cắt ghép chứng minh S</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab2" aria-selected="false">2. Chu vi &amp; Diện tích 5 hình</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab3" aria-selected="false">3. Bài toán thực tế SGK</button>
+      </nav>
+      <button type="button" class="hpedu-reset-btn" id="globalResetBtn" title="Đặt lại toàn bộ bài học" aria-label="Đặt lại">↻</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       FULL-VIEWPORT WORKSPACE (MATHLAB SUBJECT PALETTE ONLY)
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: CẮT GHÉP CHỨNG MINH DIỆN TÍCH (HĐ1–HĐ4, TR. 92–93 & HÌNH THANG)
+         ======================================================================= -->
+    <section id="tab1" class="tab-panel" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">1. Chọn mô hình cắt ghép chứng minh</p>
+          <div class="seg-group cols-3" role="group" aria-label="Chọn mô hình cắt ghép">
+            <button type="button" class="seg-btn active t1-sub-btn" data-sub="para">Hình bình hành</button>
+            <button type="button" class="seg-btn t1-sub-btn" data-sub="rhom">Hình thoi</button>
+            <button type="button" class="seg-btn t1-sub-btn" data-sub="trap">Hình thang</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Sliders per Sub-mode -->
+        <div id="t1SlidersHost" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+        <!-- Rhombus Method Toggle (only in Rhombus mode) -->
+        <div id="t1RhomMethodBox" class="hidden">
+          <p class="sec-label">Cách chứng minh diện tích hình thoi</p>
+          <div class="seg-group" id="t1RhomMethodGroup">
+            <button type="button" class="seg-btn active" data-rm="cut">Cách 1: Cắt ghép (HĐ3)</button>
+            <button type="button" class="seg-btn" data-rm="box">Cách 2: HCN bao ngoài</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Animation Slider & Action Buttons -->
+        <div class="param-box">
+          <div class="param-top">
+            <span class="param-name" id="t1AnimLbl">Tiến trình cắt &amp; ghép</span>
+            <span class="val-pill tabular" id="t1AnimPct">0%</span>
+          </div>
+          <input type="range" id="t1AnimSlider" min="0" max="100" value="0" />
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-teal" id="t1PlayBtn" style="flex:1;">▶ Cắt &amp; Ghép sang phải</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="t1ResetAnimBtn">↺ Đặt lại</button>
+        </div>
+
+        <div class="callout is-indigo" id="t1SideNote" style="font-size:0.76rem; margin-top:auto;"></div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t1HeroTitle">HĐ1–HĐ2 (tr. 92–93): Cắt ghép Hình bình hành thành Hình chữ nhật</div>
+          <span class="hero-pill hp-teal" id="t1HeroBadge">S = a · h = 24 cm²</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t1StageSvg" class="stage-svg" viewBox="0 0 860 365" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sân khấu cắt ghép chứng minh công thức diện tích"></svg>
+        </div>
+
+        <div class="callout is-teal tabular" id="t1ProofBar"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: KHÁM PHÁ CHU VI & DIỆN TÍCH 5 TỨ GIÁC (TR. 90–93)
+         ======================================================================= -->
+    <section id="tab2" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">1. Chọn 1 trong 5 tứ giác đã học</p>
+          <div class="btn-row" id="t2ShapeBtns">
+            <button type="button" class="pill active" data-sh="sq">Hình vuông</button>
+            <button type="button" class="pill" data-sh="rect">Hình chữ nhật</button>
+            <button type="button" class="pill" data-sh="para">Hình bình hành</button>
+            <button type="button" class="pill" data-sh="rhom">Hình thoi</button>
+            <button type="button" class="pill" data-sh="trap">Hình thang cân</button>
+          </div>
+        </div>
+
+        <div id="t2SlidersHost" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+        <div class="divider"></div>
+
+        <div>
+          <p class="sec-label">2. Công cụ trực quan hóa trên bản vẽ</p>
+          <label class="toggle-row" style="margin-bottom:5px;">
+            <span>〰 Đo Chu vi (C) — Trải phẳng 4 cạnh</span>
+            <input type="checkbox" id="t2PerimChk" checked />
+          </label>
+          <div id="t2PerimUnrollBox" class="param-box" style="margin-bottom:6px;">
+            <div class="param-top">
+              <span class="param-name">Tiến trình duỗi phẳng chu vi</span>
+              <span class="val-pill tabular" id="t2PerimPct">100%</span>
+            </div>
+            <input type="range" id="t2PerimSlider" min="0" max="100" value="100" />
+            <button type="button" class="btn btn-outline btn-sm" id="t2PerimAnimBtn">▶ Chạy duỗi thước chu vi</button>
+          </div>
+
+          <label class="toggle-row">
+            <span>▦ Đếm ô Diện tích (S) — Lưới đơn vị cm²</span>
+            <input type="checkbox" id="t2AreaChk" checked />
+          </label>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t2HeroTitle">Hình vuông · Cạnh a = 4 cm</div>
+          <span class="hero-pill hp-teal" id="t2HeroBadge">C = 16 cm · S = 16 cm²</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t2StageSvg" class="stage-svg" viewBox="0 0 860 350" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bản vẽ đo chu vi và diện tích tứ giác"></svg>
+        </div>
+
+        <!-- Dual Formula Cards: Chu vi C & Diện tích S -->
+        <div class="dual-calc-grid tabular">
+          <div class="calc-card">
+            <span class="calc-head">Công thức &amp; Tính Chu vi (C)</span>
+            <div class="calc-formula" id="t2PerimFormula"></div>
+            <div class="calc-result" id="t2PerimResult"></div>
+          </div>
+          <div class="calc-card c-area">
+            <span class="calc-head">Công thức &amp; Tính Diện tích (S)</span>
+            <div class="calc-formula" id="t2AreaFormula"></div>
+            <div class="calc-result" id="t2AreaResult"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: BÀI TOÁN THỰC TẾ TRONG SGK (TR. 90–94)
+         ======================================================================= -->
+    <section id="tab3" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">1. Chọn 1 trong 4 bài toán thực tế SGK</p>
+          <div class="preset-stack tabular" id="t3ScBtns">
+            <button type="button" class="pill active" data-sc="tile">
+              <span>1. Lát gạch nền căn phòng</span>
+              <span class="p-sub">VD 2 · tr. 90–91</span>
+            </button>
+            <button type="button" class="pill" data-sc="flower_para">
+              <span>2. Vườn hoa Hình bình hành</span>
+              <span class="p-sub">LT 2 · tr. 93</span>
+            </button>
+            <button type="button" class="pill" data-sc="rose_rhom">
+              <span>3. Bồn hoa hồng Hình thoi</span>
+              <span class="p-sub">LT 3 · tr. 94</span>
+            </button>
+            <button type="button" class="pill" data-sc="wire">
+              <span>4. Khung thép &amp; Móc nhôm</span>
+              <span class="p-sub">VD 4 &amp; TT · tr. 91–92</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Scenario 1 Controls: Room Tiling -->
+        <div id="t3CtrlTile" style="display:flex; flex-direction:column; gap:7px;">
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Chiều dài phòng L (4 → 12 m)</span>
+              <span class="val-pill tabular" id="t3RoomLVal">8 m</span>
+            </div>
+            <input type="range" id="t3RoomLSlider" min="4" max="12" step="1" value="8" />
+
+            <div class="param-top" style="margin-top:3px;">
+              <span class="param-name">Chiều rộng phòng W (3 → 8 m)</span>
+              <span class="val-pill tabular" id="t3RoomWVal">6 m</span>
+            </div>
+            <input type="range" id="t3RoomWSlider" min="3" max="8" step="1" value="6" />
+          </div>
+
+          <div>
+            <p class="sec-label">Cạnh viên gạch vuông (cm)</p>
+            <div class="btn-row tabular" id="t3TileSizeBtns">
+              <button type="button" class="pill active" data-cm="40">40 cm (VD 2)</button>
+              <button type="button" class="pill" data-cm="50">50 cm</button>
+              <button type="button" class="pill" data-cm="60">60 cm</button>
+              <button type="button" class="pill" data-cm="30">30 cm (4.22)</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-teal" id="t3TilePlayBtn" style="flex:1;">▶ Lát gạch từng hàng</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t3TileResetBtn">↺ Đặt lại</button>
+          </div>
+        </div>
+
+        <!-- Scenario 2 Controls: Parallelogram Flowerbed (LT 2, tr. 93) -->
+        <div id="t3CtrlPara" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Đáy vườn hoa AM = NC (3 → 9 m)</span>
+              <span class="val-pill tabular" id="t3ParaAmVal">6 m</span>
+            </div>
+            <input type="range" id="t3ParaAmSlider" min="3" max="9" step="1" value="6" />
+            <div style="font-size:0.73rem; color:var(--ink-secondary); font-weight:600;">
+              Mảnh đất chữ nhật cố định <strong>12 m × 10 m</strong> (AD = BC = 12 m, AB = 10 m).
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="t3ParaSGKBtn">↺ Khôi phục đề SGK (AM = 6 m)</button>
+        </div>
+
+        <!-- Scenario 3 Controls: Rhombus Rose Garden (LT 3, tr. 94) -->
+        <div id="t3CtrlRhom" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Chiều dài vườn = AC (6 → 12 m)</span>
+              <span class="val-pill tabular" id="t3RoseLVal">8 m</span>
+            </div>
+            <input type="range" id="t3RoseLSlider" min="6" max="12" step="1" value="8" />
+
+            <div class="param-top" style="margin-top:3px;">
+              <span class="param-name">Chiều rộng vườn = BD (4 → 8 m)</span>
+              <span class="val-pill tabular" id="t3RoseWVal">5 m</span>
+            </div>
+            <input type="range" id="t3RoseWSlider" min="4" max="8" step="1" value="5" />
+          </div>
+
+          <div>
+            <p class="sec-label">Mật độ trồng hoa hồng (cây/m²)</p>
+            <div class="seg-group cols-3 tabular" id="t3RoseDensGroup">
+              <button type="button" class="seg-btn" data-d="2">2 cây/m²</button>
+              <button type="button" class="seg-btn active" data-d="4">4 cây/m² (SGK)</button>
+              <button type="button" class="seg-btn" data-d="5">5 cây/m²</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="t3RoseSGKBtn">↺ Khôi phục đề SGK (8 m × 5 m)</button>
+        </div>
+
+        <!-- Scenario 4 Controls: Steel Window Frame & Aluminum Hanger -->
+        <div id="t3CtrlWire" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <div>
+            <p class="sec-label">Chọn vật dụng trong SGK</p>
+            <div class="seg-group" id="t3WireSubGroup">
+              <button type="button" class="seg-btn active" data-ws="frame">VD4: Khung ô thoáng</button>
+              <button type="button" class="seg-btn" data-ws="hanger">Thử thách: Móc áo</button>
+            </div>
+          </div>
+
+          <div id="t3FrameSubCtrl" style="display:flex; flex-direction:column; gap:6px;">
+            <div class="param-box">
+              <div class="param-top">
+                <span class="param-name">Cạnh hình thoi bên trong (40 → 55 cm)</span>
+                <span class="val-pill tabular" id="t3FrameRhomVal">50 cm</span>
+              </div>
+              <input type="range" id="t3FrameRhomSlider" min="40" max="55" step="5" value="50" />
+            </div>
+            <div class="seg-group tabular" id="t3DoorCountGroup">
+              <button type="button" class="seg-btn" data-doors="1">1 cửa ra vào</button>
+              <button type="button" class="seg-btn active" data-doors="4">4 cửa (SGK)</button>
+            </div>
+          </div>
+
+          <div id="t3HangerSubCtrl" class="hidden" style="display:flex; flex-direction:column; gap:6px;">
+            <div class="param-box">
+              <div class="param-top">
+                <span class="param-name">Đáy nhỏ thang cân (12 → 18 cm)</span>
+                <span class="val-pill tabular" id="t3HangTopVal">15 cm</span>
+              </div>
+              <input type="range" id="t3HangTopSlider" min="12" max="18" step="1" value="15" />
+
+              <div class="param-top" style="margin-top:3px;">
+                <span class="param-name">Đáy lớn thang cân (20 → 28 cm)</span>
+                <span class="val-pill tabular" id="t3HangBotVal">25 cm</span>
+              </div>
+              <input type="range" id="t3HangBotSlider" min="20" max="28" step="1" value="25" />
+
+              <div class="param-top" style="margin-top:3px;">
+                <span class="param-name">Cạnh bên thang cân (5 → 9 cm)</span>
+                <span class="val-pill tabular" id="t3HangLegVal">7 cm</span>
+              </div>
+              <input type="range" id="t3HangLegSlider" min="5" max="9" step="1" value="7" />
+            </div>
+          </div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">📏 Duỗi thẳng kiểm tra chiều dài dây</span>
+              <span class="val-pill tabular" id="t3UnrollPct">0%</span>
+            </div>
+            <input type="range" id="t3UnrollSlider" min="0" max="100" value="0" />
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t3HeroTitle">Ví dụ 2 (tr. 90–91): Lát gạch nền căn phòng 8 m × 6 m</div>
+          <span class="hero-pill hp-teal" id="t3HeroBadge">Cần dùng: 300 viên gạch</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t3StageSvg" class="stage-svg" viewBox="0 0 860 350" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mô phỏng bài toán thực tế chu vi và diện tích"></svg>
+        </div>
+
+        <div class="sol-box tabular" id="t3SolBox"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FIXED 1-LINE FOOTER (28px) -->
+  <footer class="hpedu-footer">
+    HPEduVerse · MathLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT — ZERO EXTERNAL DEPENDENCIES · HPEDU CORE READY
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. SHARED FORMATTING HELPERS & HPEDU CORE EVENT BRIDGE
+         ===================================================================== */
+      const FILENAME = 'toan-06-kntt-b20-s01-chu-vi-va-dien-tich-cua-mot-so-tu-giac-da-hoc.html';
+      const DEG = Math.PI / 180;
+
+      function emitCoreEvent(action, detail) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'HPEDU_SIM_EVENT',
+              module: 'MathLab',
+              lesson: 'toan-06-kntt-b20-s01',
+              payload: { action, ...detail }
+            }, '*');
+          }
+        } catch (_) {
+          /* Safe standalone fallback */
+        }
+      }
+
+      function fmtNum(val) {
+        const rounded = Math.round(Number(val) * 100) / 100;
+        const parts = String(rounded).split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        return parts.length > 1 ? `${parts[0]},${parts[1]}` : parts[0];
+      }
+
+      function ptsStr(pts) {
+        return pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      }
+
+      function rotatePt(pt, pivot, deg) {
+        const rad = deg * DEG;
+        const cos = Math.cos(rad), sin = Math.sin(rad);
+        const dx = pt.x - pivot.x, dy = pt.y - pivot.y;
+        return {
+          x: pivot.x + dx * cos - dy * sin,
+          y: pivot.y + dx * sin + dy * cos
+        };
+      }
+
+      function drawScissors(x, y, angDeg) {
+        return `
+          <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angDeg.toFixed(1)})">
+            <line x1="-16" y1="-4.5" x2="13" y2="3.5" stroke="#475569" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="-16" y1="4.5" x2="13" y2="-3.5" stroke="#475569" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="0" cy="0" r="2" fill="#0F172A" />
+            <circle cx="-20" cy="-6" r="5" fill="none" stroke="#DC2626" stroke-width="1.8" />
+            <circle cx="-20" cy="6" r="5" fill="none" stroke="#DC2626" stroke-width="1.8" />
+          </g>
+        `;
+      }
+
+      /* =====================================================================
+         1. TOP NAVIGATION TABS & GLOBAL RESET
+         ===================================================================== */
+      const TAB_IDS = ['tab1', 'tab2', 'tab3'];
+      let activeTab = 'tab1';
+
+      function stopAllTimers() {
+        if (t1.rafId) { cancelAnimationFrame(t1.rafId); t1.rafId = null; }
+        if (t2.perimRaf) { cancelAnimationFrame(t2.perimRaf); t2.perimRaf = null; }
+        if (t3.tileTimer) { clearInterval(t3.tileTimer); t3.tileTimer = null; }
+      }
+
+      function switchTab(tabId) {
+        if (!TAB_IDS.includes(tabId)) return;
+        stopAllTimers();
+        activeTab = tabId;
+
+        document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+          const on = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', String(on));
+        });
+        TAB_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+        emitCoreEvent('tab_change', { tabId });
+      }
+
+      document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* =====================================================================
+         2. TAB 1: CẮT GHÉP CHỨNG MINH DIỆN TÍCH (HĐ1–HĐ4 & HÌNH THANG)
+         ===================================================================== */
+      const t1 = {
+        sub: 'para',        // 'para' | 'rhom' | 'trap'
+        // Parallelogram
+        paraA: 6, paraH: 4, paraS: 2,
+        // Rhombus
+        rhomA: 6, rhomB: 4, rhomMethod: 'cut', // 'cut' | 'box'
+        // Trapezoid
+        trapA: 3, trapB: 6, trapH: 4,
+        // Animation
+        animPct: 0,
+        rafId: null
+      };
+
+      const t1SlidersHost = document.getElementById('t1SlidersHost');
+      const t1HeroTitle = document.getElementById('t1HeroTitle');
+      const t1HeroBadge = document.getElementById('t1HeroBadge');
+      const t1StageSvg = document.getElementById('t1StageSvg');
+      const t1ProofBar = document.getElementById('t1ProofBar');
+      const t1SideNote = document.getElementById('t1SideNote');
+      const t1PlayBtn = document.getElementById('t1PlayBtn');
+
+      function buildT1Sliders() {
+        t1SlidersHost.innerHTML = '';
+        const defs = {
+          para: [
+            { k: 'paraA', lbl: 'Cạnh đáy a (4 → 9 cm)', min: 4, max: 9, step: 1, unit: ' cm' },
+            { k: 'paraH', lbl: 'Chiều cao h (3 → 6 cm)', min: 3, max: 6, step: 1, unit: ' cm' },
+            { k: 'paraS', lbl: 'Độ nghiêng đáy (1 → 3 cm)', min: 1, max: 3, step: 1, unit: ' cm' }
+          ],
+          rhom: [
+            { k: 'rhomA', lbl: 'Đường chéo ngang a (4 → 10 cm)', min: 4, max: 10, step: 2, unit: ' cm' },
+            { k: 'rhomB', lbl: 'Đường chéo đứng b (4 → 8 cm)', min: 4, max: 8, step: 2, unit: ' cm' }
+          ],
+          trap: [
+            { k: 'trapA', lbl: 'Đáy nhỏ a (2 → 5 cm)', min: 2, max: 5, step: 1, unit: ' cm' },
+            { k: 'trapB', lbl: 'Đáy lớn b (5 → 8 cm)', min: 5, max: 8, step: 1, unit: ' cm' },
+            { k: 'trapH', lbl: 'Chiều cao h (3 → 5 cm)', min: 3, max: 5, step: 1, unit: ' cm' }
+          ]
+        }[t1.sub];
+
+        defs.forEach((df) => {
+          const val = t1[df.k];
+          const box = document.createElement('div');
+          box.className = 'param-box';
+          box.innerHTML = `
+            <div class="param-top">
+              <span class="param-name">${df.lbl}</span>
+              <span class="val-pill tabular">${val}${df.unit}</span>
+            </div>
+            <input type="range" min="${df.min}" max="${df.max}" step="${df.step}" value="${val}" />
+          `;
+          box.querySelector('input').addEventListener('input', (e) => {
+            stopAllTimers();
+            t1[df.k] = Number(e.target.value);
+            renderT1();
+          });
+          t1SlidersHost.appendChild(box);
+        });
+      }
+
+      function renderT1() {
+        document.querySelectorAll('.t1-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t1.sub));
+        document.getElementById('t1RhomMethodBox').classList.toggle('hidden', t1.sub !== 'rhom');
+        document.querySelectorAll('#t1RhomMethodGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.rm === t1.rhomMethod));
+
+        buildT1Sliders();
+
+        document.getElementById('t1AnimPct').textContent = `${t1.animPct}%`;
+        document.getElementById('t1AnimSlider').value = String(t1.animPct);
+
+        if (t1.sub === 'para') {
+          t1PlayBtn.textContent = t1.animPct >= 100 ? '✓ Đã ghép thành Hình chữ nhật' : '▶ Cắt & Ghép sang phải';
+          t1SideNote.innerHTML = '<strong>HĐ1–HĐ2 (SGK tr. 92–93):</strong> Cắt hình bình hành theo đường cao <em>h</em> rồi ghép phần tam giác sang bên phải ta được hình chữ nhật có chiều dài <em>a</em> và chiều rộng <em>h</em>.';
+          renderT1ParaSvg();
+        } else if (t1.sub === 'rhom') {
+          t1PlayBtn.textContent = t1.rhomMethod === 'cut'
+            ? (t1.animPct >= 100 ? '✓ Đã ghép thành Hình chữ nhật' : '▶ Cắt nửa dưới & Xoay ghép')
+            : (t1.animPct >= 100 ? '✓ Đã mở 4 tam giác ngoài' : '▶ Tách 4 tam giác góc');
+          t1SideNote.innerHTML = '<strong>HĐ3–HĐ4 (SGK tr. 93):</strong> Diện tích hình thoi bằng nửa tích độ dài hai đường chéo: <strong>S = ½ a·b</strong>.';
+          renderT1RhomSvg();
+        } else {
+          t1PlayBtn.textContent = t1.animPct >= 100 ? '✓ Đã ghép thành Hình bình hành' : '▶ Nhân đôi & Xoay 180°';
+          t1SideNote.innerHTML = '<strong>Công thức Hình thang (tr. 90):</strong> Ghép hai hình thang bằng nhau (quay ngược 180°) tạo thành hình bình hành có cạnh đáy <strong>(a + b)</strong> và chiều cao <strong>h</strong>.';
+          renderT1TrapSvg();
+        }
+      }
+
+      /* 1A: Parallelogram -> Rectangle on 1 cm Grid */
+      function renderT1ParaSvg() {
+        const { paraA: a, paraH: h, paraS: s, animPct } = t1;
+        const p = animPct / 100;
+        const area = a * h;
+
+        t1HeroTitle.innerHTML = `HĐ1–HĐ2 (tr. 92–93): Cắt ghép Hình bình hành (<span style="color:var(--cobalt);">a = ${a} cm, h = ${h} cm</span>)`;
+        t1HeroBadge.className = 'hero-pill hp-teal';
+        t1HeroBadge.textContent = `S = a · h = ${a} · ${h} = ${area} cm²`;
+
+        const cell = 38; // 38px = 1cm
+        const totalCols = a + s + 2;
+        const totalRows = h + 2;
+        const gridW = totalCols * cell;
+        const gridH = totalRows * cell;
+        const gx0 = (860 - gridW) / 2;
+        const gy0 = (365 - gridH) / 2;
+
+        // Parallelogram coordinates in grid units (1, 1+h) -> (1+a, 1+h) -> (1+a+s, 1) -> (1+s, 1)
+        const xBase = gx0 + cell;
+        const yTop = gy0 + cell;
+        const yBot = yTop + h * cell;
+        const wPx = a * cell;
+        const sPx = s * cell;
+
+        // Stationary Trapezoid: (xBase + sPx, yBot), (xBase + wPx, yBot), (xBase + wPx + sPx, yTop), (xBase + sPx, yTop)
+        const trapPts = [
+          { x: xBase + sPx, y: yBot },
+          { x: xBase + wPx, y: yBot },
+          { x: xBase + wPx + sPx, y: yTop },
+          { x: xBase + sPx, y: yTop }
+        ];
+
+        // Moving Right Triangle: starts at (xBase, yBot), (xBase + sPx, yBot), (xBase + sPx, yTop)
+        // Translates by (+wPx * p, -lift)
+        const lift = Math.sin(p * Math.PI) * 14;
+        const dx = wPx * p;
+        const triPts = [
+          { x: xBase + dx, y: yBot - lift },
+          { x: xBase + sPx + dx, y: yBot - lift },
+          { x: xBase + sPx + dx, y: yTop - lift }
+        ];
+
+        let svg = `<rect x="4" y="4" width="852" height="357" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        // 1 cm Grid Paper
+        for (let r = 0; r <= totalRows; r++) {
+          svg += `<line x1="${gx0}" y1="${gy0 + r * cell}" x2="${gx0 + gridW}" y2="${gy0 + r * cell}" stroke="#CBD5E1" stroke-width="1" />`;
+        }
+        for (let c = 0; c <= totalCols; c++) {
+          svg += `<line x1="${gx0 + c * cell}" y1="${gy0}" x2="${gx0 + c * cell}" y2="${gy0 + gridH}" stroke="#CBD5E1" stroke-width="1" />`;
+        }
+
+        // Ghost outline of original left triangle when moved
+        if (p > 0.05) {
+          const origTri = [{ x: xBase, y: yBot }, { x: xBase + sPx, y: yBot }, { x: xBase + sPx, y: yTop }];
+          svg += `<polygon points="${ptsStr(origTri)}" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" />`;
+        }
+
+        // Stationary Trapezoid Body (Cobalt Soft)
+        svg += `<polygon points="${ptsStr(trapPts)}" fill="#DBEAFE" fill-opacity="0.82" stroke="#1D4ED8" stroke-width="2.4" stroke-linejoin="round" />`;
+
+        // Translating Right Triangle (Indigo Soft -> Emerald Teal when locked at 100%)
+        const triFill = p >= 0.99 ? '#CCFBF1' : '#E0E7FF';
+        const triStroke = p >= 0.99 ? '#0D9488' : '#4F46E5';
+        svg += `<polygon points="${ptsStr(triPts)}" fill="${triFill}" fill-opacity="0.88" stroke="${triStroke}" stroke-width="2.4" stroke-linejoin="round" />`;
+
+        // Altitude Cut Line & Right-Angle Marker
+        const altX = p >= 0.99 ? (xBase + wPx + sPx) : (xBase + sPx);
+        svg += `
+          <line x1="${xBase + sPx}" y1="${yTop}" x2="${xBase + sPx}" y2="${yBot}" stroke="#D97706" stroke-width="2.4" stroke-dasharray="6 4" />
+          <polyline points="${xBase + sPx},${yBot - 12} ${xBase + sPx + 12},${yBot - 12} ${xBase + sPx + 12},${yBot}" fill="none" stroke="#D97706" stroke-width="1.8" />
+          <text x="${xBase + sPx - 8}" y="${(yTop + yBot) / 2 + 4}" text-anchor="end" fill="#B45309" font-size="13" font-weight="800" font-family="Inter, sans-serif">h = ${h} cm</text>
+        `;
+
+        if (p < 0.25) {
+          svg += drawScissors(xBase + sPx, (yTop + yBot) / 2, 90);
+        }
+
+        // Bottom Base Dimension Bracket
+        const bStart = p >= 0.99 ? (xBase + sPx) : xBase;
+        const bEnd = bStart + wPx;
+        svg += `
+          <line x1="${bStart}" y1="${yBot + 14}" x2="${bEnd}" y2="${yBot + 14}" stroke="#1D4ED8" stroke-width="2.2" />
+          <line x1="${bStart}" y1="${yBot + 8}" x2="${bStart}" y2="${yBot + 20}" stroke="#1D4ED8" stroke-width="2" />
+          <line x1="${bEnd}" y1="${yBot + 8}" x2="${bEnd}" y2="${yBot + 20}" stroke="#1D4ED8" stroke-width="2" />
+          <rect x="${(bStart + bEnd) / 2 - 42}" y="${yBot + 4}" width="84" height="21" rx="10.5" fill="#1D4ED8" />
+          <text x="${(bStart + bEnd) / 2}" y="${yBot + 18}" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">a = ${a} cm</text>
+        `;
+
+        t1StageSvg.innerHTML = svg;
+
+        t1ProofBar.innerHTML = p >= 0.99
+          ? `<strong>✓ Chứng minh hoàn tất:</strong> Hình chữ nhật mới có chiều dài <strong>a = ${a} cm</strong>, chiều rộng <strong>h = ${h} cm</strong> ⇒ <strong>S<sub>HBH</sub> = S<sub>HCN</sub> = a · h = ${a} · ${h} = ${area} (cm²)</strong>.`
+          : `Đang xét hình bình hành có cạnh đáy <strong>a = ${a} cm</strong> và chiều cao tương ứng <strong>h = ${h} cm</strong>. Hãy kéo thanh trượt hoặc bấm <strong>"▶ Cắt & Ghép sang phải"</strong>.`;
+      }
+
+      /* 1B: Rhombus -> Rectangle (Cách 1: Cắt ghép HĐ3 | Cách 2: HCN bao ngoài) */
+      function renderT1RhomSvg() {
+        const { rhomA: a, rhomB: b, rhomMethod, animPct } = t1;
+        const p = animPct / 100;
+        const area = (a * b) / 2;
+
+        t1HeroTitle.innerHTML = `HĐ3–HĐ4 (tr. 93): Diện tích Hình thoi (<span style="color:var(--cobalt);">hai đường chéo a = ${a} cm, b = ${b} cm</span>)`;
+        t1HeroBadge.className = 'hero-pill hp-teal';
+        t1HeroBadge.textContent = `S = ½ a · b = ½ · ${a} · ${b} = ${area} cm²`;
+
+        const cell = 34;
+        const cx = 430, cy = 195;
+        const halfW = (a / 2) * cell;
+        const halfH = (b / 2) * cell;
+
+        let svg = `<rect x="4" y="4" width="852" height="357" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        // Centered 1 cm Grid
+        const cols = 14, rows = 9;
+        const gx0 = cx - (cols / 2) * cell;
+        const gy0 = cy - (rows / 2) * cell;
+        for (let r = 0; r <= rows; r++) {
+          svg += `<line x1="${gx0}" y1="${gy0 + r * cell}" x2="${gx0 + cols * cell}" y2="${gy0 + r * cell}" stroke="#CBD5E1" stroke-width="1" />`;
+        }
+        for (let c = 0; c <= cols; c++) {
+          svg += `<line x1="${gx0 + c * cell}" y1="${gy0}" x2="${gx0 + c * cell}" y2="${gy0 + rows * cell}" stroke="#CBD5E1" stroke-width="1" />`;
+        }
+
+        const L = { x: cx - halfW, y: cy };
+        const T = { x: cx, y: cy - halfH };
+        const R = { x: cx + halfW, y: cy };
+        const B = { x: cx, y: cy + halfH };
+        const O = { x: cx, y: cy };
+
+        if (rhomMethod === 'cut') {
+          // Top half triangle (stationary): L, R, T
+          svg += `<polygon points="${ptsStr([L, R, T])}" fill="#DBEAFE" fill-opacity="0.86" stroke="#1D4ED8" stroke-width="2.4" stroke-linejoin="round" />`;
+
+          // Bottom-Left triangle: L, O, B -> rotates +180° around midpoint of L & O (cx - halfW/2, cy)!
+          const pivL = { x: cx - halfW / 2, y: cy };
+          const triBL = [L, O, B].map((pt) => rotatePt(pt, pivL, 180 * p));
+
+          // Bottom-Right triangle: O, R, B -> rotates -180° around midpoint of O & R (cx + halfW/2, cy)!
+          const pivR = { x: cx + halfW / 2, y: cy };
+          const triBR = [O, R, B].map((pt) => rotatePt(pt, pivR, -180 * p));
+
+          const wingFill = p >= 0.99 ? '#CCFBF1' : '#E0E7FF';
+          const wingStroke = p >= 0.99 ? '#0D9488' : '#4F46E5';
+          svg += `<polygon points="${ptsStr(triBL)}" fill="${wingFill}" fill-opacity="0.9" stroke="${wingStroke}" stroke-width="2.4" stroke-linejoin="round" />`;
+          svg += `<polygon points="${ptsStr(triBR)}" fill="${wingFill}" fill-opacity="0.9" stroke="${wingStroke}" stroke-width="2.4" stroke-linejoin="round" />`;
+
+          // Diagonal Labels
+          svg += `
+            <line x1="${L.x}" y1="${cy}" x2="${R.x}" y2="${cy}" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3" />
+            <text x="${cx}" y="${cy + 18}" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800" font-family="Inter, sans-serif">Đường chéo a = ${a} cm</text>
+          `;
+          if (p >= 0.99) {
+            svg += `
+              <line x1="${R.x + 14}" y1="${cy - halfH}" x2="${R.x + 14}" y2="${cy}" stroke="#0D9488" stroke-width="2.2" />
+              <text x="${R.x + 22}" y="${cy - halfH / 2 + 4}" fill="#0F766E" font-size="12" font-weight="800" font-family="Inter, sans-serif">b/2 = ${fmtNum(b / 2)} cm</text>
+            `;
+          } else {
+            svg += `
+              <line x1="${cx}" y1="${T.y}" x2="${cx}" y2="${B.y}" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3" />
+              <text x="${cx + 10}" y="${T.y + 18}" fill="#B45309" font-size="12" font-weight="800" font-family="Inter, sans-serif">b = ${b} cm</text>
+            `;
+          }
+
+          t1ProofBar.innerHTML = p >= 0.99
+            ? `<strong>✓ HĐ3–HĐ4 (tr. 93):</strong> Hình chữ nhật ghép được có chiều dài <strong>a = ${a} cm</strong> và chiều rộng <strong>b/2 = ${fmtNum(b / 2)} cm</strong> ⇒ <strong>S<sub>thoi</sub> = a · (b/2) = ½ a·b = ${area} (cm²)</strong>.`
+            : `Bấm <strong>"▶ Cắt nửa dưới & Xoay ghép"</strong> để lật hai nửa tam giác phía dưới lên ghép thành hình chữ nhật a × (b/2).`;
+        } else {
+          // Method 2: Inscribed in Bounding Rectangle a × b (8 congruent right triangles!)
+          const TL = { x: cx - halfW, y: cy - halfH };
+          const TR = { x: cx + halfW, y: cy - halfH };
+          const BR = { x: cx + halfW, y: cy + halfH };
+          const BL = { x: cx - halfW, y: cy + halfH };
+
+          // Outer Rectangle Frame
+          svg += `<rect x="${TL.x}" y="${TL.y}" width="${halfW * 2}" height="${halfH * 2}" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="2.2" stroke-dasharray="6 4" />`;
+
+          // 4 Inner Rhombus Triangles (Teal Soft)
+          const innerTris = [
+            [O, L, T], [O, T, R], [O, R, B], [O, B, L]
+          ];
+          innerTris.forEach((tr) => {
+            svg += `<polygon points="${ptsStr(tr)}" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linejoin="round" />`;
+          });
+
+          // 4 Outer Corner Triangles (Indigo Soft, slide outward slightly by p * 22px)
+          const outerTris = [
+            { pts: [TL, L, T], dx: -22 * p, dy: -22 * p },
+            { pts: [TR, T, R], dx:  22 * p, dy: -22 * p },
+            { pts: [BR, R, B], dx:  22 * p, dy:  22 * p },
+            { pts: [BL, B, L], dx: -22 * p, dy:  22 * p }
+          ];
+          outerTris.forEach((ot) => {
+            const shifted = ot.pts.map((pt) => ({ x: pt.x + ot.dx, y: pt.y + ot.dy }));
+            svg += `<polygon points="${ptsStr(shifted)}" fill="#E0E7FF" fill-opacity="0.88" stroke="#4F46E5" stroke-width="1.8" stroke-linejoin="round" />`;
+          });
+
+          svg += `
+            <text x="${cx}" y="${TL.y - 10}" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">Hình chữ nhật bao ngoài: ${a} cm × ${b} cm = ${a * b} cm² (gồm 8 tam giác vuông bằng nhau)</text>
+          `;
+
+          t1ProofBar.innerHTML = `<strong>Cách 2 (Hình chữ nhật bao ngoài):</strong> Hình chữ nhật bao ngoài gồm <strong>8 tam giác vuông bằng nhau</strong>, hình thoi chiếm đúng <strong>4 tam giác</strong> (một nửa) ⇒ <strong>S<sub>thoi</sub> = ½ (a · b) = ${area} (cm²)</strong>.`;
+        }
+
+        t1StageSvg.innerHTML = svg;
+      }
+
+      /* 1C: Trapezoid -> Parallelogram (tr. 90) */
+      function renderT1TrapSvg() {
+        const { trapA: a, trapB: b, trapH: h, animPct } = t1;
+        const p = animPct / 100;
+        const area = 0.5 * (a + b) * h;
+
+        t1HeroTitle.innerHTML = `Công thức Hình thang (tr. 90): Nhân đôi &amp; ghép thành Hình bình hành (<span style="color:var(--cobalt);">a = ${a}, b = ${b}, h = ${h} cm</span>)`;
+        t1HeroBadge.className = 'hero-pill hp-teal';
+        t1HeroBadge.textContent = `S = ½(a + b)h = ${fmtNum(area)} cm²`;
+
+        const cell = 34;
+        const topW = a * cell;
+        const botW = b * cell;
+        const hPx = h * cell;
+        const offset = (botW - topW) / 2;
+
+        // Center the resulting parallelogram (width = a + b) in 860×365
+        const totalParW = topW + botW;
+        const xStart = (860 - totalParW) / 2;
+        const yBot = 195 + hPx / 2;
+        const yTop = yBot - hPx;
+
+        // Original Isosceles Trapezoid ABCD: D(xStart, yBot), C(xStart + botW, yBot), B(xStart + offset + topW, yTop), A(xStart + offset, yTop)
+        const D = { x: xStart, y: yBot };
+        const C = { x: xStart + botW, y: yBot };
+        const B = { x: xStart + offset + topW, y: yTop };
+        const A = { x: xStart + offset, y: yTop };
+
+        // Pivot is midpoint of right leg BC! Rotating original trapezoid 180° around midpoint of BC forms exact parallelogram!
+        const piv = { x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 };
+        const rotPts = [D, C, B, A].map((pt) => rotatePt(pt, piv, 180 * p));
+
+        let svg = `<rect x="4" y="4" width="852" height="357" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        // Original Trapezoid (Cobalt Soft)
+        svg += `
+          <polygon points="${ptsStr([D, C, B, A])}" fill="#DBEAFE" fill-opacity="0.88" stroke="#1D4ED8" stroke-width="2.4" stroke-linejoin="round" />
+          <text x="${(A.x + B.x) / 2}" y="${A.y - 8}" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">a = ${a} cm</text>
+          <text x="${(D.x + C.x) / 2}" y="${D.y + 18}" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">b = ${b} cm</text>
+
+          <!-- Altitude h -->
+          <line x1="${A.x}" y1="${A.y}" x2="${A.x}" y2="${D.y}" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3" />
+          <polyline points="${A.x},${D.y - 11} ${A.x + 11},${D.y - 11} ${A.x + 11},${D.y}" fill="none" stroke="#D97706" stroke-width="1.6" />
+          <text x="${A.x - 8}" y="${(A.y + D.y) / 2 + 4}" text-anchor="end" fill="#B45309" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">h = ${h} cm</text>
+        `;
+
+        // Duplicated Rotating Trapezoid
+        if (p > 0.01) {
+          const fill2 = p >= 0.99 ? '#CCFBF1' : '#E0E7FF';
+          const stroke2 = p >= 0.99 ? '#0D9488' : '#4F46E5';
+          svg += `<polygon points="${ptsStr(rotPts)}" fill="${fill2}" fill-opacity="0.85" stroke="${stroke2}" stroke-width="2.4" stroke-linejoin="round" />`;
+          if (p >= 0.99) {
+            svg += `
+              <text x="${(rotPts[0].x + rotPts[1].x) / 2}" y="${yTop - 8}" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="800" font-family="Inter, sans-serif">b = ${b} cm</text>
+              <text x="${(rotPts[2].x + rotPts[3].x) / 2}" y="${yBot + 18}" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="800" font-family="Inter, sans-serif">a = ${a} cm</text>
+            `;
+          }
+        }
+
+        // Pivot Pin at midpoint of BC
+        svg += `<circle cx="${piv.x.toFixed(1)}" cy="${piv.y.toFixed(1)}" r="5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.6" />`;
+
+        t1StageSvg.innerHTML = svg;
+
+        t1ProofBar.innerHTML = p >= 0.99
+          ? `<strong>✓ Kết quả:</strong> Hình bình hành ghép được có đáy <strong>(a + b) = ${a + b} cm</strong> và chiều cao <strong>h = ${h} cm</strong> ⇒ Diện tích 1 hình thang bằng một nửa: <strong>S = ½ (a + b) · h = ${fmtNum(area)} (cm²)</strong>.`
+          : `Bấm <strong>"▶ Nhân đôi & Xoay 180°"</strong> để xoay ghép một hình thang bằng nó tạo thành hình bình hành đáy (a + b).`;
+      }
+
+      // Bind Tab 1 Events
+      document.querySelectorAll('.t1-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAllTimers();
+          t1.sub = btn.dataset.sub;
+          t1.animPct = 0;
+          renderT1();
+          emitCoreEvent('tab1_submode', { sub: t1.sub });
+        });
+      });
+
+      document.getElementById('t1AnimSlider').addEventListener('input', (e) => {
+        stopAllTimers();
+        t1.animPct = Number(e.target.value);
+        renderT1();
+      });
+
+      t1PlayBtn.addEventListener('click', () => {
+        stopAllTimers();
+        const startPct = t1.animPct >= 100 ? 0 : t1.animPct;
+        const t0 = performance.now();
+        const dur = 950;
+        function frame(now) {
+          const u = Math.min(1, (now - t0) / dur);
+          const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+          t1.animPct = Math.round(startPct + (100 - startPct) * ease);
+          renderT1();
+          if (u < 1) {
+            t1.rafId = requestAnimationFrame(frame);
+          } else {
+            t1.animPct = 100;
+            t1.rafId = null;
+            renderT1();
+            emitCoreEvent('tab1_proof_complete', { sub: t1.sub });
+          }
+        }
+        t1.rafId = requestAnimationFrame(frame);
+      });
+
+      document.getElementById('t1ResetAnimBtn').addEventListener('click', () => {
+        stopAllTimers(); t1.animPct = 0; renderT1();
+      });
+
+      document.querySelectorAll('#t1RhomMethodGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAllTimers();
+          t1.rhomMethod = btn.dataset.rm;
+          t1.animPct = 0;
+          renderT1();
+        });
+      });
+
+      /* =====================================================================
+         3. TAB 2: KHÁM PHÁ CHU VI & DIỆN TÍCH 5 TỨ GIÁC (TR. 90–93)
+         ===================================================================== */
+      const t2 = {
+        sh: 'sq',            // 'sq' | 'rect' | 'para' | 'rhom' | 'trap'
+        sqA: 4,
+        rectA: 5, rectB: 3,
+        paraA: 5, paraB: 3, paraH: 2.5,
+        rhomA: 8, rhomB: 6, // VD6 tr. 94: AC=8, BD=6 => side=5, S=24, C=20
+        trapA: 2, trapB: 8, trapH: 4, // side = sqrt(4^2 + 3^2) = 5 exact!
+        showPerim: true,
+        perimPct: 100,
+        perimRaf: null,
+        showArea: true
+      };
+
+      const t2SlidersHost = document.getElementById('t2SlidersHost');
+      const t2HeroTitle = document.getElementById('t2HeroTitle');
+      const t2HeroBadge = document.getElementById('t2HeroBadge');
+      const t2StageSvg = document.getElementById('t2StageSvg');
+      const t2PerimFormula = document.getElementById('t2PerimFormula');
+      const t2PerimResult = document.getElementById('t2PerimResult');
+      const t2AreaFormula = document.getElementById('t2AreaFormula');
+      const t2AreaResult = document.getElementById('t2AreaResult');
+
+      function buildT2Sliders() {
+        t2SlidersHost.innerHTML = '';
+        const defs = {
+          sq: [
+            { k: 'sqA', lbl: 'Cạnh hình vuông a (2 → 6 cm)', min: 2, max: 6, step: 0.5 }
+          ],
+          rect: [
+            { k: 'rectA', lbl: 'Chiều dài a (3 → 8 cm)', min: 3, max: 8, step: 0.5 },
+            { k: 'rectB', lbl: 'Chiều rộng b (2 → 5 cm)', min: 2, max: 5, step: 0.5 }
+          ],
+          para: [
+            { k: 'paraA', lbl: 'Cạnh đáy a (3 → 8 cm)', min: 3, max: 8, step: 0.5 },
+            { k: 'paraB', lbl: 'Cạnh bên b (2.5 → 5 cm)', min: 2.5, max: 5, step: 0.5 },
+            { k: 'paraH', lbl: 'Chiều cao h (< b)', min: 2, max: Math.max(2, t2.paraB - 0.5), step: 0.5 }
+          ],
+          rhom: [
+            { k: 'rhomA', lbl: 'Đường chéo AC = a (4 → 8 cm)', min: 4, max: 8, step: 1 },
+            { k: 'rhomB', lbl: 'Đường chéo BD = b (2 → 6 cm)', min: 2, max: 6, step: 1 }
+          ],
+          trap: [
+            { k: 'trapA', lbl: 'Đáy nhỏ a (2 → 5 cm)', min: 2, max: 5, step: 0.5 },
+            { k: 'trapB', lbl: 'Đáy lớn b (5 → 8 cm)', min: 5, max: 8, step: 0.5 },
+            { k: 'trapH', lbl: 'Chiều cao h (2 → 4.5 cm)', min: 2, max: 4.5, step: 0.5 }
+          ]
+        }[t2.sh];
+
+        defs.forEach((df) => {
+          if (t2[df.k] > df.max) t2[df.k] = df.max;
+          const val = t2[df.k];
+          const box = document.createElement('div');
+          box.className = 'param-box';
+          box.innerHTML = `
+            <div class="param-top">
+              <span class="param-name">${df.lbl}</span>
+              <span class="val-pill tabular">${fmtNum(val)} cm</span>
+            </div>
+            <input type="range" min="${df.min}" max="${df.max}" step="${df.step}" value="${val}" />
+          `;
+          box.querySelector('input').addEventListener('input', (e) => {
+            t2[df.k] = Number(e.target.value);
+            if (df.k === 'paraB' && t2.paraH >= t2.paraB) {
+              t2.paraH = Math.max(1.5, t2.paraB - 0.5);
+            }
+            renderT2();
+          });
+          t2SlidersHost.appendChild(box);
+        });
+      }
+
+      function computeT2Data() {
+        const px = 34; // 34px/cm -> fits both shape and unrolled perimeter ruler inside 860×350!
+        const cx = 430, cy = 132;
+
+        if (t2.sh === 'sq') {
+          const a = t2.sqA;
+          const h = (a * px) / 2;
+          const pts = [
+            { x: cx - h, y: cy - h }, { x: cx + h, y: cy - h },
+            { x: cx + h, y: cy + h }, { x: cx - h, y: cy + h }
+          ];
+          const C = 4 * a, S = a * a;
+          return {
+            name: `Hình vuông · Cạnh a = ${fmtNum(a)} cm`,
+            pts, px,
+            segs: [
+              { lbl: 'a', len: a, col: '#1D4ED8' },
+              { lbl: 'a', len: a, col: '#4F46E5' },
+              { lbl: 'a', len: a, col: '#0D9488' },
+              { lbl: 'a', len: a, col: '#D97706' }
+            ],
+            C, S,
+            cForm: `C = 4 · a = 4 · ${fmtNum(a)}`,
+            cRes: `C = ${fmtNum(C)} cm`,
+            sForm: `S = a² = ${fmtNum(a)}² = ${fmtNum(a)} · ${fmtNum(a)}`,
+            sRes: `S = ${fmtNum(S)} cm²`,
+            gridOrigin: pts[0]
+          };
+        }
+
+        if (t2.sh === 'rect') {
+          const a = t2.rectA, b = t2.rectB;
+          const hw = (a * px) / 2, hh = (b * px) / 2;
+          const pts = [
+            { x: cx - hw, y: cy - hh }, { x: cx + hw, y: cy - hh },
+            { x: cx + hw, y: cy + hh }, { x: cx - hw, y: cy + hh }
+          ];
+          const C = 2 * (a + b), S = a * b;
+          return {
+            name: `Hình chữ nhật · Dài a = ${fmtNum(a)} cm, Rộng b = ${fmtNum(b)} cm`,
+            pts, px,
+            segs: [
+              { lbl: 'a', len: a, col: '#1D4ED8' },
+              { lbl: 'b', len: b, col: '#4F46E5' },
+              { lbl: 'a', len: a, col: '#0D9488' },
+              { lbl: 'b', len: b, col: '#D97706' }
+            ],
+            C, S,
+            cForm: `C = 2 · (a + b) = 2 · (${fmtNum(a)} + ${fmtNum(b)})`,
+            cRes: `C = ${fmtNum(C)} cm`,
+            sForm: `S = a · b = ${fmtNum(a)} · ${fmtNum(b)}`,
+            sRes: `S = ${fmtNum(S)} cm²`,
+            gridOrigin: pts[0]
+          };
+        }
+
+        if (t2.sh === 'para') {
+          const a = t2.paraA, b = t2.paraB, h = t2.paraH;
+          const slantX = Math.sqrt(Math.max(0.25, b * b - h * h));
+          const wPx = a * px, hPx = h * px, sPx = slantX * px;
+          const totW = wPx + sPx;
+          const xL = cx - totW / 2, yT = cy - hPx / 2, yB = cy + hPx / 2;
+          const pts = [
+            { x: xL + sPx, y: yT }, { x: xL + sPx + wPx, y: yT },
+            { x: xL + wPx, y: yB }, { x: xL, y: yB }
+          ];
+          const C = 2 * (a + b), S = a * h;
+          return {
+            name: `Hình bình hành · Đáy a = ${fmtNum(a)} cm, Cạnh bên b = ${fmtNum(b)} cm, Cao h = ${fmtNum(h)} cm`,
+            pts, px,
+            segs: [
+              { lbl: 'a', len: a, col: '#1D4ED8' },
+              { lbl: 'b', len: b, col: '#4F46E5' },
+              { lbl: 'a', len: a, col: '#0D9488' },
+              { lbl: 'b', len: b, col: '#D97706' }
+            ],
+            C, S,
+            cForm: `C = 2 · (a + b) = 2 · (${fmtNum(a)} + ${fmtNum(b)})`,
+            cRes: `C = ${fmtNum(C)} cm`,
+            sForm: `S = a · h = ${fmtNum(a)} · ${fmtNum(h)}`,
+            sRes: `S = ${fmtNum(S)} cm²`,
+            altLine: { x1: pts[0].x, y1: pts[0].y, x2: pts[0].x, y2: yB, h },
+            gridOrigin: { x: xL, y: yT }
+          };
+        }
+
+        if (t2.sh === 'rhom') {
+          const a = t2.rhomA, b = t2.rhomB;
+          const hw = (a * px) / 2, hh = (b * px) / 2;
+          const pts = [
+            { x: cx, y: cy - hh }, { x: cx + hw, y: cy },
+            { x: cx, y: cy + hh }, { x: cx - hw, y: cy }
+          ];
+          const m = Math.hypot(a / 2, b / 2);
+          const C = 4 * m, S = 0.5 * a * b;
+          return {
+            name: `Hình thoi · Hai đường chéo a = ${fmtNum(a)} cm, b = ${fmtNum(b)} cm (Cạnh m ≈ ${fmtNum(m)} cm)`,
+            pts, px,
+            segs: [
+              { lbl: 'm', len: m, col: '#1D4ED8' },
+              { lbl: 'm', len: m, col: '#4F46E5' },
+              { lbl: 'm', len: m, col: '#0D9488' },
+              { lbl: 'm', len: m, col: '#D97706' }
+            ],
+            C, S,
+            cForm: `C = 4 · m = 4 · ${fmtNum(m)}`,
+            cRes: `C ≈ ${fmtNum(C)} cm`,
+            sForm: `S = ½ · a · b = ½ · ${fmtNum(a)} · ${fmtNum(b)}`,
+            sRes: `S = ${fmtNum(S)} cm²`,
+            diags: [pts[3], pts[1], pts[0], pts[2], a, b],
+            gridOrigin: { x: cx - hw, y: cy - hh }
+          };
+        }
+
+        // Isosceles Trapezoid
+        const a = t2.trapA, b = t2.trapB, h = t2.trapH;
+        const hwT = (a * px) / 2, hwB = (b * px) / 2, hh = (h * px) / 2;
+        const pts = [
+          { x: cx - hwT, y: cy - hh }, { x: cx + hwT, y: cy - hh },
+          { x: cx + hwB, y: cy + hh }, { x: cx - hwB, y: cy + hh }
+        ];
+        const leg = Math.hypot((b - a) / 2, h);
+        const C = a + b + 2 * leg;
+        const S = 0.5 * (a + b) * h;
+        return {
+          name: `Hình thang cân · Đáy nhỏ a = ${fmtNum(a)} cm, Đáy lớn b = ${fmtNum(b)} cm, Cao h = ${fmtNum(h)} cm`,
+          pts, px,
+          segs: [
+            { lbl: 'a', len: a, col: '#1D4ED8' },
+            { lbl: 'c', len: leg, col: '#4F46E5' },
+            { lbl: 'b', len: b, col: '#0D9488' },
+            { lbl: 'd', len: leg, col: '#D97706' }
+          ],
+          C, S,
+          cForm: `C = a + b + c + d = ${fmtNum(a)} + ${fmtNum(b)} + ${fmtNum(leg)} + ${fmtNum(leg)}`,
+          cRes: `C ≈ ${fmtNum(C)} cm`,
+          sForm: `S = ½ · (a + b) · h = ½ · (${fmtNum(a)} + ${fmtNum(b)}) · ${fmtNum(h)}`,
+          sRes: `S = ${fmtNum(S)} cm²`,
+          altLine: { x1: pts[0].x, y1: pts[0].y, x2: pts[0].x, y2: pts[3].y, h },
+          gridOrigin: { x: cx - hwB, y: cy - hh }
+        };
+      }
+
+      function renderT2() {
+        document.querySelectorAll('#t2ShapeBtns .pill').forEach((p) => p.classList.toggle('active', p.dataset.sh === t2.sh));
+        buildT2Sliders();
+
+        document.getElementById('t2PerimChk').checked = t2.showPerim;
+        document.getElementById('t2AreaChk').checked = t2.showArea;
+        document.getElementById('t2PerimUnrollBox').classList.toggle('hidden', !t2.showPerim);
+        document.getElementById('t2PerimPct').textContent = `${t2.perimPct}%`;
+        document.getElementById('t2PerimSlider').value = String(t2.perimPct);
+
+        const d = computeT2Data();
+        t2HeroTitle.textContent = d.name;
+        t2HeroBadge.textContent = `${d.cRes}  ·  ${d.sRes}`;
+
+        t2PerimFormula.textContent = d.cForm;
+        t2PerimResult.textContent = d.cRes;
+        t2AreaFormula.textContent = d.sForm;
+        t2AreaResult.textContent = d.sRes;
+
+        // Render SVG Stage
+        let svg = `
+          <defs>
+            <clipPath id="t2PolyClip"><polygon points="${ptsStr(d.pts)}" /></clipPath>
+          </defs>
+          <rect x="4" y="4" width="852" height="342" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <polygon points="${ptsStr(d.pts)}" fill="${t2.showArea ? '#F0FDFA' : '#EFF6FF'}" stroke="#1D4ED8" stroke-width="2.4" stroke-linejoin="round" />
+        `;
+
+        // Area 1 cm² Unit Grid Overlay clipped inside the polygon
+        if (t2.showArea) {
+          svg += `<g clip-path="url(#t2PolyClip)">`;
+          const ox = d.gridOrigin.x, oy = d.gridOrigin.y, step = d.px;
+          for (let i = 0; i <= 14; i++) {
+            svg += `<line x1="${(ox + i * step).toFixed(1)}" y1="${oy - 10}" x2="${(ox + i * step).toFixed(1)}" y2="${oy + 300}" stroke="#0D9488" stroke-width="1.1" opacity="0.55" />`;
+          }
+          for (let j = 0; j <= 10; j++) {
+            svg += `<line x1="${ox - 10}" y1="${(oy + j * step).toFixed(1)}" x2="${ox + 420}" y2="${(oy + j * step).toFixed(1)}" stroke="#0D9488" stroke-width="1.1" opacity="0.55" />`;
+          }
+          svg += `</g>`;
+        }
+
+        // Altitude or Diagonals helper lines
+        if (d.altLine) {
+          svg += `
+            <line x1="${d.altLine.x1.toFixed(1)}" y1="${d.altLine.y1.toFixed(1)}" x2="${d.altLine.x2.toFixed(1)}" y2="${d.altLine.y2.toFixed(1)}" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3" />
+            <text x="${(d.altLine.x1 + 6).toFixed(1)}" y="${((d.altLine.y1 + d.altLine.y2) / 2 + 4).toFixed(1)}" fill="#B45309" font-size="11" font-weight="800" font-family="Inter, sans-serif">h=${fmtNum(d.altLine.h)}</text>
+          `;
+        }
+        if (d.diags) {
+          const [pL, pR, pT, pB, da, db] = d.diags;
+          svg += `
+            <line x1="${pL.x}" y1="${pL.y}" x2="${pR.x}" y2="${pR.y}" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="5 3" />
+            <line x1="${pT.x}" y1="${pT.y}" x2="${pB.x}" y2="${pB.y}" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="5 3" />
+            <text x="${pR.x + 12}" y="${pR.y + 4}" fill="#4338CA" font-size="11" font-weight="800" font-family="Inter, sans-serif">a=${da}, b=${db}</text>
+          `;
+        }
+
+        // Color-coded Perimeter Edges & Unrolled Linear Bar at Bottom
+        if (t2.showPerim) {
+          for (let i = 0; i < 4; i++) {
+            const p1 = d.pts[i], p2 = d.pts[(i + 1) % 4];
+            const seg = d.segs[i];
+            svg += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${seg.col}" stroke-width="4" stroke-linecap="round" />`;
+          }
+
+          // Unrolled Linear Scale Bar at y = 278..306
+          const maxBarPx = 740;
+          const rawTotalPx = d.C * d.px;
+          const barScale = rawTotalPx > maxBarPx ? (maxBarPx / rawTotalPx) : 1;
+          const fullBarW = rawTotalPx * barScale;
+          const xBar0 = (860 - fullBarW) / 2;
+          const yBar = 282;
+          const uProg = t2.perimPct / 100;
+
+          svg += `
+            <text x="430" y="266" text-anchor="middle" fill="#475569" font-size="11" font-weight="800" font-family="Inter, sans-serif">〰 Duỗi thẳng 4 cạnh đo tổng Chu vi C = ${fmtNum(d.C)} cm:</text>
+            <rect x="${xBar0.toFixed(1)}" y="${yBar}" width="${fullBarW.toFixed(1)}" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3" />
+          `;
+
+          let curX = xBar0;
+          d.segs.forEach((seg) => {
+            const segFullW = seg.len * d.px * barScale;
+            const curW = segFullW * uProg;
+            if (curW > 2) {
+              svg += `<rect x="${curX.toFixed(1)}" y="${yBar}" width="${curW.toFixed(1)}" height="26" rx="4" fill="${seg.col}" stroke="#FFFFFF" stroke-width="1.5" />`;
+              if (curW >= 38) {
+                svg += `<text x="${(curX + curW / 2).toFixed(1)}" y="${yBar + 17}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">${seg.lbl}=${fmtNum(seg.len)}</text>`;
+              }
+            }
+            curX += curW;
+          });
+
+          svg += `
+            <text x="${xBar0.toFixed(1)}" y="${yBar + 41}" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">0</text>
+            <text x="${curX.toFixed(1)}" y="${yBar + 41}" text-anchor="middle" fill="#1D4ED8" font-size="11" font-weight="800" font-family="Inter, sans-serif">${fmtNum(d.C * uProg)} cm</text>
+          `;
+        }
+
+        // Crisp Vertex Dots
+        d.pts.forEach((pt) => {
+          svg += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.5" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5" />`;
+        });
+
+        t2StageSvg.innerHTML = svg;
+      }
+
+      // Bind Tab 2 Events
+      document.querySelectorAll('#t2ShapeBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAllTimers();
+          t2.sh = btn.dataset.sh;
+          t2.perimPct = 100;
+          renderT2();
+          emitCoreEvent('tab2_shape', { shape: t2.sh });
+        });
+      });
+      document.getElementById('t2PerimChk').addEventListener('change', (e) => { t2.showPerim = e.target.checked; renderT2(); });
+      document.getElementById('t2AreaChk').addEventListener('change', (e) => { t2.showArea = e.target.checked; renderT2(); });
+      document.getElementById('t2PerimSlider').addEventListener('input', (e) => { stopAllTimers(); t2.perimPct = Number(e.target.value); renderT2(); });
+      document.getElementById('t3PerimAnimBtn')?.addEventListener('click', () => {});
+      document.getElementById('t2PerimAnimBtn').addEventListener('click', () => {
+        stopAllTimers();
+        t2.perimPct = 0;
+        const t0 = performance.now();
+        function frame(now) {
+          const u = Math.min(1, (now - t0) / 850);
+          t2.perimPct = Math.round(u * 100);
+          renderT2();
+          if (u < 1) t2.perimRaf = requestAnimationFrame(frame);
+          else { t2.perimPct = 100; t2.perimRaf = null; renderT2(); }
+        }
+        t2.perimRaf = requestAnimationFrame(frame);
+      });
+
+      /* =====================================================================
+         4. TAB 3: BÀI TOÁN THỰC TẾ TRONG SGK (4 SCENARIOS, TR. 90–94)
+         ===================================================================== */
+      const t3 = {
+        sc: 'tile',          // 'tile' | 'flower_para' | 'rose_rhom' | 'wire'
+        // Scenario 1: Room Tiling (VD 2 tr. 90-91)
+        roomL: 8, roomW: 6, tileCm: 40,
+        laidRows: 15,        // max rows = roomW / (tileCm/100)
+        tileTimer: null,
+        // Scenario 2: Parallelogram Flowerbed (LT 2 tr. 93)
+        paraAm: 6,
+        // Scenario 3: Rhombus Rose Garden (LT 3 tr. 94)
+        roseL: 8, roseW: 5, roseDens: 4,
+        // Scenario 4: Steel Window Frame & Aluminum Hanger (VD4 & Thử thách tr. 91-92)
+        wireSub: 'frame',    // 'frame' | 'hanger'
+        frameRhom: 50, doorCount: 4,
+        hangTop: 15, hangBot: 25, hangLeg: 7,
+        unrollPct: 0
+      };
+
+      const t3HeroTitle = document.getElementById('t3HeroTitle');
+      const t3HeroBadge = document.getElementById('t3HeroBadge');
+      const t3StageSvg = document.getElementById('t3StageSvg');
+      const t3SolBox = document.getElementById('t3SolBox');
+
+      function renderT3() {
+        document.querySelectorAll('#t3ScBtns .pill').forEach((p) => p.classList.toggle('active', p.dataset.sc === t3.sc));
+        document.getElementById('t3CtrlTile').classList.toggle('hidden', t3.sc !== 'tile');
+        document.getElementById('t3CtrlPara').classList.toggle('hidden', t3.sc !== 'flower_para');
+        document.getElementById('t3CtrlRhom').classList.toggle('hidden', t3.sc !== 'rose_rhom');
+        document.getElementById('t3CtrlWire').classList.toggle('hidden', t3.sc !== 'wire');
+
+        if (t3.sc === 'tile') renderT3Tile();
+        else if (t3.sc === 'flower_para') renderT3Para();
+        else if (t3.sc === 'rose_rhom') renderT3Rose();
+        else renderT3Wire();
+      }
+
+      /* Scenario 1: Room Tiling (Ví dụ 2, tr. 90–91) */
+      function renderT3Tile() {
+        const { roomL: L, roomW: W, tileCm } = t3;
+        const tileM = tileCm / 100;
+        const roomArea = L * W;
+        const tileArea = tileM * tileM;
+        const exactCount = roomArea / tileArea;
+        const isWhole = Math.abs(exactCount - Math.round(exactCount)) < 1e-6;
+        const cols = Math.ceil(L / tileM);
+        const rows = Math.ceil(W / tileM);
+        if (t3.laidRows > rows) t3.laidRows = rows;
+
+        document.getElementById('t3RoomLVal').textContent = `${L} m`;
+        document.getElementById('t3RoomWVal').textContent = `${W} m`;
+        document.getElementById('t3RoomLSlider').value = String(L);
+        document.getElementById('t3RoomWSlider').value = String(W);
+        document.querySelectorAll('#t3TileSizeBtns .pill').forEach((p) => p.classList.toggle('active', Number(p.dataset.cm) === tileCm));
+
+        t3HeroTitle.innerHTML = `Ví dụ 2 (tr. 90–91): Lát nền căn phòng <span style="color:var(--cobalt);">${L} m × ${W} m</span> bằng gạch cạnh <span style="color:var(--indigo);">${tileCm} cm</span>`;
+        t3HeroBadge.className = `hero-pill ${isWhole ? 'hp-teal' : 'hp-amber'}`;
+        t3HeroBadge.textContent = isWhole ? `Cần dùng: ${Math.round(exactCount)} viên gạch` : `≈ ${fmtNum(exactCount)} viên (cần cắt gạch lẻ)`;
+
+        // Architectural Floor Plan Blueprint
+        const maxPlanW = 540, maxPlanH = 264;
+        const scale = Math.min(maxPlanW / L, maxPlanH / W);
+        const pw = L * scale, ph = W * scale;
+        const x0 = (860 - pw) / 2, y0 = (350 - ph) / 2 + 6;
+        const stepPx = tileM * scale;
+
+        let svg = `
+          <rect x="4" y="4" width="852" height="342" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <!-- Concrete Subfloor -->
+          <rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${pw.toFixed(1)}" height="${ph.toFixed(1)}" fill="#F1F5F9" stroke="#334155" stroke-width="3" />
+        `;
+
+        // Laid Ceramic Tiles (up to t3.laidRows)
+        for (let r = 0; r < t3.laidRows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const tx = x0 + c * stepPx;
+            const ty = y0 + r * stepPx;
+            const tw = Math.min(stepPx, x0 + pw - tx);
+            const th = Math.min(stepPx, y0 + ph - ty);
+            if (tw <= 0.5 || th <= 0.5) continue;
+            const isAlt = (r + c) % 2 === 1;
+            const cutTile = tw < stepPx - 0.5 || th < stepPx - 0.5;
+            svg += `<rect x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" fill="${cutTile ? '#FEF3C7' : (isAlt ? '#DBEAFE' : '#EFF6FF')}" stroke="#93C5FD" stroke-width="0.9" />`;
+          }
+        }
+
+        // Dimension Callouts
+        svg += `
+          <text x="${x0 + pw / 2}" y="${y0 - 10}" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="800" font-family="Inter, sans-serif">Chiều dài L = ${L} m (${cols} cột gạch)</text>
+          <text x="${x0 - 12}" y="${y0 + ph / 2 + 4}" text-anchor="end" fill="#1D4ED8" font-size="13" font-weight="800" font-family="Inter, sans-serif">Rộng W = ${W} m</text>
+          <text x="${x0 + pw / 2}" y="${y0 + ph + 20}" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="800" font-family="Inter, sans-serif">
+            Đã lát ${t3.laidRows}/${rows} hàng (${Math.min(Math.round(exactCount), t3.laidRows * cols)} viên) · Gạch vuông ${tileCm} cm = ${fmtNum(tileM)} m
+          </text>
+        `;
+
+        t3StageSvg.innerHTML = svg;
+
+        t3SolBox.innerHTML = `
+          <div>• Diện tích nền căn phòng: <strong>S<sub>phòng</sub> = ${L} · ${W} = ${roomArea} (m²)</strong>. &nbsp;|&nbsp; Đổi ${tileCm} cm = <strong>${fmtNum(tileM)} m</strong> ⇒ Diện tích 1 viên gạch: <strong>S<sub>gạch</sub> = ${fmtNum(tileM)}² = ${fmtNum(tileArea)} (m²)</strong>.</div>
+          <div class="sol-main">Số viên gạch cần dùng: ${roomArea} : ${fmtNum(tileArea)} = ${fmtNum(exactCount)} (viên)${isWhole ? '' : ' (lẻ viên → cần cắt gạch ở mép)'}.</div>
+        `;
+      }
+
+      /* Scenario 2: Parallelogram Flowerbed (Luyện tập 2, tr. 93) */
+      function renderT3Para() {
+        const am = t3.paraAm; // 3..9 m (total length = 12 m, width = 10 m)
+        const bm = 12 - am;
+        const sTotal = 120;
+        const sHoa = am * 10;
+        const sCo = sTotal - sHoa;
+        const costHoa = sHoa * 50000;
+        const costCo = sCo * 40000;
+        const totalCost = costHoa + costCo;
+
+        document.getElementById('t3ParaAmVal').textContent = `${am} m`;
+        document.getElementById('t3ParaAmSlider').value = String(am);
+
+        t3HeroTitle.innerHTML = `Luyện tập 2 (tr. 93): Vườn hoa hình bình hành AMCN (<span style="color:var(--cobalt);">AM = ${am} m</span>, cao 10 m)`;
+        t3HeroBadge.className = 'hero-pill hp-teal';
+        t3HeroBadge.textContent = `Tổng tiền công: ${fmtNum(totalCost)} đồng`;
+
+        // Plot SVG (12m × 10m -> 480 × 260 px)
+        const x0 = 190, y0 = 46, pw = 480, ph = 250;
+        const pxPerM = pw / 12; // 40px/m
+        const xM = x0 + bm * pxPerM;
+        const xN = x0 + am * pxPerM;
+
+        const B = { x: x0, y: y0 }, C = { x: x0 + pw, y: y0 };
+        const D = { x: x0 + pw, y: y0 + ph }, A = { x: x0, y: y0 + ph };
+        const M = { x: xM, y: y0 }, N = { x: xN, y: y0 + ph };
+
+        let svg = `
+          <rect x="4" y="4" width="852" height="342" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <!-- Left & Right Grassy Triangles ABM and CDN -->
+          <polygon points="${ptsStr([A, B, M])}" fill="#DCFCE7" stroke="#16A34A" stroke-width="2" />
+          <polygon points="${ptsStr([C, D, N])}" fill="#DCFCE7" stroke="#16A34A" stroke-width="2" />
+
+          <!-- Central Parallelogram Flowerbed AMCN -->
+          <polygon points="${ptsStr([A, M, C, N])}" fill="#FCE7F3" stroke="#DB2777" stroke-width="2.6" />
+
+          <!-- Center Labels -->
+          <text x="${(x0 + xM) / 2 - 14}" y="${y0 + 70}" text-anchor="middle" fill="#15803D" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Trồng cỏ</text>
+          <text x="${(x0 + xM) / 2 - 14}" y="${y0 + 86}" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Inter, sans-serif">${sCo / 2} m²</text>
+
+          <text x="${x0 + pw / 2}" y="${y0 + ph / 2 - 4}" text-anchor="middle" fill="#BE185D" font-size="14" font-weight="800" font-family="Inter, sans-serif">Vườn hoa AMCN</text>
+          <text x="${x0 + pw / 2}" y="${y0 + ph / 2 + 16}" text-anchor="middle" fill="#BE185D" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">S = ${am} · 10 = ${sHoa} m²</text>
+
+          <text x="${(xN + x0 + pw) / 2 + 14}" y="${y0 + ph - 58}" text-anchor="middle" fill="#15803D" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Trồng cỏ</text>
+          <text x="${(xN + x0 + pw) / 2 + 14}" y="${y0 + ph - 42}" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Inter, sans-serif">${sCo / 2} m²</text>
+
+          <!-- Dimension Labels -->
+          <text x="${(x0 + xM) / 2}" y="${y0 - 8}" text-anchor="middle" fill="#15803D" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">BM = ${bm} m</text>
+          <text x="${(xM + x0 + pw) / 2}" y="${y0 - 8}" text-anchor="middle" fill="#BE185D" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">MC = ${am} m</text>
+          <text x="${(x0 + xN) / 2}" y="${y0 + ph + 18}" text-anchor="middle" fill="#BE185D" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">AN = ${am} m</text>
+          <text x="${(xN + x0 + pw) / 2}" y="${y0 + ph + 18}" text-anchor="middle" fill="#15803D" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">ND = ${bm} m</text>
+          <text x="${x0 - 12}" y="${y0 + ph / 2 + 4}" text-anchor="end" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">10 m</text>
+
+          <!-- Vertex Letters -->
+          <text x="${B.x - 10}" y="${B.y - 6}" fill="#0F172A" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">B</text>
+          <text x="${M.x}" y="${M.y - 22}" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">M</text>
+          <text x="${C.x + 8}" y="${C.y - 6}" fill="#0F172A" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">C</text>
+          <text x="${A.x - 10}" y="${A.y + 14}" fill="#0F172A" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">A</text>
+          <text x="${N.x}" y="${N.y + 32}" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">N</text>
+          <text x="${D.x + 8}" y="${D.y + 14}" fill="#0F172A" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">D</text>
+        `;
+
+        t3StageSvg.innerHTML = svg;
+
+        t3SolBox.innerHTML = `
+          <div>• Diện tích vườn hoa hình bình hành: <strong>S<sub>hoa</sub> = ${am} · 10 = ${sHoa} (m²)</strong> ⇒ Diện tích trồng cỏ: <strong>S<sub>cỏ</sub> = 12 · 10 − ${sHoa} = ${sCo} (m²)</strong>.</div>
+          <div class="sol-main">Tổng tiền công: ${sHoa} · 50 000 + ${sCo} · 40 000 = ${fmtNum(costHoa)} + ${fmtNum(costCo)} = ${fmtNum(totalCost)} (đồng).</div>
+        `;
+      }
+
+      /* Scenario 3: Rhombus Rose Garden (Luyện tập 3, tr. 94) */
+      function renderT3Rose() {
+        const { roseL: L, roseW: W, roseDens: dens } = t3;
+        const sRhom = 0.5 * L * W;
+        const trees = sRhom * dens;
+
+        document.getElementById('t3RoseLVal').textContent = `${L} m`;
+        document.getElementById('t3RoseWVal').textContent = `${W} m`;
+        document.getElementById('t3RoseLSlider').value = String(L);
+        document.getElementById('t3RoseWSlider').value = String(W);
+        document.querySelectorAll('#t3RoseDensGroup .seg-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.d) === dens));
+
+        t3HeroTitle.innerHTML = `Luyện tập 3 (tr. 94): Bồn hoa hồng hình thoi trong vườn <span style="color:var(--cobalt);">${L} m × ${W} m</span>`;
+        t3HeroBadge.className = 'hero-pill hp-teal';
+        t3HeroBadge.textContent = `S = ${fmtNum(sRhom)} m² · Trồng ${fmtNum(trees)} cây hoa`;
+
+        const pw = 500, ph = 246;
+        const x0 = (860 - pw) / 2, y0 = 52;
+        const cx = 430, cy = y0 + ph / 2;
+
+        const T = { x: cx, y: y0 }, R = { x: x0 + pw, y: cy };
+        const B = { x: cx, y: y0 + ph }, Lpt = { x: x0, y: cy };
+
+        let svg = `
+          <rect x="4" y="4" width="852" height="342" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <!-- Outer Rectangular Garden (Grass) -->
+          <rect x="${x0}" y="${y0}" width="${pw}" height="${ph}" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.4" />
+          <!-- Inscribed Rhombus Rose Bed -->
+          <polygon points="${ptsStr([T, R, B, Lpt])}" fill="#FFE4E6" stroke="#E11D48" stroke-width="2.6" stroke-linejoin="round" />
+          <!-- Diagonals AC & BD -->
+          <line x1="${Lpt.x}" y1="${Lpt.y}" x2="${R.x}" y2="${R.y}" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="6 4" />
+          <line x1="${T.x}" y1="${T.y}" x2="${B.x}" y2="${B.y}" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="6 4" />
+        `;
+
+        // Scatter flat rose icons inside rhombus
+        const roseOffsets = [
+          [0, 0], [-65, 0], [65, 0], [-130, 0], [130, 0],
+          [0, -42], [0, 42], [-55, -28], [55, -28], [-55, 28], [55, 28],
+          [-105, -16], [105, -16], [-105, 16], [105, 16]
+        ];
+        roseOffsets.forEach(([ox, oy]) => {
+          const rx = cx + ox, ry = cy + oy;
+          svg += `
+            <circle cx="${rx}" cy="${ry}" r="7" fill="#E11D48" />
+            <circle cx="${rx}" cy="${ry}" r="3" fill="#FDA4AF" />
+          `;
+        });
+
+        svg += `
+          <rect x="${cx - 122}" y="${cy - 15}" width="244" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.94" stroke="#E11D48" stroke-width="1.6" />
+          <text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#BE185D" font-size="12" font-weight="800" font-family="Inter, sans-serif">S<sub>thoi</sub> = ½ · ${L} · ${W} = ${fmtNum(sRhom)} m² (${fmtNum(trees)} cây)</text>
+
+          <text x="${cx}" y="${y0 - 10}" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="800" font-family="Inter, sans-serif">Chiều dài = Đường chéo AC = ${L} m</text>
+          <text x="${x0 - 12}" y="${cy + 4}" text-anchor="end" fill="#1D4ED8" font-size="13" font-weight="800" font-family="Inter, sans-serif">Rộng = BD = ${W} m</text>
+        `;
+
+        t3StageSvg.innerHTML = svg;
+
+        t3SolBox.innerHTML = `
+          <div>• Hai đường chéo của mảnh đất hình thoi bằng chiều dài và chiều rộng khu vườn (<strong>${L} m</strong> và <strong>${W} m</strong>) ⇒ <strong>S = ½ · ${L} · ${W} = ${fmtNum(sRhom)} (m²)</strong>.</div>
+          <div class="sol-main">Số cây hoa hồng cần trồng: ${fmtNum(sRhom)} · ${dens} = ${fmtNum(trees)} (cây hoa).</div>
+        `;
+      }
+
+      /* Scenario 4: Steel Window Frame (VD4 tr. 92) & Aluminum Coat Hanger (Thử thách tr. 91) */
+      function renderT3Wire() {
+        const ws = t3.wireSub;
+        const pct = t3.unrollPct;
+        const u = pct / 100;
+
+        document.querySelectorAll('#t3WireSubGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.ws === ws));
+        document.getElementById('t3FrameSubCtrl').classList.toggle('hidden', ws !== 'frame');
+        document.getElementById('t3HangerSubCtrl').classList.toggle('hidden', ws !== 'hanger');
+        document.getElementById('t3UnrollPct').textContent = `${pct}%`;
+        document.getElementById('t3UnrollSlider').value = String(pct);
+
+        if (ws === 'frame') {
+          const rSide = t3.frameRhom;
+          const doors = t3.doorCount;
+          document.getElementById('t3FrameRhomVal').textContent = `${rSide} cm`;
+          document.getElementById('t3FrameRhomSlider').value = String(rSide);
+          document.querySelectorAll('#t3DoorCountGroup .seg-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.doors) === doors));
+
+          const cRect = 2 * (60 + 160); // 440 cm
+          const cRhom1 = 4 * rSide;
+          const oneDoorCm = cRect + 2 * cRhom1;
+          const totalCm = oneDoorCm * doors;
+          const totalM = totalCm / 100;
+
+          t3HeroTitle.innerHTML = `Ví dụ 4 (tr. 92): Khung thép ô thoáng cửa (<span style="color:var(--cobalt);">HCN 160×60 cm</span> + 2 hình thoi cạnh <span style="color:var(--indigo);">${rSide} cm</span>)`;
+          t3HeroBadge.className = 'hero-pill hp-teal';
+          t3HeroBadge.textContent = `${doors} cửa: ${fmtNum(totalM)} m thép`;
+
+          const fx = 210, fy = 42, fw = 440, fh = 165;
+          const midX = fx + fw / 2, midY = fy + fh / 2;
+          const rW = (rSide / 50) * 98, rH = fh / 2 - 4;
+
+          let svg = `
+            <rect x="4" y="4" width="852" height="342" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+            <!-- Outer Rectangular Steel Frame -->
+            <rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="5" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="4" />
+            <!-- Left Rhombus -->
+            <polygon points="${fx + 110 - rW},${midY} ${fx + 110},${midY - rH} ${fx + 110 + rW},${midY} ${fx + 110},${midY + rH}" fill="#EEF2FF" stroke="#4F46E5" stroke-width="3.2" />
+            <!-- Right Rhombus -->
+            <polygon points="${fx + 330 - rW},${midY} ${fx + 330},${midY - rH} ${fx + 330 + rW},${midY} ${fx + 330},${midY + rH}" fill="#EEF2FF" stroke="#0D9488" stroke-width="3.2" />
+
+            <text x="${midX}" y="${fy - 10}" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">160 cm</text>
+            <text x="${fx - 12}" y="${midY + 4}" text-anchor="end" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">60 cm</text>
+            <text x="${fx + 110}" y="${midY + 4}" text-anchor="middle" fill="#4338CA" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Thoi 1 (${rSide} cm)</text>
+            <text x="${fx + 330}" y="${midY + 4}" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Thoi 2 (${rSide} cm)</text>
+
+            <!-- Unrolled Steel Bar for 1 Window Transom -->
+            <text x="430" y="246" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">📏 Duỗi thẳng tổng độ dài thép cho 1 ô thoáng: ${oneDoorCm} cm = ${fmtNum(oneDoorCm / 100)} m</text>
+          `;
+
+          const barMaxW = 720;
+          const barX0 = (860 - barMaxW) / 2;
+          const barY = 260;
+          const segs = [
+            { lbl: `HCN: ${cRect} cm`, len: cRect, col: '#1D4ED8' },
+            { lbl: `Thoi 1: ${cRhom1} cm`, len: cRhom1, col: '#4F46E5' },
+            { lbl: `Thoi 2: ${cRhom1} cm`, len: cRhom1, col: '#0D9488' }
+          ];
+          svg += `<rect x="${barX0}" y="${barY}" width="${barMaxW}" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3" />`;
+          let curX = barX0;
+          segs.forEach((sg) => {
+            const w = (sg.len / oneDoorCm) * barMaxW * Math.max(0.15, u);
+            svg += `<rect x="${curX.toFixed(1)}" y="${barY}" width="${w.toFixed(1)}" height="30" rx="4" fill="${sg.col}" stroke="#FFFFFF" stroke-width="1.5" />`;
+            if (w >= 72) {
+              svg += `<text x="${(curX + w / 2).toFixed(1)}" y="${barY + 19}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">${sg.lbl}</text>`;
+            }
+            curX += w;
+          });
+
+          t3StageSvg.innerHTML = svg;
+
+          t3SolBox.innerHTML = `
+            <div>• Chu vi HCN: <strong>2·(60 + 160) = 440 cm</strong> · Chu vi 1 hình thoi: <strong>4·${rSide} = ${cRhom1} cm</strong> ⇒ 1 ô thoáng hết: <strong>440 + 2·${cRhom1} = ${oneDoorCm} cm = ${fmtNum(oneDoorCm / 100)} m</strong>.</div>
+            <div class="sol-main">Độ dài thép làm ${doors} cửa ra vào: ${fmtNum(oneDoorCm / 100)} · ${doors} = ${fmtNum(totalM)} (m).</div>
+          `;
+        } else {
+          // Thử thách nhỏ (tr. 91): Aluminum Coat Hanger (60 cm total wire)
+          const top = t3.hangTop, bot = t3.hangBot, leg = t3.hangLeg;
+          const totalWire = 60;
+          const trapPerim = top + bot + 2 * leg;
+          const hookLen = totalWire - trapPerim;
+          const valid = hookLen > 0;
+
+          document.getElementById('t3HangTopVal').textContent = `${top} cm`;
+          document.getElementById('t3HangBotVal').textContent = `${bot} cm`;
+          document.getElementById('t3HangLegVal').textContent = `${leg} cm`;
+          document.getElementById('t3HangTopSlider').value = String(top);
+          document.getElementById('t3HangBotSlider').value = String(bot);
+          document.getElementById('t3HangLegSlider').value = String(leg);
+
+          t3HeroTitle.innerHTML = `Thử thách nhỏ (tr. 91): Móc treo quần áo uốn từ đoạn dây nhôm dài <span style="color:var(--cobalt);">60 cm</span>`;
+          t3HeroBadge.className = `hero-pill ${valid ? 'hp-teal' : 'hp-rose'}`;
+          t3HeroBadge.textContent = valid ? `Phần làm móc treo: ${hookLen} cm` : `Vượt quá 60 cm dây!`;
+
+          const cx = 430, yTop = 104, yBot = 204;
+          const hwT = top * 9, hwB = bot * 9;
+          const A = { x: cx - hwT, y: yTop }, B = { x: cx + hwT, y: yTop };
+          const C = { x: cx + hwB, y: yBot }, D = { x: cx - hwB, y: yBot };
+
+          let svg = `
+            <rect x="4" y="4" width="852" height="342" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+            <!-- Hook Curve at Top -->
+            <path d="M ${cx} ${yTop} L ${cx} ${yTop - 32} A 18 18 0 1 1 ${cx + 28} ${yTop - 44}" fill="none" stroke="#D97706" stroke-width="5" stroke-linecap="round" />
+            <!-- Isosceles Trapezoid Body -->
+            <polygon points="${ptsStr([A, B, C, D])}" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="4.5" stroke-linejoin="round" />
+
+            <text x="${cx + 38}" y="${yTop - 36}" fill="#B45309" font-size="12" font-weight="800" font-family="Inter, sans-serif">Móc treo = ${valid ? hookLen : 0} cm</text>
+            <text x="${cx}" y="${yTop + 18}" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">Đáy nhỏ = ${top} cm</text>
+            <text x="${cx}" y="${yBot + 20}" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="800" font-family="Inter, sans-serif">Đáy lớn = ${bot} cm</text>
+            <text x="${(A.x + D.x) / 2 - 14}" y="${(yTop + yBot) / 2}" text-anchor="end" fill="#4338CA" font-size="12" font-weight="800" font-family="Inter, sans-serif">${leg} cm</text>
+            <text x="${(B.x + C.x) / 2 + 14}" y="${(yTop + yBot) / 2}" text-anchor="start" fill="#4338CA" font-size="12" font-weight="800" font-family="Inter, sans-serif">${leg} cm</text>
+
+            <!-- Unrolled 60 cm Aluminum Wire Bar -->
+            <text x="430" y="254" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">📏 Duỗi thẳng đoạn dây nhôm 60 cm:</text>
+          `;
+
+          const barW = 720, barX0 = (860 - barW) / 2, barY = 268;
+          svg += `<rect x="${barX0}" y="${barY}" width="${barW}" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3" />`;
+          const segs = valid ? [
+            { lbl: `Đáy nhỏ: ${top}`, len: top, col: '#1D4ED8' },
+            { lbl: `Đáy lớn: ${bot}`, len: bot, col: '#0D9488' },
+            { lbl: `2 cạnh bên: ${2 * leg}`, len: 2 * leg, col: '#4F46E5' },
+            { lbl: `Móc: ${hookLen} cm`, len: hookLen, col: '#D97706' }
+          ] : [{ lbl: `Chu vi ${trapPerim} cm > 60 cm!`, len: 60, col: '#DC2626' }];
+
+          let curX = barX0;
+          segs.forEach((sg) => {
+            const w = (sg.len / 60) * barW * Math.max(0.18, u);
+            svg += `<rect x="${curX.toFixed(1)}" y="${barY}" width="${w.toFixed(1)}" height="30" rx="4" fill="${sg.col}" stroke="#FFFFFF" stroke-width="1.5" />`;
+            if (w >= 54) {
+              svg += `<text x="${(curX + w / 2).toFixed(1)}" y="${barY + 19}" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">${sg.lbl}</text>`;
+            }
+            curX += w;
+          });
+
+          t3StageSvg.innerHTML = svg;
+
+          t3SolBox.innerHTML = valid
+            ? `<div>• Chu vi phần hình thang cân: <strong>${top} + ${bot} + 2 · ${leg} = ${trapPerim} (cm)</strong>.</div><div class="sol-main">Độ dài phần dây nhôm còn lại làm móc treo: 60 − ${trapPerim} = ${hookLen} (cm).</div>`
+            : `<div class="sol-main" style="color:var(--rose-dark);">Chu vi hình thang cân (${trapPerim} cm) đã vượt quá tổng chiều dài đoạn dây nhôm 60 cm!</div>`;
+        }
+      }
+
+      // Bind Tab 3 Events
+      document.querySelectorAll('#t3ScBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAllTimers();
+          t3.sc = btn.dataset.sc;
+          renderT3();
+          emitCoreEvent('tab3_scenario', { scenario: t3.sc });
+        });
+      });
+
+      document.getElementById('t3RoomLSlider').addEventListener('input', (e) => { stopAllTimers(); t3.roomL = Number(e.target.value); t3.laidRows = Math.ceil(t3.roomW / (t3.tileCm / 100)); renderT3Tile(); });
+      document.getElementById('t3RoomWSlider').addEventListener('input', (e) => { stopAllTimers(); t3.roomW = Number(e.target.value); t3.laidRows = Math.ceil(t3.roomW / (t3.tileCm / 100)); renderT3Tile(); });
+      document.querySelectorAll('#t3TileSizeBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAllTimers();
+          t3.tileCm = Number(btn.dataset.cm);
+          t3.laidRows = Math.ceil(t3.roomW / (t3.tileCm / 100));
+          renderT3Tile();
+        });
+      });
+      document.getElementById('t3TilePlayBtn').addEventListener('click', () => {
+        stopAllTimers();
+        const maxR = Math.ceil(t3.roomW / (t3.tileCm / 100));
+        t3.laidRows = 0;
+        renderT3Tile();
+        t3.tileTimer = setInterval(() => {
+          t3.laidRows++;
+          renderT3Tile();
+          if (t3.laidRows >= maxR) { stopAllTimers(); emitCoreEvent('tab3_tiling_done', {}); }
+        }, 120);
+      });
+      document.getElementById('t3TileResetBtn').addEventListener('click', () => { stopAllTimers(); t3.laidRows = 0; renderT3Tile(); });
+
+      document.getElementById('t3ParaAmSlider').addEventListener('input', (e) => { t3.paraAm = Number(e.target.value); renderT3Para(); });
+      document.getElementById('t3ParaSGKBtn').addEventListener('click', () => { t3.paraAm = 6; renderT3Para(); });
+
+      document.getElementById('t3RoseLSlider').addEventListener('input', (e) => { t3.roseL = Number(e.target.value); renderT3Rose(); });
+      document.getElementById('t3RoseWSlider').addEventListener('input', (e) => { t3.roseW = Number(e.target.value); renderT3Rose(); });
+      document.querySelectorAll('#t3RoseDensGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.roseDens = Number(btn.dataset.d); renderT3Rose(); });
+      });
+      document.getElementById('t3RoseSGKBtn').addEventListener('click', () => { t3.roseL = 8; t3.roseW = 5; t3.roseDens = 4; renderT3Rose(); });
+
+      document.querySelectorAll('#t3WireSubGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.wireSub = btn.dataset.ws; t3.unrollPct = 0; renderT3Wire(); });
+      });
+      document.getElementById('t3FrameRhomSlider').addEventListener('input', (e) => { t3.frameRhom = Number(e.target.value); renderT3Wire(); });
+      document.querySelectorAll('#t3DoorCountGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.doorCount = Number(btn.dataset.doors); renderT3Wire(); });
+      });
+      document.getElementById('t3HangTopSlider').addEventListener('input', (e) => { t3.hangTop = Number(e.target.value); renderT3Wire(); });
+      document.getElementById('t3HangBotSlider').addEventListener('input', (e) => { t3.hangBot = Number(e.target.value); renderT3Wire(); });
+      document.getElementById('t3HangLegSlider').addEventListener('input', (e) => { t3.hangLeg = Number(e.target.value); renderT3Wire(); });
+      document.getElementById('t3UnrollSlider').addEventListener('input', (e) => { t3.unrollPct = Number(e.target.value); renderT3Wire(); });
+
+      /* =====================================================================
+         5. HPEDU CORE PUBLIC API & INITIALIZATION
+         ===================================================================== */
+      function resetAllModules() {
+        stopAllTimers();
+
+        t1.sub = 'para'; t1.paraA = 6; t1.paraH = 4; t1.paraS = 2;
+        t1.rhomA = 6; t1.rhomB = 4; t1.rhomMethod = 'cut';
+        t1.trapA = 3; t1.trapB = 6; t1.trapH = 4;
+        t1.animPct = 0;
+        renderT1();
+
+        t2.sh = 'sq'; t2.sqA = 4; t2.rectA = 5; t2.rectB = 3;
+        t2.paraA = 5; t2.paraB = 3; t2.paraH = 2.5;
+        t2.rhomA = 8; t2.rhomB = 6;
+        t2.trapA = 2; t2.trapB = 8; t2.trapH = 4;
+        t2.showPerim = true; t2.perimPct = 100; t2.showArea = true;
+        renderT2();
+
+        t3.sc = 'tile'; t3.roomL = 8; t3.roomW = 6; t3.tileCm = 40; t3.laidRows = 15;
+        t3.paraAm = 6; t3.roseL = 8; t3.roseW = 5; t3.roseDens = 4;
+        t3.wireSub = 'frame'; t3.frameRhom = 50; t3.doorCount = 4;
+        t3.hangTop = 15; t3.hangBot = 25; t3.hangLeg = 7; t3.unrollPct = 0;
+        renderT3();
+
+        switchTab('tab1');
+        emitCoreEvent('reset_all', {});
+      }
+
+      document.getElementById('globalResetBtn').addEventListener('click', resetAllModules);
+
+      window.HPEduSimAPI = {
+        getInfo() {
+          return {
+            brand: 'HPEduVerse',
+            branch: 'HPEdu Learn',
+            module: 'MathLab',
+            grade: 6,
+            book: 'Kết nối tri thức với cuộc sống (Tập 1)',
+            lesson: 'toan-06-kntt-b20-s01',
+            filename: FILENAME,
+            title: 'Bài 20: Chu vi và diện tích của một số tứ giác đã học',
+            tabs: TAB_IDS,
+            currentTab
+          };
+        },
+        setTab(tabId) {
+          switchTab(tabId);
+        },
+        reset() {
+          resetAllModules();
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderT1();
+          renderT2();
+          renderT3();
+        } catch (err) {
+          console.error('MathLab Bai 20 init error:', err);
+        }
+      });
+    })();
+  </script>
+<script src="../../../js/ve-trang-chu.js" data-home="../../../index.html" data-pos="bl" defer></script>
+</body>
+</html>

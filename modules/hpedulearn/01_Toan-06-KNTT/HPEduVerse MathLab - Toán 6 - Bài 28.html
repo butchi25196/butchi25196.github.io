@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse · MathLab — Toán 6 · KNTT · Bài 28: Số thập phân</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STRICT BRAND NAV vs. MATHLAB SUBJECT PALETTE
+       Flat Geometric Minimalist · ZERO Gradients · 100% Offline-First
+       ========================================================================= */
+    :root {
+      /* --- EXCLUSIVE TOP NAVIGATION BRAND TOKENS --- */
+      --nav-navy: #0B2B4D;
+      --nav-border: #163E68;
+      --nav-coral: #FF6036;
+      --nav-white: #FFFFFF;
+      --nav-muted: #CBD5E1;
+
+      /* --- MATHLAB WORKSPACE & SUBJECT PALETTE --- */
+      --bg-canvas: #F4F7FA;
+      --bg-sub: #EEF2F6;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+
+      /* Academic Accents */
+      --cobalt: #1D4ED8;
+      --cobalt-hover: #1E40AF;
+      --cobalt-soft: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+
+      --indigo: #4338CA;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --rose: #E11D48;
+      --rose-dark: #BE123C;
+      --rose-soft: #FFF1F2;
+      --rose-border: #FECDD3;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      /* 24px × 24px technical graph paper via flat SVG pattern (ZERO gradients) */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%23E3EAF3' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 24px 24px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 1024px) {
+      html, body {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    button, input { font-family: inherit; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       2. TOP NAVIGATION BAR (56px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= */
+    .hpedu-nav {
+      flex-shrink: 0;
+      height: 56px;
+      background-color: var(--nav-navy);
+      color: var(--nav-white);
+      border-bottom: 2px solid var(--nav-border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .hpedu-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    /* Locked White Rounded Badge with HP_Symbol_Navy_Coral */
+    .hpedu-logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background-color: var(--nav-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-wordmark {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+      flex-shrink: 0;
+    }
+    .hpedu-wordmark .wm-coral { color: var(--nav-coral); }
+    .hpedu-wordmark .wm-white { color: var(--nav-white); }
+
+    .hpedu-nav-sep {
+      width: 1px;
+      height: 20px;
+      background-color: rgba(203, 213, 225, 0.34);
+      flex-shrink: 0;
+    }
+
+    .hpedu-lesson-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--nav-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hpedu-lesson-tag .hi-coral { color: var(--nav-coral); }
+
+    .hpedu-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hpedu-tabs::-webkit-scrollbar { display: none; }
+
+    .hpedu-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background-color: rgba(255, 255, 255, 0.07);
+      color: var(--nav-muted);
+      font-size: 0.79rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.13s ease, color 0.13s ease, border-color 0.13s ease;
+    }
+
+    .hpedu-tab:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--nav-white);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .hpedu-tab.active {
+      background-color: var(--nav-coral);
+      border-color: var(--nav-coral);
+      color: var(--nav-white);
+      font-weight: 700;
+    }
+
+    .hpedu-reset-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--nav-white);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hpedu-reset-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 1240px) {
+      .hpedu-lesson-tag { max-width: 215px; }
+    }
+
+    @media (max-width: 1023px) {
+      .hpedu-nav {
+        height: auto;
+        min-height: 56px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hpedu-nav-right { width: 100%; justify-content: space-between; }
+      .hpedu-tabs { flex: 1; }
+      .hpedu-tab { flex: 1 1 auto; padding: 8px 9px; font-size: 0.76rem; }
+      .hpedu-lesson-tag { max-width: none; font-size: 0.74rem; }
+    }
+
+    /* =========================================================================
+       3. FULL-VIEWPORT WORKSPACE (350px-385px LEFT CONTROLS + 1fr RIGHT STAGE)
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+    }
+
+    .tab-panel {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 1024px) {
+      .tab-panel {
+        grid-template-columns: clamp(345px, 29vw, 385px) 1fr;
+        overflow: hidden;
+      }
+    }
+
+    .ctrl-pane {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .stage-pane {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .ctrl-pane, .stage-pane {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #CBD5E1 transparent;
+      }
+    }
+
+    .sec-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 4px;
+    }
+
+    .divider {
+      height: 1.5px;
+      background-color: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. SHARED FLAT MATHLAB CONTROLS
+       ========================================================================= */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--bg-sub);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      padding: 6px 5px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .seg-btn:hover:not(.active) { color: var(--cobalt); }
+    .seg-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-teal:hover:not(:disabled) { background-color: var(--teal-dark); }
+
+    .btn-indigo {
+      background-color: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+    .btn-indigo:hover:not(:disabled) { background-color: var(--indigo-dark); }
+
+    .btn-amber {
+      background-color: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+    .btn-amber:hover:not(:disabled) { background-color: var(--amber-dark); }
+
+    .btn-rose {
+      background-color: var(--rose);
+      border-color: var(--rose);
+      color: #FFFFFF;
+    }
+    .btn-rose:hover:not(:disabled) { background-color: var(--rose-dark); }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--cobalt-soft);
+      border-color: var(--cobalt);
+    }
+
+    .btn-ghost {
+      background-color: var(--bg-sub);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #E2E8F0;
+      color: var(--ink);
+    }
+
+    .btn-sm { padding: 5px 8px; font-size: 0.74rem; }
+
+    .pill {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+    .pill.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .preset-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .preset-stack .pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      text-align: left;
+    }
+    .pill .p-sub {
+      font-size: 0.68rem;
+      opacity: 0.85;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .param-box {
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .param-name {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .val-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      min-width: 44px;
+      text-align: center;
+    }
+    .val-pill.vp-indigo { background-color: var(--indigo); }
+    .val-pill.vp-teal   { background-color: var(--teal); }
+    .val-pill.vp-amber  { background-color: var(--amber); }
+    .val-pill.vp-rose   { background-color: var(--rose); }
+
+    .num-input-mini {
+      width: 82px;
+      padding: 4px 6px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .num-input-mini:focus {
+      outline: none;
+      border-color: var(--cobalt);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      height: 6px;
+      margin: 0;
+    }
+
+    /* Hero Bar, Stage & Callout */
+    .hero-bar {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .hero-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .hp-teal   { background-color: var(--teal); color: #FFFFFF; }
+    .hp-cobalt { background-color: var(--cobalt); color: #FFFFFF; }
+    .hp-indigo { background-color: var(--indigo); color: #FFFFFF; }
+    .hp-amber  { background-color: var(--amber); color: #FFFFFF; }
+    .hp-rose   { background-color: var(--rose); color: #FFFFFF; }
+
+    .svg-stage-wrap {
+      flex: 1;
+      min-height: 215px;
+      background-color: var(--bg-canvas);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    .callout {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.44;
+    }
+    .callout.is-teal   { border-color: var(--teal-border); background-color: var(--teal-soft); color: var(--teal-dark); }
+    .callout.is-indigo { border-color: var(--indigo-border); background-color: var(--indigo-soft); color: var(--indigo-dark); }
+    .callout.is-amber  { border-color: var(--amber-border); background-color: var(--amber-soft); color: var(--amber-dark); }
+    .callout.is-rose   { border-color: var(--rose-border); background-color: var(--rose-soft); color: var(--rose-dark); }
+
+    /* =========================================================================
+       5. TAB 1A: INTERACTIVE PLACE-VALUE MACHINE WITH DIGIT STEPPERS
+       ========================================================================= */
+    .pv-machine {
+      flex-shrink: 0;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow-x: auto;
+    }
+
+    .pv-grid {
+      display: grid;
+      grid-template-columns: 52px repeat(3, minmax(56px, 1fr)) 28px repeat(4, minmax(64px, 1fr));
+      gap: 4px;
+      align-items: stretch;
+      min-width: 630px;
+    }
+
+    .pv-group-hdr {
+      text-align: center;
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 4px;
+      border-radius: 5px;
+    }
+    .pv-grp-int  { grid-column: 2 / 5; background-color: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-border); }
+    .pv-grp-frac { grid-column: 6 / 10; background-color: var(--teal-soft); color: var(--teal-dark); border: 1px solid var(--teal-border); }
+
+    .pv-cell {
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      padding: 3px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+    }
+    .pv-cell.is-int  { border-color: var(--cobalt-border); background-color: #FFFFFF; }
+    .pv-cell.is-frac { border-color: var(--teal-border); background-color: #FFFFFF; }
+    .pv-cell.is-sign {
+      border-color: var(--amber);
+      background-color: var(--amber-soft);
+      cursor: pointer;
+    }
+    .pv-cell.is-sign.is-neg {
+      border-color: var(--rose);
+      background-color: var(--rose-soft);
+    }
+
+    .pv-place-lbl {
+      font-size: 0.63rem;
+      font-weight: 800;
+      color: var(--ink-secondary);
+      text-align: center;
+      line-height: 1.1;
+    }
+    .pv-digit-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .pv-step-btn {
+      width: 17px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-sub);
+      color: var(--ink-secondary);
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pv-step-btn:hover { background-color: var(--cobalt); border-color: var(--cobalt); color: #FFFFFF; }
+
+    .pv-digit-box {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+      min-width: 16px;
+      text-align: center;
+    }
+    .pv-cell.is-int .pv-digit-box  { color: var(--cobalt); }
+    .pv-cell.is-frac .pv-digit-box { color: var(--teal-dark); }
+    .pv-cell.is-dim .pv-digit-box  { color: #CBD5E1; }
+
+    .pv-pow-lbl {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .pv-comma-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--amber-dark);
+      background-color: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+      border-radius: 7px;
+      line-height: 1;
+    }
+
+    /* =========================================================================
+       6. TAB 3A: DIGIT-BY-DIGIT COMPARATOR TABLE
+       ========================================================================= */
+    .cmp-matrix-card {
+      flex-shrink: 0;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      overflow-x: auto;
+    }
+
+    .cmp-table {
+      width: 100%;
+      min-width: 580px;
+      border-collapse: separate;
+      border-spacing: 4px;
+      table-layout: fixed;
+    }
+    .cmp-table th {
+      font-size: 0.67rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      padding: 3px 2px;
+      text-align: center;
+      background-color: var(--bg-sub);
+      border-radius: 5px;
+    }
+    .cmp-table td {
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+    .cmp-table td.col-lbl {
+      width: 104px;
+      font-size: 0.78rem;
+      text-align: left;
+      padding-left: 8px;
+      background-color: #FFFFFF;
+    }
+    .cmp-table td.col-comma {
+      width: 24px;
+      background-color: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-dark);
+    }
+    .cmp-table td.is-pad {
+      color: var(--amber-dark);
+      background-color: var(--amber-soft);
+      border-style: dashed;
+    }
+    .cmp-table td.is-scan {
+      border-color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+    .cmp-table td.is-pivot {
+      border: 2px solid var(--rose);
+      background-color: var(--rose-soft);
+      color: var(--rose-dark);
+      box-shadow: 0 0 0 2px var(--rose-border);
+    }
+
+    /* =========================================================================
+       7. TAB 3B: ORDERING CARDS STRIP
+       ========================================================================= */
+    .order-strip {
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+    }
+    .dec-card-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 2px solid var(--cobalt);
+      background-color: var(--cobalt-soft);
+      color: var(--cobalt);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    .dec-card-btn:hover { transform: translateY(-2px); }
+    .dec-card-btn.is-neg {
+      border-color: var(--rose);
+      background-color: var(--rose-soft);
+      color: var(--rose);
+    }
+    .dec-card-btn.is-picked {
+      background-color: var(--teal);
+      border-color: var(--teal-dark);
+      color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       8. FIXED 1-LINE FOOTER (28px)
+       ========================================================================= */
+    .hpedu-footer {
+      flex-shrink: 0;
+      height: 28px;
+      background-color: var(--surface);
+      border-top: 1.5px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR (56px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= -->
+  <header class="hpedu-nav">
+    <div class="hpedu-brand">
+      <div class="hpedu-logo-badge" aria-hidden="true">
+        <!-- LOCKED OFFICIAL VECTOR LOGO: HP_Symbol_Navy_Coral -->
+        <svg viewBox="0 0 450 500" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 102 108 L 28 151 L 28 386 L 221 497 L 414 386 L 414 148 L 366 120 L 336 138 L 380 163 L 380 366 L 221 458 L 62 366 L 62 170 L 130 130 Z" fill="#0B2B4D" />
+          <polygon points="225,18 358,95 225,171 92,95" fill="#0B2B4D" />
+          <path d="M 320 110 L 332 103 L 335 152 L 338 158 L 340 190 L 316 190 L 318 158 L 321 152 Z" fill="#0B2B4D" />
+          <polygon points="151,148 221,188 221,231 151,191" fill="#FF6036" />
+          <polygon points="223,188 294,148 294,191 223,231" fill="#0B2B4D" />
+          <polygon points="88,187 126,165 126,284 179,284 179,227 216,249 216,437 179,415 179,324 126,324 126,383 88,361" fill="#0B2B4D" />
+          <path fill-rule="evenodd" d="M 224 249 L 330 199 L 360 217 L 360 321 L 329 348 L 263 348 L 263 414 L 224 436 Z M 272 269 L 321 241 L 321 307 L 272 307 Z" fill="#FF6036" />
+        </svg>
+      </div>
+      <span class="hpedu-wordmark"><span class="wm-coral">HPEdu</span><span class="wm-white">Verse</span></span>
+      <span class="hpedu-nav-sep" aria-hidden="true"></span>
+      <span class="hpedu-badge-pill">MathLab · Toán 6 · KNTT</span>
+      <span class="hpedu-subtitle">Bài 28: Số thập phân</span>
+    </div>
+
+    <div class="hpedu-nav-right">
+      <nav class="hpedu-tabs" role="tablist" aria-label="Các mô phỏng Bài 28">
+        <button type="button" role="tab" class="hpedu-tab active" data-tab="tab1" aria-selected="true">1. Phân số thập phân &amp; Số thập phân</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab2" aria-selected="false">2. Số đối &amp; Trục số</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab3" aria-selected="false">3. So sánh &amp; Thực tế</button>
+      </nav>
+      <button type="button" class="hpedu-reset-btn" id="globalResetBtn" title="Đặt lại toàn bộ bài học" aria-label="Đặt lại">↻</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       FULL-VIEWPORT WORKSPACE (MATHLAB SUBJECT PALETTE ONLY)
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: PHÂN SỐ THẬP PHÂN & SỐ THẬP PHÂN (HĐ1, HĐ2, VD1, LT1, 7.1–7.2)
+         ======================================================================= -->
+    <section id="tab1" class="tab-panel" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 1">
+            <button type="button" class="seg-btn active t1-sub-btn" data-sub="machine">1A. Cấu tạo hàng &amp; Lưới ô vuông</button>
+            <button type="button" class="seg-btn t1-sub-btn" data-sub="convert">1B. Đưa về phân số thập phân</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 1A: PLACE-VALUE MACHINE & 10x10 GRID -->
+        <div id="t1CtrlMachine" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Mẫu chuẩn SGK (HĐ1–2, VD1, LT1 — tr. 27–28)</p>
+          <div class="preset-stack mono" id="t1MachinePresets">
+            <button type="button" class="pill active" data-num="17" data-pow="1"><span>HĐ1a (tr. 27): 17/10 = 1,7</span><span class="p-sub">10¹ → 1 chữ số</span></button>
+            <button type="button" class="pill" data-num="-34" data-pow="2"><span>HĐ1b &amp; VD1: −34/100 = −0,34</span><span class="p-sub">Số thập phân âm</span></button>
+            <button type="button" class="pill" data-num="-25" data-pow="3"><span>HĐ1c &amp; VD1: −25/1000 = −0,025</span><span class="p-sub">10³ → 3 chữ số</span></button>
+            <button type="button" class="pill" data-num="125" data-pow="1"><span>LT1a (tr. 28): 125/10 = 12,5</span><span class="p-sub">Hàng chục</span></button>
+            <button type="button" class="pill" data-num="-3" data-pow="1"><span>Số âm 1 chữ số: −3/10 = −0,3</span><span class="p-sub">Phần nguyên 0</span></button>
+          </div>
+
+          <div class="param-box mono">
+            <div class="param-top">
+              <span class="param-name">Tử số nguyên a (−9999 → 9999):</span>
+              <input type="number" id="t1NumInput" class="num-input-mini" min="-9999" max="9999" value="17" aria-label="Tử số nguyên a" />
+            </div>
+            <div class="param-top">
+              <span class="param-name">Mẫu số 10ⁿ (10¹ → 10⁴):</span>
+            </div>
+            <div class="seg-group" style="padding:2px;" id="t1PowGroup">
+              <button type="button" class="seg-btn active" data-p="1" style="padding:3px;">10 (10¹)</button>
+              <button type="button" class="seg-btn" data-p="2" style="padding:3px;">100 (10²)</button>
+            </div>
+            <div class="seg-group" id="t1PowGroup2" style="padding:2px;">
+              <button type="button" class="seg-btn" data-p="3" style="padding:3px;">1 000 (10³)</button>
+              <button type="button" class="seg-btn" data-p="4" style="padding:3px;">10 000 (10⁴)</button>
+            </div>
+            <button type="button" class="btn btn-rose btn-sm" id="t1FlipSignBtn">⇄ Đổi dấu (+ / −)</button>
+          </div>
+        </div>
+
+        <!-- SUB-MODE 1B: CONVERT ORDINARY FRACTIONS TO DECIMAL FRACTIONS -->
+        <div id="t1CtrlConvert" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Bài mẫu chuẩn SGK (Nhận xét tr. 28 &amp; Bài 7.2)</p>
+          <div class="preset-stack mono" id="t1ConvPresets">
+            <button type="button" class="pill active" data-ck="c1"><span>Bài 7.2c: −3/4 → −75/100 = −0,75</span><span class="p-sub">× 25</span></button>
+            <button type="button" class="pill" data-ck="c2"><span>Mẫu tròn 100: 7/25 → 28/100 = 0,28</span><span class="p-sub">× 4</span></button>
+            <button type="button" class="pill" data-ck="c3"><span>Bài 7.2a: −11/20 → −55/100 = −0,55</span><span class="p-sub">× 5</span></button>
+            <button type="button" class="pill" data-ck="c4"><span>Mẫu tròn 1 000: 3/8 → 375/1000 = 0,375</span><span class="p-sub">× 125</span></button>
+            <button type="button" class="pill" data-ck="c5"><span>Mẫu tròn 100: 13/50 → 26/100 = 0,26</span><span class="p-sub">× 2</span></button>
+            <button type="button" class="pill" data-ck="c6"><span>Nhận xét (tr. 28): −3/25 → −12/100 = −0,12</span><span class="p-sub">× 4</span></button>
+          </div>
+
+          <div class="callout is-indigo" style="font-size:0.75rem; margin-top:auto;">
+            <strong>Mẹo nhân ghép cặp tròn 10ⁿ:</strong><br />
+            • <strong>2 × 5 = 10</strong> ; <strong>50 × 2 = 100</strong><br />
+            • <strong>4 × 25 = 100</strong> ; <strong>20 × 5 = 100</strong><br />
+            • <strong>8 × 125 = 1 000</strong>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <!-- STAGE 1A -->
+        <div id="t1StageMachine" style="display:flex; flex-direction:column; gap:8px; flex:1; min-height:0;">
+          <div class="hero-bar mono">
+            <div class="hero-title" id="t1HeroTitle">Phân số thập phân: 17 / 10 = 1,7</div>
+            <span class="hero-pill hp-teal" id="t1HeroBadge">Số thập phân dương · 1 chữ số sau dấu phẩy</span>
+          </div>
+
+          <!-- Interactive Place-Value Machine Table -->
+          <div class="pv-machine mono" id="t1PvMachine"></div>
+
+          <!-- Visual 10x10 Grid + 3-Way Conversion Pipeline -->
+          <div class="svg-stage-wrap">
+            <svg id="t1StageSvg" class="stage-svg" viewBox="0 0 860 218" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mô hình trực quan lưới 10x10 và chuyển đổi 3 chiều"></svg>
+          </div>
+
+          <div class="callout is-teal mono" id="t1Conclusion"></div>
+        </div>
+
+        <!-- STAGE 1B -->
+        <div id="t1StageConvert" class="hidden" style="display:flex; flex-direction:column; gap:8px; flex:1; min-height:0;">
+          <div class="hero-bar mono">
+            <div class="hero-title" id="t1ConvHero">Đưa phân số thường về phân số thập phân: −3/4 = −75/100 = −0,75</div>
+            <span class="hero-pill hp-indigo" id="t1ConvBadge">Nhân cả tử và mẫu với 25</span>
+          </div>
+
+          <div class="svg-stage-wrap">
+            <svg id="t1ConvSvg" class="stage-svg" viewBox="0 0 860 285" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ nhân quy đổi phân số thường thành phân số thập phân"></svg>
+          </div>
+
+          <div class="callout is-indigo mono" id="t1ConvConclusion"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: SỐ ĐỐI & TRỤC SỐ THẬP PHÂN (HĐ3, VÍ DỤ 2, LUYỆN TẬP 2 — TR. 28–29)
+         ======================================================================= -->
+    <section id="tab2" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">1. Mẫu chuẩn SGK (HĐ3, VD2, LT2 — tr. 28–29)</p>
+          <div class="preset-stack mono" id="t2Presets">
+            <button type="button" class="pill active" data-x="1.2"><span>Mẫu 1: 1,2 và −1,2</span><span class="p-sub">Đối xứng qua O(0)</span></button>
+            <button type="button" class="pill" data-x="-0.5"><span>Mẫu 2: −0,5 và 0,5</span><span class="p-sub">Nửa đơn vị</span></button>
+            <button type="button" class="pill" data-x="2.4"><span>Mẫu 3: 2,4 và −2,4</span><span class="p-sub">Cách 0 là 2,4 đv</span></button>
+            <button type="button" class="pill" data-x="-1.75"><span>Mẫu 4: −1,75 và 1,75</span><span class="p-sub">Chia phần trăm 0,05</span></button>
+            <button type="button" class="pill" data-x="0"><span>Đặc biệt: 0 và 0</span><span class="p-sub">Số đối của 0 là 0</span></button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="param-box mono">
+          <div class="param-top">
+            <span class="param-name" style="color:var(--cobalt);">Điểm A(x) trên [−3,5 ; +3,5]:</span>
+            <span class="val-pill" id="t2XVal">1,2</span>
+          </div>
+          <input type="range" id="t2XSlider" min="-3.5" max="3.5" step="0.05" value="1.2" />
+
+          <div class="param-top" style="margin-top:3px;">
+            <span class="param-name">Độ chia thước trên trục số:</span>
+          </div>
+          <div class="seg-group" id="t2ZoomGroup">
+            <button type="button" class="seg-btn active" data-zm="0.1">Chia 0,1 (Phần mười)</button>
+            <button type="button" class="seg-btn" data-zm="0.05">Phóng đại 0,05</button>
+          </div>
+        </div>
+
+        <div class="callout is-amber" style="font-size:0.75rem; margin-top:auto;">
+          <strong>Kiểm chứng tính chất số đối (SGK tr. 28):</strong><br />
+          • Tổng hai số thập phân đối nhau luôn bằng 0: <strong>a + (−a) = 0</strong>.<br />
+          • Số đối của số đối của một số bằng chính số đó: <strong>−(−a) = a</strong>.
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar mono">
+          <div class="hero-title" id="t2HeroTitle">Số đối của 1,2 là −1,2 (Đối xứng qua gốc O(0))</div>
+          <span class="hero-pill hp-teal" id="t2HeroBadge">1,2 + (−1,2) = 0 · −(−1,2) = 1,2</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t2StageSvg" class="stage-svg" viewBox="0 0 860 295" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trục số thập phân đối xứng qua điểm 0"></svg>
+        </div>
+
+        <div class="callout is-teal mono" id="t2Conclusion"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: SO SÁNH HAI SỐ THẬP PHÂN & ỨNG DỤNG THỰC TẾ (TR. 29–30)
+         ======================================================================= -->
+    <section id="tab3" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 3">
+            <button type="button" class="seg-btn active t3-sub-btn" data-sub="cmp">3A. Máy soi từng hàng</button>
+            <button type="button" class="seg-btn t3-sub-btn" data-sub="real">3B. Nhiệt độ &amp; Độ sâu</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 3A: DIGIT-BY-DIGIT COMPARATOR -->
+        <div id="t3CtrlCmp" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Cặp số chuẩn SGK (HĐ4, VD3, LT3, Bài 7.3 — tr. 29–30)</p>
+          <div class="preset-stack mono" id="t3CmpPresets">
+            <button type="button" class="pill active" data-a="-0.2" data-b="-0.25"><span>LT3a (tr. 30): −0,2 và −0,25</span><span class="p-sub">Thêm 0 → −0,20 &gt; −0,25</span></button>
+            <button type="button" class="pill" data-a="2.15" data-b="2.135"><span>So sánh dương: 2,15 và 2,135</span><span class="p-sub">Hàng phần trăm</span></button>
+            <button type="button" class="pill" data-a="-12.4" data-b="-12.38"><span>Âm cùng phần nguyên: −12,4 và −12,38</span><span class="p-sub">−12,40 &lt; −12,38</span></button>
+            <button type="button" class="pill" data-a="0.09" data-b="0.1"><span>Bẫy chữ số: 0,09 và 0,1</span><span class="p-sub">0,09 &lt; 0,10</span></button>
+            <button type="button" class="pill" data-a="-2.99" data-b="-3.1"><span>HĐ4 &amp; VD3 (tr. 29): −2,99 và −3,1</span><span class="p-sub">−2,99 &gt; −3,1</span></button>
+          </div>
+
+          <div class="param-box mono">
+            <div class="param-top">
+              <span class="param-name" style="color:var(--cobalt);">Số thập phân A:</span>
+              <input type="text" id="t3InA" class="num-input-mini" style="width:94px;" value="-0,2" aria-label="Số thập phân A" />
+            </div>
+            <div class="param-top">
+              <span class="param-name" style="color:var(--indigo);">Số thập phân B:</span>
+              <input type="text" id="t3InB" class="num-input-mini" style="width:94px;" value="-0,25" aria-label="Số thập phân B" />
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="t3ScanBtn">▶ Quét so sánh từ trái sang phải</button>
+          </div>
+        </div>
+
+        <!-- SUB-MODE 3B: REAL-WORLD TEMPERATURE & SEA LEVEL -->
+        <div id="t3CtrlReal" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Chọn bối cảnh thực tế (Vận dụng tr. 30 &amp; Bài 7.4)</p>
+          <div class="seg-group" id="t3RealCtxGroup">
+            <button type="button" class="seg-btn active" data-rc="temp">🌡 Bộ 1: Nhiệt độ mùa đông</button>
+            <button type="button" class="seg-btn" data-rc="sea">🌊 Bộ 2: Độ sâu rãnh biển</button>
+          </div>
+
+          <div class="callout is-indigo" id="t3RealPrompt" style="font-size:0.76rem;">
+            <strong>Nhiệm vụ sắp xếp:</strong> Bấm lần lượt vào 5 thẻ số bên phải theo thứ tự <strong>từ bé đến lớn (&lt;)</strong> (từ lạnh nhất đến ấm nhất)!
+          </div>
+
+          <button type="button" class="btn btn-ghost btn-sm" id="t3ResetOrderBtn">↺ Xóa thứ tự chọn lại</button>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <!-- STAGE 3A -->
+        <div id="t3StageCmp" style="display:flex; flex-direction:column; gap:8px; flex:1; min-height:0;">
+          <div class="hero-bar mono">
+            <div class="hero-title" id="t3CmpHero">So sánh hai số thập phân: −0,2 &gt; −0,25</div>
+            <span class="hero-pill hp-indigo" id="t3CmpBadge">Cùng dấu âm: 0,20 &lt; 0,25 ⇒ −0,2 &gt; −0,25</span>
+          </div>
+
+          <!-- Digit-by-Digit Aligned Comparison Matrix -->
+          <div class="cmp-matrix-card mono" id="t3CmpMatrix"></div>
+
+          <!-- Number Line Visualization -->
+          <div class="svg-stage-wrap">
+            <svg id="t3CmpSvg" class="stage-svg" viewBox="0 0 860 185" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vị trí hai số thập phân trên trục số"></svg>
+          </div>
+
+          <div class="callout is-teal mono" id="t3CmpConclusion"></div>
+        </div>
+
+        <!-- STAGE 3B -->
+        <div id="t3StageReal" class="hidden" style="display:flex; flex-direction:column; gap:8px; flex:1; min-height:0;">
+          <div class="hero-bar mono">
+            <div class="hero-title" id="t3RealHero">Bộ 1 · Nhiệt độ mùa đông các thành phố: Sắp xếp từ bé đến lớn</div>
+            <span class="hero-pill hp-cobalt" id="t3RealBadge">Đã chọn: 0 / 5 mốc</span>
+          </div>
+
+          <!-- Interactive Ordering Strip -->
+          <div class="order-strip mono" id="t3OrderStrip"></div>
+
+          <!-- Vertical Thermometer / Ocean Depth Gauge SVG -->
+          <div class="svg-stage-wrap">
+            <svg id="t3RealSvg" class="stage-svg" viewBox="0 0 860 225" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thước đứng kiểm chứng thứ tự nhiệt độ và độ sâu"></svg>
+          </div>
+
+          <div class="callout is-indigo mono" id="t3RealConclusion"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FIXED 1-LINE FOOTER (28px) -->
+  <footer class="hpedu-footer">
+    HPEduVerse · MathLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT — ZERO EXTERNAL DEPENDENCIES · HPEDU CORE READY
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. SHARED DECIMAL HELPERS & HPEDU CORE EVENT BRIDGE
+         ===================================================================== */
+      const FILENAME = 'toan-06-kntt-b28-s01-so-thap-phan.html';
+
+      function emitCoreEvent(action, detail) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'HPEDU_SIM_EVENT',
+              module: 'MathLab',
+              lesson: 'toan-06-kntt-b28-s01',
+              payload: { action, ...detail }
+            }, '*');
+          }
+        } catch (_) {
+          /* Safe standalone fallback */
+        }
+      }
+
+      function gcd2(a, b) {
+        let x = Math.abs(Math.trunc(a));
+        let y = Math.abs(Math.trunc(b));
+        while (y !== 0) { const t = x % y; x = y; y = t; }
+        return x || 1;
+      }
+
+      function fmtInt(n) {
+        const v = Math.trunc(Number(n) || 0);
+        const absStr = String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        return v < 0 ? `−${absStr}` : absStr;
+      }
+
+      function formatDecimalFromParts(num, pow) {
+        const isNeg = num < 0;
+        const abs = Math.abs(Math.trunc(num));
+        const tenPow = Math.pow(10, pow);
+        const intPart = Math.floor(abs / tenPow);
+        const remPart = abs % tenPow;
+        const intStr = String(intPart).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        const fracStr = String(remPart).padStart(pow, '0');
+        const signStr = (isNeg && (intPart > 0 || remPart > 0)) ? '−' : '';
+        return `${signStr}${intStr},${fracStr}`;
+      }
+
+      function formatDecNum(val, fixedDecimals) {
+        const num = Number(val);
+        const isNeg = num < 0;
+        const abs = Math.abs(num);
+        const str = fixedDecimals != null
+          ? abs.toFixed(fixedDecimals)
+          : String(Math.round(abs * 10000) / 10000);
+        const parts = str.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        const joined = parts.length > 1 ? `${parts[0]},${parts[1]}` : parts[0];
+        return (isNeg && abs > 0) ? `−${joined}` : joined;
+      }
+
+      function parseVnDecimal(raw) {
+        if (typeof raw === 'number') return Number.isFinite(raw) ? raw : 0;
+        const cleaned = String(raw || '')
+          .trim()
+          .replace(/−/g, '-')
+          .replace(/\s+/g, '')
+          .replace(/,/g, '.');
+        const val = parseFloat(cleaned);
+        return Number.isFinite(val) ? Math.max(-999.999, Math.min(999.999, val)) : 0;
+      }
+
+      function clientToSvg(svgEl, cx, cy) {
+        const pt = svgEl.createSVGPoint();
+        pt.x = cx; pt.y = cy;
+        const ctm = svgEl.getScreenCTM();
+        if (!ctm) return { x: 0, y: 0 };
+        return pt.matrixTransform(ctm.inverse());
+      }
+
+      /* =====================================================================
+         1. TOP NAVIGATION TABS & GLOBAL RESET
+         ===================================================================== */
+      const TAB_IDS = ['tab1', 'tab2', 'tab3'];
+      let activeTab = 'tab1';
+
+      function stopAllTimers() {
+        if (t3.scanTimer) { clearInterval(t3.scanTimer); t3.scanTimer = null; }
+      }
+
+      function switchTab(tabId) {
+        if (!TAB_IDS.includes(tabId)) return;
+        stopAllTimers();
+        activeTab = tabId;
+
+        document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+          const on = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', String(on));
+        });
+        TAB_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+        emitCoreEvent('tab_change', { tabId });
+      }
+
+      document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* =====================================================================
+         2. TAB 1: PHÂN SỐ THẬP PHÂN & SỐ THẬP PHÂN (TR. 27–28)
+         ======================================================================= */
+      const CONV_PRESETS = {
+        c1: { title: 'Bài 7.2c (SGK tr. 30): −3/4 → −75/100 = −0,75', a: -3, b: 4, mult: 25, decFracA: -75, decFracB: 100, decStr: '−0,75', note: 'Vì 4 · 25 = 100 nên ta nhân cả tử và mẫu của −3/4 với 25 để được phân số thập phân −75/100 = −0,75.' },
+        c2: { title: 'Đưa về mẫu 100: 7/25 → 28/100 = 0,28', a: 7, b: 25, mult: 4, decFracA: 28, decFracB: 100, decStr: '0,28', note: 'Vì 25 · 4 = 100 nên ta nhân cả tử và mẫu của 7/25 với 4 để được phân số thập phân 28/100 = 0,28.' },
+        c3: { title: 'Bài 7.2a (SGK tr. 30): −11/20 → −55/100 = −0,55', a: -11, b: 20, mult: 5, decFracA: -55, decFracB: 100, decStr: '−0,55', note: 'Vì 20 · 5 = 100 nên ta nhân cả tử và mẫu của −11/20 với 5 để được phân số thập phân −55/100 = −0,55.' },
+        c4: { title: 'Đưa về mẫu 1 000: 3/8 → 375/1000 = 0,375', a: 3, b: 8, mult: 125, decFracA: 375, decFracB: 1000, decStr: '0,375', note: 'Vì 8 · 125 = 1 000 nên ta nhân cả tử và mẫu của 3/8 với 125 để được phân số thập phân 375/1000 = 0,375.' },
+        c5: { title: 'Đưa về mẫu 100: 13/50 → 26/100 = 0,26', a: 13, b: 50, mult: 2, decFracA: 26, decFracB: 100, decStr: '0,26', note: 'Vì 50 · 2 = 100 nên ta nhân cả tử và mẫu của 13/50 với 2 để được phân số thập phân 26/100 = 0,26.' },
+        c6: { title: 'Nhận xét (SGK tr. 28): −3/25 → −12/100 = −0,12', a: -3, b: 25, mult: 4, decFracA: -12, decFracB: 100, decStr: '−0,12', note: 'Vì 25 · 4 = 100 nên nhân cả tử và mẫu với 4 ta được phân số thập phân −12/100 = −0,12.' }
+      };
+
+      const t1 = {
+        sub: 'machine',       // 'machine' | 'convert'
+        num: 17,              // -9999..9999
+        pow: 1,               // 1..4
+        convKey: 'c1'
+      };
+
+      function renderT1() {
+        document.querySelectorAll('.t1-sub-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.sub === t1.sub));
+        document.getElementById('t1CtrlMachine').classList.toggle('hidden', t1.sub !== 'machine');
+        document.getElementById('t1StageMachine').classList.toggle('hidden', t1.sub !== 'machine');
+        document.getElementById('t1CtrlConvert').classList.toggle('hidden', t1.sub !== 'convert');
+        document.getElementById('t1StageConvert').classList.toggle('hidden', t1.sub !== 'convert');
+
+        if (t1.sub === 'machine') renderT1Machine();
+        else renderT1Convert();
+      }
+
+      function adjustPlaceDigit(placeDeltaPow, stepDir) {
+        const sign = t1.num < 0 ? -1 : 1;
+        const abs = Math.abs(t1.num);
+        const nextAbs = Math.max(0, Math.min(9999, abs + stepDir * placeDeltaPow));
+        t1.num = nextAbs === 0 ? 0 : sign * nextAbs;
+        renderT1Machine();
+      }
+
+      function renderT1Machine() {
+        const { num, pow } = t1;
+        const tenPow = Math.pow(10, pow);
+        const decStr = formatDecimalFromParts(num, pow);
+        const isNeg = num < 0;
+        const abs = Math.abs(num);
+
+        document.getElementById('t1NumInput').value = String(num);
+        document.querySelectorAll('#t1PowGroup .seg-btn, #t1PowGroup2 .seg-btn').forEach((b) => {
+          b.classList.toggle('active', Number(b.dataset.p) === pow);
+        });
+        document.querySelectorAll('#t1MachinePresets .pill').forEach((p) => {
+          p.classList.toggle('active', Number(p.dataset.num) === num && Number(p.dataset.pow) === pow);
+        });
+
+        const g = num === 0 ? tenPow : gcd2(abs, tenPow);
+        const simpNum = num / g;
+        const simpDen = tenPow / g;
+        const hasSimp = g > 1 && num !== 0;
+
+        document.getElementById('t1HeroTitle').innerHTML = `Phân số thập phân: <span style="color:var(--indigo);">${fmtInt(num)} / ${fmtInt(tenPow)}</span> = <span style="color:var(--teal-dark);">${decStr}</span>`;
+        const hBadge = document.getElementById('t1HeroBadge');
+        hBadge.className = `hero-pill ${isNeg ? 'hp-rose' : 'hp-teal'}`;
+        hBadge.textContent = `${isNeg ? 'Số thập phân âm' : (num === 0 ? 'Bằng 0' : 'Số thập phân dương')} · ${pow} chữ số thập phân`;
+
+        // Extract individual place digits
+        const intPart = Math.floor(abs / tenPow);
+        const fracPart = abs % tenPow;
+        const dHund = Math.floor(intPart / 100) % 10;
+        const dTens = Math.floor(intPart / 10) % 10;
+        const dOnes = intPart % 10;
+
+        const fracDigitsStr = String(fracPart).padStart(pow, '0');
+        const f1 = pow >= 1 ? fracDigitsStr[0] : '0';
+        const f2 = pow >= 2 ? fracDigitsStr[1] : '0';
+        const f3 = pow >= 3 ? fracDigitsStr[2] : '0';
+        const f4 = pow >= 4 ? fracDigitsStr[3] : '0';
+
+        const signDisplay = isNeg ? '−' : '+';
+
+        function digitCellHtml(placeName, digitVal, powLbl, isInt, isDim, deltaUnits) {
+          const cls = (isInt ? 'is-int' : 'is-frac') + (isDim ? ' is-dim' : '');
+          return `
+            <div class="pv-cell ${cls}">
+              <span class="pv-place-lbl">${placeName}</span>
+              <div class="pv-digit-row">
+                <button type="button" class="pv-step-btn" data-delta="${deltaUnits}" data-dir="-1" title="Giảm 1">▼</button>
+                <span class="pv-digit-box">${digitVal}</span>
+                <button type="button" class="pv-step-btn" data-delta="${deltaUnits}" data-dir="1" title="Tăng 1">▲</button>
+              </div>
+              <span class="pv-pow-lbl">${powLbl}</span>
+            </div>
+          `;
+        }
+
+        document.getElementById('t1PvMachine').innerHTML = `
+          <div class="pv-grid">
+            <div></div>
+            <div class="pv-group-hdr pv-grp-int">Phần nguyên (bên trái dấu phẩy)</div>
+            <div></div>
+            <div class="pv-group-hdr pv-grp-frac">Phần thập phân (bên phải dấu phẩy)</div>
+
+            <div class="pv-cell is-sign ${isNeg ? 'is-neg' : ''}" id="t1SignCell" title="Bấm để đổi dấu +/−">
+              <span class="pv-place-lbl">Dấu</span>
+              <span class="pv-digit-box" style="color:${isNeg ? 'var(--rose)' : 'var(--cobalt)'};">${signDisplay}</span>
+              <span class="pv-pow-lbl">${isNeg ? 'Âm' : 'Dương'}</span>
+            </div>
+
+            ${digitCellHtml('Hàng trăm', intPart >= 100 ? dHund : '0', '100', true, intPart < 100, 100 * tenPow)}
+            ${digitCellHtml('Hàng chục', intPart >= 10 ? dTens : '0', '10', true, intPart < 10, 10 * tenPow)}
+            ${digitCellHtml('Hàng đơn vị', dOnes, '1', true, false, tenPow)}
+
+            <div class="pv-comma-col">,</div>
+
+            ${digitCellHtml('Phần mười', f1, '1/10', false, false, Math.pow(10, pow - 1))}
+            ${digitCellHtml('Phần trăm', f2, '1/100', false, pow < 2, pow >= 2 ? Math.pow(10, pow - 2) : 1)}
+            ${digitCellHtml('Phần nghìn', f3, '1/1000', false, pow < 3, pow >= 3 ? Math.pow(10, pow - 3) : 1)}
+            ${digitCellHtml('Chục nghìn', f4, '1/10000', false, pow < 4, 1)}
+          </div>
+        `;
+
+        document.getElementById('t1SignCell').addEventListener('click', () => {
+          t1.num = -t1.num;
+          renderT1Machine();
+        });
+        document.querySelectorAll('#t1PvMachine .pv-step-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const delta = Number(btn.dataset.delta);
+            const dir = Number(btn.dataset.dir);
+            adjustPlaceDigit(delta, dir);
+          });
+        });
+
+        renderT1MachineSvg(num, pow, tenPow, decStr, intPart, fracPart, simpNum, simpDen);
+
+        const simpNote = hasSimp ? ` (rút gọn tối giản = <strong>${fmtInt(simpNum)}/${simpDen}</strong>)` : '';
+        document.getElementById('t1Conclusion').innerHTML = `<strong>Quy tắc chuyển đổi (SGK tr. 27–28):</strong> Mẫu số <strong>${fmtInt(tenPow)} = 10<sup>${pow}</sup></strong> có đúng <strong>${pow} chữ số 0</strong> nên phần thập phân của <strong>${decStr}</strong> có đúng <strong>${pow} chữ số</strong>${simpNote}.`;
+      }
+
+      function renderT1MachineSvg(num, pow, tenPow, decStr, intPart, fracPart, simpNum, simpDen) {
+        const isNeg = num < 0;
+        const fillCol = isNeg ? '#E11D48' : '#0D9488';
+        const softCol = isNeg ? '#FFF1F2' : '#F0FDFA';
+
+        let svg = `<rect x="4" y="4" width="852" height="210" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        // Left: 10×10 Hundredths Grid (100 cells = 1 whole unit, shading columns of 1/10 and cells of 1/100)
+        const gx = 34, gy = 38, gSize = 150, cell = 15;
+        const hundredthsCount = Math.round((fracPart / tenPow) * 100);
+
+        svg += `
+          <text x="${gx + gSize / 2}" y="24" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800" font-family="monospace">
+            Lưới 10×10: ${hundredthsCount}/100 ô đơn vị
+          </text>
+          <rect x="${gx}" y="${gy}" width="${gSize}" height="${gSize}" fill="${softCol}" stroke="#475569" stroke-width="1.6" />
+        `;
+
+        for (let i = 0; i < 100; i++) {
+          const col = Math.floor(i / 10);
+          const row = i % 10;
+          const cx = gx + col * cell;
+          const cy = gy + row * cell;
+          if (i < hundredthsCount) {
+            svg += `<rect x="${cx}" y="${cy}" width="${cell}" height="${cell}" fill="${fillCol}" />`;
+          }
+          svg += `<rect x="${cx}" y="${cy}" width="${cell}" height="${cell}" fill="none" stroke="${i < hundredthsCount ? '#FFFFFF' : '#CBD5E1'}" stroke-width="0.9" />`;
+        }
+
+        // Bold column dividers highlighting 1/10 strips
+        for (let c = 1; c < 10; c++) {
+          svg += `<line x1="${gx + c * cell}" y1="${gy}" x2="${gx + c * cell}" y2="${gy + gSize}" stroke="#64748B" stroke-width="0.9" opacity="0.45" />`;
+        }
+
+        // Right: 3-Way Conversion Pipeline Cards
+        const rx = 222;
+        svg += `
+          <rect x="${rx}" y="24" width="612" height="170" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" />
+          <text x="${rx + 306}" y="48" text-anchor="middle" fill="#1D4ED8" font-size="12.5" font-weight="800" font-family="monospace">
+            KHUNG CHUYỂN ĐỔI 3 CHIỀU: PHÂN SỐ THẬP PHÂN ↔ SỐ THẬP PHÂN ↔ PHÂN SỐ TỐI GIẢN
+          </text>
+
+          <!-- Card 1: Decimal Fraction -->
+          <rect x="${rx + 22}" y="66" width="174" height="72" rx="8" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.8" />
+          <text x="${rx + 109}" y="88" text-anchor="middle" fill="#4338CA" font-size="10.5" font-weight="800" font-family="monospace">Phân số thập phân</text>
+          <text x="${rx + 109}" y="120" text-anchor="middle" fill="#0F172A" font-size="18" font-weight="800" font-family="monospace">${fmtInt(num)} / ${fmtInt(tenPow)}</text>
+
+          <text x="${rx + 220}" y="108" text-anchor="middle" fill="#0D9488" font-size="22" font-weight="800" font-family="monospace">⇄</text>
+
+          <!-- Card 2: Decimal Number -->
+          <rect x="${rx + 244}" y="66" width="168" height="72" rx="8" fill="${softCol}" stroke="${fillCol}" stroke-width="2" />
+          <text x="${rx + 328}" y="88" text-anchor="middle" fill="${fillCol}" font-size="10.5" font-weight="800" font-family="monospace">Số thập phân</text>
+          <text x="${rx + 328}" y="120" text-anchor="middle" fill="${fillCol}" font-size="20" font-weight="800" font-family="monospace">${decStr}</text>
+
+          <text x="${rx + 424}" y="108" text-anchor="middle" fill="#D97706" font-size="18" font-weight="800" font-family="monospace">=</text>
+
+          <!-- Card 3: Simplified Fraction -->
+          <rect x="${rx + 438}" y="66" width="152" height="72" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" />
+          <text x="${rx + 514}" y="88" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="800" font-family="monospace">Phân số tối giản</text>
+          <text x="${rx + 514}" y="120" text-anchor="middle" fill="#0F172A" font-size="18" font-weight="800" font-family="monospace">${fmtInt(simpNum)} / ${simpDen}</text>
+
+          <text x="${rx + 306}" y="170" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700" font-family="monospace">
+            Phần nguyên = ${isNeg && intPart > 0 ? `−${intPart}` : intPart}  ·  Phần thập phân có ${pow} chữ số (mẫu số 10^${pow} = ${fmtInt(tenPow)})
+          </text>
+        `;
+
+        t1StageSvg.innerHTML = svg;
+      }
+
+      /* Mode 1B: Convert Ordinary Fraction to Decimal Fraction */
+      function renderT1Convert() {
+        const cfg = CONV_PRESETS[t1.convKey];
+        document.querySelectorAll('#t1ConvPresets .pill').forEach((p) => p.classList.toggle('active', p.dataset.ck === t1.convKey));
+
+        document.getElementById('t1ConvHero').textContent = cfg.title;
+        document.getElementById('t1ConvBadge').textContent = `Nhân cả tử & mẫu với ${cfg.mult}`;
+
+        const svg = `
+          <rect x="4" y="4" width="852" height="277" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <text x="430" y="42" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800" font-family="monospace">
+            QUY TRÌNH ĐƯA PHÂN SỐ THƯỜNG VỀ PHÂN SỐ THẬP PHÂN → SỐ THẬP PHÂN
+          </text>
+
+          <rect x="44" y="84" width="200" height="126" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2" />
+          <text x="144" y="112" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="monospace">1. Phân số đã cho</text>
+          <text x="144" y="158" text-anchor="middle" fill="#0F172A" font-size="26" font-weight="800" font-family="monospace">${fmtInt(cfg.a)} / ${cfg.b}</text>
+
+          <text x="278" y="142" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="800" font-family="monospace">× ${cfg.mult}</text>
+          <text x="278" y="164" text-anchor="middle" fill="#1D4ED8" font-size="22" font-weight="800" font-family="monospace">→</text>
+
+          <rect x="312" y="84" width="236" height="126" rx="12" fill="#EEF2FF" stroke="#4338CA" stroke-width="2" />
+          <text x="430" y="112" text-anchor="middle" fill="#3730A3" font-size="12" font-weight="800" font-family="monospace">2. Phân số thập phân</text>
+          <text x="430" y="158" text-anchor="middle" fill="#4338CA" font-size="25" font-weight="800" font-family="monospace">${fmtInt(cfg.decFracA)} / ${fmtInt(cfg.decFracB)}</text>
+
+          <text x="582" y="158" text-anchor="middle" fill="#0D9488" font-size="24" font-weight="800" font-family="monospace">→</text>
+
+          <rect x="616" y="84" width="200" height="126" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.4" />
+          <text x="716" y="112" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="800" font-family="monospace">3. Số thập phân</text>
+          <text x="716" y="158" text-anchor="middle" fill="#0F766E" font-size="28" font-weight="800" font-family="monospace">${cfg.decStr}</text>
+
+          <rect x="130" y="230" width="600" height="30" rx="15" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3" />
+          <text x="430" y="249" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800" font-family="monospace">
+            Mẫu số ${fmtInt(cfg.decFracB)} có ${String(cfg.decFracB).length - 1} chữ số 0 ⇒ Phần thập phân có đúng ${String(cfg.decFracB).length - 1} chữ số!
+          </text>
+        `;
+
+        document.getElementById('t1ConvSvg').innerHTML = svg;
+        document.getElementById('t1ConvConclusion').innerHTML = `<strong>Giải thích:</strong> ${cfg.note}`;
+      }
+
+      // Bind Tab 1 Events
+      document.querySelectorAll('.t1-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.sub = btn.dataset.sub; renderT1(); });
+      });
+      document.querySelectorAll('#t1MachinePresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t1.num = Number(btn.dataset.num);
+          t1.pow = Number(btn.dataset.pow);
+          renderT1Machine();
+        });
+      });
+      document.getElementById('t1NumInput').addEventListener('change', (e) => {
+        const v = Math.max(-9999, Math.min(9999, Math.trunc(Number(e.target.value) || 0)));
+        t1.num = v;
+        renderT1Machine();
+      });
+      document.querySelectorAll('#t1PowGroup .seg-btn, #t1PowGroup2 .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.pow = Number(btn.dataset.p); renderT1Machine(); });
+      });
+      document.getElementById('t1FlipSignBtn').addEventListener('click', () => {
+        t1.num = -t1.num;
+        renderT1Machine();
+      });
+      document.querySelectorAll('#t1ConvPresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.convKey = btn.dataset.ck; renderT1Convert(); });
+      });
+
+      /* =====================================================================
+         3. TAB 2: SỐ ĐỐI & TRỤC SỐ THẬP PHÂN ([-3,5 ; +3,5])
+         ======================================================================= */
+      const t2 = {
+        x: 1.2,
+        zoomStep: 0.1,      // 0.1 | 0.05
+        dragging: false
+      };
+
+      const t2StageSvg = document.getElementById('t2StageSvg');
+
+      function renderT2() {
+        const x = Math.round(t2.x * 100) / 100;
+        t2.x = x;
+        const oppX = -x;
+        const xStr = formatDecNum(x);
+        const oppStr = formatDecNum(oppX);
+
+        document.getElementById('t2XVal').textContent = xStr;
+        document.getElementById('t2XSlider').value = String(x);
+        document.querySelectorAll('#t2Presets .pill').forEach((p) => {
+          p.classList.toggle('active', Math.abs(Number(p.dataset.x) - x) < 0.001);
+        });
+        document.querySelectorAll('#t2ZoomGroup .seg-btn').forEach((b) => {
+          b.classList.toggle('active', Number(b.dataset.zm) === t2.zoomStep);
+        });
+
+        document.getElementById('t2HeroTitle').innerHTML = `Số đối của <span style="color:var(--cobalt);">${xStr}</span> là <span style="color:var(--rose);">${oppStr}</span> (Đối xứng qua gốc O(0))`;
+        document.getElementById('t2HeroBadge').textContent = `${xStr} + (${oppStr}) = 0 · −(−${formatDecNum(Math.abs(x))}) = ${formatDecNum(Math.abs(x))}`;
+
+        // Render Number Line SVG on [-3.5 ; +3.5]
+        const bound = 3.5;
+        const xMin = 56, xMax = 804, yAxis = 176;
+        const vToX = (v) => xMin + ((v + bound) / (2 * bound)) * (xMax - xMin);
+        const x0 = vToX(0);
+        const pxA = vToX(x);
+        const pxOpp = vToX(oppX);
+
+        let svg = `
+          <defs>
+            <marker id="arrDec28" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+            </marker>
+          </defs>
+          <rect x="4" y="4" width="852" height="287" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <rect x="12" y="12" width="${(x0 - 12).toFixed(1)}" height="271" rx="7" fill="#FFF1F2" fill-opacity="0.45" />
+          <rect x="${x0.toFixed(1)}" y="12" width="${(848 - x0).toFixed(1)}" height="271" rx="7" fill="#EFF6FF" fill-opacity="0.45" />
+
+          <text x="26" y="34" fill="#E11D48" font-size="11.5" font-weight="800" font-family="monospace">← Miền số thập phân âm (&lt; 0)</text>
+          <text x="834" y="34" text-anchor="end" fill="#1D4ED8" font-size="11.5" font-weight="800" font-family="monospace">Miền số thập phân dương (&gt; 0) →</text>
+
+          <line x1="${x0}" y1="42" x2="${x0}" y2="256" stroke="#D97706" stroke-width="2.2" stroke-dasharray="6 4" />
+          <line x1="26" y1="${yAxis}" x2="834" y2="${yAxis}" stroke="#334155" stroke-width="2.8" marker-end="url(#arrDec28)" />
+        `;
+
+        const totalTicks = Math.round((2 * bound) / t2.zoomStep);
+        for (let i = 0; i <= totalTicks; i++) {
+          const v = Math.round((-bound + i * t2.zoomStep) * 100) / 100;
+          const tx = vToX(v);
+          const isInt = Math.abs(v - Math.round(v)) < 0.001;
+          const isHalf = !isInt && Math.abs(Math.abs(v * 10) % 5) < 0.01;
+          const isZ = isInt && Math.round(v) === 0;
+          const tickH = isZ ? 14 : (isInt ? 10 : (isHalf ? 7 : 4));
+
+          svg += `<line x1="${tx.toFixed(1)}" y1="${yAxis - tickH}" x2="${tx.toFixed(1)}" y2="${yAxis + tickH}" stroke="${isZ ? '#D97706' : (isInt ? '#0F172A' : '#94A3B8')}" stroke-width="${isZ ? 3 : (isInt ? 2 : 1)}" />`;
+          if (isInt) {
+            svg += `<text x="${tx.toFixed(1)}" y="${yAxis + 28}" text-anchor="middle" fill="${isZ ? '#B45309' : '#0F172A'}" font-size="${isZ ? 13 : 12}" font-weight="800" font-family="monospace">${isZ ? 'O (0)' : fmtInt(Math.round(v))}</text>`;
+          }
+        }
+
+        if (Math.abs(x) > 0.001) {
+          const distStr = formatDecNum(Math.abs(x));
+          const xl = Math.min(pxA, pxOpp), xr = Math.max(pxA, pxOpp);
+
+          svg += `
+            <path d="M ${pxA.toFixed(1)} ${yAxis - 12} Q ${x0} 52 ${pxOpp.toFixed(1)} ${yAxis - 12}" fill="none" stroke="#4338CA" stroke-width="2.4" stroke-dasharray="6 4" />
+
+            <path d="M ${xl.toFixed(1)} 214 L ${xl.toFixed(1)} 224 L ${x0} 224 L ${x0} 214" fill="none" stroke="#E11D48" stroke-width="1.8" />
+            <text x="${((xl + x0) / 2).toFixed(1)}" y="239" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="800" font-family="monospace">Cách O: ${distStr} đv</text>
+
+            <path d="M ${x0} 214 L ${x0} 224 L ${xr.toFixed(1)} 224 L ${xr.toFixed(1)} 214" fill="none" stroke="#1D4ED8" stroke-width="1.8" />
+            <text x="${((x0 + xr) / 2).toFixed(1)}" y="239" text-anchor="middle" fill="#1D4ED8" font-size="10.5" font-weight="800" font-family="monospace">Cách O: ${distStr} đv</text>
+
+            <circle cx="${pxOpp.toFixed(1)}" cy="${yAxis}" r="8" fill="#E11D48" stroke="#FFFFFF" stroke-width="2.2" />
+            <rect x="${(pxOpp - 44).toFixed(1)}" y="${yAxis - 46}" width="88" height="24" rx="12" fill="#E11D48" />
+            <text x="${pxOpp.toFixed(1)}" y="${yAxis - 30.5}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="monospace">A'(${oppStr})</text>
+
+            <g id="t2HandleA" style="cursor:grab;">
+              <circle cx="${pxA.toFixed(1)}" cy="${yAxis}" r="16" fill="transparent" />
+              <circle cx="${pxA.toFixed(1)}" cy="${yAxis}" r="9" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.4" />
+              <rect x="${(pxA - 44).toFixed(1)}" y="${yAxis - 46}" width="88" height="24" rx="12" fill="#1D4ED8" />
+              <text x="${pxA.toFixed(1)}" y="${yAxis - 30.5}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="monospace">A(${xStr})</text>
+            </g>
+          `;
+        } else {
+          svg += `
+            <circle cx="${x0}" cy="${yAxis}" r="9.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2.4" />
+            <rect x="${x0 - 70}" y="${yAxis - 48}" width="140" height="24" rx="12" fill="#D97706" />
+            <text x="${x0}" y="${yAxis - 32.5}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="monospace">Số đối của 0 là 0</text>
+          `;
+        }
+
+        t2StageSvg.innerHTML = svg;
+
+        const hA = document.getElementById('t2HandleA');
+        if (hA) {
+          hA.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            t2.dragging = true;
+            try { t2StageSvg.setPointerCapture(e.pointerId); } catch (_) {}
+          });
+        }
+
+        document.getElementById('t2Conclusion').innerHTML = `<strong>Kết luận (HĐ3 &amp; Ví dụ 2, tr. 28–29):</strong> Trên trục số, điểm <strong>A(${xStr})</strong> và điểm đối xứng <strong>A'(${oppStr})</strong> nằm về hai phía của gốc <strong>O(0)</strong> và cách đều O một khoảng bằng <strong>${formatDecNum(Math.abs(x))} đơn vị</strong> ⇒ <strong>${xStr} + (${oppStr}) = 0</strong> và <strong>−(${oppStr}) = ${xStr}</strong>.`;
+      }
+
+      t2StageSvg.addEventListener('pointermove', (e) => {
+        if (!t2.dragging) return;
+        const pt = clientToSvg(t2StageSvg, e.clientX, e.clientY);
+        const frac = (pt.x - 56) / (804 - 56);
+        const raw = -3.5 + frac * 7;
+        const snapped = Math.round(raw / t2.zoomStep) * t2.zoomStep;
+        t2.x = Math.max(-3.5, Math.min(3.5, Math.round(snapped * 100) / 100));
+        renderT2();
+      });
+      function stopT2Drag(e) {
+        if (!t2.dragging) return;
+        t2.dragging = false;
+        try { if (e && e.pointerId != null) t2StageSvg.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      t2StageSvg.addEventListener('pointerup', stopT2Drag);
+      t2StageSvg.addEventListener('pointercancel', stopT2Drag);
+
+      // Bind Tab 2 Events
+      document.querySelectorAll('#t2Presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t2.x = Number(btn.dataset.x); renderT2(); });
+      });
+      document.getElementById('t2XSlider').addEventListener('input', (e) => { t2.x = Number(e.target.value); renderT2(); });
+      document.querySelectorAll('#t2ZoomGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t2.zoomStep = Number(btn.dataset.zm); renderT2(); });
+      });
+
+      /* =====================================================================
+         4. TAB 3: SO SÁNH HAI SỐ THẬP PHÂN & ỨNG DỤNG THỰC TẾ (TR. 29–30)
+         ======================================================================= */
+      const REAL_CONTEXTS = {
+        temp: {
+          title: 'Bộ 1 · Nhiệt độ mùa đông các thành phố: Sắp xếp từ bé đến lớn (lạnh nhất → ấm nhất)',
+          items: [
+            { id: 't1', label: '−3,4°C', val: -3.4, short: '−3,4°C' },
+            { id: 't2', label: '−1,5°C', val: -1.5, short: '−1,5°C' },
+            { id: 't3', label: '−0,8°C', val: -0.8, short: '−0,8°C' },
+            { id: 't4', label: '+12,5°C', val: 12.5, short: '+12,5°C' },
+            { id: 't5', label: '−4,2°C', val: -4.2, short: '−4,2°C' }
+          ],
+          note: '<strong>Giải đáp chuẩn:</strong> Vì <strong>−4,2 &lt; −3,4 &lt; −1,5 &lt; −0,8 &lt; +12,5</strong> nên thứ tự tăng dần nhiệt độ là: <strong>−4,2°C &lt; −3,4°C &lt; −1,5°C &lt; −0,8°C &lt; +12,5°C</strong>.'
+        },
+        sea: {
+          title: 'Bộ 2 · Độ sâu rãnh biển & mực nước: Sắp xếp từ bé đến lớn (sâu nhất → cao nhất)',
+          items: [
+            { id: 's1', label: '−15,2 m', val: -15.2, short: '−15,2 m' },
+            { id: 's2', label: '−12,4 m', val: -12.4, short: '−12,4 m' },
+            { id: 's3', label: '−0,75 m', val: -0.75, short: '−0,75 m' },
+            { id: 's4', label: '+2,4 m', val: 2.4, short: '+2,4 m' },
+            { id: 's5', label: '−15,08 m', val: -15.08, short: '−15,08 m' }
+          ],
+          note: '<strong>Giải đáp chuẩn:</strong> So sánh kỹ hàng phần mười của −15,20 và −15,08: vì 15,20 &gt; 15,08 nên <strong>−15,2 m &lt; −15,08 m &lt; −12,4 m &lt; −0,75 m &lt; +2,4 m</strong>.'
+        }
+      };
+
+      const t3 = {
+        sub: 'cmp',           // 'cmp' | 'real'
+        a: -0.2,
+        b: -0.25,
+        scanCol: null,
+        scanTimer: null,
+        realCtx: 'temp',
+        pickedReal: []
+      };
+
+      function renderT3() {
+        document.querySelectorAll('.t3-sub-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.sub === t3.sub));
+        document.getElementById('t3CtrlCmp').classList.toggle('hidden', t3.sub !== 'cmp');
+        document.getElementById('t3StageCmp').classList.toggle('hidden', t3.sub !== 'cmp');
+        document.getElementById('t3CtrlReal').classList.toggle('hidden', t3.sub !== 'real');
+        document.getElementById('t3StageReal').classList.toggle('hidden', t3.sub !== 'real');
+
+        if (t3.sub === 'cmp') renderT3Cmp();
+        else renderT3Real();
+      }
+
+      function decomposeForTable(val, fracLen) {
+        const isNeg = val < 0;
+        const abs = Math.abs(val);
+        const factor = Math.pow(10, fracLen);
+        const scaled = Math.round(abs * factor);
+        const intPart = Math.floor(scaled / factor);
+        const fracPart = scaled % factor;
+        const dHund = Math.floor(intPart / 100) % 10;
+        const dTens = Math.floor(intPart / 10) % 10;
+        const dOnes = intPart % 10;
+        const fStr = fracLen > 0 ? String(fracPart).padStart(fracLen, '0') : '';
+        return {
+          isNeg,
+          intPart,
+          cols: [
+            intPart >= 100 ? String(dHund) : '0',
+            intPart >= 10 ? String(dTens) : '0',
+            String(dOnes),
+            fracLen >= 1 ? fStr[0] : '0',
+            fracLen >= 2 ? fStr[1] : '0',
+            fracLen >= 3 ? fStr[2] : '0'
+          ]
+        };
+      }
+
+      function getFracPlacesCount(val) {
+        const s = String(Math.round(Math.abs(val) * 1000) / 1000);
+        const parts = s.split('.');
+        return parts.length > 1 ? parts[1].length : 0;
+      }
+
+      function renderT3Cmp() {
+        const a = Math.round(t3.a * 1000) / 1000;
+        const b = Math.round(t3.b * 1000) / 1000;
+        t3.a = a; t3.b = b;
+
+        document.getElementById('t3InA').value = formatDecNum(a);
+        document.getElementById('t3InB').value = formatDecNum(b);
+        document.querySelectorAll('#t3CmpPresets .pill').forEach((p) => {
+          p.classList.toggle('active', Math.abs(Number(p.dataset.a) - a) < 0.0001 && Math.abs(Number(p.dataset.b) - b) < 0.0001);
+        });
+
+        const sym = a < b ? '<' : (a > b ? '>' : '=');
+        const aStr = formatDecNum(a);
+        const bStr = formatDecNum(b);
+
+        document.getElementById('t3CmpHero').innerHTML = `So sánh hai số thập phân: <span style="color:var(--cobalt);">${aStr}</span> &nbsp;<span style="color:var(--teal-dark); font-size:1.15rem;">${sym}</span>&nbsp; <span style="color:var(--indigo);">${bStr}</span>`;
+
+        const badge = document.getElementById('t3CmpBadge');
+        if (sym === '=') {
+          badge.className = 'hero-pill hp-teal';
+          badge.textContent = `Hai số bằng nhau (${aStr} = ${bStr})`;
+        } else if (a < 0 && b < 0) {
+          badge.className = 'hero-pill hp-indigo';
+          badge.textContent = `Cùng dấu âm: ${formatDecNum(Math.abs(a))} ${Math.abs(a) < Math.abs(b) ? '<' : '>'} ${formatDecNum(Math.abs(b))} ⇒ ${aStr} ${sym} ${bStr}`;
+        } else if (a * b < 0) {
+          badge.className = 'hero-pill hp-amber';
+          badge.textContent = 'Khác dấu: Số âm luôn nhỏ hơn số dương';
+        } else {
+          badge.className = 'hero-pill hp-teal';
+          badge.textContent = 'So sánh từng hàng từ trái sang phải';
+        }
+
+        const origDecA = getFracPlacesCount(a);
+        const origDecB = getFracPlacesCount(b);
+        const maxDec = Math.max(1, origDecA, origDecB);
+        const decA = decomposeForTable(a, maxDec);
+        const decB = decomposeForTable(b, maxDec);
+
+        let pivotCol = -1;
+        if ((a >= 0 && b >= 0) || (a < 0 && b < 0)) {
+          for (let c = 0; c < 6; c++) {
+            if (decA.cols[c] !== decB.cols[c]) {
+              pivotCol = c;
+              break;
+            }
+          }
+        }
+
+        const headers = ['Hàng trăm', 'Hàng chục', 'Đơn vị', ',', 'Phần 10', 'Phần 100', 'Phần 1000'];
+        const colIdxMap = [0, 1, 2, -1, 3, 4, 5];
+
+        function renderRowCells(decObj, origDecPlaces) {
+          return colIdxMap.map((cIdx) => {
+            if (cIdx === -1) return `<td class="col-comma">,</td>`;
+            const fracPos = cIdx - 2;
+            const isPad = fracPos > origDecPlaces && fracPos <= maxDec;
+            const isPivot = (t3.scanCol === null || t3.scanCol >= cIdx) && pivotCol === cIdx;
+            const isScan = t3.scanCol === cIdx;
+            const cls = (isPivot ? 'is-pivot ' : '') + (isScan ? 'is-scan ' : '') + (isPad ? 'is-pad' : '');
+            return `<td class="${cls}">${decObj.cols[cIdx]}</td>`;
+          }).join('');
+        }
+
+        document.getElementById('t3CmpMatrix').innerHTML = `
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Số thập phân</th>
+                ${headers.map((h) => `<th>${h}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-lbl" style="color:var(--cobalt);">A = ${aStr}</td>
+                ${renderRowCells(decA, origDecA)}
+              </tr>
+              <tr>
+                <td class="col-lbl" style="color:var(--indigo);">B = ${bStr}</td>
+                ${renderRowCells(decB, origDecB)}
+              </tr>
+            </tbody>
+          </table>
+        `;
+
+        // Number Line SVG (860 × 185)
+        const maxAbs = Math.max(4, Math.ceil(Math.max(Math.abs(a), Math.abs(b))) + 1);
+        const xMin = 56, xMax = 804, yAxis = 120;
+        const vToX = (v) => xMin + ((v + maxAbs) / (2 * maxAbs)) * (xMax - xMin);
+        const x0 = vToX(0), xA = vToX(a), xB = vToX(b);
+
+        const svg = `
+          <rect x="4" y="4" width="852" height="177" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <line x1="26" y1="${yAxis}" x2="834" y2="${yAxis}" stroke="#334155" stroke-width="2.5" />
+          <line x1="${x0}" y1="24" x2="${x0}" y2="160" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 3" />
+          <text x="${x0}" y="148" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="800" font-family="monospace">0</text>
+
+          <circle cx="${xA.toFixed(1)}" cy="${yAxis}" r="7.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2" />
+          <rect x="${(xA - 44).toFixed(1)}" y="32" width="88" height="22" rx="11" fill="#1D4ED8" />
+          <text x="${xA.toFixed(1)}" y="47" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="monospace">A = ${aStr}</text>
+
+          <circle cx="${xB.toFixed(1)}" cy="${yAxis}" r="7.5" fill="#4338CA" stroke="#FFFFFF" stroke-width="2" />
+          <rect x="${(xB - 44).toFixed(1)}" y="62" width="88" height="22" rx="11" fill="#4338CA" />
+          <text x="${xB.toFixed(1)}" y="77" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="monospace">B = ${bStr}</text>
+        `;
+        document.getElementById('t3CmpSvg').innerHTML = svg;
+
+        const concl = document.getElementById('t3CmpConclusion');
+        if (sym === '=') {
+          concl.className = 'callout is-teal mono';
+          concl.innerHTML = `<strong>Bằng nhau (Chú ý tr. 29):</strong> Viết thêm chữ số 0 vào bên phải phần thập phân không làm thay đổi giá trị nên <strong>${aStr} = ${bStr}</strong>.`;
+        } else if (a < 0 && b < 0) {
+          const absA = formatDecNum(Math.abs(a)), absB = formatDecNum(Math.abs(b));
+          concl.className = 'callout is-indigo mono';
+          concl.innerHTML = `<strong>Quy tắc so sánh hai số thập phân âm (SGK tr. 29):</strong> Số đối của ${aStr} là <strong>${absA}</strong>, số đối của ${bStr} là <strong>${absB}</strong>. Vì <strong>${absA} ${Math.abs(a) < Math.abs(b) ? '<' : '>'} ${absB}</strong> nên đổi chiều bất đẳng thức ta được <strong>${aStr} ${sym} ${bStr}</strong>!`;
+        } else if (a * b < 0) {
+          concl.className = 'callout is-amber mono';
+          concl.innerHTML = `<strong>Quy tắc khác dấu (SGK tr. 29):</strong> Số thập phân âm luôn nhỏ hơn 0 và nhỏ hơn số thập phân dương ⇒ <strong>${aStr} ${sym} ${bStr}</strong>.`;
+        } else {
+          concl.className = 'callout is-teal mono';
+          concl.innerHTML = `<strong>So sánh hai số thập phân dương:</strong> So sánh từng cặp chữ số cùng hàng từ trái sang phải (ô viền đỏ là hàng khác nhau đầu tiên) ⇒ <strong>${aStr} ${sym} ${bStr}</strong>.`;
+        }
+      }
+
+      /* Mode 3B: Real-World 5-Item Ordering */
+      function renderT3Real() {
+        const ctx = REAL_CONTEXTS[t3.realCtx];
+        document.querySelectorAll('#t3RealCtxGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.rc === t3.realCtx));
+
+        document.getElementById('t3RealHero').textContent = ctx.title;
+        const strip = document.getElementById('t3OrderStrip');
+        strip.innerHTML = '';
+
+        ctx.items.forEach((it, idx) => {
+          const pos = t3.pickedReal.indexOf(idx);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'dec-card-btn' + (it.val < 0 ? ' is-neg' : '') + (pos !== -1 ? ' is-picked' : '');
+          btn.textContent = `${pos !== -1 ? `#${pos + 1} · ` : ''}${it.label}`;
+          btn.addEventListener('click', () => {
+            if (pos !== -1) t3.pickedReal = t3.pickedReal.filter((i) => i !== idx);
+            else t3.pickedReal.push(idx);
+            renderT3Real();
+          });
+          strip.appendChild(btn);
+        });
+
+        const badge = document.getElementById('t3RealBadge');
+        const concl = document.getElementById('t3RealConclusion');
+        const totalItems = ctx.items.length;
+
+        if (t3.pickedReal.length === totalItems) {
+          const vals = t3.pickedReal.map((i) => ctx.items[i].val);
+          let ok = true;
+          for (let k = 1; k < vals.length; k++) {
+            if (!(vals[k - 1] < vals[k])) ok = false;
+          }
+          const seqTxt = t3.pickedReal.map((i) => ctx.items[i].short).join('  <  ');
+          badge.className = `hero-pill ${ok ? 'hp-teal' : 'hp-rose'}`;
+          badge.textContent = ok ? `★ Chính xác! ${seqTxt}` : '✕ Chưa đúng thứ tự tăng dần';
+          concl.className = `callout ${ok ? 'is-teal' : 'is-rose'} mono`;
+          concl.innerHTML = ok ? ctx.note : `Thứ tự em chọn là <strong>${seqTxt}</strong> chưa tăng dần từ bé đến lớn. Quan sát trục số kiểm chứng bên trên để thử lại nhé!`;
+        } else {
+          badge.className = 'hero-pill hp-cobalt';
+          badge.textContent = `Đã chọn: ${t3.pickedReal.length} / ${totalItems} mốc`;
+          concl.className = 'callout is-indigo mono';
+          concl.innerHTML = `Bấm lần lượt vào ${totalItems} thẻ số bên trên theo thứ tự <strong>từ bé đến lớn (&lt;)</strong> (từ thấp nhất đến cao nhất).`;
+        }
+
+        // Render Vertical Gauge + Horizontal Verification Line SVG (860 × 225)
+        const minV = t3.realCtx === 'temp' ? -5.5 : -17;
+        const maxV = t3.realCtx === 'temp' ? 14 : 4;
+        const xMin = 70, xMax = 790, yLine = 128;
+        const vToX = (v) => xMin + ((v - minV) / (maxV - minV)) * (xMax - xMin);
+        const x0 = vToX(0);
+
+        let svg = `
+          <rect x="4" y="4" width="852" height="217" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <rect x="12" y="12" width="${(x0 - 12).toFixed(1)}" height="201" rx="7" fill="#FFF1F2" fill-opacity="0.45" />
+          <rect x="${x0.toFixed(1)}" y="12" width="${(848 - x0).toFixed(1)}" height="201" rx="7" fill="#F0FDFA" fill-opacity="0.45" />
+          <line x1="34" y1="${yLine}" x2="826" y2="${yLine}" stroke="#334155" stroke-width="2.6" />
+          <line x1="${x0}" y1="22" x2="${x0}" y2="202" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3" />
+          <text x="${x0}" y="190" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="800" font-family="monospace">${t3.realCtx === 'temp' ? '0°C' : '0 m (Mực nước biển)'}</text>
+        `;
+
+        ctx.items.forEach((it, idx) => {
+          const px = vToX(it.val);
+          const col = it.val < 0 ? '#E11D48' : '#0D9488';
+          const yTag = 26 + (idx % 3) * 28;
+          svg += `
+            <line x1="${px.toFixed(1)}" y1="${yTag + 20}" x2="${px.toFixed(1)}" y2="${yLine - 6}" stroke="${col}" stroke-width="1.4" stroke-dasharray="3 2" />
+            <circle cx="${px.toFixed(1)}" cy="${yLine}" r="7.5" fill="${col}" stroke="#FFFFFF" stroke-width="2" />
+            <rect x="${(px - 42).toFixed(1)}" y="${yTag}" width="84" height="21" rx="6" fill="${col}" />
+            <text x="${px.toFixed(1)}" y="${yTag + 14}" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" font-family="monospace">${it.label}</text>
+          `;
+        });
+
+        document.getElementById('t3RealSvg').innerHTML = svg;
+      }
+
+      // Bind Tab 3 Events
+      document.querySelectorAll('.t3-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { stopAllTimers(); t3.sub = btn.dataset.sub; renderT3(); });
+      });
+      document.querySelectorAll('#t3CmpPresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAllTimers();
+          t3.a = Number(btn.dataset.a);
+          t3.b = Number(btn.dataset.b);
+          t3.scanCol = null;
+          renderT3Cmp();
+        });
+      });
+      document.getElementById('t3InA').addEventListener('change', (e) => {
+        stopAllTimers(); t3.a = parseVnDecimal(e.target.value); t3.scanCol = null; renderT3Cmp();
+      });
+      document.getElementById('t3InB').addEventListener('change', (e) => {
+        stopAllTimers(); t3.b = parseVnDecimal(e.target.value); t3.scanCol = null; renderT3Cmp();
+      });
+      document.getElementById('t3ScanBtn').addEventListener('click', () => {
+        stopAllTimers();
+        t3.scanCol = 0;
+        renderT3Cmp();
+        t3.scanTimer = setInterval(() => {
+          if (t3.scanCol >= 5) {
+            stopAllTimers();
+            t3.scanCol = null;
+            renderT3Cmp();
+            return;
+          }
+          t3.scanCol++;
+          renderT3Cmp();
+        }, 340);
+      });
+
+      document.querySelectorAll('#t3RealCtxGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t3.realCtx = btn.dataset.rc;
+          t3.pickedReal = [];
+          renderT3Real();
+        });
+      });
+      document.getElementById('t3ResetOrderBtn').addEventListener('click', () => {
+        t3.pickedReal = [];
+        renderT3Real();
+      });
+
+      /* =====================================================================
+         5. HPEDU CORE PUBLIC API & INITIALIZATION
+         ===================================================================== */
+      function resetAllModules() {
+        stopAllTimers();
+
+        t1.sub = 'machine'; t1.num = 17; t1.pow = 1; t1.convKey = 'c1';
+        renderT1();
+
+        t2.x = 1.2; t2.zoomStep = 0.1;
+        renderT2();
+
+        t3.sub = 'cmp'; t3.a = -0.2; t3.b = -0.25; t3.scanCol = null;
+        t3.realCtx = 'temp'; t3.pickedReal = [];
+        renderT3();
+
+        switchTab('tab1');
+        emitCoreEvent('reset_all', {});
+      }
+
+      document.getElementById('globalResetBtn').addEventListener('click', resetAllModules);
+
+      window.HPEduSimAPI = {
+        getInfo() {
+          return {
+            brand: 'HPEduVerse',
+            branch: 'HPEdu Learn',
+            module: 'MathLab',
+            grade: 6,
+            book: 'Kết nối tri thức với cuộc sống (Tập 2)',
+            lesson: 'toan-06-kntt-b28-s01',
+            filename: FILENAME,
+            title: 'Bài 28: Số thập phân',
+            tabs: TAB_IDS,
+            currentTab
+          };
+        },
+        setTab(tabId) {
+          switchTab(tabId);
+        },
+        reset() {
+          resetAllModules();
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderT1();
+          renderT2();
+          renderT3();
+        } catch (err) {
+          console.error('MathLab Bai 28 init error:', err);
+        }
+      });
+    })();
+  </script>
+<script src="../../../js/ve-trang-chu.js" data-home="../../../index.html" data-pos="bl" defer></script>
+</body>
+</html>

@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse MathLab · Toán 6 (KNTT) — Bài 32: Điểm và đường thẳng</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STRICT BRAND NAV vs. MATHLAB SUBJECT PALETTE
+       Flat Geometric Minimalist · ZERO Gradients · 100% Offline-First
+       ========================================================================= */
+    :root {
+      /* --- EXCLUSIVE NAVIGATION BRAND TOKENS (#0B2B4D & #FF6036) --- */
+      --nav-navy: #0B2B4D;
+      --nav-border: #163A5F;
+      --nav-coral: #FF6036;
+      --nav-white: #FFFFFF;
+      --nav-muted: #CBD5E1;
+
+      /* --- MATHLAB WORKSPACE & SUBJECT PALETTE --- */
+      --bg-canvas: #F8FAFC;
+      --bg-sub: #F1F5F9;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --ink-muted: #64748B;
+
+      /* Primary Points & Lines — Cobalt */
+      --cobalt: #1D4ED8;
+      --cobalt-bright: #2563EB;
+      --cobalt-hover: #1E40AF;
+      --cobalt-soft: #DBEAFE;
+      --cobalt-tint: #EFF6FF;
+
+      /* Secondary Line — Indigo */
+      --indigo: #4338CA;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #E0E7FF;
+      --indigo-tint: #EEF2FF;
+
+      /* Verified / Collinear / Concurrent — Emerald Teal */
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --teal-tint: #F0FDFA;
+
+      /* Ruler / Probe / Highlight — Amber */
+      --amber: #D97706;
+      --amber-bright: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-tint: #FFFBEB;
+
+      /* Non-member / Non-collinear / Parallel — Rose */
+      --rose: #E11D48;
+      --rose-dark: #BE123C;
+      --rose-soft: #FFE4E6;
+      --rose-tint: #FFF1F2;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%23E3EAF3' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 24px 24px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 1024px) {
+      html, body {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       2. TOP NAVIGATION BAR (54px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= */
+    .hpedu-nav {
+      flex-shrink: 0;
+      height: 54px;
+      background-color: var(--nav-navy);
+      color: var(--nav-white);
+      border-bottom: 2px solid var(--nav-border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .hpedu-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .hpedu-logo-badge {
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      background-color: var(--nav-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-wordmark {
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+      flex-shrink: 0;
+    }
+    .hpedu-wordmark .wm-coral { color: var(--nav-coral); }
+    .hpedu-wordmark .wm-white { color: var(--nav-white); }
+
+    .hpedu-nav-sep {
+      width: 1px;
+      height: 20px;
+      background-color: rgba(203, 213, 225, 0.34);
+      flex-shrink: 0;
+    }
+
+    .hpedu-lesson-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--nav-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hpedu-lesson-tag .hi-coral { color: var(--nav-coral); }
+
+    .hpedu-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hpedu-tabs::-webkit-scrollbar { display: none; }
+
+    .hpedu-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background-color: rgba(255, 255, 255, 0.07);
+      color: var(--nav-muted);
+      font-size: 0.79rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.13s ease, color 0.13s ease, border-color 0.13s ease;
+    }
+
+    .hpedu-tab:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--nav-white);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .hpedu-tab.active {
+      background-color: var(--nav-coral);
+      border-color: var(--nav-coral);
+      color: var(--nav-white);
+      font-weight: 700;
+    }
+
+    .hpedu-reset-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--nav-white);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hpedu-reset-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 1240px) {
+      .hpedu-lesson-tag { max-width: 215px; }
+    }
+
+    @media (max-width: 1023px) {
+      .hpedu-nav {
+        height: auto;
+        min-height: 54px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hpedu-nav-right { width: 100%; justify-content: space-between; }
+      .hpedu-tabs { flex: 1; }
+      .hpedu-tab { flex: 1 1 auto; padding: 8px 9px; font-size: 0.76rem; }
+      .hpedu-lesson-tag { max-width: none; font-size: 0.74rem; }
+    }
+
+    /* =========================================================================
+       3. FULL-VIEWPORT WORKSPACE (LEFT CONTROLS + RIGHT INTERACTIVE SVG STAGE)
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+    }
+
+    .tab-panel {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 1024px) {
+      .tab-panel {
+        grid-template-columns: clamp(340px, 29vw, 385px) 1fr;
+        overflow: hidden;
+      }
+    }
+
+    .ctrl-pane {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .stage-pane {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .ctrl-pane, .stage-pane {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #CBD5E1 transparent;
+      }
+    }
+
+    .sec-label {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 4px;
+    }
+
+    .divider {
+      height: 1.5px;
+      background-color: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. SHARED FLAT MATHLAB CONTROLS
+       ========================================================================= */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--bg-sub);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-group.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-btn {
+      padding: 6px 5px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .seg-btn:hover:not(.active) {
+      color: var(--cobalt);
+    }
+    .seg-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-teal:hover:not(:disabled) {
+      background-color: var(--teal-dark);
+    }
+
+    .btn-indigo {
+      background-color: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+    .btn-indigo:hover:not(:disabled) {
+      background-color: var(--indigo-dark);
+    }
+
+    .btn-amber {
+      background-color: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+    .btn-amber:hover:not(:disabled) {
+      background-color: var(--amber-dark);
+    }
+
+    .btn-rose {
+      background-color: var(--rose);
+      border-color: var(--rose);
+      color: #FFFFFF;
+    }
+    .btn-rose:hover:not(:disabled) {
+      background-color: var(--rose-dark);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--cobalt-tint);
+    }
+
+    .btn-ghost {
+      background-color: var(--bg-sub);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #E2E8F0;
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      padding: 5px 8px;
+      font-size: 0.72rem;
+    }
+
+    .pill {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-tint);
+    }
+    .pill.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .preset-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .preset-stack .pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      text-align: left;
+    }
+    .pill .p-sub {
+      font-size: 0.67rem;
+      opacity: 0.85;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .param-box {
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .param-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .val-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      min-width: 44px;
+      text-align: center;
+    }
+    .val-pill.vp-indigo { background-color: var(--indigo); }
+    .val-pill.vp-teal   { background-color: var(--teal); }
+    .val-pill.vp-amber  { background-color: var(--amber); }
+    .val-pill.vp-rose   { background-color: var(--rose); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      height: 6px;
+      margin: 0;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row span {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .toggle-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Hero Bar, SVG Stage & Callout */
+    .hero-bar {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .hero-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .hp-teal   { background-color: var(--teal); color: #FFFFFF; }
+    .hp-cobalt { background-color: var(--cobalt); color: #FFFFFF; }
+    .hp-indigo { background-color: var(--indigo); color: #FFFFFF; }
+    .hp-amber  { background-color: var(--amber); color: #FFFFFF; }
+    .hp-rose   { background-color: var(--rose); color: #FFFFFF; }
+
+    .svg-stage-wrap {
+      flex: 1;
+      min-height: 245px;
+      background-color: var(--bg-canvas);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    .callout {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt);
+      background-color: var(--cobalt-tint);
+      color: var(--ink);
+      font-size: 0.79rem;
+      font-weight: 500;
+      line-height: 1.42;
+    }
+    .callout.is-teal   { border-color: var(--teal); background-color: var(--teal-tint); color: var(--teal-dark); }
+    .callout.is-indigo { border-color: var(--indigo); background-color: var(--indigo-tint); color: var(--indigo-dark); }
+    .callout.is-amber  { border-color: var(--amber); background-color: var(--amber-tint); color: var(--amber-dark); }
+    .callout.is-rose   { border-color: var(--rose); background-color: var(--rose-tint); color: var(--rose-dark); }
+
+    /* =========================================================================
+       5. NOTATION BADGES & POINT STATUS STRIP
+       ========================================================================= */
+    .notation-strip {
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .not-badge {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1.5px solid var(--teal);
+      background-color: var(--teal-tint);
+      color: var(--teal-dark);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .not-badge:hover {
+      transform: translateY(-1px);
+    }
+    .not-badge.is-out {
+      border-color: var(--rose);
+      background-color: var(--rose-tint);
+      color: var(--rose-dark);
+    }
+
+    .tree-row-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .tree-row-grid .pill {
+      text-align: center;
+      padding: 5px 4px;
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       6. FIXED 1-LINE FOOTER (28px)
+       ========================================================================= */
+    .hpedu-footer {
+      flex-shrink: 0;
+      height: 28px;
+      background-color: var(--surface);
+      border-top: 1.5px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR (54px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= -->
+  <header class="hpedu-nav">
+    <div class="hpedu-brand">
+      <div class="hpedu-logo-badge" aria-hidden="true">
+        <!-- LOCKED OFFICIAL VECTOR LOGO: HP_Symbol_Navy_Coral (Flat Geometric SVG, ZERO gradients) -->
+        <svg viewBox="0 0 100 112" width="28" height="30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 23 24 L 6 34 L 6 86 L 50 110 L 94 86 L 94 33 L 83 27 L 76 31 L 86 37 L 86 81 L 50 101 L 14 81 L 14 38 L 29 29 Z" fill="#0B2B4D" />
+          <polygon points="50,4 81,21 50,38 19,21" fill="#0B2B4D" />
+          <path d="M 72 24 L 75 23 L 76 34 L 77 36 L 78 43 L 71 43 L 72 36 L 73 34 Z" fill="#0B2B4D" />
+          <polygon points="34,33 49.5,42 49.5,51.5 34,42.5" fill="#FF6036" />
+          <polygon points="50.5,42 66,33 66,42.5 50.5,51.5" fill="#0B2B4D" />
+          <polygon points="20,41 29,36 29,63 40,63 40,51 49,56 49,97 40,92 40,72 29,72 29,85 20,80" fill="#0B2B4D" />
+          <path fill-rule="evenodd" d="M 51 56 L 75 45 L 82 49 L 82 72 L 75 78 L 60 78 L 60 92 L 51 97 Z M 62 60 L 73 54 L 73 69 L 62 69 Z" fill="#FF6036" />
+        </svg>
+      </div>
+      <span class="hpedu-wordmark"><span class="wm-coral">HPEdu</span><span class="wm-white">Verse</span></span>
+      <span class="hpedu-nav-sep" aria-hidden="true"></span>
+      <span class="hpedu-lesson-tag"><span class="hi-coral">MathLab</span> · Toán 6 · Bài 32: Điểm và đường thẳng (tr. 43–47)</span>
+    </div>
+
+    <div class="hpedu-nav-right">
+      <nav class="hpedu-tabs" role="tablist" aria-label="Các mô phỏng Bài 32">
+        <button type="button" role="tab" class="hpedu-tab active" data-tab="tab1" aria-selected="true">1. Điểm &amp; Đường thẳng</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab2" aria-selected="false">2. Ba điểm thẳng hàng</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab3" aria-selected="false">3. Cắt nhau, Song song &amp; Đếm</button>
+      </nav>
+      <button type="button" class="hpedu-reset-btn" id="globalResetBtn" title="Đặt lại toàn bộ bài học" aria-label="Đặt lại">↻</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       FULL-VIEWPORT WORKSPACE (LEFT CONTROLS + RIGHT INTERACTIVE SVG STAGE)
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: ĐIỂM THUỘC ĐƯỜNG THẲNG & ĐƯỜNG THẲNG ĐI QUA HAI ĐIỂM (TR. 44–45)
+         ======================================================================= -->
+    <section id="tab1" class="tab-panel" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 1">
+            <button type="button" class="seg-btn active t1-sub-btn" data-sub="1a">1A. Điểm thuộc đường thẳng</button>
+            <button type="button" class="seg-btn t1-sub-btn" data-sub="1b">1B. Đường thẳng qua 2 điểm</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 1A: BELONGING / NON-BELONGING -->
+        <div id="t1Ctrl1A" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Mẫu chuẩn SGK (Hình 8.2, Hình 8.3, VD1, LT1 — tr. 44)</p>
+          <div class="preset-stack mono" id="t1Presets1A">
+            <button type="button" class="pill active" data-pk="h82"><span>Hình 8.2 (tr. 44): Đường thẳng d &amp; M, N, P</span><span class="p-sub">M ∈ d; N, P ∉ d</span></button>
+            <button type="button" class="pill" data-pk="h83"><span>Hình 8.3 (tr. 44): Hai đường a, b cắt tại M</span><span class="p-sub">M ∈ a và M ∈ b</span></button>
+            <button type="button" class="pill" data-pk="vd1"><span>Ví dụ 1 &amp; LT1 (tr. 44): Ba điểm trên d</span><span class="p-sub">A, B, C ∈ d</span></button>
+          </div>
+
+          <div class="param-box">
+            <span class="param-name">Thao tác nhanh trên điểm (hoặc kéo thả trực tiếp):</span>
+            <div class="btn-row" id="t1PointToggleBtns"></div>
+          </div>
+
+          <div class="callout is-indigo" style="font-size:0.74rem; margin-top:auto;">
+            <strong>Kí hiệu chuẩn SGK (tr. 44):</strong><br />
+            • Điểm M thuộc đường thẳng d: <strong>M ∈ d</strong>.<br />
+            • Điểm N không thuộc đường thẳng d: <strong>N ∉ d</strong>.<br />
+            • Đường thẳng d kéo dài vô tận về hai phía (không bị giới hạn).
+          </div>
+        </div>
+
+        <!-- SUB-MODE 1B: UNIQUE LINE THROUGH TWO DISTINCT POINTS -->
+        <div id="t1Ctrl1B" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <div>
+            <p class="sec-label">Thực hành (HĐ2, Nhận xét &amp; LT2 — tr. 44–45)</p>
+            <div class="seg-group" id="t1Mode1BGroup">
+              <button type="button" class="seg-btn active" data-m1b="two">HĐ2: Qua 2 điểm A, B</button>
+              <button type="button" class="seg-btn" data-m1b="lt2">LT2: Qua 3 điểm A, B, C</button>
+            </div>
+          </div>
+
+          <div id="t1TwoPtsBox" class="param-box">
+            <div class="param-top">
+              <span class="param-name">Thử xoay thước quanh điểm A:</span>
+              <span class="val-pill vp-amber mono" id="t1RulerDegVal">25°</span>
+            </div>
+            <input type="range" id="t1RulerDegSlider" min="-75" max="75" step="1" value="25" />
+            <div class="btn-row">
+              <button type="button" class="btn btn-teal btn-sm" id="t1SnapABBtn" style="flex:1;">🎯 Ép thước đi qua cả A và B</button>
+              <button type="button" class="btn btn-outline btn-sm" id="t1RandomRayBtn">+ Thử tia khác qua A</button>
+            </div>
+          </div>
+
+          <div id="t1Lt2Box" class="hidden param-box">
+            <span class="param-name">Luyện tập 2 (tr. 45): Vẽ đường thẳng qua từng cặp điểm:</span>
+            <div class="btn-row">
+              <button type="button" class="pill" data-pair="AB">Đường thẳng AB</button>
+              <button type="button" class="pill" data-pair="BC">Đường thẳng BC</button>
+              <button type="button" class="pill" data-pair="AC">Đường thẳng AC</button>
+            </div>
+            <button type="button" class="btn btn-teal btn-sm" id="t1DrawAll3Btn">✨ Vẽ cả 3 đường thẳng</button>
+          </div>
+
+          <div class="callout is-teal" style="font-size:0.74rem; margin-top:auto;">
+            <strong>Nhận xét quan trọng (SGK tr. 45):</strong><br />
+            Có <strong>một và chỉ một</strong> đường thẳng đi qua hai điểm phân biệt A và B. Đường thẳng đó còn được gọi là <strong>đường thẳng AB</strong> hoặc <strong>đường thẳng BA</strong>.
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar mono">
+          <div class="hero-title" id="t1HeroTitle">Điểm thuộc đường thẳng: M ∈ d ; N ∉ d ; P ∉ d</div>
+          <span class="hero-pill hp-teal" id="t1HeroBadge">Kéo thả các điểm trên bảng vẽ</span>
+        </div>
+
+        <!-- Live Mathematical Notation Badges -->
+        <div class="notation-strip mono" id="t1NotationStrip"></div>
+
+        <!-- Interactive SVG Canvas -->
+        <div class="svg-stage-wrap">
+          <svg id="t1StageSvg" class="stage-svg" viewBox="0 0 860 325" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bảng tương tác điểm thuộc đường thẳng và đường thẳng đi qua hai điểm"></svg>
+        </div>
+
+        <div class="callout is-teal mono" id="t1Conclusion"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: BA ĐIỂM THẲNG HÀNG & BA ĐIỂM KHÔNG THẲNG HÀNG (TR. 45–46)
+         ======================================================================= -->
+    <section id="tab2" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 2">
+            <button type="button" class="seg-btn active t2-sub-btn" data-sub="lab">2A. Bàn thước kiểm tra</button>
+            <button type="button" class="seg-btn t2-sub-btn" data-sub="challenge">2B. Thử thách trồng 7 cây</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 2A: COLLINEARITY RULER LAB -->
+        <div id="t2CtrlLab" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Mẫu chuẩn SGK (H.8.5, VD2, LT3, LT4 — tr. 45–46)</p>
+          <div class="preset-stack mono" id="t2Presets">
+            <button type="button" class="pill active" data-pk="h85a"><span>Hình 8.5a (tr. 45): B nằm giữa A và C</span><span class="p-sub">3 điểm thẳng hàng</span></button>
+            <button type="button" class="pill" data-pk="h85b"><span>Hình 8.5b (tr. 45): A, B, C lệch hàng</span><span class="p-sub">Không thẳng hàng</span></button>
+            <button type="button" class="pill" data-pk="vd2"><span>Ví dụ 2 &amp; LT3 (tr. 45–46): A, B, C, D</span><span class="p-sub">4 điểm thẳng hàng</span></button>
+            <button type="button" class="pill" data-pk="lt4"><span>Luyện tập 4 (tr. 46): E, F, G, H</span><span class="p-sub">3 thẳng, 1 ngoài</span></button>
+          </div>
+
+          <div class="param-box">
+            <span class="param-name">Công cụ Thước thẳng kiểm tra:</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-teal btn-sm" id="t2SnapCollinearBtn" style="flex:1;">🧲 Bắt dính thẳng hàng</button>
+              <button type="button" class="btn btn-rose btn-sm" id="t2OffsetCBtn">↗ Kéo lệch điểm C</button>
+            </div>
+            <label class="toggle-row" style="margin-top:3px;">
+              <span>📏 Hiển thị thước thẳng kiểm tra</span>
+              <input type="checkbox" id="t2RulerChk" checked />
+            </label>
+          </div>
+
+          <div class="callout is-amber" style="font-size:0.74rem; margin-top:auto;">
+            <strong>Quan hệ nằm giữa &amp; cùng phía (SGK tr. 45):</strong><br />
+            Khi ba điểm A, B, C thẳng hàng theo thứ tự A – B – C:<br />
+            • Điểm <strong>B nằm giữa</strong> hai điểm A và C.<br />
+            • Hai điểm <strong>A và C nằm khác phía</strong> đối với điểm B.<br />
+            • Hai điểm <strong>B và C nằm cùng phía</strong> đối với điểm A.
+          </div>
+        </div>
+
+        <!-- SUB-MODE 2B: THỬ THÁCH NHỎ TR. 46 (7 TREES, 6 ROWS OF 3 TREES) -->
+        <div id="t2CtrlChallenge" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <div class="callout is-teal" style="font-size:0.76rem;">
+            <strong>Thử thách nhỏ (SGK tr. 46):</strong><br />
+            Hãy trồng <strong>7 cây</strong> thành <strong>6 hàng</strong>, mỗi hàng có <strong>3 cây</strong>!
+          </div>
+
+          <div>
+            <p class="sec-label">Bấm từng hàng để chiếu tia kiểm chứng 3 cây thẳng hàng:</p>
+            <div class="tree-row-grid mono" id="t2TreeRowBtns">
+              <button type="button" class="pill" data-r="0">Hàng 1 (A-D-B)</button>
+              <button type="button" class="pill" data-r="1">Hàng 2 (B-E-C)</button>
+              <button type="button" class="pill" data-r="2">Hàng 3 (C-F-A)</button>
+              <button type="button" class="pill" data-r="3">Hàng 4 (A-G-E)</button>
+              <button type="button" class="pill" data-r="4">Hàng 5 (B-G-F)</button>
+              <button type="button" class="pill" data-r="5">Hàng 6 (C-G-D)</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="t2ShowAllRowsBtn" style="flex:1;">✨ Hiện tất cả 6 hàng</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t2ClearRowsBtn">↺ Tắt tia</button>
+          </div>
+
+          <div class="callout is-indigo" style="font-size:0.74rem; margin-top:auto;">
+            <strong>Bí quyết hình học:</strong> Đặt 3 cây ở 3 đỉnh tam giác (A, B, C), 3 cây ở trung điểm 3 cạnh (D, E, F) và cây thứ 7 ở giao điểm ba đường trung tuyến (trọng tâm G)!
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar mono">
+          <div class="hero-title" id="t2HeroTitle">Ba điểm A, B, C thẳng hàng — Điểm B nằm giữa A và C</div>
+          <span class="hero-pill hp-teal" id="t2HeroBadge">✓ Ba điểm thẳng hàng</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t2StageSvg" class="stage-svg" viewBox="0 0 860 355" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bàn kiểm tra ba điểm thẳng hàng và thử thách trồng 7 cây"></svg>
+        </div>
+
+        <div class="callout is-teal mono" id="t2Conclusion"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: HAI ĐƯỜNG THẲNG CẮT NHAU, SONG SONG, TRÙNG NHAU & ĐẾM (TR. 46–47)
+         ======================================================================= -->
+    <section id="tab3" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ khám phá</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 3">
+            <button type="button" class="seg-btn active t3-sub-btn" data-sub="rel">3A. Vị trí tương đối a và b</button>
+            <button type="button" class="seg-btn t3-sub-btn" data-sub="count">3B. Đếm đường thẳng &amp; Thực tế</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 3A: INTERSECTING / PARALLEL / COINCIDENT -->
+        <div id="t3CtrlRel" style="display:flex; flex-direction:column; gap:7px;">
+          <div>
+            <p class="sec-label">Chọn nhanh 3 vị trí tương đối (HĐ4–5, VD3, LT5)</p>
+            <div class="seg-group cols-3" id="t3RelQuickGroup">
+              <button type="button" class="seg-btn active" data-rq="cut">Cắt nhau (1)</button>
+              <button type="button" class="seg-btn" data-rq="par">Song song (0)</button>
+              <button type="button" class="seg-btn" data-rq="coinc">Trùng nhau (∞)</button>
+            </div>
+          </div>
+
+          <div class="param-box mono">
+            <div class="param-top">
+              <span class="param-name" style="color:var(--cobalt);">Góc nghiêng đường thẳng a:</span>
+              <span class="val-pill" id="t3AngAVal">15°</span>
+            </div>
+            <input type="range" id="t3AngASlider" min="-60" max="60" step="5" value="15" />
+
+            <div class="param-top" style="margin-top:3px;">
+              <span class="param-name" style="color:var(--amber-dark);">Góc nghiêng đường thẳng b:</span>
+              <span class="val-pill vp-amber" id="t3AngBVal">−25°</span>
+            </div>
+            <input type="range" id="t3AngBSlider" min="-60" max="60" step="5" value="-25" />
+
+            <div class="param-top" style="margin-top:3px;">
+              <span class="param-name">Độ lệch đứng của đường thẳng b:</span>
+              <span class="val-pill vp-indigo" id="t3OffBVal">0 px</span>
+            </div>
+            <input type="range" id="t3OffBSlider" min="-90" max="90" step="10" value="0" />
+          </div>
+
+          <div class="callout is-indigo" style="font-size:0.74rem; margin-top:auto;">
+            <strong>Tổng kết vị trí 2 đường thẳng (SGK tr. 46):</strong><br />
+            • <strong>Cắt nhau:</strong> Có đúng <strong>1 điểm chung</strong> (giao điểm P).<br />
+            • <strong>Song song (a // b):</strong> <strong>Không có điểm chung</strong> nào.<br />
+            • <strong>Trùng nhau:</strong> Có <strong>vô số điểm chung</strong>.
+          </div>
+        </div>
+
+        <!-- SUB-MODE 3B: COUNTING LINES & REAL WORLD -->
+        <div id="t3CtrlCount" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <div>
+            <p class="sec-label">Chọn bài toán thực hành (Bài 8.1–8.5, tr. 47)</p>
+            <div class="seg-group" id="t3Sub3BGroup">
+              <button type="button" class="seg-btn active" data-s3b="counter">Đếm đường thẳng (Bài 8.4)</button>
+              <button type="button" class="seg-btn" data-s3b="real">Hình ảnh thực tế (tr. 43, 46)</button>
+            </div>
+          </div>
+
+          <!-- Counter Box -->
+          <div id="t3CounterBox" class="param-box mono">
+            <div class="param-top">
+              <span class="param-name">Số điểm cho trước n (2 → 5 điểm):</span>
+              <span class="val-pill" id="t3NPointsVal">4 điểm</span>
+            </div>
+            <div class="seg-group" style="grid-template-columns: repeat(4, 1fr);" id="t3NGroup">
+              <button type="button" class="seg-btn" data-n="2">n = 2</button>
+              <button type="button" class="seg-btn" data-n="3">n = 3</button>
+              <button type="button" class="seg-btn active" data-n="4">n = 4</button>
+              <button type="button" class="seg-btn" data-n="5">n = 5</button>
+            </div>
+
+            <label class="toggle-row" style="margin-top:3px;">
+              <span>Có đúng 3 điểm thẳng hàng (Bài 8.4b)</span>
+              <input type="checkbox" id="t3Has3ColChk" />
+            </label>
+          </div>
+
+          <!-- Real World Box -->
+          <div id="t3RealBox" class="hidden preset-stack mono">
+            <button type="button" class="pill active" data-rw="rail"><span>🚆 Đường ray tàu hỏa (Hình 8.8a)</span><span>Song song a // b</span></button>
+            <button type="button" class="pill" data-rw="cross"><span>🚦 Ngã tư đường phố (Hình 8.8b)</span><span>Cắt nhau tại P</span></button>
+            <button type="button" class="pill" data-rw="zebra"><span>🚶 Vạch kẻ đường người đi bộ</span><span>Nhiều đường //</span></button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar mono">
+          <div class="hero-title" id="t3HeroTitle">Hai đường thẳng a và b cắt nhau tại giao điểm P</div>
+          <span class="hero-pill hp-teal" id="t3HeroBadge">1 điểm chung duy nhất</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t3StageSvg" class="stage-svg" viewBox="0 0 860 355" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sân khấu vị trí tương đối hai đường thẳng và bài toán đếm"></svg>
+        </div>
+
+        <div class="callout is-teal mono" id="t3Conclusion"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FIXED 1-LINE FOOTER (28px) -->
+  <footer class="hpedu-footer">
+    HPEduVerse · MathLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT — ZERO EXTERNAL LIBS · 100% OFFLINE-FIRST
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. GEOMETRY & SVG COORDINATE HELPERS
+         ===================================================================== */
+      const FILENAME = 'toan-06-kntt-b32-s01-diem-va-duong-thang.html';
+      const DEG = Math.PI / 180;
+
+      function emitCoreEvent(action, detail) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'HPEDU_SIM_EVENT',
+              module: 'MathLab',
+              lesson: 'toan-06-kntt-b32-s01',
+              payload: { action, ...detail }
+            }, '*');
+          }
+        } catch (_) {
+          /* Safe standalone fallback */
+        }
+      }
+
+      function clientToSvg(svgEl, cx, cy) {
+        const pt = svgEl.createSVGPoint();
+        pt.x = cx; pt.y = cy;
+        const ctm = svgEl.getScreenCTM();
+        if (!ctm) return { x: 0, y: 0 };
+        return pt.matrixTransform(ctm.inverse());
+      }
+
+      function distPtToLine(px, py, x1, y1, x2, y2) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        return Math.abs(dy * px - dx * py + x2 * y1 - y2 * x1) / len;
+      }
+
+      function projectPtToLine(px, py, x1, y1, x2, y2) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len2 = dx * dx + dy * dy || 1;
+        const t = ((px - x1) * dx + (py - y1) * dy) / len2;
+        return { x: x1 + t * dx, y: y1 + t * dy };
+      }
+
+      function extendLineToBounds(x1, y1, x2, y2, minX, maxX, minY, maxY) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len, uy = dy / len;
+        return {
+          ax: x1 - ux * 1100,
+          ay: y1 - uy * 1100,
+          bx: x1 + ux * 1100,
+          by: y1 + uy * 1100
+        };
+      }
+
+      function lineIntersection(p1, p2, p3, p4) {
+        const denom = (p1.x - p2.x) * (p3.y - p4.y) - (p1.y - p2.y) * (p3.x - p4.x);
+        if (Math.abs(denom) < 1e-6) return null;
+        const t = ((p1.x - p3.x) * (p3.y - p4.y) - (p1.y - p3.y) * (p3.x - p4.x)) / denom;
+        return {
+          x: p1.x + t * (p2.x - p1.x),
+          y: p1.y + t * (p2.y - p1.y)
+        };
+      }
+
+      /* =====================================================================
+         1. TOP NAVIGATION TABS & GLOBAL RESET
+         ===================================================================== */
+      const TAB_IDS = ['tab1', 'tab2', 'tab3'];
+      let activeTab = 'tab1';
+
+      function switchTab(tabId) {
+        if (!TAB_IDS.includes(tabId)) return;
+        activeTab = tabId;
+
+        document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+          const on = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', String(on));
+        });
+        TAB_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+        emitCoreEvent('tab_change', { tabId });
+      }
+
+      document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* =====================================================================
+         2. TAB 1: ĐIỂM THUỘC ĐƯỜNG THẲNG & ĐƯỜNG THẲNG ĐI QUA HAI ĐIỂM
+         ======================================================================= */
+      const T1_PRESETS_1A = {
+        h82: {
+          title: 'Hình 8.2 (SGK tr. 44): Đường thẳng d và các điểm M, N, P',
+          lines: [{ id: 'd', x1: 110, y1: 215, x2: 750, y2: 115, col: '#1D4ED8' }],
+          points: [
+            { name: 'M', x: 340, y: 179, snapLine: 'd' },
+            { name: 'N', x: 250, y: 82,  snapLine: null },
+            { name: 'P', x: 560, y: 245, snapLine: null }
+          ]
+        },
+        h83: {
+          title: 'Hình 8.3 (SGK tr. 44): Hai đường thẳng a, b cắt nhau tại điểm M',
+          lines: [
+            { id: 'a', x1: 120, y1: 230, x2: 740, y2: 100, col: '#1D4ED8' },
+            { id: 'b', x1: 180, y1: 65,  x2: 680, y2: 265, col: '#D97706' }
+          ],
+          points: [
+            { name: 'M', x: 430, y: 165, snapLine: 'BOTH' },
+            { name: 'A', x: 240, y: 205, snapLine: 'a' },
+            { name: 'B', x: 580, y: 225, snapLine: 'b' }
+          ]
+        },
+        vd1: {
+          title: 'Ví dụ 1 & Luyện tập 1 (SGK tr. 44): Ba điểm A, B, C cùng thuộc đường thẳng d',
+          lines: [{ id: 'd', x1: 110, y1: 170, x2: 750, y2: 170, col: '#1D4ED8' }],
+          points: [
+            { name: 'A', x: 230, y: 170, snapLine: 'd' },
+            { name: 'B', x: 430, y: 170, snapLine: 'd' },
+            { name: 'C', x: 630, y: 170, snapLine: 'd' }
+          ]
+        }
+      };
+
+      const t1 = {
+        sub: '1a',            // '1a' | '1b'
+        preset1A: 'h82',
+        lines1A: [],
+        points1A: [],
+        dragPtIdx: null,
+        // 1B
+        mode1B: 'two',        // 'two' | 'lt2'
+        rulerDeg: 25,
+        extraRays: [-35, 50],
+        lt2Pairs: new Set(['AB'])
+      };
+
+      function loadT1Preset1A(key) {
+        const cfg = T1_PRESETS_1A[key];
+        t1.preset1A = key;
+        t1.lines1A = cfg.lines.map((l) => ({ ...l }));
+        t1.points1A = cfg.points.map((pt) => {
+          if (pt.snapLine === 'BOTH' && cfg.lines.length >= 2) {
+            const inter = lineIntersection(
+              { x: cfg.lines[0].x1, y: cfg.lines[0].y1 },
+              { x: cfg.lines[0].x2, y: cfg.lines[0].y2 },
+              { x: cfg.lines[1].x1, y: cfg.lines[1].y1 },
+              { x: cfg.lines[1].x2, y: cfg.lines[1].y2 }
+            );
+            return inter ? { name: pt.name, x: inter.x, y: inter.y } : { ...pt };
+          }
+          if (pt.snapLine) {
+            const ln = cfg.lines.find((l) => l.id === pt.snapLine);
+            if (ln) {
+              const pr = projectPtToLine(pt.x, pt.y, ln.x1, ln.y1, ln.x2, ln.y2);
+              return { name: pt.name, x: pr.x, y: pr.y };
+            }
+          }
+          return { name: pt.name, x: pt.x, y: pt.y };
+        });
+      }
+
+      const t1StageSvg = document.getElementById('t1StageSvg');
+
+      function renderT1() {
+        document.querySelectorAll('.t1-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t1.sub));
+        document.getElementById('t1Ctrl1A').classList.toggle('hidden', t1.sub !== '1a');
+        document.getElementById('t1Ctrl1B').classList.toggle('hidden', t1.sub !== '1b');
+
+        if (t1.sub === '1a') renderT1A();
+        else renderT1B();
+      }
+
+      function renderT1A() {
+        document.querySelectorAll('#t1Presets1A .pill').forEach((p) => p.classList.toggle('active', p.dataset.pk === t1.preset1A));
+
+        const primaryLine = t1.lines1A[0];
+        const statusItems = [];
+        const toggleBtnsHost = document.getElementById('t1PointToggleBtns');
+        toggleBtnsHost.innerHTML = '';
+
+        t1.points1A.forEach((pt, idx) => {
+          // Check belonging for every line in scene
+          const belongsList = t1.lines1A.map((ln) => {
+            const d = distPtToLine(pt.x, pt.y, ln.x1, ln.y1, ln.x2, ln.y2);
+            return { id: ln.id, on: d <= 10 };
+          });
+
+          belongsList.forEach((st) => {
+            statusItems.push({
+              text: `${pt.name} ${st.on ? '∈' : '∉'} ${st.id}`,
+              on: st.on,
+              ptIdx: idx,
+              lineId: st.id
+            });
+          });
+
+          const onPrimary = belongsList[0].on;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `btn btn-sm ${onPrimary ? 'btn-teal' : 'btn-outline'}`;
+          btn.textContent = onPrimary ? `Đưa ${pt.name} ra ngoài ${primaryLine.id}` : `Đặt ${pt.name} ∈ ${primaryLine.id}`;
+          btn.addEventListener('click', () => {
+            if (onPrimary) {
+              pt.y = Math.max(48, Math.min(280, pt.y - 68));
+            } else {
+              const pr = projectPtToLine(pt.x, pt.y, primaryLine.x1, primaryLine.y1, primaryLine.x2, primaryLine.y2);
+              pt.x = pr.x; pt.y = pr.y;
+            }
+            renderT1A();
+          });
+          toggleBtnsHost.appendChild(btn);
+        });
+
+        const titleCfg = T1_PRESETS_1A[t1.preset1A];
+        document.getElementById('t1HeroTitle').textContent = titleCfg ? titleCfg.title : 'Khám phá điểm thuộc đường thẳng và điểm không thuộc đường thẳng';
+        document.getElementById('t1HeroBadge').className = 'hero-pill hp-teal';
+        document.getElementById('t1HeroBadge').textContent = 'Kéo thả điểm màu trên hình';
+
+        // Notation Strip
+        const strip = document.getElementById('t1NotationStrip');
+        strip.innerHTML = '';
+        statusItems.forEach((st) => {
+          const tag = document.createElement('span');
+          tag.className = `not-badge ${st.on ? '' : 'is-out'}`;
+          tag.textContent = st.text;
+          tag.title = st.on ? `Điểm ${st.text.split(' ')[0]} thuộc đường thẳng ${st.lineId}` : `Điểm ${st.text.split(' ')[0]} không thuộc đường thẳng ${st.lineId}`;
+          strip.appendChild(tag);
+        });
+
+        // Build SVG Scene
+        let svg = `
+          <defs>
+            <clipPath id="t1BoardClip"><rect x="14" y="14" width="832" height="297" rx="8" /></clipPath>
+          </defs>
+          <rect x="4" y="4" width="852" height="317" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <g clip-path="url(#t1BoardClip)">
+        `;
+
+        // Draw Infinite Lines
+        t1.lines1A.forEach((ln) => {
+          const ext = extendLineToBounds(ln.x1, ln.y1, ln.x2, ln.y2);
+          svg += `
+            <line x1="${ext.ax.toFixed(1)}" y1="${ext.ay.toFixed(1)}" x2="${ext.bx.toFixed(1)}" y2="${ext.by.toFixed(1)}" stroke="${ln.col}" stroke-width="3" />
+            <rect x="${(ln.x2 + 12).toFixed(1)}" y="${(ln.y2 - 14).toFixed(1)}" width="24" height="22" rx="6" fill="${ln.col}" />
+            <text x="${(ln.x2 + 24).toFixed(1)}" y="${(ln.y2 + 1).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-style="italic" font-family="system-ui, sans-serif">${ln.id}</text>
+          `;
+        });
+
+        // Draw Draggable Points
+        t1.points1A.forEach((pt, idx) => {
+          const anyOn = t1.lines1A.some((ln) => distPtToLine(pt.x, pt.y, ln.x1, ln.y1, ln.x2, ln.y2) <= 10);
+          const col = anyOn ? '#0D9488' : '#E11D48';
+          svg += `
+            <g class="t1-drag-pt" data-idx="${idx}" style="cursor:grab;">
+              <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="16" fill="transparent" />
+              <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="7" fill="${col}" stroke="#FFFFFF" stroke-width="2.2" />
+              <text x="${pt.x.toFixed(1)}" y="${(pt.y - 13).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="15" font-weight="800" font-style="italic" font-family="system-ui, sans-serif">${pt.name}</text>
+            </g>
+          `;
+        });
+
+        svg += '</g>';
+        t1StageSvg.innerHTML = svg;
+
+        t1StageSvg.querySelectorAll('.t1-drag-pt').forEach((g) => {
+          g.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            t1.dragPtIdx = Number(g.dataset.idx);
+            try { t1StageSvg.setPointerCapture(e.pointerId); } catch (_) {}
+          });
+        });
+
+        const onList = statusItems.filter((s) => s.on).map((s) => s.text);
+        const outList = statusItems.filter((s) => !s.on).map((s) => s.text);
+        document.getElementById('t1Conclusion').innerHTML =
+          `<strong>Quan hệ điểm và đường thẳng:</strong> ${onList.length ? `Điểm thuộc đường thẳng: <strong>${onList.join(', ')}</strong>. ` : ''}${outList.length ? `Điểm không thuộc đường thẳng: <strong>${outList.join(', ')}</strong>.` : ''}`;
+      }
+
+      t1StageSvg.addEventListener('pointermove', (e) => {
+        if (t1.sub !== '1a' || t1.dragPtIdx === null) return;
+        const pt = clientToSvg(t1StageSvg, e.clientX, e.clientY);
+        let nx = Math.max(36, Math.min(824, pt.x));
+        let ny = Math.max(36, Math.min(288, pt.y));
+
+        // Magnetic snap if within 11px of any line
+        for (const ln of t1.lines1A) {
+          if (distPtToLine(nx, ny, ln.x1, ln.y1, ln.x2, ln.y2) <= 11) {
+            const pr = projectPtToLine(nx, ny, ln.x1, ln.y1, ln.x2, ln.y2);
+            nx = pr.x; ny = pr.y;
+            break;
+          }
+        }
+        t1.points1A[t1.dragPtIdx].x = nx;
+        t1.points1A[t1.dragPtIdx].y = ny;
+        renderT1A();
+      });
+
+      function stopT1Drag(e) {
+        if (t1.dragPtIdx === null) return;
+        t1.dragPtIdx = null;
+        try { if (e && e.pointerId != null) t1StageSvg.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      t1StageSvg.addEventListener('pointerup', stopT1Drag);
+      t1StageSvg.addEventListener('pointercancel', stopT1Drag);
+
+      function renderT1B() {
+        document.querySelectorAll('#t1Mode1BGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.m1b === t1.mode1B));
+        document.getElementById('t1TwoPtsBox').classList.toggle('hidden', t1.mode1B !== 'two');
+        document.getElementById('t1Lt2Box').classList.toggle('hidden', t1.mode1B !== 'lt2');
+
+        const strip = document.getElementById('t1NotationStrip');
+        strip.innerHTML = '';
+
+        if (t1.mode1B === 'two') {
+          const A = { x: 250, y: 185 }, B = { x: 610, y: 145 };
+          const targetDeg = Math.round((Math.atan2(B.y - A.y, B.x - A.x) * 180) / Math.PI); // approx -6°
+          const isLocked = Math.abs(t1.rulerDeg - targetDeg) <= 1;
+
+          document.getElementById('t1RulerDegVal').textContent = `${t1.rulerDeg}°`;
+          document.getElementById('t1RulerDegSlider').value = String(t1.rulerDeg);
+
+          document.getElementById('t1HeroTitle').textContent = isLocked
+            ? '★ Đường thẳng duy nhất đi qua hai điểm phân biệt A và B (Đường thẳng AB / BA)'
+            : 'HĐ2 (tr. 44): Xoay thước qua điểm A để tìm đường thẳng đi qua cả hai điểm A và B';
+          const badge = document.getElementById('t1HeroBadge');
+          badge.className = `hero-pill ${isLocked ? 'hp-teal' : 'hp-amber'}`;
+          badge.textContent = isLocked ? '✓ Duy nhất 1 đường thẳng AB' : 'Đang xoay thước quanh A';
+
+          strip.innerHTML = isLocked
+            ? `<span class="not-badge">A ∈ AB và B ∈ AB</span><span class="not-badge">Tên gọi: Đường thẳng AB hoặc đường thẳng BA</span>`
+            : `<span class="not-badge is-out">Có vô số đường thẳng đi qua 1 điểm A, nhưng chỉ có 1 đường đi qua cả A và B!</span>`;
+
+          let svg = `
+            <defs><clipPath id="t1ClipB"><rect x="14" y="14" width="832" height="297" rx="8" /></clipPath></defs>
+            <rect x="4" y="4" width="852" height="317" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+            <g clip-path="url(#t1ClipB)">
+          `;
+
+          // Draw faint extra rays through A to show infinitely many lines pass through 1 point A
+          t1.extraRays.forEach((deg) => {
+            const rad = deg * DEG;
+            const p2 = { x: A.x + Math.cos(rad) * 300, y: A.y + Math.sin(rad) * 300 };
+            const ext = extendLineToBounds(A.x, A.y, p2.x, p2.y);
+            svg += `<line x1="${ext.ax.toFixed(1)}" y1="${ext.ay.toFixed(1)}" x2="${ext.bx.toFixed(1)}" y2="${ext.by.toFixed(1)}" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 4" />`;
+          });
+
+          // Current Ruler Line through A at t1.rulerDeg
+          const radCur = t1.rulerDeg * DEG;
+          const pCur = { x: A.x + Math.cos(radCur) * 360, y: A.y + Math.sin(radCur) * 360 };
+          const extCur = extendLineToBounds(A.x, A.y, pCur.x, pCur.y);
+          const lineCol = isLocked ? '#0D9488' : '#D97706';
+
+          svg += `
+            <line x1="${extCur.ax.toFixed(1)}" y1="${extCur.ay.toFixed(1)}" x2="${extCur.bx.toFixed(1)}" y2="${extCur.by.toFixed(1)}" stroke="${lineCol}" stroke-width="${isLocked ? 3.5 : 2.6}" />
+            <!-- Flat Translucent Straightedge Ruler anchored at A -->
+            <g transform="translate(${A.x}, ${A.y}) rotate(${t1.rulerDeg})">
+              <rect x="-140" y="4" width="580" height="30" rx="4" fill="#FFFBEB" fill-opacity="0.82" stroke="#D97706" stroke-width="1.4" />
+              ${Array.from({ length: 28 }, (_, k) => `<line x1="${-120 + k * 20}" y1="4" x2="${-120 + k * 20}" y2="${k % 2 === 0 ? 15 : 10}" stroke="#B45309" stroke-width="1.1" />`).join('')}
+            </g>
+
+            <!-- Points A and B -->
+            <circle cx="${A.x}" cy="${A.y}" r="7" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2" />
+            <text x="${A.x - 14}" y="${A.y - 12}" text-anchor="middle" fill="#1D4ED8" font-size="16" font-weight="800" font-style="italic" font-family="system-ui, sans-serif">A</text>
+
+            <circle cx="${B.x}" cy="${B.y}" r="7" fill="${isLocked ? '#0D9488' : '#E11D48'}" stroke="#FFFFFF" stroke-width="2" />
+            <text x="${B.x + 14}" y="${B.y - 12}" text-anchor="middle" fill="${isLocked ? '#0F766E' : '#BE123C'}" font-size="16" font-weight="800" font-style="italic" font-family="system-ui, sans-serif">B</text>
+          </g>`;
+
+          t1StageSvg.innerHTML = svg;
+          document.getElementById('t1Conclusion').innerHTML = isLocked
+            ? '<strong>✓ Chính xác!</strong> Đường thẳng duy nhất đi qua hai điểm phân biệt A và B được kí hiệu là <strong>đường thẳng AB</strong> (hoặc <strong>đường thẳng BA</strong>).'
+            : 'Hãy bấm nút <strong>"🎯 Ép thước đi qua cả A và B"</strong> để thấy chỉ có duy nhất 1 đường thẳng đi qua hai điểm phân biệt!';
+        } else {
+          // Luyện tập 2: 3 non-collinear points A, B, C
+          const A = { x: 430, y: 68 }, B = { x: 240, y: 248 }, C = { x: 620, y: 248 };
+          const pairs = [
+            { id: 'AB', p1: A, p2: B, col: '#1D4ED8' },
+            { id: 'BC', p1: B, p2: C, col: '#0D9488' },
+            { id: 'AC', p1: A, p2: C, col: '#4338CA' }
+          ];
+
+          document.querySelectorAll('#t1Lt2Box .pill').forEach((btn) => {
+            btn.classList.toggle('active', t1.lt2Pairs.has(btn.dataset.pair));
+          });
+
+          document.getElementById('t1HeroTitle').textContent = 'Luyện tập 2 (tr. 45): Vẽ các đường thẳng đi qua từng cặp trong 3 điểm A, B, C';
+          document.getElementById('t1HeroBadge').className = 'hero-pill hp-cobalt';
+          document.getElementById('t1HeroBadge').textContent = `Đã vẽ ${t1.lt2Pairs.size} / 3 đường thẳng`;
+
+          pairs.forEach((pr) => {
+            const on = t1.lt2Pairs.has(pr.id);
+            const tag = document.createElement('span');
+            tag.className = `not-badge ${on ? '' : 'is-out'}`;
+            tag.textContent = on ? `✓ Đường thẳng ${pr.id}` : `Chưa vẽ ${pr.id}`;
+            strip.appendChild(tag);
+          });
+
+          let svg = `
+            <defs><clipPath id="t1ClipLt2"><rect x="14" y="14" width="832" height="297" rx="8" /></clipPath></defs>
+            <rect x="4" y="4" width="852" height="317" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+            <g clip-path="url(#t1ClipLt2)">
+          `;
+
+          pairs.forEach((pr) => {
+            if (!t1.lt2Pairs.has(pr.id)) return;
+            const ext = extendLineToBounds(pr.p1.x, pr.p1.y, pr.p2.x, pr.p2.y);
+            svg += `<line x1="${ext.ax.toFixed(1)}" y1="${ext.ay.toFixed(1)}" x2="${ext.bx.toFixed(1)}" y2="${ext.by.toFixed(1)}" stroke="${pr.col}" stroke-width="2.8" />`;
+          });
+
+          [
+            { nm: 'A', p: A, dx: 0, dy: -16 },
+            { nm: 'B', p: B, dx: -18, dy: 18 },
+            { nm: 'C', p: C, dx: 18, dy: 18 }
+          ].forEach((v) => {
+            svg += `
+              <circle cx="${v.p.x}" cy="${v.p.y}" r="7" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2" />
+              <text x="${v.p.x + v.dx}" y="${v.p.y + v.dy}" text-anchor="middle" fill="#0F172A" font-size="16" font-weight="800" font-style="italic" font-family="system-ui, sans-serif">${v.nm}</text>
+            `;
+          });
+          svg += '</g>';
+
+          t1StageSvg.innerHTML = svg;
+          document.getElementById('t1Conclusion').innerHTML =
+            '<strong>Lời giải Luyện tập 2 (tr. 45):</strong> Qua ba điểm A, B, C không thẳng hàng, ta vẽ được tất cả <strong>3 đường thẳng</strong> phân biệt là <strong>AB, BC, AC</strong>.';
+        }
+      }
+
+      // Bind Tab 1 Events
+      document.querySelectorAll('.t1-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.sub = btn.dataset.sub; renderT1(); });
+      });
+      document.querySelectorAll('#t1Presets1A .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { loadT1Preset1A(btn.dataset.pk); renderT1A(); });
+      });
+      document.querySelectorAll('#t1Mode1BGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.mode1B = btn.dataset.m1b; renderT1B(); });
+      });
+      document.getElementById('t1RulerDegSlider').addEventListener('input', (e) => {
+        t1.rulerDeg = Number(e.target.value); renderT1B();
+      });
+      document.getElementById('t1SnapABBtn').addEventListener('click', () => {
+        t1.rulerDeg = Math.round((Math.atan2(145 - 185, 610 - 250) * 180) / Math.PI);
+        renderT1B();
+      });
+      document.getElementById('t1RandomRayBtn').addEventListener('click', () => {
+        const cand = Math.floor(Math.random() * 130) - 65;
+        if (!t1.extraRays.includes(cand)) t1.extraRays.push(cand);
+        t1.rulerDeg = cand;
+        renderT1B();
+      });
+      document.querySelectorAll('#t1Lt2Box .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.pair;
+          if (t1.lt2Pairs.has(p)) t1.lt2Pairs.delete(p);
+          else t1.lt2Pairs.add(p);
+          renderT1B();
+        });
+      });
+      document.getElementById('t1DrawAll3Btn').addEventListener('click', () => {
+        t1.lt2Pairs = new Set(['AB', 'BC', 'AC']);
+        renderT1B();
+      });
+
+      /* =====================================================================
+         3. TAB 2: BA ĐIỂM THẲNG HÀNG & THỬ THÁCH TRỒNG 7 CÂY (TR. 45–46)
+         ======================================================================= */
+      const t2 = {
+        sub: 'lab',           // 'lab' | 'challenge'
+        presetKey: 'h85a',
+        pts: [
+          { name: 'A', x: 200, y: 210 },
+          { name: 'B', x: 420, y: 175 },
+          { name: 'C', x: 660, y: 137 }
+        ],
+        showRuler: true,
+        dragIdx: null,
+        // Challenge: 7 trees, 6 rows of 3 trees
+        litRows: new Set([0, 3])
+      };
+
+      function loadT2Preset(pk) {
+        t2.presetKey = pk;
+        if (pk === 'h85a') {
+          t2.pts = [
+            { name: 'A', x: 200, y: 210 },
+            { name: 'B', x: 420, y: 175 },
+            { name: 'C', x: 660, y: 137 }
+          ];
+        } else if (pk === 'h85b') {
+          t2.pts = [
+            { name: 'A', x: 200, y: 215 },
+            { name: 'B', x: 420, y: 180 },
+            { name: 'C', x: 640, y: 95 }
+          ];
+        } else if (pk === 'vd2') {
+          t2.pts = [
+            { name: 'A', x: 170, y: 185 },
+            { name: 'B', x: 340, y: 185 },
+            { name: 'C', x: 510, y: 185 },
+            { name: 'D', x: 690, y: 185 }
+          ];
+        } else {
+          // Luyện tập 4: E, F, G straight, H outside
+          t2.pts = [
+            { name: 'E', x: 190, y: 210 },
+            { name: 'F', x: 430, y: 210 },
+            { name: 'G', x: 670, y: 210 },
+            { name: 'H', x: 430, y: 95 }
+          ];
+        }
+      }
+
+      const t2StageSvg = document.getElementById('t2StageSvg');
+
+      function renderT2() {
+        document.querySelectorAll('.t2-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t2.sub));
+        document.getElementById('t2CtrlLab').classList.toggle('hidden', t2.sub !== 'lab');
+        document.getElementById('t2CtrlChallenge').classList.toggle('hidden', t2.sub !== 'challenge');
+
+        if (t2.sub === 'lab') renderT2Lab();
+        else renderT2Challenge();
+      }
+
+      function renderT2Lab() {
+        document.querySelectorAll('#t2Presets .pill').forEach((p) => p.classList.toggle('active', p.dataset.pk === t2.presetKey));
+        document.getElementById('t2RulerChk').checked = t2.showRuler;
+
+        const A = t2.pts[0];
+        const C = t2.pts[t2.pts.length - 1];
+        const middlePts = t2.pts.slice(1, -1);
+
+        // Check if all points are within 8px of line AC
+        const allCollinear = t2.pts.every((pt) => distPtToLine(pt.x, pt.y, A.x, A.y, C.x, C.y) <= 8);
+
+        // Determine ordering along vector A -> C
+        const dx = C.x - A.x, dy = C.y - A.y;
+        const sorted = t2.pts.map((pt) => ({
+          name: pt.name,
+          proj: (pt.x - A.x) * dx + (pt.y - A.y) * dy
+        })).sort((u, v) => u.proj - v.proj);
+
+        const badge = document.getElementById('t2HeroBadge');
+        if (allCollinear) {
+          const midNames = sorted.slice(1, -1).map((s) => s.name).join(', ');
+          document.getElementById('t2HeroTitle').textContent =
+            `Các điểm ${sorted.map((s) => s.name).join(', ')} thẳng hàng — ${midNames} nằm giữa ${sorted[0].name} và ${sorted[sorted.length - 1].name}`;
+          badge.className = 'hero-pill hp-teal';
+          badge.textContent = '✓ Thẳng hàng';
+        } else {
+          document.getElementById('t2HeroTitle').textContent =
+            `Các điểm ${t2.pts.map((p) => p.name).join(', ')} KHÔNG thẳng hàng (lệch khỏi mép thước)`;
+          badge.className = 'hero-pill hp-rose';
+          badge.textContent = '✕ Không thẳng hàng';
+        }
+
+        // Draw SVG Stage
+        const ext = extendLineToBounds(A.x, A.y, C.x, C.y);
+        const angDeg = (Math.atan2(C.y - A.y, C.x - A.x) * 180) / Math.PI;
+        const lenAC = Math.hypot(C.x - A.x, C.y - A.y);
+
+        let svg = `
+          <defs><clipPath id="t2Clip"><rect x="14" y="14" width="832" height="327" rx="8" /></clipPath></defs>
+          <rect x="4" y="4" width="852" height="347" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <g clip-path="url(#t2Clip)">
+            <line x1="${ext.ax.toFixed(1)}" y1="${ext.ay.toFixed(1)}" x2="${ext.bx.toFixed(1)}" y2="${ext.by.toFixed(1)}" stroke="${allCollinear ? '#0D9488' : '#94A3B8'}" stroke-width="${allCollinear ? 3 : 1.8}" stroke-dasharray="${allCollinear ? '' : '6 4'}" />
+        `;
+
+        if (t2.showRuler) {
+          svg += `
+            <g transform="translate(${A.x.toFixed(1)}, ${A.y.toFixed(1)}) rotate(${angDeg.toFixed(2)})">
+              <rect x="-50" y="6" width="${(lenAC + 100).toFixed(1)}" height="32" rx="4" fill="#FFFBEB" fill-opacity="0.84" stroke="#D97706" stroke-width="1.5" />
+              ${Array.from({ length: Math.floor((lenAC + 80) / 20) }, (_, k) => `<line x1="${-40 + k * 20}" y1="6" x2="${-40 + k * 20}" y2="${k % 2 === 0 ? 18 : 12}" stroke="#B45309" stroke-width="1.1" />`).join('')}
+            </g>
+          `;
+        }
+
+        t2.pts.forEach((pt, idx) => {
+          const onLine = distPtToLine(pt.x, pt.y, A.x, A.y, C.x, C.y) <= 8;
+          const col = onLine ? '#0D9488' : '#E11D48';
+          svg += `
+            <g class="t2-drag-pt" data-idx="${idx}" style="cursor:grab;">
+              <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="16" fill="transparent" />
+              <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="7.5" fill="${col}" stroke="#FFFFFF" stroke-width="2.2" />
+              <text x="${pt.x.toFixed(1)}" y="${(pt.y - 14).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="16" font-weight="800" font-style="italic" font-family="system-ui, sans-serif">${pt.name}</text>
+            </g>
+          `;
+        });
+        svg += '</g>';
+
+        t2StageSvg.innerHTML = svg;
+
+        t2StageSvg.querySelectorAll('.t2-drag-pt').forEach((g) => {
+          g.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            t2.dragIdx = Number(g.dataset.idx);
+            try { t2StageSvg.setPointerCapture(e.pointerId); } catch (_) {}
+          });
+        });
+
+        const concl = document.getElementById('t2Conclusion');
+        if (allCollinear) {
+          const first = sorted[0].name, mid = sorted[1].name, last = sorted[sorted.length - 1].name;
+          concl.className = 'callout is-teal mono';
+          concl.innerHTML = `<strong>Ba điểm thẳng hàng (SGK tr. 45):</strong> Điểm <strong>${mid} nằm giữa</strong> hai điểm ${first} và ${last}; hai điểm <strong>${first} và ${last} nằm khác phía</strong> đối với ${mid}; hai điểm <strong>${mid} và ${last} nằm cùng phía</strong> đối với ${first}.`;
+        } else {
+          concl.className = 'callout is-rose mono';
+          concl.innerHTML = '<strong>Ba điểm không thẳng hàng:</strong> Có điểm nằm lệch ra ngoài mép thước thẳng (không cùng thuộc một đường thẳng). Hãy kéo điểm vào sát thước hoặc bấm <strong>"🧲 Bắt dính thẳng hàng"</strong>!';
+        }
+      }
+
+      t2StageSvg.addEventListener('pointermove', (e) => {
+        if (t2.sub !== 'lab' || t2.dragIdx === null) return;
+        const pt = clientToSvg(t2StageSvg, e.clientX, e.clientY);
+        let nx = Math.max(40, Math.min(820, pt.x));
+        let ny = Math.max(40, Math.min(315, pt.y));
+
+        const A = t2.pts[0], C = t2.pts[t2.pts.length - 1];
+        if (t2.dragIdx > 0 && t2.dragIdx < t2.pts.length - 1) {
+          if (distPtToLine(nx, ny, A.x, A.y, C.x, C.y) <= 10) {
+            const pr = projectPtToLine(nx, ny, A.x, A.y, C.x, C.y);
+            nx = pr.x; ny = pr.y;
+          }
+        }
+        t2.pts[t2.dragIdx].x = nx;
+        t2.pts[t2.dragIdx].y = ny;
+        renderT2Lab();
+      });
+
+      function stopT2Drag(e) {
+        if (t2.dragIdx === null) return;
+        t2.dragIdx = null;
+        try { if (e && e.pointerId != null) t2StageSvg.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      t2StageSvg.addEventListener('pointerup', stopT2Drag);
+      t2StageSvg.addEventListener('pointercancel', stopT2Drag);
+
+      /* Sub-mode 2B: Thử thách nhỏ (7 trees, 6 rows of 3 trees) */
+      function renderT2Challenge() {
+        document.querySelectorAll('#t2TreeRowBtns .pill').forEach((btn) => {
+          btn.classList.toggle('active', t2.litRows.has(Number(btn.dataset.r)));
+        });
+
+        document.getElementById('t2HeroTitle').textContent = 'Thử thách nhỏ (SGK tr. 46): Trồng 7 cây thành 6 hàng, mỗi hàng 3 cây';
+        document.getElementById('t2HeroBadge').className = 'hero-pill hp-teal';
+        document.getElementById('t2HeroBadge').textContent = `Đang chiếu sáng ${t2.litRows.size} / 6 hàng cây`;
+
+        // Triangle vertices A, B, C; Midpoints D (of AB), E (of BC), F (of AC); Centroid G
+        const A = { name: 'A', x: 430, y: 48 };
+        const B = { name: 'B', x: 240, y: 304 };
+        const C = { name: 'C', x: 620, y: 304 };
+        const D = { name: 'D', x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+        const E = { name: 'E', x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 };
+        const F = { name: 'F', x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 };
+        const G = { name: 'G', x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+
+        const trees = [A, B, C, D, E, F, G];
+        const rows = [
+          { p1: A, p2: B, col: '#1D4ED8', lbl: 'Hàng 1: A - D - B' },
+          { p1: B, p2: C, col: '#0D9488', lbl: 'Hàng 2: B - E - C' },
+          { p1: C, p2: A, col: '#4338CA', lbl: 'Hàng 3: C - F - A' },
+          { p1: A, p2: E, col: '#D97706', lbl: 'Hàng 4: A - G - E' },
+          { p1: B, p2: F, col: '#E11D48', lbl: 'Hàng 5: B - G - F' },
+          { p1: C, p2: D, col: '#059669', lbl: 'Hàng 6: C - G - D' }
+        ];
+
+        let svg = `<rect x="4" y="4" width="852" height="347" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        rows.forEach((rw, idx) => {
+          const lit = t2.litRows.has(idx);
+          svg += `<line x1="${rw.p1.x.toFixed(1)}" y1="${rw.p1.y.toFixed(1)}" x2="${rw.p2.x.toFixed(1)}" y2="${rw.p2.y.toFixed(1)}" stroke="${lit ? rw.col : '#E2E8F0'}" stroke-width="${lit ? 3.5 : 1.5}" stroke-dasharray="${lit ? '' : '4 3'}" />`;
+        });
+
+        // Draw Flat Tree Icons at the 7 positions
+        trees.forEach((tr, i) => {
+          const isCenter = i === 6;
+          svg += `
+            <g transform="translate(${tr.x.toFixed(1)}, ${tr.y.toFixed(1)})">
+              <circle cx="0" cy="0" r="${isCenter ? 16 : 14}" fill="${isCenter ? '#FEF3C7' : '#CCFBF1'}" stroke="${isCenter ? '#D97706' : '#0D9488'}" stroke-width="2" />
+              <polygon points="0,-10 -8,4 8,4" fill="${isCenter ? '#D97706' : '#0F766E'}" />
+              <rect x="-2" y="4" width="4" height="5" fill="#78350F" />
+              <text x="19" y="5" fill="#0F172A" font-size="13" font-weight="800" font-family="system-ui, sans-serif">${tr.name}</text>
+            </g>
+          `;
+        });
+
+        t2StageSvg.innerHTML = svg;
+        document.getElementById('t2Conclusion').className = 'callout is-teal mono';
+        document.getElementById('t2Conclusion').innerHTML =
+          '<strong>Đáp án Thử thách nhỏ (SGK tr. 46):</strong> Trồng 3 cây ở 3 đỉnh tam giác (A, B, C), 3 cây ở trung điểm 3 cạnh (D, E, F) và cây thứ 7 ở giao điểm 3 đường trung tuyến (G) ta được đúng <strong>6 hàng, mỗi hàng 3 cây</strong>!';
+      }
+
+      // Bind Tab 2 Events
+      document.querySelectorAll('.t2-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t2.sub = btn.dataset.sub; renderT2(); });
+      });
+      document.querySelectorAll('#t2Presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { loadT2Preset(btn.dataset.pk); renderT2Lab(); });
+      });
+      document.getElementById('t2SnapCollinearBtn').addEventListener('click', () => {
+        const A = t2.pts[0], C = t2.pts[t2.pts.length - 1];
+        for (let i = 1; i < t2.pts.length - 1; i++) {
+          const pr = projectPtToLine(t2.pts[i].x, t2.pts[i].y, A.x, A.y, C.x, C.y);
+          t2.pts[i].x = pr.x; t2.pts[i].y = pr.y;
+        }
+        renderT2Lab();
+      });
+      document.getElementById('t2OffsetCBtn').addEventListener('click', () => {
+        const C = t2.pts[t2.pts.length - 1];
+        C.y = C.y > 150 ? 85 : 255;
+        renderT2Lab();
+      });
+      document.getElementById('t2RulerChk').addEventListener('change', (e) => {
+        t2.showRuler = e.target.checked; renderT2Lab();
+      });
+
+      document.querySelectorAll('#t2TreeRowBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const r = Number(btn.dataset.r);
+          if (t2.litRows.has(r)) t2.litRows.delete(r);
+          else t2.litRows.add(r);
+          renderT2Challenge();
+        });
+      });
+      document.getElementById('t2ShowAllRowsBtn').addEventListener('click', () => {
+        t2.litRows = new Set([0, 1, 2, 3, 4, 5]); renderT2Challenge();
+      });
+      document.getElementById('t2ClearRowsBtn').addEventListener('click', () => {
+        t2.litRows.clear(); renderT2Challenge();
+      });
+
+      /* =====================================================================
+         4. TAB 3: HAI ĐƯỜNG THẲNG CẮT NHAU, SONG SONG, TRÙNG NHAU & ĐẾM
+         ======================================================================= */
+      const t3 = {
+        sub: 'rel',           // 'rel' | 'count'
+        angA: 15,
+        angB: -25,
+        offB: 0,
+        // 3B
+        sub3B: 'counter',     // 'counter' | 'real'
+        nPoints: 4,           // 2..5
+        has3Col: false,
+        realWorldKey: 'rail'  // 'rail' | 'cross' | 'zebra'
+      };
+
+      const t3StageSvg = document.getElementById('t3StageSvg');
+
+      function renderT3() {
+        document.querySelectorAll('.t3-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t3.sub));
+        document.getElementById('t3CtrlRel').classList.toggle('hidden', t3.sub !== 'rel');
+        document.getElementById('t3CtrlCount').classList.toggle('hidden', t3.sub !== 'count');
+
+        if (t3.sub === 'rel') renderT3Rel();
+        else renderT3CountOrReal();
+      }
+
+      function renderT3Rel() {
+        const { angA, angB, offB } = t3;
+        document.getElementById('t3AngAVal').textContent = `${angA}°`;
+        document.getElementById('t3AngBVal').textContent = `${angB}°`;
+        document.getElementById('t3OffBVal').textContent = `${offB} px`;
+        document.getElementById('t3AngASlider').value = String(angA);
+        document.getElementById('t3AngBSlider').value = String(angB);
+        document.getElementById('t3OffBSlider').value = String(offB);
+
+        const isParallelDir = angA === angB;
+        const isCoincident = isParallelDir && offB === 0;
+        const isParallel = isParallelDir && offB !== 0;
+
+        document.querySelectorAll('#t3RelQuickGroup .seg-btn').forEach((b) => {
+          const rq = b.dataset.rq;
+          b.classList.toggle('active', (rq === 'coinc' && isCoincident) || (rq === 'par' && isParallel) || (rq === 'cut' && !isParallelDir));
+        });
+
+        const cx = 430, cy = 178;
+        const pA1 = { x: cx - Math.cos(angA * DEG) * 320, y: cy - Math.sin(angA * DEG) * 320 };
+        const pA2 = { x: cx + Math.cos(angA * DEG) * 320, y: cy + Math.sin(angA * DEG) * 320 };
+
+        const cyB = cy + offB;
+        const pB1 = { x: cx - Math.cos(angB * DEG) * 320, y: cyB - Math.sin(angB * DEG) * 320 };
+        const pB2 = { x: cx + Math.cos(angB * DEG) * 320, y: cyB + Math.sin(angB * DEG) * 320 };
+
+        const extA = extendLineToBounds(pA1.x, pA1.y, pA2.x, pA2.y);
+        const extB = extendLineToBounds(pB1.x, pB1.y, pB2.x, pB2.y);
+        const inter = lineIntersection(pA1, pA2, pB1, pB2);
+
+        const badge = document.getElementById('t3HeroBadge');
+        const concl = document.getElementById('t3Conclusion');
+
+        let svg = `
+          <defs><clipPath id="t3Clip"><rect x="14" y="14" width="832" height="327" rx="8" /></clipPath></defs>
+          <rect x="4" y="4" width="852" height="347" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <g clip-path="url(#t3Clip)">
+        `;
+
+        if (isCoincident) {
+          document.getElementById('t3HeroTitle').textContent = 'Hai đường thẳng a và b TRÙNG NHAU (a ≡ b)';
+          badge.className = 'hero-pill hp-indigo';
+          badge.textContent = 'Vô số điểm chung';
+
+          svg += `
+            <line x1="${extA.ax.toFixed(1)}" y1="${extA.ay.toFixed(1)}" x2="${extA.bx.toFixed(1)}" y2="${extA.by.toFixed(1)}" stroke="#4338CA" stroke-width="6" />
+            <line x1="${extA.ax.toFixed(1)}" y1="${extA.ay.toFixed(1)}" x2="${extA.bx.toFixed(1)}" y2="${extA.by.toFixed(1)}" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 6" />
+            <rect x="330" y="34" width="200" height="28" rx="14" fill="#4338CA" />
+            <text x="430" y="52" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800" font-family="system-ui, sans-serif">a ≡ b (Trùng khít hoàn toàn)</text>
+          `;
+          concl.className = 'callout is-indigo mono';
+          concl.innerHTML = '<strong>Hai đường thẳng trùng nhau:</strong> Mọi điểm của đường thẳng a đều thuộc đường thẳng b và ngược lại (có <strong>vô số điểm chung</strong>).';
+        } else if (isParallel) {
+          document.getElementById('t3HeroTitle').textContent = 'Hai đường thẳng a và b SONG SONG VỚI NHAU (Kí hiệu: a // b)';
+          badge.className = 'hero-pill hp-amber';
+          badge.textContent = '0 điểm chung (Không bao giờ cắt nhau)';
+
+          svg += `
+            <line x1="${extA.ax.toFixed(1)}" y1="${extA.ay.toFixed(1)}" x2="${extA.bx.toFixed(1)}" y2="${extA.by.toFixed(1)}" stroke="#1D4ED8" stroke-width="3.2" />
+            <line x1="${extB.ax.toFixed(1)}" y1="${extB.ay.toFixed(1)}" x2="${extB.bx.toFixed(1)}" y2="${extB.by.toFixed(1)}" stroke="#D97706" stroke-width="3.2" />
+            <rect x="330" y="34" width="200" height="28" rx="14" fill="#D97706" />
+            <text x="430" y="52" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800" font-family="system-ui, sans-serif">Kí hiệu: a // b (Song song)</text>
+          `;
+          concl.className = 'callout is-amber mono';
+          concl.innerHTML = '<strong>Hai đường thẳng song song (SGK tr. 46):</strong> Hai đường thẳng a và b <strong>không có điểm chung</strong> nào, ta nói a và b song song với nhau, kí hiệu <strong>a // b</strong>.';
+        } else {
+          document.getElementById('t3HeroTitle').textContent = 'Hai đường thẳng a và b CẮT NHAU tại giao điểm P';
+          badge.className = 'hero-pill hp-teal';
+          badge.textContent = 'Đúng 1 điểm chung P';
+
+          svg += `
+            <line x1="${extA.ax.toFixed(1)}" y1="${extA.ay.toFixed(1)}" x2="${extA.bx.toFixed(1)}" y2="${extA.by.toFixed(1)}" stroke="#1D4ED8" stroke-width="3" />
+            <line x1="${extB.ax.toFixed(1)}" y1="${extB.ay.toFixed(1)}" x2="${extB.bx.toFixed(1)}" y2="${extB.by.toFixed(1)}" stroke="#D97706" stroke-width="3" />
+          `;
+          if (inter) {
+            svg += `
+              <circle cx="${inter.x.toFixed(1)}" cy="${inter.y.toFixed(1)}" r="8" fill="#0D9488" stroke="#FFFFFF" stroke-width="2.2" />
+              <rect x="${(inter.x - 46).toFixed(1)}" y="${(inter.y - 38).toFixed(1)}" width="92" height="22" rx="11" fill="#0D9488" />
+              <text x="${inter.x.toFixed(1)}" y="${(inter.y - 23.5).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="system-ui, sans-serif">Giao điểm P</text>
+            `;
+          }
+          concl.className = 'callout is-teal mono';
+          concl.innerHTML = '<strong>Hai đường thẳng cắt nhau (SGK tr. 46):</strong> Hai đường thẳng a và b có <strong>đúng một điểm chung P</strong>, ta nói a và b cắt nhau tại P (P gọi là giao điểm của hai đường thẳng đó).';
+        }
+
+        svg += '</g>';
+        t3StageSvg.innerHTML = svg;
+      }
+
+      function renderT3CountOrReal() {
+        document.querySelectorAll('#t3Sub3BGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.s3b === t3.sub3B));
+        document.getElementById('t3CounterBox').classList.toggle('hidden', t3.sub3B !== 'counter');
+        document.getElementById('t3RealBox').classList.toggle('hidden', t3.sub3B !== 'real');
+
+        if (t3.sub3B === 'counter') {
+          const n = t3.nPoints;
+          const col3 = t3.has3Col && n >= 3;
+          document.getElementById('t3NPointsVal').textContent = `${n} điểm`;
+          document.querySelectorAll('#t3NGroup .seg-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.n) === n));
+          document.getElementById('t3Has3ColChk').disabled = n < 3;
+          document.getElementById('t3Has3ColChk').checked = col3;
+
+          const maxLines = (n * (n - 1)) / 2;
+          const actualLines = col3 ? maxLines - 2 : maxLines; // 3 collinear points collapse 3 pairs into 1 line (-2)
+
+          document.getElementById('t3HeroTitle').textContent = col3
+            ? `Bài 8.4b (tr. 47): Có ${n} điểm trong đó có đúng 3 điểm thẳng hàng → Vẽ được ${actualLines} đường thẳng`
+            : `Bài 8.4a (tr. 47): Có ${n} điểm phân biệt (không có 3 điểm thẳng hàng) → Vẽ được ${actualLines} đường thẳng`;
+          document.getElementById('t3HeroBadge').className = 'hero-pill hp-cobalt';
+          document.getElementById('t3HeroBadge').textContent = `Tổng số đường thẳng: ${actualLines}`;
+
+          // Generate coordinates for n points
+          const cx = 430, cy = 185, R = 118;
+          const names = ['A', 'B', 'C', 'D', 'E'];
+          const pts = [];
+          if (col3) {
+            // Put A, B, C on horizontal line y = cy + 60, and remaining points above
+            pts.push({ name: 'A', x: cx - 160, y: cy + 65 });
+            pts.push({ name: 'B', x: cx,       y: cy + 65 });
+            pts.push({ name: 'C', x: cx + 160, y: cy + 65 });
+            if (n >= 4) pts.push({ name: 'D', x: cx - 80, y: cy - 85 });
+            if (n >= 5) pts.push({ name: 'E', x: cx + 90, y: cy - 85 });
+          } else {
+            for (let i = 0; i < n; i++) {
+              const rad = (-90 + i * (360 / n)) * DEG;
+              pts.push({ name: names[i], x: cx + R * Math.cos(rad), y: cy + R * Math.sin(rad) });
+            }
+          }
+
+          let svg = `
+            <defs><clipPath id="t3CntClip"><rect x="14" y="14" width="832" height="327" rx="8" /></clipPath></defs>
+            <rect x="4" y="4" width="852" height="347" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+            <g clip-path="url(#t3CntClip)">
+          `;
+
+          const colors = ['#1D4ED8', '#0D9488', '#4338CA', '#D97706', '#E11D48', '#059669', '#2563EB', '#B45309', '#3730A3', '#0F766E'];
+          let cIdx = 0;
+          for (let i = 0; i < n; i++) {
+            for (let j = i + 1; j < n; j++) {
+              // If col3, skip duplicate pairs (A,C) and (B,C) since (A,B) already draws line ABC!
+              if (col3 && i < 3 && j < 3 && !(i === 0 && j === 1)) continue;
+              const ext = extendLineToBounds(pts[i].x, pts[i].y, pts[j].x, pts[j].y);
+              svg += `<line x1="${ext.ax.toFixed(1)}" y1="${ext.ay.toFixed(1)}" x2="${ext.bx.toFixed(1)}" y2="${ext.by.toFixed(1)}" stroke="${colors[cIdx % colors.length]}" stroke-width="2.2" />`;
+              cIdx++;
+            }
+          }
+
+          pts.forEach((p) => {
+            svg += `
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7.5" fill="#0F172A" stroke="#FFFFFF" stroke-width="2" />
+              <text x="${p.x.toFixed(1)}" y="${(p.y - 13).toFixed(1)}" text-anchor="middle" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="system-ui, sans-serif">${p.name}</text>
+            `;
+          });
+          svg += '</g>';
+
+          t3StageSvg.innerHTML = svg;
+          document.getElementById('t3Conclusion').className = 'callout is-teal mono';
+          document.getElementById('t3Conclusion').innerHTML = col3
+            ? `<strong>Bài 8.4b (tr. 47):</strong> Với ${n} điểm trong đó có đúng 3 điểm thẳng hàng (A, B, C chỉ tạo 1 đường thẳng thay vì 3), số đường thẳng vẽ được giảm đi 2: <strong>${maxLines} − 2 = ${actualLines} (đường thẳng)</strong>.`
+            : `<strong>Công thức tổng quát (Bài 8.4a, tr. 47):</strong> Với <strong>n = ${n} điểm</strong> (không có 3 điểm nào thẳng hàng), số đường thẳng đi qua các cặp điểm là <strong>n · (n − 1) : 2 = ${n} · ${n - 1} : 2 = ${actualLines} (đường thẳng)</strong>.`;
+        } else {
+          // Real World Scenes (Hình 8.8a, 8.8b)
+          const rw = t3.realWorldKey;
+          document.querySelectorAll('#t3RealBox .pill').forEach((p) => p.classList.toggle('active', p.dataset.rw === rw));
+
+          if (rw === 'rail') {
+            document.getElementById('t3HeroTitle').textContent = 'Hình ảnh thực tế (Hình 8.8a, tr. 46): Hai thanh đường ray tàu hỏa song song';
+            document.getElementById('t3HeroBadge').className = 'hero-pill hp-amber';
+            document.getElementById('t3HeroBadge').textContent = 'Hai đường thẳng song song a // b';
+
+            let svg = `<rect x="4" y="4" width="852" height="347" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+            // Wooden Sleepers
+            for (let k = 0; k < 12; k++) {
+              const sx = 90 + k * 60;
+              svg += `<rect x="${sx}" y="128" width="24" height="104" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4" />`;
+            }
+            // Two Parallel Steel Rails
+            svg += `
+              <line x1="60" y1="150" x2="800" y2="150" stroke="#1D4ED8" stroke-width="6" />
+              <line x1="60" y1="210" x2="800" y2="210" stroke="#1D4ED8" stroke-width="6" />
+              <text x="430" y="138" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="800" font-family="system-ui, sans-serif">Thanh ray a</text>
+              <text x="430" y="234" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="800" font-family="system-ui, sans-serif">Thanh ray b (a // b — luôn cách đều nhau)</text>
+            `;
+            t3StageSvg.innerHTML = svg;
+            document.getElementById('t3Conclusion').className = 'callout is-amber mono';
+            document.getElementById('t3Conclusion').innerHTML = '<strong>Hình 8.8a (SGK tr. 46):</strong> Hai thanh đường ray tàu hỏa luôn giữ khoảng cách không đổi và không bao giờ cắt nhau — hình ảnh trực quan của <strong>hai đường thẳng song song</strong>.';
+          } else if (rw === 'cross') {
+            document.getElementById('t3HeroTitle').textContent = 'Hình ảnh thực tế (Hình 8.8b, tr. 46): Hai con đường cắt nhau tại ngã tư';
+            document.getElementById('t3HeroBadge').className = 'hero-pill hp-teal';
+            document.getElementById('t3HeroBadge').textContent = 'Hai đường thẳng cắt nhau tại giao điểm P';
+
+            const svg = `
+              <rect x="4" y="4" width="852" height="347" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+              <polygon points="80,150 780,150 780,210 80,210" fill="#E2E8F0" />
+              <polygon points="395,30 465,30 465,330 395,330" fill="#E2E8F0" />
+              <line x1="80" y1="180" x2="780" y2="180" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="10 6" />
+              <line x1="430" y1="30" x2="430" y2="330" stroke="#D97706" stroke-width="3" stroke-dasharray="10 6" />
+              <circle cx="430" cy="180" r="9" fill="#0D9488" stroke="#FFFFFF" stroke-width="2.4" />
+              <rect x="446" y="144" width="118" height="24" rx="12" fill="#0D9488" />
+              <text x="505" y="160" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">Ngã tư (Giao điểm P)</text>
+            `;
+            t3StageSvg.innerHTML = svg;
+            document.getElementById('t3Conclusion').className = 'callout is-teal mono';
+            document.getElementById('t3Conclusion').innerHTML = '<strong>Hình 8.8b (SGK tr. 46):</strong> Hai con đường giao nhau tại một ngã tư duy nhất là hình ảnh thực tế của <strong>hai đường thẳng cắt nhau</strong>.';
+          } else {
+            document.getElementById('t3HeroTitle').textContent = 'Hình ảnh thực tế: Các vạch kẻ đường dành cho người đi bộ song song';
+            document.getElementById('t3HeroBadge').className = 'hero-pill hp-cobalt';
+            document.getElementById('t3HeroBadge').textContent = 'Nhiều đường thẳng song song';
+
+            let svg = `
+              <rect x="4" y="4" width="852" height="347" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+              <rect x="120" y="40" width="620" height="280" rx="8" fill="#334155" />
+            `;
+            for (let k = 0; k < 5; k++) {
+              const y = 66 + k * 48;
+              svg += `<rect x="170" y="${y}" width="520" height="24" rx="3" fill="#FFFFFF" />`;
+              svg += `<line x1="140" y1="${y + 12}" x2="720" y2="${y + 12}" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 4" />`;
+            }
+            t3StageSvg.innerHTML = svg;
+            document.getElementById('t3Conclusion').className = 'callout is-cobalt mono';
+            document.getElementById('t3Conclusion').innerHTML = 'Các vạch kẻ sơn trắng trên mặt đường thẳng được kẻ song song và cách đều nhau.';
+          }
+        }
+      }
+
+      // Bind Tab 3 Events
+      document.querySelectorAll('.t3-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.sub = btn.dataset.sub; renderT3(); });
+      });
+      document.querySelectorAll('#t3RelQuickGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rq = btn.dataset.rq;
+          if (rq === 'cut') { t3.angA = 15; t3.angB = -25; t3.offB = 0; }
+          else if (rq === 'par') { t3.angA = 10; t3.angB = 10; t3.offB = 50; }
+          else { t3.angA = 10; t3.angB = 10; t3.offB = 0; }
+          renderT3Rel();
+        });
+      });
+      document.getElementById('t3AngASlider').addEventListener('input', (e) => { t3.angA = Number(e.target.value); renderT3Rel(); });
+      document.getElementById('t3AngBSlider').addEventListener('input', (e) => { t3.angB = Number(e.target.value); renderT3Rel(); });
+      document.getElementById('t3OffBSlider').addEventListener('input', (e) => { t3.offB = Number(e.target.value); renderT3Rel(); });
+
+      document.querySelectorAll('#t3Sub3BGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.sub3B = btn.dataset.s3b; renderT3CountOrReal(); });
+      });
+      document.querySelectorAll('#t3NGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t3.nPoints = Number(btn.dataset.n);
+          if (t3.nPoints < 3) t3.has3Col = false;
+          renderT3CountOrReal();
+        });
+      });
+      document.getElementById('t3Has3ColChk').addEventListener('change', (e) => {
+        t3.has3Col = e.target.checked; renderT3CountOrReal();
+      });
+      document.querySelectorAll('#t3RealBox .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.realWorldKey = btn.dataset.rw; renderT3CountOrReal(); });
+      });
+
+      /* =====================================================================
+         5. HPEDU CORE PUBLIC API & INITIALIZATION
+         ===================================================================== */
+      function resetAllModules() {
+        t1.sub = '1a';
+        loadT1Preset1A('h82');
+        t1.mode1B = 'two'; t1.rulerDeg = 25; t1.extraRays = [-35, 50]; t1.lt2Pairs = new Set(['AB']);
+        renderT1();
+
+        t2.sub = 'lab';
+        loadT2Preset('h85a');
+        t2.showRuler = true; t2.litRows = new Set([0, 3]);
+        renderT2();
+
+        t3.sub = 'rel'; t3.angA = 15; t3.angB = -25; t3.offB = 0;
+        t3.sub3B = 'counter'; t3.nPoints = 4; t3.has3Col = false; t3.realWorldKey = 'rail';
+        renderT3();
+
+        switchTab('tab1');
+        emitCoreEvent('reset_all', {});
+      }
+
+      document.getElementById('globalResetBtn').addEventListener('click', resetAllModules);
+
+      window.HPEduSimAPI = {
+        getInfo() {
+          return {
+            brand: 'HPEduVerse',
+            branch: 'HPEdu Learn',
+            module: 'MathLab',
+            grade: 6,
+            book: 'Kết nối tri thức với cuộc sống (Tập 2)',
+            lesson: 'toan-06-kntt-b32-s01',
+            filename: FILENAME,
+            title: 'Bài 32: Điểm và đường thẳng',
+            tabs: TAB_IDS,
+            currentTab
+          };
+        },
+        setTab(tabId) {
+          switchTab(tabId);
+        },
+        reset() {
+          resetAllModules();
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          loadT1Preset1A('h82');
+          renderT1();
+          renderT2();
+          renderT3();
+        } catch (err) {
+          console.error('MathLab Bai 32 init error:', err);
+        }
+      });
+    })();
+  </script>
+<script src="../../../js/ve-trang-chu.js" data-home="../../../index.html" data-pos="bl" defer></script>
+</body>
+</html>

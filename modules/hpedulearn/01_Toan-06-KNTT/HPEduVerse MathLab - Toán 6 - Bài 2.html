@@ -1,0 +1,2828 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse · MathLab — Toán 6 · Bài 2: Cách ghi số tự nhiên</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STRICT BRAND NAV vs. MATHLAB SUBJECT PALETTE
+       Flat Geometric Minimalist · ZERO Color Gradients · 100% Offline-First
+       ========================================================================= */
+    :root {
+      /* --- EXCLUSIVE NAVIGATION MENU BRAND TOKENS (NEVER USED OUTSIDE .hpedu-nav) --- */
+      --nav-navy: #0B2B4D;
+      --nav-coral: #FF6036;
+      --nav-white: #FFFFFF;
+      --nav-muted: #CBD5E1;
+
+      /* --- MATHLAB WORKSPACE & SUBJECT PALETTE --- */
+      --bg-canvas: #F4F7FB;
+      --bg-grid: #E6EDF6;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+
+      /* Primary — Royal Cobalt */
+      --cobalt: #1D4ED8;
+      --cobalt-hover: #1E40AF;
+      --cobalt-soft: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+
+      /* Positive / Result / Match — Emerald Teal */
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      /* Secondary Structure / Class — Indigo */
+      --indigo: #4F46E5;
+      --indigo-dark: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      /* Active / Highlight / Carry / Bulb — Amber */
+      --amber: #D97706;
+      --amber-bright: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      /* Warning / Error — Rose */
+      --rose: #DC2626;
+      --rose-dark: #B91C1C;
+      --rose-soft: #FEF2F2;
+      --rose-border: #FECACA;
+
+      --slate-soft: #F1F5F9;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input { font-family: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       2. TOP NAVIGATION MENU — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= */
+    .hpedu-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--nav-navy);
+      color: var(--nav-white);
+      border-bottom: 1px solid #071F3A;
+    }
+
+    .hpedu-nav-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 16px;
+      min-height: 58px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 18px;
+    }
+
+    .hpedu-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      flex-shrink: 0;
+    }
+
+    .hpedu-logo-tile {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background-color: var(--nav-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-wordmark {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .hpedu-wordmark .wm-coral { color: var(--nav-coral); }
+    .hpedu-wordmark .wm-white { color: var(--nav-white); }
+
+    .hpedu-nav-sep {
+      width: 1px;
+      height: 18px;
+      background-color: rgba(203, 213, 225, 0.3);
+    }
+
+    .hpedu-breadcrumb {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--nav-muted);
+      white-space: nowrap;
+    }
+
+    .hpedu-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hpedu-tabs::-webkit-scrollbar { display: none; }
+
+    .hpedu-tab {
+      display: inline-flex;
+      align-items: center;
+      padding: 17px 14px 14px;
+      border: none;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--nav-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .hpedu-tab:hover {
+      color: var(--nav-white);
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .hpedu-tab.active {
+      color: var(--nav-white);
+      font-weight: 700;
+      border-bottom-color: var(--nav-coral);
+      background-color: rgba(255, 96, 54, 0.16);
+    }
+
+    @media (max-width: 900px) {
+      .hpedu-nav-inner { padding: 4px 12px 0; gap: 2px; }
+      .hpedu-breadcrumb { font-size: 0.76rem; }
+      .hpedu-tabs { width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+      .hpedu-tab { padding: 11px 10px 9px; font-size: 0.79rem; flex: 1; justify-content: center; }
+    }
+
+    /* =========================================================================
+       3. SHARED WORKSPACE LAYOUT & FLAT MATHLAB COMPONENTS
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 16px 16px 26px;
+    }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 940px) {
+      .split-layout {
+        grid-template-columns: 3fr 7fr;
+      }
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+    }
+
+    .card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sec-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 6px;
+    }
+
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .stage-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border-soft);
+      margin: 2px 0;
+    }
+
+    /* Buttons & Pills */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+    }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--cobalt);
+      border-color: var(--cobalt-border);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--cobalt-soft);
+      border-color: var(--cobalt);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+    .btn-teal:hover:not(:disabled) { background-color: var(--teal-dark); }
+
+    .btn-indigo {
+      background-color: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo);
+    }
+    .btn-indigo:hover:not(:disabled) { background-color: var(--indigo-dark); }
+
+    .btn-amber {
+      background-color: var(--amber);
+      color: #FFFFFF;
+      border-color: var(--amber);
+    }
+    .btn-amber:hover:not(:disabled) { background-color: var(--amber-dark); }
+
+    .btn-ghost {
+      background-color: var(--slate-soft);
+      color: var(--ink-secondary);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #E2E8F0;
+      color: var(--ink);
+    }
+
+    .btn-sm { padding: 6px 10px; font-size: 0.77rem; }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+    .pill.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Segmented Toggle */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      padding: 7px 10px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.13s ease;
+    }
+
+    .seg-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Inputs & Sliders */
+    .num-input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      background-color: var(--surface);
+      outline: none;
+      letter-spacing: 0.03em;
+    }
+    .num-input:focus {
+      box-shadow: 0 0 0 3px var(--cobalt-soft);
+    }
+
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .slider-val {
+      padding: 2px 9px;
+      border-radius: 5px;
+      background-color: var(--cobalt-soft);
+      color: var(--cobalt);
+      font-weight: 800;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Feedback / Conclusion Banner */
+    .callout {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .callout.is-teal {
+      border-color: var(--teal-border);
+      background-color: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+    .callout.is-amber {
+      border-color: var(--amber-border);
+      background-color: var(--amber-soft);
+      color: var(--amber-dark);
+    }
+    .callout.is-rose {
+      border-color: var(--rose-border);
+      background-color: var(--rose-soft);
+      color: var(--rose-dark);
+    }
+    .callout.is-indigo {
+      border-color: var(--indigo-border);
+      background-color: var(--indigo-soft);
+      color: var(--indigo-dark);
+    }
+
+    /* =========================================================================
+       4. TAB 1: HỆ THẬP PHÂN & BÁC HOA ĐI CHỢ
+       ========================================================================= */
+    .number-hero {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .grouped-number {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .grp-ti     { color: var(--indigo-dark); }
+    .grp-trieu  { color: var(--cobalt); }
+    .grp-nghin  { color: var(--teal-dark); }
+    .grp-donvi  { color: var(--amber-dark); }
+
+    .number-words {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* Place Value 12-Column Table */
+    .pv-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--surface);
+    }
+
+    .pv-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .pv-table th, .pv-table td {
+      border: 1px solid var(--border-soft);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .pv-class-th {
+      padding: 7px 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .cls-ti    { background-color: var(--indigo-soft); color: var(--indigo-dark); border-bottom: 2px solid var(--indigo) !important; }
+    .cls-trieu { background-color: var(--cobalt-soft); color: var(--cobalt); border-bottom: 2px solid var(--cobalt) !important; }
+    .cls-nghin { background-color: var(--teal-soft); color: var(--teal-dark); border-bottom: 2px solid var(--teal) !important; }
+    .cls-donvi { background-color: var(--amber-soft); color: var(--amber-dark); border-bottom: 2px solid var(--amber) !important; }
+
+    .pv-place-th {
+      padding: 6px 2px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background-color: #F8FAFC;
+      line-height: 1.2;
+    }
+
+    .pv-cell {
+      padding: 6px 2px;
+      background-color: var(--surface);
+      transition: background-color 0.14s ease;
+    }
+
+    .pv-cell.is-leading {
+      background-color: #F8FAFC;
+    }
+
+    .pv-cell.is-selected {
+      background-color: var(--amber-soft);
+      box-shadow: inset 0 0 0 2.5px var(--amber);
+    }
+
+    @keyframes carryPulse {
+      0%   { background-color: var(--teal-soft); box-shadow: inset 0 0 0 3px var(--teal); }
+      70%  { background-color: var(--teal-soft); box-shadow: inset 0 0 0 3px var(--teal); }
+      100% { background-color: var(--surface); box-shadow: none; }
+    }
+
+    .pv-cell.carry-flash {
+      animation: carryPulse 0.85s ease-out;
+    }
+
+    .pv-digit-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pv-step-btn {
+      width: 24px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background-color: var(--slate-soft);
+      color: var(--ink-secondary);
+      font-size: 0.76rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .pv-step-btn:hover:not(:disabled) {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .pv-step-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+    .pv-digit-btn {
+      width: 34px;
+      height: 36px;
+      border-radius: 7px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .pv-digit-btn:hover:not(:disabled) {
+      background-color: var(--cobalt-soft);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt);
+    }
+
+    .pv-digit-btn.dim {
+      color: #CBD5E1;
+      font-weight: 600;
+      cursor: default;
+    }
+
+    /* Expanded Form Box */
+    .expanded-box {
+      border: 1.5px solid var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .expanded-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .expanded-terms {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .exp-term {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--cobalt-border);
+      background-color: var(--surface);
+      color: var(--cobalt);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+
+    .exp-term:hover { border-color: var(--cobalt); }
+    .exp-term.active {
+      background-color: var(--amber);
+      border-color: var(--amber-dark);
+      color: #FFFFFF;
+    }
+    .exp-term.is-zero-term {
+      color: var(--ink-muted);
+      border-style: dashed;
+    }
+    .exp-term.is-zero-term.active {
+      color: #FFFFFF;
+      border-style: solid;
+    }
+
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-inline input { accent-color: var(--cobalt); cursor: pointer; }
+
+    /* Mode 2: Bác Hoa đi chợ */
+    .bills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .bills-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .bill-col {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--bg-canvas);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bill-col.col-100 { border-color: var(--teal-border); }
+    .bill-col.col-10  { border-color: var(--indigo-border); }
+    .bill-col.col-1   { border-color: var(--amber-border); }
+
+    .bill-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .bill-place {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .bill-stack-stage {
+      width: 100%;
+      min-height: 158px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bill-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+
+    .bill-stepper button {
+      width: 34px;
+      height: 32px;
+      border: none;
+      background-color: var(--slate-soft);
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .bill-stepper button:hover:not(:disabled) {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .bill-stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .bill-stepper span {
+      min-width: 66px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink);
+      padding: 0 6px;
+    }
+
+    .market-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 2px solid var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+
+    .market-summary.is-exact {
+      border-color: var(--teal);
+      background-color: var(--teal-soft);
+    }
+    .market-summary.is-over {
+      border-color: var(--rose);
+      background-color: var(--rose-soft);
+    }
+
+    /* =========================================================================
+       5. TAB 2: SỐ LA MÃ (1–30) & THỬ THÁCH 7 QUE TÍNH
+       ========================================================================= */
+    .roman-top-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (min-width: 680px) {
+      .roman-top-stage {
+        grid-template-columns: 1.35fr 0.65fr;
+      }
+    }
+
+    .roman-decomp-box {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      min-height: 220px;
+      justify-content: center;
+    }
+
+    .roman-big-str {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--cobalt);
+      line-height: 1.05;
+    }
+
+    .roman-parts-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .roman-comp-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-width: 52px;
+    }
+
+    .roman-sym-pill {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 7px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .rs-X  { background-color: var(--indigo); }
+    .rs-IX { background-color: var(--amber); }
+    .rs-V  { background-color: var(--teal); }
+    .rs-IV { background-color: var(--amber); }
+    .rs-I  { background-color: var(--cobalt); }
+
+    .roman-arrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      line-height: 1;
+    }
+
+    .roman-val-pill {
+      padding: 3px 8px;
+      border-radius: 5px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .roman-sum-eq {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--teal-soft);
+      border: 1.5px solid var(--teal-border);
+      color: var(--teal-dark);
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .clock-box {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 220px;
+    }
+
+    /* 3-row 30 Roman Numeral Table */
+    .roman-table-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .roman-row-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .roman-row-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .roman-grid-10 {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    @media (max-width: 640px) {
+      .roman-grid-10 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    .roman-cell {
+      padding: 6px 2px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      transition: all 0.12s ease;
+    }
+
+    .roman-cell:hover {
+      border-color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+
+    .roman-cell.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .roman-cell .rc-r {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .roman-cell .rc-d {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .roman-cell.active .rc-r,
+    .roman-cell.active .rc-d { color: #FFFFFF; }
+
+    /* Mode B: 7 Matchsticks Challenge */
+    .match-legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .match-legend-item {
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-canvas);
+      text-align: center;
+    }
+
+    .match-legend-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--cobalt);
+    }
+
+    .match-legend-item span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .match-canvas-box {
+      background-color: var(--bg-canvas);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .stick-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background-color: var(--cobalt-soft);
+      border: 1.5px solid var(--cobalt-border);
+      color: var(--cobalt);
+    }
+    .stick-counter.exact {
+      background-color: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+    .stick-counter.over {
+      background-color: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose-dark);
+    }
+
+    .unlocked-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .unlocked-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .unlock-slot {
+      padding: 10px 6px;
+      border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--border);
+      background-color: var(--slate-soft);
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .unlock-slot.found {
+      border-style: solid;
+      border-color: var(--teal);
+      background-color: var(--teal-soft);
+      color: var(--teal-dark);
+      cursor: pointer;
+    }
+
+    .unlock-slot .us-roman {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       6. TAB 3: HỆ NHỊ PHÂN — 5 CÔNG TẮC & BÓNG ĐÈN
+       ========================================================================= */
+    .bulbs-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .bulbs-row { gap: 6px; }
+    }
+
+    .bit-card {
+      background-color: var(--bg-canvas);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .bit-card:hover { border-color: var(--cobalt); }
+
+    .bit-card.is-on {
+      background-color: var(--amber-soft);
+      border-color: var(--amber);
+    }
+
+    .bit-weight {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink-secondary);
+    }
+
+    .bit-card.is-on .bit-weight {
+      background-color: var(--amber);
+      border-color: var(--amber-dark);
+      color: #FFFFFF;
+    }
+
+    .bit-pow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: -6px;
+    }
+
+    .switch-pill {
+      width: 58px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background-color: #E2E8F0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      transition: all 0.14s ease;
+    }
+
+    .switch-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--ink-muted);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .bit-card.is-on .switch-pill {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt-hover);
+      color: #FFFFFF;
+    }
+
+    .bit-card.is-on .switch-knob {
+      transform: translateX(28px);
+      border-color: var(--cobalt-hover);
+    }
+
+    .bit-state-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .bit-card.is-on .bit-state-label { color: var(--amber-dark); }
+
+    .bin-result-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .bin-result-grid { grid-template-columns: 1fr 1.25fr; }
+    }
+
+    .bin-display-card {
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 2px solid var(--cobalt);
+      background-color: var(--cobalt-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .bin-digits {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+    }
+
+    .bit-1 { color: var(--cobalt); }
+    .bit-0 { color: #94A3B8; }
+    .bin-sub {
+      font-size: 0.55em;
+      vertical-align: sub;
+      color: var(--ink-secondary);
+      letter-spacing: 0;
+    }
+
+    .bin-sum-card {
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--teal-border);
+      background-color: var(--teal-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .bin-sum-eq {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .bin-term-on {
+      padding: 3px 7px;
+      border-radius: 5px;
+      background-color: var(--amber-soft);
+      border: 1.5px solid var(--amber);
+      color: var(--amber-dark);
+    }
+
+    .bin-term-off {
+      padding: 3px 7px;
+      border-radius: 5px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: #94A3B8;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       7. MINIMAL 1-LINE LIGHT FOOTER (MATHLAB NEUTRAL)
+       ========================================================================= */
+    .hpedu-footer {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border-soft);
+      padding: 11px 16px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION MENU — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= -->
+  <header class="hpedu-nav">
+    <div class="hpedu-nav-inner">
+      <div class="hpedu-brand">
+        <div class="hpedu-logo-tile" aria-hidden="true">
+          <!-- Exact Flat Vector Logo: HP_Symbol_Navy_Coral -->
+          <svg viewBox="0 0 442 510" width="28" height="31" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 102 108 L 28 151 L 28 386 L 221 497 L 414 386 L 414 148 L 366 120 L 336 138 L 380 163 L 380 366 L 221 458 L 62 366 L 62 170 L 130 130 Z" fill="#0B2B4D" />
+            <polygon points="225,18 358,95 225,171 92,95" fill="#0B2B4D" />
+            <path d="M 320 110 L 332 103 L 335 152 L 338 158 L 340 190 L 316 190 L 318 158 L 321 152 Z" fill="#0B2B4D" />
+            <polygon points="151,148 221,188 221,231 151,191" fill="#FF6036" />
+            <polygon points="223,188 294,148 294,191 223,231" fill="#0B2B4D" />
+            <polygon points="88,187 126,165 126,284 179,284 179,227 216,249 216,437 179,415 179,324 126,324 126,383 88,361" fill="#0B2B4D" />
+            <path fill-rule="evenodd" d="M 224 249 L 330 199 L 360 217 L 360 321 L 329 348 L 263 348 L 263 414 L 224 436 Z M 272 269 L 321 241 L 321 307 L 272 307 Z" fill="#FF6036" />
+          </svg>
+        </div>
+        <span class="hpedu-wordmark">
+          <span class="wm-coral">HPEdu</span><span class="wm-white">Verse</span>
+        </span>
+        <span class="hpedu-nav-sep" aria-hidden="true"></span>
+        <span class="hpedu-breadcrumb">MathLab ▸ Toán 6 ▸ Bài 2: Cách ghi số tự nhiên</span>
+      </div>
+
+      <nav class="hpedu-tabs" role="tablist" aria-label="Các mô phỏng Bài 2">
+        <button type="button" role="tab" class="hpedu-tab active" data-tab="decimal" aria-selected="true">1. Hệ thập phân</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="roman" aria-selected="false">2. Số La Mã (1–30)</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="binary" aria-selected="false">3. Hệ nhị phân (0 &amp; 1)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN WORKSPACE — MATHLAB SUBJECT PALETTE ONLY
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: HỆ THẬP PHÂN — LỚP, HÀNG & BÁC HOA ĐI CHỢ (SGK TR. 9–10)
+         ======================================================================= -->
+    <section id="tab-decimal" class="tab-panel" role="tabpanel">
+      <div class="split-layout">
+        <!-- LEFT CONTROLS (~30%) -->
+        <aside class="card card-stack">
+          <div>
+            <p class="sec-label">Chế độ khám phá</p>
+            <div class="seg-group" role="group" aria-label="Chế độ Hệ thập phân">
+              <button type="button" class="seg-btn active t1-mode-btn" data-mode="table">Bảng Lớp – Hàng</button>
+              <button type="button" class="seg-btn t1-mode-btn" data-mode="market">Bác Hoa đi chợ</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Controls for Mode 1: Place Value Table -->
+          <div id="t1CtrlTable" class="card-stack">
+            <div>
+              <label for="t1NumInput" class="sec-label" style="display:block;">Nhập số tự nhiên (0 → 999 999 999 999)</label>
+              <input type="text" id="t1NumInput" class="num-input tabular" inputmode="numeric" maxlength="15" value="32 019" autocomplete="off" />
+              <div id="t1LeadZeroWarn" class="callout is-amber hidden" style="margin-top:8px; font-size:0.77rem; padding:7px 10px;">
+                <strong>Quy ước 1 (SGK tr. 9):</strong> Với số tự nhiên khác 0, chữ số đầu tiên từ trái sang phải phải khác 0. Hệ thống đã tự bỏ chữ số 0 đứng đầu.
+              </div>
+            </div>
+
+            <div>
+              <p class="sec-label">Mẫu chuẩn SGK (tr. 9–10)</p>
+              <div class="btn-row tabular" id="t1Presets">
+                <button type="button" class="pill active" data-val="32019">32 019 (HĐ1–2)</button>
+                <button type="button" class="pill" data-val="221707263598">221 707 263 598 (Bảng 1)</button>
+                <button type="button" class="pill" data-val="34604">34 604 (Luyện tập)</button>
+                <button type="button" class="pill" data-val="236">236 (Ví dụ)</button>
+                <button type="button" class="pill" data-val="492">492 (Bác Hoa)</button>
+              </div>
+            </div>
+
+            <div class="callout is-teal" style="font-size:0.79rem;">
+              <strong>Mẹo thao tác:</strong> Bấm nút <strong>+</strong> ở một chữ số đang là <strong>9</strong> để quan sát quy tắc <em>10 đơn vị ở một hàng = 1 đơn vị ở hàng liền trước</em>.
+            </div>
+          </div>
+
+          <!-- Controls for Mode 2: Bác Hoa đi chợ -->
+          <div id="t1CtrlMarket" class="card-stack hidden">
+            <div class="slider-wrap">
+              <div class="slider-head">
+                <span>Tổng tiền cần trả</span>
+                <span class="slider-val tabular" id="t1MarketTargetVal">492 nghìn đồng</span>
+              </div>
+              <input type="range" id="t1MarketSlider" min="100" max="999" value="492" />
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="t1MarketSGKBtn" style="flex:1;">492 nghìn (SGK)</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="t1MarketRandBtn">Số khác</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="t1MarketClearBtn">↺ Xóa</button>
+            </div>
+
+            <div class="callout" style="font-size:0.79rem;">
+              <strong>Vận dụng (SGK tr. 10):</strong> Bác Hoa chỉ mang 3 loại tiền <strong>100 nghìn</strong>, <strong>10 nghìn</strong>, <strong>1 nghìn</strong> (mỗi loại không quá 9 tờ). Hãy chọn số tờ sao cho người bán không phải trả lại tiền thừa.
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT STAGE (~70%) -->
+        <div class="card card-stack">
+          <!-- STAGE MODE 1: PLACE VALUE TABLE -->
+          <div id="t1StageTable" class="card-stack">
+            <div class="stage-head">
+              <div>
+                <h2 class="stage-title">Bảng phân tích Lớp – Hàng trong hệ thập phân</h2>
+                <span class="stage-sub">Bấm vào bất kỳ chữ số nào để xem giá trị, hoặc bấm + / − để thay đổi từng hàng.</span>
+              </div>
+            </div>
+
+            <div class="number-hero">
+              <div class="grouped-number tabular" id="t1GroupedDisplay"></div>
+              <div class="number-words" id="t1WordsDisplay"></div>
+            </div>
+
+            <div id="t1CarryAlert" class="callout is-teal hidden" style="padding:8px 12px; font-size:0.82rem;"></div>
+
+            <div class="pv-scroll tabular">
+              <table class="pv-table" aria-label="Bảng Lớp và Hàng">
+                <thead>
+                  <tr>
+                    <th colspan="3" class="pv-class-th cls-ti">Lớp Tỉ</th>
+                    <th colspan="3" class="pv-class-th cls-trieu">Lớp Triệu</th>
+                    <th colspan="3" class="pv-class-th cls-nghin">Lớp Nghìn</th>
+                    <th colspan="3" class="pv-class-th cls-donvi">Lớp Đơn vị</th>
+                  </tr>
+                  <tr>
+                    <th class="pv-place-th">Trăm<br>tỉ</th>
+                    <th class="pv-place-th">Chục<br>tỉ</th>
+                    <th class="pv-place-th">Tỉ</th>
+                    <th class="pv-place-th">Trăm<br>triệu</th>
+                    <th class="pv-place-th">Chục<br>triệu</th>
+                    <th class="pv-place-th">Triệu</th>
+                    <th class="pv-place-th">Trăm<br>nghìn</th>
+                    <th class="pv-place-th">Chục<br>nghìn</th>
+                    <th class="pv-place-th">Nghìn</th>
+                    <th class="pv-place-th">Trăm</th>
+                    <th class="pv-place-th">Chục</th>
+                    <th class="pv-place-th">Đơn<br>vị</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr id="t1DigitRow"></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Selected Digit Statement (HĐ1 SGK tr. 10) -->
+            <div class="callout is-amber tabular" id="t1DigitStatement"></div>
+
+            <!-- Expanded Form (HĐ2 SGK tr. 10) -->
+            <div class="expanded-box">
+              <div class="expanded-head">
+                <span class="sec-label" style="margin:0; color:var(--cobalt);">Biểu diễn thành tổng giá trị các chữ số (HĐ2, SGK tr. 10)</span>
+                <label class="check-inline">
+                  <input type="checkbox" id="t1ShowZeroChk" />
+                  <span>Hiện chữ số 0</span>
+                </label>
+              </div>
+              <div class="expanded-terms tabular" id="t1ExpandedTerms"></div>
+            </div>
+          </div>
+
+          <!-- STAGE MODE 2: BÁC HOA ĐI CHỢ -->
+          <div id="t1StageMarket" class="card-stack hidden">
+            <div class="stage-head">
+              <div>
+                <h2 class="stage-title">Vận dụng: Bác Hoa đi chợ (SGK tr. 10)</h2>
+                <span class="stage-sub">Mỗi loại tiền tối đa 9 tờ — tương ứng chính xác với hàng trăm, hàng chục, hàng đơn vị.</span>
+              </div>
+            </div>
+
+            <div class="bills-grid tabular">
+              <!-- 100 000 đ -->
+              <div class="bill-col col-100">
+                <div>
+                  <div class="bill-title" style="color:var(--teal-dark);">Tờ 100 000 đồng</div>
+                  <div class="bill-place" style="text-align:center;">Hàng trăm (nghìn)</div>
+                </div>
+                <div class="bill-stack-stage" id="t1Stack100"></div>
+                <div class="bill-stepper">
+                  <button type="button" id="t1B100Dec" aria-label="Bớt 1 tờ 100 nghìn">−</button>
+                  <span id="t1B100Count">0 tờ</span>
+                  <button type="button" id="t1B100Inc" aria-label="Thêm 1 tờ 100 nghìn">+</button>
+                </div>
+                <div style="font-size:0.79rem; font-weight:700; color:var(--teal-dark);" id="t1B100Sub">= 0 đồng</div>
+              </div>
+
+              <!-- 10 000 đ -->
+              <div class="bill-col col-10">
+                <div>
+                  <div class="bill-title" style="color:var(--indigo-dark);">Tờ 10 000 đồng</div>
+                  <div class="bill-place" style="text-align:center;">Hàng chục (nghìn)</div>
+                </div>
+                <div class="bill-stack-stage" id="t1Stack10"></div>
+                <div class="bill-stepper">
+                  <button type="button" id="t1B10Dec" aria-label="Bớt 1 tờ 10 nghìn">−</button>
+                  <span id="t1B10Count">0 tờ</span>
+                  <button type="button" id="t1B10Inc" aria-label="Thêm 1 tờ 10 nghìn">+</button>
+                </div>
+                <div style="font-size:0.79rem; font-weight:700; color:var(--indigo-dark);" id="t1B10Sub">= 0 đồng</div>
+              </div>
+
+              <!-- 1 000 đ -->
+              <div class="bill-col col-1">
+                <div>
+                  <div class="bill-title" style="color:var(--amber-dark);">Tờ 1 000 đồng</div>
+                  <div class="bill-place" style="text-align:center;">Hàng đơn vị (nghìn)</div>
+                </div>
+                <div class="bill-stack-stage" id="t1Stack1"></div>
+                <div class="bill-stepper">
+                  <button type="button" id="t1B1Dec" aria-label="Bớt 1 tờ 1 nghìn">−</button>
+                  <span id="t1B1Count">0 tờ</span>
+                  <button type="button" id="t1B1Inc" aria-label="Thêm 1 tờ 1 nghìn">+</button>
+                </div>
+                <div style="font-size:0.79rem; font-weight:700; color:var(--amber-dark);" id="t1B1Sub">= 0 đồng</div>
+              </div>
+            </div>
+
+            <div class="market-summary tabular" id="t1MarketSummary">
+              <div>
+                <div style="font-size:0.78rem; font-weight:700; color:var(--ink-secondary);">Tổng tiền bác Hoa đã đưa</div>
+                <div style="font-size:1.35rem; font-weight:800;" id="t1MarketPaid">0 đồng</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.78rem; font-weight:700; color:var(--ink-secondary);">Số tiền cần trả</div>
+                <div style="font-size:1.15rem; font-weight:800; color:var(--ink);" id="t1MarketNeed">492 000 đồng</div>
+              </div>
+            </div>
+
+            <div class="callout tabular" id="t1MarketFeedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: SỐ LA MÃ (1–30) & THỬ THÁCH 7 QUE TÍNH (SGK TR. 10–11)
+         ======================================================================= -->
+    <section id="tab-roman" class="tab-panel hidden" role="tabpanel">
+      <div class="split-layout">
+        <!-- LEFT CONTROLS (~30%) -->
+        <aside class="card card-stack">
+          <div>
+            <p class="sec-label">Chế độ Số La Mã</p>
+            <div class="seg-group" role="group" aria-label="Chế độ Số La Mã">
+              <button type="button" class="seg-btn active t2-mode-btn" data-mode="explore">Khám phá 1–30</button>
+              <button type="button" class="seg-btn t2-mode-btn" data-mode="sticks">Thử thách 7 que tính</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Controls Mode A: Explore 0–30 -->
+          <div id="t2CtrlExplore" class="card-stack">
+            <div class="slider-wrap">
+              <div class="slider-head">
+                <span>Số tự nhiên (0 → 30)</span>
+                <span class="slider-val tabular" id="t2SliderVal">24</span>
+              </div>
+              <input type="range" id="t2Slider" min="0" max="30" value="24" />
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="t2DecBtn" style="flex:1;">− Giảm 1</button>
+              <button type="button" class="btn btn-outline btn-sm" id="t2IncBtn" style="flex:1;">+ Tăng 1</button>
+            </div>
+
+            <div>
+              <p class="sec-label">Mẫu chuẩn SGK (tr. 11)</p>
+              <div class="btn-row tabular" id="t2Presets">
+                <button type="button" class="pill active" data-n="24">24 (XXIV)</button>
+                <button type="button" class="pill" data-n="14">14 (XIV)</button>
+                <button type="button" class="pill" data-n="27">27 (XXVII)</button>
+                <button type="button" class="pill" data-n="16">16 (XVI)</button>
+                <button type="button" class="pill" data-n="22">22 (XXII)</button>
+                <button type="button" class="pill" data-n="0">Số 0</button>
+              </div>
+            </div>
+
+            <div class="callout" style="font-size:0.78rem;">
+              <strong>5 thành phần cơ bản (SGK tr. 11):</strong><br />
+              <span class="tabular"><strong>I</strong> = 1 · <strong>IV</strong> = 4 · <strong>V</strong> = 5 · <strong>IX</strong> = 9 · <strong>X</strong> = 10</span>
+            </div>
+          </div>
+
+          <!-- Controls Mode B: 7 Matchsticks Challenge -->
+          <div id="t2CtrlSticks" class="card-stack hidden">
+            <div>
+              <p class="sec-label">Quy ước số que tính</p>
+              <div class="match-legend tabular">
+                <div class="match-legend-item">
+                  <strong>I</strong>
+                  <span>1 que</span>
+                </div>
+                <div class="match-legend-item">
+                  <strong>V</strong>
+                  <span>2 que</span>
+                </div>
+                <div class="match-legend-item">
+                  <strong>X</strong>
+                  <span>2 que</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="sec-label">Xếp thêm chữ số La Mã</p>
+              <div class="card-stack" style="gap:7px;">
+                <button type="button" class="btn btn-indigo" id="t2AddX">+ Thêm X (2 que)</button>
+                <button type="button" class="btn btn-teal" id="t2AddV">+ Thêm V (2 que)</button>
+                <button type="button" class="btn btn-primary" id="t2AddI">+ Thêm I (1 que)</button>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="t2BackStick" style="flex:1;">⌫ Xóa 1 ký tự</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="t2ClearStick">↺ Xóa hết</button>
+            </div>
+
+            <button type="button" class="btn btn-amber btn-sm" id="t2HintStick">Gợi ý 1 số chưa tìm thấy</button>
+          </div>
+        </aside>
+
+        <!-- RIGHT STAGE (~70%) -->
+        <div class="card card-stack">
+          <!-- STAGE MODE A: EXPLORE 1–30 -->
+          <div id="t2StageExplore" class="card-stack">
+            <div class="stage-head">
+              <div>
+                <h2 class="stage-title">Cấu tạo Số La Mã từ 1 đến 30 (SGK tr. 11)</h2>
+                <span class="stage-sub">Mỗi số La Mã bằng tổng giá trị các thành phần viết nên nó; giá trị từng thành phần không đổi theo vị trí.</span>
+              </div>
+            </div>
+
+            <div class="roman-top-stage">
+              <div class="roman-decomp-box tabular" id="t2DecompBox"></div>
+              <div class="clock-box">
+                <svg id="t2ClockSvg" viewBox="0 0 180 180" width="164" height="164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồng hồ mặt số La Mã"></svg>
+                <div id="t2ClockNote" style="font-size:0.74rem; font-weight:700; color:var(--ink-secondary); text-align:center;"></div>
+              </div>
+            </div>
+
+            <div class="callout" id="t2RuleBanner"></div>
+
+            <!-- 3-Row Reference Table (1–10, 11–20, 21–30) -->
+            <div class="roman-table-wrap tabular" id="t2RefTable"></div>
+          </div>
+
+          <!-- STAGE MODE B: 7 MATCHSTICKS CHALLENGE -->
+          <div id="t2StageSticks" class="card-stack hidden">
+            <div class="stage-head">
+              <div>
+                <h2 class="stage-title">Thử thách nhỏ: Xếp đúng 7 que tính (SGK tr. 11)</h2>
+                <span class="stage-sub">Dùng đúng 7 que tính để xếp tất cả các số La Mã hợp lệ trong phạm vi 1–30.</span>
+              </div>
+              <span class="stick-counter tabular" id="t2StickCounter">Đã dùng: 0 / 7 que tính</span>
+            </div>
+
+            <div class="match-canvas-box">
+              <svg id="t2StickSvg" style="width:100%; height:auto; max-height:140px;" viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xếp que tính thành số La Mã"></svg>
+              <div id="t2StickRawText" class="tabular" style="font-size:1.05rem; font-weight:800; color:var(--ink-secondary);">Chưa có ký tự nào</div>
+            </div>
+
+            <div class="callout tabular" id="t2StickFeedback"></div>
+
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                <p class="sec-label" style="margin:0;">Bộ sưu tập 5 số La Mã (1–30) dùng đúng 7 que tính</p>
+                <span class="tabular" style="font-size:0.78rem; font-weight:800; color:var(--teal-dark);" id="t2FoundCount">Đã tìm được: 0 / 5</span>
+              </div>
+              <div class="unlocked-grid tabular" id="t2UnlockedGrid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: HỆ NHỊ PHÂN — CÔNG TẮC 0 & 1 ("EM CÓ BIẾT?", SGK TR. 12)
+         ======================================================================= -->
+    <section id="tab-binary" class="tab-panel hidden" role="tabpanel">
+      <div class="split-layout">
+        <!-- LEFT CONTROLS (~30%) -->
+        <aside class="card card-stack">
+          <div class="slider-wrap">
+            <div class="slider-head">
+              <span>Số thập phân (0 → 31)</span>
+              <span class="slider-val tabular" id="t3DecVal">9</span>
+            </div>
+            <input type="range" id="t3Slider" min="0" max="31" value="9" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" id="t3DecBtn" style="flex:1;">− Giảm 1</button>
+            <button type="button" class="btn btn-outline btn-sm" id="t3IncBtn" style="flex:1;">+ Tăng 1</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div>
+            <p class="sec-label">Ví dụ chuẩn SGK (tr. 12)</p>
+            <div class="btn-row tabular" id="t3Presets">
+              <button type="button" class="pill" data-n="4">4 → 100₂ (SGK)</button>
+              <button type="button" class="pill active" data-n="9">9 → 1001₂ (SGK)</button>
+              <button type="button" class="pill" data-n="0">0 → 0₂</button>
+              <button type="button" class="pill" data-n="15">15 → 1111₂</button>
+              <button type="button" class="pill" data-n="31">31 → 11111₂</button>
+            </div>
+          </div>
+
+          <div class="callout is-amber" style="font-size:0.8rem;">
+            <strong>Trạng thái mạch điện (SGK tr. 12):</strong><br />
+            • <strong>1</strong> = Mạch đóng (Bật đèn)<br />
+            • <strong>0</strong> = Mạch mở (Tắt đèn)
+          </div>
+        </aside>
+
+        <!-- RIGHT STAGE (~70%) -->
+        <div class="card card-stack">
+          <div class="stage-head">
+            <div>
+              <h2 class="stage-title">Mô phỏng hệ nhị phân bằng 5 công tắc – bóng đèn</h2>
+              <span class="stage-sub">Bấm trực tiếp vào từng công tắc (hoặc kéo thanh trượt bên trái) để đóng/mở mạch và xem kết quả quy đổi.</span>
+            </div>
+          </div>
+
+          <!-- 5 Switch-Bulb Units -->
+          <div class="bulbs-row tabular" id="t3BulbsRow"></div>
+
+          <!-- Synced Binary & Decimal Result Cards -->
+          <div class="bin-result-grid tabular">
+            <div class="bin-display-card">
+              <span class="sec-label" style="margin:0; color:var(--cobalt);">Biểu diễn trong hệ nhị phân</span>
+              <div class="bin-digits" id="t3BinDigits"></div>
+              <div style="font-size:0.78rem; font-weight:600; color:var(--ink-secondary);" id="t3BinNote"></div>
+            </div>
+
+            <div class="bin-sum-card">
+              <span class="sec-label" style="margin:0; color:var(--teal-dark);">Quy đổi sang hệ thập phân</span>
+              <div class="bin-sum-eq" id="t3SumEq"></div>
+              <div style="font-size:0.8rem; font-weight:600; color:var(--teal-dark);" id="t3SumHint"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal 1-line light footer -->
+  <footer class="hpedu-footer">
+    HPEduVerse · MathLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT — ZERO EXTERNAL DEPENDENCIES · HPEDU CORE READY
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. HPEDU CORE EVENT BRIDGE & FORMATTING HELPERS
+         ===================================================================== */
+      function emitCoreEvent(action, payload) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'HPEDU_SIM_EVENT',
+              module: 'MathLab',
+              lesson: 'toan6_bai2',
+              payload: { action, ...payload }
+            }, '*');
+          }
+        } catch (_) {
+          /* Standalone mode */
+        }
+      }
+
+      function formatWithSpaces(val) {
+        const s = String(val).replace(/\D/g, '') || '0';
+        return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      /* =====================================================================
+         1. TOP NAVIGATION TABS
+         ===================================================================== */
+      const TAB_IDS = ['decimal', 'roman', 'binary'];
+      let currentTab = 'decimal';
+
+      function switchTab(tabId) {
+        if (!TAB_IDS.includes(tabId)) return;
+        currentTab = tabId;
+        document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+          const active = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        TAB_IDS.forEach((id) => {
+          const el = document.getElementById(`tab-${id}`);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+        emitCoreEvent('tab_change', { tabId });
+      }
+
+      document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* =====================================================================
+         2. TAB 1: HỆ THẬP PHÂN & BÁC HOA ĐI CHỢ
+         ===================================================================== */
+      const PLACES = [
+        { pow: 11, name: 'trăm tỉ',    cls: 'tỉ',     clsKey: 'ti' },
+        { pow: 10, name: 'chục tỉ',    cls: 'tỉ',     clsKey: 'ti' },
+        { pow: 9,  name: 'tỉ',         cls: 'tỉ',     clsKey: 'ti' },
+        { pow: 8,  name: 'trăm triệu', cls: 'triệu',  clsKey: 'trieu' },
+        { pow: 7,  name: 'chục triệu', cls: 'triệu',  clsKey: 'trieu' },
+        { pow: 6,  name: 'triệu',      cls: 'triệu',  clsKey: 'trieu' },
+        { pow: 5,  name: 'trăm nghìn', cls: 'nghìn',  clsKey: 'nghin' },
+        { pow: 4,  name: 'chục nghìn', cls: 'nghìn',  clsKey: 'nghin' },
+        { pow: 3,  name: 'nghìn',      cls: 'nghìn',  clsKey: 'nghin' },
+        { pow: 2,  name: 'trăm',       cls: 'đơn vị', clsKey: 'donvi' },
+        { pow: 1,  name: 'chục',       cls: 'đơn vị', clsKey: 'donvi' },
+        { pow: 0,  name: 'đơn vị',     cls: 'đơn vị', clsKey: 'donvi' }
+      ];
+
+      const MAX_BIG = 999999999999n;
+      const VN_DIGITS = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+      const VN_CLASSES = ['tỉ', 'triệu', 'nghìn', ''];
+
+      function readThreeDigitsVN(n, showZeroHundred) {
+        const h = Math.floor(n / 100);
+        const t = Math.floor((n % 100) / 10);
+        const u = n % 10;
+        const parts = [];
+
+        if (h > 0 || showZeroHundred) {
+          parts.push(`${VN_DIGITS[h]} trăm`);
+        }
+
+        if (t === 0) {
+          if (u > 0) {
+            if (h > 0 || showZeroHundred) parts.push(`linh ${VN_DIGITS[u]}`);
+            else parts.push(VN_DIGITS[u]);
+          }
+        } else if (t === 1) {
+          if (u === 0) parts.push('mười');
+          else if (u === 5) parts.push('mười lăm');
+          else parts.push(`mười ${VN_DIGITS[u]}`);
+        } else {
+          if (u === 0) parts.push(`${VN_DIGITS[t]} mươi`);
+          else if (u === 1) parts.push(`${VN_DIGITS[t]} mươi mốt`);
+          else if (u === 5) parts.push(`${VN_DIGITS[t]} mươi lăm`);
+          else parts.push(`${VN_DIGITS[t]} mươi ${VN_DIGITS[u]}`);
+        }
+        return parts.join(' ');
+      }
+
+      function readNumberVN(bigVal) {
+        if (bigVal === 0n) return 'Không';
+        const padded = bigVal.toString().padStart(12, '0');
+        const groups = [
+          Number(padded.slice(0, 3)),
+          Number(padded.slice(3, 6)),
+          Number(padded.slice(6, 9)),
+          Number(padded.slice(9, 12))
+        ];
+
+        const firstNonZero = groups.findIndex((g) => g > 0);
+        const chunks = [];
+
+        for (let i = firstNonZero; i < 4; i++) {
+          const g = groups[i];
+          if (g === 0) continue;
+          const words = readThreeDigitsVN(g, i > firstNonZero);
+          const unit = VN_CLASSES[i];
+          chunks.push(unit ? `${words} ${unit}` : words);
+        }
+
+        const sentence = chunks.join(', ');
+        return sentence.charAt(0).toUpperCase() + sentence.slice(1);
+      }
+
+      const t1 = {
+        mode: 'table',          // 'table' | 'market'
+        value: 32019n,
+        selectedPow: 3,         // default highlight '2' at hàng nghìn (SGK HĐ1)
+        showZero: false,
+        flashPows: new Set(),
+        carryMsg: '',
+        // Market mode state
+        targetK: 492,
+        b100: 0,
+        b10: 0,
+        b1: 0,
+        marketSolvedLogged: false
+      };
+
+      const t1NumInput = document.getElementById('t1NumInput');
+      const t1LeadZeroWarn = document.getElementById('t1LeadZeroWarn');
+      const t1GroupedDisplay = document.getElementById('t1GroupedDisplay');
+      const t1WordsDisplay = document.getElementById('t1WordsDisplay');
+      const t1CarryAlert = document.getElementById('t1CarryAlert');
+      const t1DigitRow = document.getElementById('t1DigitRow');
+      const t1DigitStatement = document.getElementById('t1DigitStatement');
+      const t1ExpandedTerms = document.getElementById('t1ExpandedTerms');
+      const t1ShowZeroChk = document.getElementById('t1ShowZeroChk');
+
+      function setT1Value(bigVal, preferredPow, carryMsg, flashSet) {
+        t1.value = bigVal < 0n ? 0n : (bigVal > MAX_BIG ? MAX_BIG : bigVal);
+        const len = t1.value.toString().length;
+        const maxPow = len - 1;
+
+        if (typeof preferredPow === 'number' && preferredPow <= maxPow && preferredPow >= 0) {
+          t1.selectedPow = preferredPow;
+        } else if (t1.selectedPow > maxPow) {
+          t1.selectedPow = maxPow;
+        }
+
+        t1.carryMsg = carryMsg || '';
+        t1.flashPows = flashSet || new Set();
+        t1NumInput.value = formatWithSpaces(t1.value.toString());
+
+        document.querySelectorAll('#t1Presets .pill').forEach((p) => {
+          p.classList.toggle('active', BigInt(p.dataset.val) === t1.value);
+        });
+
+        renderT1Table();
+      }
+
+      function adjustPlace(pow, delta) {
+        const strBefore = t1.value.toString().padStart(12, '0');
+        const oldDigit = Number(strBefore[11 - pow]);
+        const step = 10n ** BigInt(pow);
+        const next = t1.value + BigInt(delta) * step;
+
+        if (next < 0n || next > MAX_BIG) return;
+
+        const flash = new Set();
+        let msg = '';
+        const placeMeta = PLACES.find((p) => p.pow === pow);
+
+        if (delta > 0 && oldDigit === 9 && pow < 11) {
+          // Track cascaded carries
+          let p = pow + 1;
+          while (p <= 11) {
+            flash.add(p);
+            const prevD = Number(strBefore[11 - p]);
+            if (prevD < 9) break;
+            p++;
+          }
+          const nextPlace = PLACES.find((pl) => pl.pow === pow + 1);
+          msg = `<strong>Quy tắc hệ thập phân (nhớ 1):</strong> Hàng <strong>${placeMeta.name}</strong> đạt 10 đơn vị ⇒ đổi thành <strong>1 đơn vị ở hàng ${nextPlace.name}</strong> liền trước!`;
+        } else if (delta < 0 && oldDigit === 0 && pow < 11) {
+          let p = pow + 1;
+          while (p <= 11) {
+            flash.add(p);
+            const prevD = Number(strBefore[11 - p]);
+            if (prevD > 0) break;
+            p++;
+          }
+          const nextPlace = PLACES.find((pl) => pl.pow === pow + 1);
+          msg = `<strong>Mượn 1 từ hàng ${nextPlace.name}:</strong> 1 đơn vị ở hàng ${nextPlace.name} = 10 đơn vị ở hàng ${placeMeta.name}.`;
+        }
+
+        t1LeadZeroWarn.classList.add('hidden');
+        setT1Value(next, pow, msg, flash);
+      }
+
+      function renderT1Table() {
+        const rawStr = t1.value.toString();
+        const padded = rawStr.padStart(12, '0');
+        const firstActiveIdx = 12 - rawStr.length; // 0..11
+
+        // 1. Grouped number display colored by class
+        const classSlices = [
+          { txt: padded.slice(0, 3),  cls: 'grp-ti',    startIdx: 0 },
+          { txt: padded.slice(3, 6),  cls: 'grp-trieu', startIdx: 3 },
+          { txt: padded.slice(6, 9),  cls: 'grp-nghin', startIdx: 6 },
+          { txt: padded.slice(9, 12), cls: 'grp-donvi', startIdx: 9 }
+        ];
+
+        const grpHtml = [];
+        classSlices.forEach((sl) => {
+          const endIdx = sl.startIdx + 2;
+          if (endIdx < firstActiveIdx) return;
+          const visibleStr = sl.startIdx < firstActiveIdx
+            ? sl.txt.slice(firstActiveIdx - sl.startIdx)
+            : sl.txt;
+          grpHtml.push(`<span class="${sl.cls}">${visibleStr}</span>`);
+        });
+        t1GroupedDisplay.innerHTML = grpHtml.join('');
+        t1WordsDisplay.textContent = `Đọc là: ${readNumberVN(t1.value)}.`;
+
+        // Carry alert
+        if (t1.carryMsg) {
+          t1CarryAlert.innerHTML = t1.carryMsg;
+          t1CarryAlert.classList.remove('hidden');
+        } else {
+          t1CarryAlert.classList.add('hidden');
+        }
+
+        // 2. Render 12 place columns
+        t1DigitRow.innerHTML = '';
+        PLACES.forEach((pl, idx) => {
+          const digit = Number(padded[idx]);
+          const isLeading = idx < firstActiveIdx;
+          const isSelected = !isLeading && pl.pow === t1.selectedPow;
+          const isFlashing = t1.flashPows.has(pl.pow);
+          const step = 10n ** BigInt(pl.pow);
+          const canInc = (t1.value + step) <= MAX_BIG;
+          const canDec = (t1.value - step) >= 0n;
+
+          const td = document.createElement('td');
+          td.className = 'pv-cell'
+            + (isLeading ? ' is-leading' : '')
+            + (isSelected ? ' is-selected' : '')
+            + (isFlashing ? ' carry-flash' : '');
+
+          const stack = document.createElement('div');
+          stack.className = 'pv-digit-stack';
+
+          const incBtn = document.createElement('button');
+          incBtn.type = 'button';
+          incBtn.className = 'pv-step-btn';
+          incBtn.textContent = '+';
+          incBtn.title = `Tăng hàng ${pl.name} thêm 1`;
+          incBtn.disabled = !canInc;
+          incBtn.addEventListener('click', () => adjustPlace(pl.pow, 1));
+
+          const digBtn = document.createElement('button');
+          digBtn.type = 'button';
+          digBtn.className = 'pv-digit-btn' + (isLeading ? ' dim' : '');
+          digBtn.textContent = isLeading ? '·' : String(digit);
+          digBtn.disabled = isLeading;
+          digBtn.addEventListener('click', () => {
+            t1.selectedPow = pl.pow;
+            t1.carryMsg = '';
+            t1.flashPows = new Set();
+            renderT1Table();
+          });
+
+          const decBtn = document.createElement('button');
+          decBtn.type = 'button';
+          decBtn.className = 'pv-step-btn';
+          decBtn.textContent = '−';
+          decBtn.title = `Giảm hàng ${pl.name} đi 1`;
+          decBtn.disabled = !canDec;
+          decBtn.addEventListener('click', () => adjustPlace(pl.pow, -1));
+
+          stack.appendChild(incBtn);
+          stack.appendChild(digBtn);
+          stack.appendChild(decBtn);
+          td.appendChild(stack);
+          t1DigitRow.appendChild(td);
+        });
+
+        // 3. Selected digit statement (HĐ1 SGK tr. 10)
+        const selIdx = 11 - t1.selectedPow;
+        const selPlace = PLACES[selIdx];
+        const selDigit = Number(padded[selIdx]);
+        const unitVal = 10n ** BigInt(selPlace.pow);
+        const digitVal = BigInt(selDigit) * unitVal;
+
+        if (selPlace.pow === 0) {
+          t1DigitStatement.innerHTML =
+            `Chữ số <strong>${selDigit}</strong> nằm ở hàng <strong>${selPlace.name}</strong> (lớp ${selPlace.cls}) và có giá trị bằng <strong>${selDigit} × 1 = ${selDigit}</strong>.`;
+        } else {
+          t1DigitStatement.innerHTML =
+            `Chữ số <strong>${selDigit}</strong> nằm ở hàng <strong>${selPlace.name}</strong> (lớp ${selPlace.cls}) và có giá trị bằng <strong>${selDigit} × ${formatWithSpaces(unitVal.toString())} = ${formatWithSpaces(digitVal.toString())}</strong>.`;
+        }
+
+        // 4. Expanded form (HĐ2 & Ví dụ tr. 10)
+        t1ExpandedTerms.innerHTML = '';
+        const lhs = document.createElement('span');
+        lhs.innerHTML = `<strong>${formatWithSpaces(rawStr)} =</strong>`;
+        t1ExpandedTerms.appendChild(lhs);
+
+        if (t1.value === 0n) {
+          const zeroBtn = document.createElement('button');
+          zeroBtn.type = 'button';
+          zeroBtn.className = 'exp-term active';
+          zeroBtn.textContent = '0';
+          t1ExpandedTerms.appendChild(zeroBtn);
+          return;
+        }
+
+        const terms = [];
+        for (let idx = firstActiveIdx; idx < 12; idx++) {
+          const d = Number(padded[idx]);
+          const pow = 11 - idx;
+          if (d === 0 && !t1.showZero) continue;
+          const unitStr = formatWithSpaces((10n ** BigInt(pow)).toString());
+          const label = pow === 0 ? `${d}` : `(${d} × ${unitStr})`;
+          terms.push({ pow, d, label });
+        }
+
+        terms.forEach((tm, i) => {
+          if (i > 0) {
+            const plus = document.createElement('span');
+            plus.textContent = '+';
+            plus.style.color = 'var(--ink-muted)';
+            t1ExpandedTerms.appendChild(plus);
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'exp-term'
+            + (tm.d === 0 ? ' is-zero-term' : '')
+            + (tm.pow === t1.selectedPow ? ' active' : '');
+          btn.textContent = tm.label;
+          btn.addEventListener('click', () => {
+            t1.selectedPow = tm.pow;
+            t1.carryMsg = '';
+            t1.flashPows = new Set();
+            renderT1Table();
+          });
+          t1ExpandedTerms.appendChild(btn);
+        });
+      }
+
+      // Input handler with Quy ước 1 leading zero detection
+      t1NumInput.addEventListener('input', () => {
+        const rawDigits = t1NumInput.value.replace(/\D/g, '').slice(0, 12);
+        if (!rawDigits) {
+          t1LeadZeroWarn.classList.add('hidden');
+          t1.value = 0n;
+          t1.selectedPow = 0;
+          t1.carryMsg = '';
+          t1.flashPows = new Set();
+          renderT1Table();
+          return;
+        }
+        const hasIllegalLeadingZero = rawDigits.length > 1 && rawDigits.startsWith('0');
+        t1LeadZeroWarn.classList.toggle('hidden', !hasIllegalLeadingZero);
+        const big = BigInt(rawDigits);
+        t1.value = big > MAX_BIG ? MAX_BIG : big;
+        const maxPow = t1.value.toString().length - 1;
+        t1.selectedPow = maxPow;
+        t1.carryMsg = '';
+        t1.flashPows = new Set();
+        document.querySelectorAll('#t1Presets .pill').forEach((p) => {
+          p.classList.toggle('active', BigInt(p.dataset.val) === t1.value);
+        });
+        renderT1Table();
+      });
+
+      t1NumInput.addEventListener('blur', () => {
+        t1NumInput.value = formatWithSpaces(t1.value.toString());
+      });
+
+      document.querySelectorAll('#t1Presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t1LeadZeroWarn.classList.add('hidden');
+          const v = BigInt(btn.dataset.val);
+          const pref = v === 32019n ? 3 : (v.toString().length - 1);
+          setT1Value(v, pref, '', new Set());
+        });
+      });
+
+      t1ShowZeroChk.addEventListener('change', () => {
+        t1.showZero = t1ShowZeroChk.checked;
+        renderT1Table();
+      });
+
+      /* --- MODE 2: BÁC HOA ĐI CHỢ (SGK TR. 10) --- */
+      const t1MarketSlider = document.getElementById('t1MarketSlider');
+      const t1MarketTargetVal = document.getElementById('t1MarketTargetVal');
+      const t1Stack100 = document.getElementById('t1Stack100');
+      const t1Stack10 = document.getElementById('t1Stack10');
+      const t1Stack1 = document.getElementById('t1Stack1');
+      const t1MarketSummary = document.getElementById('t1MarketSummary');
+      const t1MarketPaid = document.getElementById('t1MarketPaid');
+      const t1MarketNeed = document.getElementById('t1MarketNeed');
+      const t1MarketFeedback = document.getElementById('t1MarketFeedback');
+
+      function renderBanknoteStack(container, count, labelText, fillBg, strokeCol, badgeBg) {
+        if (count === 0) {
+          container.innerHTML = `<span style="font-size:0.78rem; color:var(--ink-muted); font-weight:600;">Chưa chọn tờ nào</span>`;
+          return;
+        }
+        const billW = 112;
+        const billH = 44;
+        const stepY = 11;
+        const totalH = billH + (count - 1) * stepY + 6;
+        let svg = `<svg viewBox="0 0 130 ${totalH}" width="130" height="${Math.min(144, totalH)}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+        for (let i = 0; i < count; i++) {
+          const y = (count - 1 - i) * stepY + 3;
+          const x = 9;
+          svg += `
+            <g transform="translate(${x}, ${y})">
+              <rect x="0" y="0" width="${billW}" height="${billH}" rx="6" fill="${fillBg}" stroke="${strokeCol}" stroke-width="1.8" />
+              <rect x="6" y="6" width="${billW - 12}" height="${billH - 12}" rx="3" fill="none" stroke="${strokeCol}" stroke-width="1" stroke-dasharray="3 2" opacity="0.55" />
+              <rect x="20" y="12" width="72" height="20" rx="4" fill="${badgeBg}" />
+              <text x="56" y="26" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">${labelText}</text>
+            </g>
+          `;
+        }
+        svg += '</svg>';
+        container.innerHTML = svg;
+      }
+
+      function renderT1Market() {
+        t1MarketSlider.value = String(t1.targetK);
+        t1MarketTargetVal.textContent = `${t1.targetK} nghìn đồng`;
+        t1MarketNeed.textContent = `${formatWithSpaces(t1.targetK * 1000)} đồng`;
+
+        document.getElementById('t1B100Count').textContent = `${t1.b100} tờ`;
+        document.getElementById('t1B10Count').textContent = `${t1.b10} tờ`;
+        document.getElementById('t1B1Count').textContent = `${t1.b1} tờ`;
+
+        document.getElementById('t1B100Dec').disabled = t1.b100 <= 0;
+        document.getElementById('t1B100Inc').disabled = t1.b100 >= 9;
+        document.getElementById('t1B10Dec').disabled = t1.b10 <= 0;
+        document.getElementById('t1B10Inc').disabled = t1.b10 >= 9;
+        document.getElementById('t1B1Dec').disabled = t1.b1 <= 0;
+        document.getElementById('t1B1Inc').disabled = t1.b1 >= 9;
+
+        document.getElementById('t1B100Sub').textContent = `= ${formatWithSpaces(t1.b100 * 100000)} đồng`;
+        document.getElementById('t1B10Sub').textContent = `= ${formatWithSpaces(t1.b10 * 10000)} đồng`;
+        document.getElementById('t1B1Sub').textContent = `= ${formatWithSpaces(t1.b1 * 1000)} đồng`;
+
+        renderBanknoteStack(t1Stack100, t1.b100, '100 000 đ', '#F0FDFA', '#0D9488', '#0D9488');
+        renderBanknoteStack(t1Stack10,  t1.b10,  '10 000 đ',  '#EEF2FF', '#4F46E5', '#4F46E5');
+        renderBanknoteStack(t1Stack1,   t1.b1,   '1 000 đ',   '#FFFBEB', '#D97706', '#D97706');
+
+        const paidK = t1.b100 * 100 + t1.b10 * 10 + t1.b1;
+        t1MarketPaid.textContent = `${formatWithSpaces(paidK * 1000)} đồng`;
+
+        const diffK = paidK - t1.targetK;
+        t1MarketSummary.classList.remove('is-exact', 'is-over');
+
+        if (diffK === 0) {
+          t1MarketSummary.classList.add('is-exact');
+          t1MarketPaid.style.color = 'var(--teal-dark)';
+          t1MarketFeedback.className = 'callout is-teal tabular';
+          t1MarketFeedback.innerHTML =
+            `<strong>Chính xác!</strong> Bác Hoa trả <strong>${t1.b100} tờ 100 nghìn</strong>, <strong>${t1.b10} tờ 10 nghìn</strong> và <strong>${t1.b1} tờ 1 nghìn</strong> ⇒ <strong>${t1.targetK} = (${t1.b100} × 100) + (${t1.b10} × 10) + ${t1.b1}</strong> (không phải trả lại tiền thừa).`;
+          if (!t1.marketSolvedLogged) {
+            t1.marketSolvedLogged = true;
+            emitCoreEvent('bac_hoa_solved', { targetK: t1.targetK, b100: t1.b100, b10: t1.b10, b1: t1.b1 });
+          }
+        } else if (diffK < 0) {
+          t1.marketSolvedLogged = false;
+          t1MarketPaid.style.color = 'var(--cobalt)';
+          t1MarketFeedback.className = 'callout tabular';
+          t1MarketFeedback.innerHTML =
+            `Còn thiếu <strong>${formatWithSpaces(Math.abs(diffK) * 1000)} đồng</strong>. Gợi ý: hãy tách số <strong>${t1.targetK}</strong> thành hàng trăm, hàng chục và hàng đơn vị.`;
+        } else {
+          t1.marketSolvedLogged = false;
+          t1MarketSummary.classList.add('is-over');
+          t1MarketPaid.style.color = 'var(--rose-dark)';
+          t1MarketFeedback.className = 'callout is-rose tabular';
+          t1MarketFeedback.innerHTML =
+            `Đang thừa <strong>${formatWithSpaces(diffK * 1000)} đồng</strong> (người bán sẽ phải trả lại tiền thừa). Hãy giảm bớt số tờ tiền.`;
+        }
+      }
+
+      document.getElementById('t1B100Dec').addEventListener('click', () => { if (t1.b100 > 0) { t1.b100--; renderT1Market(); } });
+      document.getElementById('t1B100Inc').addEventListener('click', () => { if (t1.b100 < 9) { t1.b100++; renderT1Market(); } });
+      document.getElementById('t1B10Dec').addEventListener('click', () => { if (t1.b10 > 0) { t1.b10--; renderT1Market(); } });
+      document.getElementById('t1B10Inc').addEventListener('click', () => { if (t1.b10 < 9) { t1.b10++; renderT1Market(); } });
+      document.getElementById('t1B1Dec').addEventListener('click', () => { if (t1.b1 > 0) { t1.b1--; renderT1Market(); } });
+      document.getElementById('t1B1Inc').addEventListener('click', () => { if (t1.b1 < 9) { t1.b1++; renderT1Market(); } });
+
+      t1MarketSlider.addEventListener('input', () => {
+        t1.targetK = Number(t1MarketSlider.value);
+        t1.marketSolvedLogged = false;
+        renderT1Market();
+      });
+
+      document.getElementById('t1MarketSGKBtn').addEventListener('click', () => {
+        t1.targetK = 492; t1.b100 = 0; t1.b10 = 0; t1.b1 = 0; t1.marketSolvedLogged = false;
+        renderT1Market();
+      });
+      document.getElementById('t1MarketRandBtn').addEventListener('click', () => {
+        t1.targetK = Math.floor(Math.random() * 880) + 110;
+        t1.b100 = 0; t1.b10 = 0; t1.b1 = 0; t1.marketSolvedLogged = false;
+        renderT1Market();
+      });
+      document.getElementById('t1MarketClearBtn').addEventListener('click', () => {
+        t1.b100 = 0; t1.b10 = 0; t1.b1 = 0; t1.marketSolvedLogged = false;
+        renderT1Market();
+      });
+
+      document.querySelectorAll('.t1-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t1.mode = btn.dataset.mode;
+          document.querySelectorAll('.t1-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === t1.mode));
+          document.getElementById('t1CtrlTable').classList.toggle('hidden', t1.mode !== 'table');
+          document.getElementById('t1StageTable').classList.toggle('hidden', t1.mode !== 'table');
+          document.getElementById('t1CtrlMarket').classList.toggle('hidden', t1.mode !== 'market');
+          document.getElementById('t1StageMarket').classList.toggle('hidden', t1.mode !== 'market');
+        });
+      });
+
+      /* =====================================================================
+         3. TAB 2: SỐ LA MÃ (1–30) & THỬ THÁCH 7 QUE TÍNH
+         ===================================================================== */
+      const ROMAN_1_TO_10 = [
+        { str: 'I',    parts: ['I'] },
+        { str: 'II',   parts: ['I', 'I'] },
+        { str: 'III',  parts: ['I', 'I', 'I'] },
+        { str: 'IV',   parts: ['IV'] },
+        { str: 'V',    parts: ['V'] },
+        { str: 'VI',   parts: ['V', 'I'] },
+        { str: 'VII',  parts: ['V', 'I', 'I'] },
+        { str: 'VIII', parts: ['V', 'I', 'I', 'I'] },
+        { str: 'IX',   parts: ['IX'] },
+        { str: 'X',    parts: ['X'] }
+      ];
+
+      const COMP_VALUES = { X: 10, IX: 9, V: 5, IV: 4, I: 1 };
+      const STICK_COST = { I: 1, V: 2, X: 2 };
+
+      // Build canonical lookup table for 1..30
+      const ROMAN_MAP = {};       // num -> { str, parts }
+      const ROMAN_TO_NUM = {};    // str -> num
+
+      for (let i = 1; i <= 30; i++) {
+        let str = '';
+        let parts = [];
+        if (i <= 10) {
+          str = ROMAN_1_TO_10[i - 1].str;
+          parts = [...ROMAN_1_TO_10[i - 1].parts];
+        } else if (i <= 20) {
+          str = 'X' + ROMAN_1_TO_10[i - 11].str;
+          parts = ['X', ...ROMAN_1_TO_10[i - 11].parts];
+        } else {
+          str = 'XX' + ROMAN_1_TO_10[i - 21].str;
+          parts = ['X', 'X', ...ROMAN_1_TO_10[i - 21].parts];
+        }
+        ROMAN_MAP[i] = { str, parts };
+        ROMAN_TO_NUM[str] = i;
+      }
+
+      // Exact 5 valid Roman numerals in 1..30 using 7 matchsticks
+      const SEVEN_STICK_ANSWERS = [
+        { str: 'XVIII', num: 18 },
+        { str: 'XXIII', num: 23 },
+        { str: 'XXIV',  num: 24 },
+        { str: 'XXVI',  num: 26 },
+        { str: 'XXIX',  num: 29 }
+      ];
+
+      const t2 = {
+        mode: 'explore', // 'explore' | 'sticks'
+        n: 24,
+        stickChars: [],  // array of 'X' | 'V' | 'I'
+        foundSet: new Set()
+      };
+
+      const t2Slider = document.getElementById('t2Slider');
+      const t2SliderVal = document.getElementById('t2SliderVal');
+      const t2DecompBox = document.getElementById('t2DecompBox');
+      const t2ClockSvg = document.getElementById('t2ClockSvg');
+      const t2ClockNote = document.getElementById('t2ClockNote');
+      const t2RuleBanner = document.getElementById('t2RuleBanner');
+      const t2RefTable = document.getElementById('t2RefTable');
+
+      function renderClockSvg(n) {
+        const cx = 90, cy = 90, r = 78;
+        const clockNums = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+        const activeHour = n === 0 ? 0 : ((n - 1) % 12) + 1; // 1..12
+
+        let svg = `
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3" />
+          <circle cx="${cx}" cy="${cy}" r="${r - 6}" fill="none" stroke="#CBD5E1" stroke-width="1" />
+        `;
+
+        for (let i = 0; i < 12; i++) {
+          const hourVal = i === 0 ? 12 : i;
+          const angleDeg = i * 30 - 90;
+          const rad = (angleDeg * Math.PI) / 180;
+          const tx = cx + Math.cos(rad) * 58;
+          const ty = cy + Math.sin(rad) * 58;
+          const isAct = n > 0 && hourVal === activeHour;
+
+          // Tick mark
+          const x1 = cx + Math.cos(rad) * 70;
+          const y1 = cy + Math.sin(rad) * 70;
+          const x2 = cx + Math.cos(rad) * 74;
+          const y2 = cy + Math.sin(rad) * 74;
+          svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isAct ? '#D97706' : '#94A3B8'}" stroke-width="${isAct ? 2.4 : 1.4}" />`;
+
+          if (isAct) {
+            svg += `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />`;
+          }
+          svg += `<text x="${tx.toFixed(1)}" y="${(ty + 3.5).toFixed(1)}" text-anchor="middle" fill="${isAct ? '#B45309' : '#0F172A'}" font-size="${clockNums[i].length >= 4 ? 8.5 : 10}" font-weight="${isAct ? 800 : 700}" font-family="Inter, sans-serif">${clockNums[i]}</text>`;
+        }
+
+        if (n > 0) {
+          // Minute hand pointing to XII
+          svg += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="42" stroke="#64748B" stroke-width="2.4" stroke-linecap="round" />`;
+          // Hour hand pointing to activeHour
+          const hAngle = ((activeHour % 12) * 30 - 90) * (Math.PI / 180);
+          const hx = cx + Math.cos(hAngle) * 38;
+          const hy = cy + Math.sin(hAngle) * 38;
+          svg += `<line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" />`;
+        }
+        svg += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#1D4ED8" />`;
+        t2ClockSvg.innerHTML = svg;
+
+        if (n === 0) {
+          t2ClockNote.textContent = 'Đồng hồ cổ điển chỉ đánh số từ I đến XII';
+        } else if (n <= 12) {
+          t2ClockNote.textContent = `Kim giờ chỉ ${ROMAN_MAP[n].str} (${n} giờ)`;
+        } else {
+          t2ClockNote.textContent = `${n} giờ → vị trí ${ROMAN_MAP[activeHour].str} (chu kỳ 12 giờ)`;
+        }
+      }
+
+      function renderT2Explore() {
+        const n = t2.n;
+        t2Slider.value = String(n);
+        t2SliderVal.textContent = String(n);
+        document.getElementById('t2DecBtn').disabled = n <= 0;
+        document.getElementById('t2IncBtn').disabled = n >= 30;
+
+        document.querySelectorAll('#t2Presets .pill').forEach((p) => {
+          p.classList.toggle('active', Number(p.dataset.n) === n);
+        });
+
+        renderClockSvg(n);
+
+        if (n === 0) {
+          t2DecompBox.innerHTML = `
+            <div style="font-size:2rem; font-weight:800; color:var(--amber-dark);">0 → Không có ký hiệu</div>
+            <div class="callout is-amber" style="max-width:420px; text-align:center;">
+              <strong>Nhận xét 2 (SGK tr. 11):</strong> Không có số La Mã nào biểu diễn số 0.
+            </div>
+          `;
+          t2RuleBanner.className = 'callout is-amber';
+          t2RuleBanner.innerHTML = 'Người La Mã cổ đại dùng hệ đếm để ghi số lượng đếm được bắt đầu từ 1 (I), không có chữ số biểu diễn số 0.';
+        } else {
+          const info = ROMAN_MAP[n];
+          const vals = info.parts.map((c) => COMP_VALUES[c]);
+          const cardsHtml = info.parts.map((c, idx) => `
+            ${idx > 0 ? '<span style="font-size:1.1rem; font-weight:800; color:var(--ink-muted); margin-top:-18px;">+</span>' : ''}
+            <div class="roman-comp-card">
+              <div class="roman-sym-pill rs-${c}">${c}</div>
+              <div class="roman-arrow">↓</div>
+              <div class="roman-val-pill">${COMP_VALUES[c]}</div>
+            </div>
+          `).join('');
+
+          t2DecompBox.innerHTML = `
+            <div class="roman-big-str">${info.str}</div>
+            <div class="roman-parts-row">${cardsHtml}</div>
+            <div class="roman-sum-eq">${vals.join(' + ')} = ${n}</div>
+          `;
+
+          t2RuleBanner.className = 'callout is-teal tabular';
+          if (n <= 10) {
+            t2RuleBanner.innerHTML = `<strong>Nhóm 1 → 10:</strong> Số <strong>${info.str}</strong> gồm ${info.parts.length} thành phần (${info.parts.join(', ')}), tổng giá trị bằng <strong>${n}</strong>.`;
+          } else if (n <= 20) {
+            const rem = n - 10;
+            t2RuleBanner.innerHTML = `<strong>Quy tắc 11 → 20 (SGK tr. 11):</strong> Thêm <strong>X</strong> (10) vào bên trái số <strong>${ROMAN_MAP[rem].str}</strong> (${rem}) ta được <strong>${info.str}</strong> = 10 + ${rem} = <strong>${n}</strong>.`;
+          } else {
+            const rem = n - 20;
+            t2RuleBanner.innerHTML = `<strong>Quy tắc 21 → 30 (SGK tr. 11):</strong> Thêm <strong>XX</strong> (20) vào bên trái số <strong>${ROMAN_MAP[rem].str}</strong> (${rem}) ta được <strong>${info.str}</strong> = 20 + ${rem} = <strong>${n}</strong>.`;
+          }
+        }
+
+        // Render 3-row 30 Roman table
+        const rows = [
+          { title: 'Từ 1 đến 10', start: 1, end: 10 },
+          { title: 'Từ 11 đến 20 (thêm X vào bên trái)', start: 11, end: 20 },
+          { title: 'Từ 21 đến 30 (thêm XX vào bên trái)', start: 21, end: 30 }
+        ];
+        t2RefTable.innerHTML = '';
+        rows.forEach((rw) => {
+          const block = document.createElement('div');
+          block.className = 'roman-row-block';
+          block.innerHTML = `<div class="roman-row-label">${rw.title}</div>`;
+          const grid = document.createElement('div');
+          grid.className = 'roman-grid-10';
+          for (let i = rw.start; i <= rw.end; i++) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'roman-cell' + (i === n ? ' active' : '');
+            btn.innerHTML = `<span class="rc-r">${ROMAN_MAP[i].str}</span><span class="rc-d">${i}</span>`;
+            btn.addEventListener('click', () => {
+              t2.n = i;
+              renderT2Explore();
+            });
+            grid.appendChild(btn);
+          }
+          block.appendChild(grid);
+          t2RefTable.appendChild(block);
+        });
+      }
+
+      t2Slider.addEventListener('input', () => { t2.n = Number(t2Slider.value); renderT2Explore(); });
+      document.getElementById('t2DecBtn').addEventListener('click', () => { if (t2.n > 0) { t2.n--; renderT2Explore(); } });
+      document.getElementById('t2IncBtn').addEventListener('click', () => { if (t2.n < 30) { t2.n++; renderT2Explore(); } });
+      document.querySelectorAll('#t2Presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t2.n = Number(btn.dataset.n); renderT2Explore(); });
+      });
+
+      /* --- MODE B: 7 MATCHSTICKS CHALLENGE --- */
+      const t2StickSvg = document.getElementById('t2StickSvg');
+      const t2StickCounter = document.getElementById('t2StickCounter');
+      const t2StickRawText = document.getElementById('t2StickRawText');
+      const t2StickFeedback = document.getElementById('t2StickFeedback');
+      const t2FoundCount = document.getElementById('t2FoundCount');
+      const t2UnlockedGrid = document.getElementById('t2UnlockedGrid');
+
+      function drawSingleMatchstick(x1, y1, x2, y2) {
+        // Flat geometric matchstick: Amber wood shaft + Rose-dark head at (x1, y1)
+        return `
+          <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#D97706" stroke-width="6.5" stroke-linecap="round" />
+          <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" />
+          <circle cx="${x1}" cy="${y1}" r="5.2" fill="#B91C1C" />
+        `;
+      }
+
+      function renderStickSvg(chars) {
+        if (chars.length === 0) {
+          t2StickSvg.setAttribute('viewBox', '0 0 420 110');
+          t2StickSvg.innerHTML = `<text x="210" y="60" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700" font-family="Inter, sans-serif">Bấm các nút X, V, I bên trái để xếp que tính...</text>`;
+          return;
+        }
+        const widths = chars.map((c) => (c === 'I' ? 28 : 54));
+        const gap = 14;
+        const totalW = widths.reduce((a, b) => a + b, 0) + gap * (chars.length - 1);
+        const padX = 30;
+        const vbW = Math.max(360, totalW + padX * 2);
+        let curX = (vbW - totalW) / 2;
+
+        t2StickSvg.setAttribute('viewBox', `0 0 ${vbW} 116`);
+        let svg = '';
+        chars.forEach((c, idx) => {
+          const w = widths[idx];
+          if (c === 'I') {
+            const cx = curX + w / 2;
+            svg += drawSingleMatchstick(cx, 22, cx, 94);
+          } else if (c === 'V') {
+            svg += drawSingleMatchstick(curX + 6, 22, curX + w / 2, 94);
+            svg += drawSingleMatchstick(curX + w - 6, 22, curX + w / 2, 94);
+          } else if (c === 'X') {
+            svg += drawSingleMatchstick(curX + 6, 22, curX + w - 6, 94);
+            svg += drawSingleMatchstick(curX + w - 6, 22, curX + 6, 94);
+          }
+          curX += w + gap;
+        });
+        t2StickSvg.innerHTML = svg;
+      }
+
+      function renderT2Sticks() {
+        const str = t2.stickChars.join('');
+        const sticks = t2.stickChars.reduce((sum, c) => sum + STICK_COST[c], 0);
+        const mappedNum = ROMAN_TO_NUM[str]; // undefined if invalid in 1..30
+
+        renderStickSvg(t2.stickChars);
+
+        t2StickCounter.textContent = `Đã dùng: ${sticks} / 7 que tính`;
+        t2StickCounter.className = 'stick-counter tabular'
+          + (sticks === 7 && mappedNum ? ' exact' : (sticks > 7 ? ' over' : ''));
+
+        document.getElementById('t2BackStick').disabled = t2.stickChars.length === 0;
+        document.getElementById('t2ClearStick').disabled = t2.stickChars.length === 0;
+        // Prevent adding ridiculously long strings
+        const atLimit = sticks >= 9;
+        document.getElementById('t2AddX').disabled = atLimit;
+        document.getElementById('t2AddV').disabled = atLimit;
+        document.getElementById('t2AddI').disabled = atLimit;
+
+        if (!str) {
+          t2StickRawText.textContent = 'Chưa xếp ký tự nào';
+          t2StickFeedback.className = 'callout tabular';
+          t2StickFeedback.innerHTML = 'Hãy chọn các chữ số <strong>X (2 que)</strong>, <strong>V (2 que)</strong>, <strong>I (1 que)</strong> để tạo số La Mã từ 1 đến 30 dùng đúng <strong>7 que tính</strong>.';
+        } else if (mappedNum && sticks === 7) {
+          const isNew = !t2.foundSet.has(str);
+          t2.foundSet.add(str);
+          t2StickRawText.innerHTML = `<span style="color:var(--teal-dark);">${str} = ${mappedNum}</span>`;
+          t2StickFeedback.className = 'callout is-teal tabular';
+          t2StickFeedback.innerHTML = isNew
+            ? `<strong>Tuyệt vời!</strong> Bạn vừa mở khóa đáp án <strong>${str} (${mappedNum})</strong> dùng đúng 7 que tính!`
+            : `<strong>Hợp lệ!</strong> Số <strong>${str} = ${mappedNum}</strong> dùng đúng 7 que tính (đã có trong bộ sưu tập).`;
+          if (isNew) {
+            emitCoreEvent('roman_7sticks_found', { roman: str, value: mappedNum, totalFound: t2.foundSet.size });
+          }
+        } else if (sticks > 7) {
+          t2StickRawText.innerHTML = `<span style="color:var(--rose-dark);">${str}</span>`;
+          t2StickFeedback.className = 'callout is-rose tabular';
+          t2StickFeedback.innerHTML = `Đã dùng <strong>${sticks} que</strong> — vượt quá 7 que tính (${sticks - 7} que thừa). Hãy xóa bớt ký tự!`;
+        } else if (mappedNum && sticks < 7) {
+          t2StickRawText.innerHTML = `<span style="color:var(--cobalt);">${str} = ${mappedNum}</span>`;
+          t2StickFeedback.className = 'callout tabular';
+          t2StickFeedback.innerHTML = `Số <strong>${str} = ${mappedNum}</strong> hợp lệ nhưng mới dùng <strong>${sticks} que</strong> (còn thiếu <strong>${7 - sticks} que</strong> nữa).`;
+        } else {
+          t2StickRawText.innerHTML = `<span style="color:var(--amber-dark);">${str}</span>`;
+          t2StickFeedback.className = 'callout is-amber tabular';
+          if (sticks === 7) {
+            t2StickFeedback.innerHTML = `Đã đủ 7 que tính, nhưng <strong>"${str}"</strong> không phải cách viết số La Mã hợp lệ trong phạm vi 1–30 (chú ý quy tắc 5 thành phần I, IV, V, IX, X và giá trị giảm dần).`;
+          } else {
+            t2StickFeedback.innerHTML = `Chuỗi <strong>"${str}"</strong> hiện chưa tạo thành số La Mã hợp lệ (1–30), còn thiếu <strong>${7 - sticks} que</strong>.`;
+          }
+        }
+
+        // Render 5-slot collection
+        t2FoundCount.textContent = `Đã tìm được: ${t2.foundSet.size} / 5`;
+        t2UnlockedGrid.innerHTML = '';
+        SEVEN_STICK_ANSWERS.forEach((ans, idx) => {
+          const found = t2.foundSet.has(ans.str);
+          const div = document.createElement('div');
+          div.className = 'unlock-slot' + (found ? ' found' : '');
+          if (found) {
+            div.innerHTML = `<span class="us-roman">${ans.str}</span><span>= ${ans.num}</span>`;
+            div.title = `Xem lại cách xếp ${ans.str}`;
+            div.addEventListener('click', () => {
+              t2.stickChars = ans.str.split('');
+              renderT2Sticks();
+            });
+          } else {
+            div.innerHTML = `<span class="us-roman">?</span><span>Số #${idx + 1}</span>`;
+          }
+          t2UnlockedGrid.appendChild(div);
+        });
+      }
+
+      document.getElementById('t2AddX').addEventListener('click', () => { t2.stickChars.push('X'); renderT2Sticks(); });
+      document.getElementById('t2AddV').addEventListener('click', () => { t2.stickChars.push('V'); renderT2Sticks(); });
+      document.getElementById('t2AddI').addEventListener('click', () => { t2.stickChars.push('I'); renderT2Sticks(); });
+      document.getElementById('t2BackStick').addEventListener('click', () => { t2.stickChars.pop(); renderT2Sticks(); });
+      document.getElementById('t2ClearStick').addEventListener('click', () => { t2.stickChars = []; renderT2Sticks(); });
+      document.getElementById('t2HintStick').addEventListener('click', () => {
+        const missing = SEVEN_STICK_ANSWERS.find((a) => !t2.foundSet.has(a.str));
+        if (!missing) {
+          t2StickFeedback.className = 'callout is-teal tabular';
+          t2StickFeedback.innerHTML = '<strong>Xuất sắc!</strong> Bạn đã tìm đủ cả <strong>5 số La Mã</strong> dùng đúng 7 que tính trong phạm vi 1–30!';
+          return;
+        }
+        const firstTwo = missing.str.slice(0, 2);
+        t2StickFeedback.className = 'callout is-amber tabular';
+        t2StickFeedback.innerHTML = `<strong>Gợi ý:</strong> Hãy thử số có giá trị <strong>${missing.num}</strong> (bắt đầu bằng <strong>"${firstTwo}..."</strong>).`;
+      });
+
+      document.querySelectorAll('.t2-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t2.mode = btn.dataset.mode;
+          document.querySelectorAll('.t2-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === t2.mode));
+          document.getElementById('t2CtrlExplore').classList.toggle('hidden', t2.mode !== 'explore');
+          document.getElementById('t2StageExplore').classList.toggle('hidden', t2.mode !== 'explore');
+          document.getElementById('t2CtrlSticks').classList.toggle('hidden', t2.mode !== 'sticks');
+          document.getElementById('t2StageSticks').classList.toggle('hidden', t2.mode !== 'sticks');
+        });
+      });
+
+      /* =====================================================================
+         4. TAB 3: HỆ NHỊ PHÂN — 5 CÔNG TẮC & BÓNG ĐÈN (SGK TR. 12)
+         ===================================================================== */
+      const t3 = { n: 9 };
+      const WEIGHTS = [16, 8, 4, 2, 1];
+      const POWS = ['2⁴', '2³', '2²', '2¹', '2⁰'];
+
+      const t3Slider = document.getElementById('t3Slider');
+      const t3DecVal = document.getElementById('t3DecVal');
+      const t3BulbsRow = document.getElementById('t3BulbsRow');
+      const t3BinDigits = document.getElementById('t3BinDigits');
+      const t3BinNote = document.getElementById('t3BinNote');
+      const t3SumEq = document.getElementById('t3SumEq');
+      const t3SumHint = document.getElementById('t3SumHint');
+
+      function bulbSvg(isOn) {
+        const glassFill = isOn ? '#F59E0B' : '#E2E8F0';
+        const glassStroke = isOn ? '#B45309' : '#94A3B8';
+        const rays = isOn ? `
+          <line x1="36" y1="3"  x2="36" y2="11" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round" />
+          <line x1="12" y1="13" x2="18" y2="19" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round" />
+          <line x1="60" y1="13" x2="54" y2="19" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round" />
+          <line x1="6"  y1="34" x2="14" y2="34" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round" />
+          <line x1="58" y1="34" x2="66" y2="34" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round" />
+        ` : '';
+
+        return `
+          <svg viewBox="0 0 72 78" width="60" height="65" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            ${rays}
+            <path d="M 20 34 A 16 16 0 1 1 52 34 C 52 43 45 47 45 54 L 27 54 C 27 47 20 43 20 34 Z" fill="${glassFill}" stroke="${glassStroke}" stroke-width="2.2" />
+            <path d="M 31 44 L 36 33 L 41 44" fill="none" stroke="${isOn ? '#FFFFFF' : '#94A3B8'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="27" y="54" width="18" height="7" rx="2" fill="#64748B" />
+            <rect x="29" y="62" width="14" height="5" rx="2" fill="#475569" />
+            <path d="M 32 67 L 40 67 L 38 71 L 34 71 Z" fill="#334155" />
+          </svg>
+        `;
+      }
+
+      function renderT3() {
+        const n = t3.n;
+        t3Slider.value = String(n);
+        t3DecVal.textContent = String(n);
+        document.getElementById('t3DecBtn').disabled = n <= 0;
+        document.getElementById('t3IncBtn').disabled = n >= 31;
+
+        document.querySelectorAll('#t3Presets .pill').forEach((p) => {
+          p.classList.toggle('active', Number(p.dataset.n) === n);
+        });
+
+        const bits = WEIGHTS.map((w) => ((n & w) ? 1 : 0));
+
+        t3BulbsRow.innerHTML = '';
+        bits.forEach((b, idx) => {
+          const w = WEIGHTS[idx];
+          const isOn = b === 1;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'bit-card' + (isOn ? ' is-on' : '');
+          card.setAttribute('aria-pressed', String(isOn));
+          card.innerHTML = `
+            <span class="bit-weight">${w}</span>
+            <span class="bit-pow">${POWS[idx]}</span>
+            ${bulbSvg(isOn)}
+            <div class="switch-pill">
+              <span>1</span>
+              <span>0</span>
+              <span class="switch-knob"></span>
+            </div>
+            <span class="bit-state-label">${isOn ? 'Đóng (1)' : 'Mở (0)'}</span>
+          `;
+          card.addEventListener('click', () => {
+            t3.n = n ^ w;
+            renderT3();
+          });
+          t3BulbsRow.appendChild(card);
+        });
+
+        // Trimmed binary string (strip leading zeros except single 0)
+        const binStr = n.toString(2);
+        const coloredBits = binStr.split('').map((ch) =>
+          `<span class="${ch === '1' ? 'bit-1' : 'bit-0'}">${ch}</span>`
+        ).join('');
+        t3BinDigits.innerHTML = `${coloredBits}<span class="bin-sub">₂</span>`;
+
+        if (n === 4) {
+          t3BinNote.textContent = 'Ví dụ SGK tr. 12: số 100 trong hệ nhị phân biểu diễn số 4.';
+        } else if (n === 9) {
+          t3BinNote.textContent = 'Ví dụ SGK tr. 12: số 1 001 trong hệ nhị phân biểu diễn số 9.';
+        } else {
+          t3BinNote.textContent = `Gồm ${binStr.length} chữ số nhị phân (bỏ các số 0 đứng đầu).`;
+        }
+
+        // Decimal sum breakdown (from MSB of trimmed binary string, or 0×1 for n=0)
+        const startIdx = n === 0 ? 4 : (5 - binStr.length);
+        const termParts = [];
+        for (let i = startIdx; i < 5; i++) {
+          const b = bits[i];
+          const w = WEIGHTS[i];
+          if (i > startIdx) termParts.push('<span style="color:var(--ink-muted);">+</span>');
+          termParts.push(`<span class="${b === 1 ? 'bin-term-on' : 'bin-term-off'}">${b}×${w}</span>`);
+        }
+        termParts.push(`<span style="color:var(--teal-dark); font-size:1.1rem; margin-left:4px;">= ${n}</span>`);
+        t3SumEq.innerHTML = termParts.join('');
+
+        const activeWeights = WEIGHTS.filter((_, i) => bits[i] === 1);
+        t3SumHint.textContent = activeWeights.length > 0
+          ? `Các đèn đang bật có tổng trọng số: ${activeWeights.join(' + ')} = ${n}.`
+          : 'Tất cả công tắc đều đang mở (tắt) → giá trị bằng 0.';
+      }
+
+      t3Slider.addEventListener('input', () => { t3.n = Number(t3Slider.value); renderT3(); });
+      document.getElementById('t3DecBtn').addEventListener('click', () => { if (t3.n > 0) { t3.n--; renderT3(); } });
+      document.getElementById('t3IncBtn').addEventListener('click', () => { if (t3.n < 31) { t3.n++; renderT3(); } });
+      document.querySelectorAll('#t3Presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.n = Number(btn.dataset.n); renderT3(); });
+      });
+
+      /* =====================================================================
+         5. HPEDU CORE PUBLIC API & INITIALIZATION
+         ===================================================================== */
+      window.HPEduSimAPI = {
+        getInfo() {
+          return {
+            module: 'MathLab',
+            grade: 6,
+            lesson: 2,
+            title: 'Cách ghi số tự nhiên',
+            tabs: ['decimal', 'roman', 'binary'],
+            currentTab
+          };
+        },
+        setTab(tabId) {
+          switchTab(tabId);
+        },
+        reset() {
+          t1.mode = 'table';
+          t1.showZero = false;
+          t1ShowZeroChk.checked = false;
+          t1LeadZeroWarn.classList.add('hidden');
+          document.querySelectorAll('.t1-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === 'table'));
+          document.getElementById('t1CtrlTable').classList.remove('hidden');
+          document.getElementById('t1StageTable').classList.remove('hidden');
+          document.getElementById('t1CtrlMarket').classList.add('hidden');
+          document.getElementById('t1StageMarket').classList.add('hidden');
+          setT1Value(32019n, 3, '', new Set());
+
+          t1.targetK = 492; t1.b100 = 0; t1.b10 = 0; t1.b1 = 0; t1.marketSolvedLogged = false;
+          renderT1Market();
+
+          t2.mode = 'explore';
+          t2.n = 24;
+          t2.stickChars = [];
+          t2.foundSet.clear();
+          document.querySelectorAll('.t2-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === 'explore'));
+          document.getElementById('t2CtrlExplore').classList.remove('hidden');
+          document.getElementById('t2StageExplore').classList.remove('hidden');
+          document.getElementById('t2CtrlSticks').classList.add('hidden');
+          document.getElementById('t2StageSticks').classList.add('hidden');
+          renderT2Explore();
+          renderT2Sticks();
+
+          t3.n = 9;
+          renderT3();
+
+          switchTab('decimal');
+          emitCoreEvent('reset_all', {});
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        setT1Value(32019n, 3, '', new Set());
+        renderT1Market();
+        renderT2Explore();
+        renderT2Sticks();
+        renderT3();
+      });
+    })();
+  </script>
+<script src="../../../js/ve-trang-chu.js" data-home="../../../index.html" data-pos="bl" defer></script>
+</body>
+</html>

@@ -1,0 +1,2539 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse · MathLab — Toán 6 · Bài 18: Hình tam giác đều. Hình vuông. Hình lục giác đều</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STRICT BRAND NAV vs. MATHLAB SUBJECT PALETTE
+       Flat Geometric Minimalist · ZERO CSS/SVG Gradients · 100% Offline-First
+       ========================================================================= */
+    :root {
+      /* --- EXCLUSIVE TOP NAVIGATION BRAND TOKENS (NEVER USED IN WORKSPACE) --- */
+      --nav-navy: #0B2B4D;
+      --nav-coral: #FF6036;
+      --nav-white: #FFFFFF;
+      --nav-muted: #CBD5E1;
+
+      /* --- MATHLAB WORKSPACE & SUBJECT PALETTE --- */
+      --bg-canvas: #F4F7FB;
+      --bg-grid: #E6EDF6;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+
+      /* Primary Math — Royal Cobalt */
+      --cobalt: #1D4ED8;
+      --cobalt-hover: #1E40AF;
+      --cobalt-soft: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+
+      /* Verified / Angle Arc / Success — Emerald Teal */
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      /* Secondary / Diagonals / Square — Indigo */
+      --indigo: #4F46E5;
+      --indigo-dark: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      /* Set Square / Center O / Highlight — Amber */
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      /* Cut Lines / Non-Equilateral / Alert — Rose */
+      --rose: #DC2626;
+      --rose-dark: #B91C1C;
+      --rose-soft: #FEF2F2;
+      --rose-border: #FECACA;
+
+      --slate-soft: #F1F5F9;
+
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      /* 24px × 24px technical graph paper via inline SVG pattern (ZERO gradients) */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%23E6EDF6' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 24px 24px;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 960px) {
+      html, body {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    button, input { font-family: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       2. TOP NAVIGATION BAR (56px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= */
+    .hpedu-nav {
+      flex-shrink: 0;
+      height: 56px;
+      background-color: var(--nav-navy);
+      color: var(--nav-white);
+      border-bottom: 1px solid #071E38;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .hpedu-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    /* Locked White Badge (34×34px, radius 8px) with HP_Symbol_Navy_Coral */
+    .hpedu-logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: var(--nav-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-wordmark {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+      flex-shrink: 0;
+    }
+    .hpedu-wordmark .wm-coral { color: var(--nav-coral); }
+    .hpedu-wordmark .wm-white { color: var(--nav-white); }
+
+    .hpedu-nav-sep {
+      width: 1px;
+      height: 18px;
+      background-color: rgba(203, 213, 225, 0.34);
+      flex-shrink: 0;
+    }
+
+    .hpedu-breadcrumb {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--nav-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hpedu-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hpedu-tabs::-webkit-scrollbar { display: none; }
+
+    .hpedu-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(255, 255, 255, 0.07);
+      color: var(--nav-muted);
+      font-size: 0.81rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .hpedu-tab:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--nav-white);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .hpedu-tab.active {
+      background-color: var(--nav-coral);
+      border-color: var(--nav-coral);
+      color: var(--nav-white);
+      font-weight: 700;
+    }
+
+    .hpedu-reset-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--nav-white);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .hpedu-reset-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 959px) {
+      .hpedu-nav {
+        height: auto;
+        min-height: 56px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hpedu-nav-right { width: 100%; justify-content: space-between; }
+      .hpedu-tabs { flex: 1; }
+      .hpedu-tab { flex: 1 1 auto; padding: 8px 9px; font-size: 0.77rem; }
+      .hpedu-breadcrumb { font-size: 0.74rem; }
+    }
+
+    /* =========================================================================
+       3. FULL-VIEWPORT WORKSPACE (~30% LEFT CONTROLS + ~70% RIGHT STAGE)
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+    }
+
+    .tab-panel {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 960px) {
+      .tab-panel {
+        grid-template-columns: clamp(304px, 29vw, 376px) 1fr;
+        overflow: hidden;
+      }
+    }
+
+    .ctrl-pane {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 0;
+    }
+
+    .stage-pane {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    @media (min-width: 960px) {
+      .ctrl-pane, .stage-pane {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #CBD5E1 transparent;
+      }
+    }
+
+    .sec-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 5px;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. SHARED MATHLAB CONTROLS (ZERO BRAND NAVY/CORAL, ZERO GRADIENTS)
+       ========================================================================= */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-group.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .seg-btn {
+      padding: 6px 5px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.13s ease, color 0.13s ease;
+    }
+    .seg-btn:hover:not(.active) { color: var(--cobalt); }
+    .seg-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease, transform 0.1s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-teal:hover:not(:disabled) { background-color: var(--teal-dark); }
+
+    .btn-indigo {
+      background-color: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+    .btn-indigo:hover:not(:disabled) { background-color: var(--indigo-dark); }
+
+    .btn-amber {
+      background-color: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+    .btn-amber:hover:not(:disabled) { background-color: var(--amber-dark); }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--cobalt-soft);
+      border-color: var(--cobalt);
+    }
+
+    .btn-ghost {
+      background-color: var(--slate-soft);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #E2E8F0;
+      color: var(--ink);
+    }
+
+    .btn-sm { padding: 5px 8px; font-size: 0.74rem; }
+
+    .pill {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+    .pill.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .preset-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .preset-stack .pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      text-align: left;
+    }
+    .pill .p-sub {
+      font-size: 0.68rem;
+      opacity: 0.82;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Parameter Control Box */
+    .param-box {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .param-name {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .val-pill {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      height: 6px;
+      margin: 0;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .toggle-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sub-selector-box {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px dashed var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Hero Bar & Callout */
+    .hero-bar {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .hero-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .hp-teal   { background-color: var(--teal); color: #FFFFFF; }
+    .hp-cobalt { background-color: var(--cobalt); color: #FFFFFF; }
+    .hp-indigo { background-color: var(--indigo); color: #FFFFFF; }
+    .hp-amber  { background-color: var(--amber); color: #FFFFFF; }
+    .hp-rose   { background-color: var(--rose); color: #FFFFFF; }
+
+    .svg-stage-wrap {
+      flex: 1;
+      min-height: 250px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    .callout {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      color: var(--ink);
+      font-size: 0.81rem;
+      font-weight: 500;
+      line-height: 1.44;
+    }
+    .callout.is-teal   { border-color: var(--teal-border); background-color: var(--teal-soft); color: var(--teal-dark); }
+    .callout.is-indigo { border-color: var(--indigo-border); background-color: var(--indigo-soft); color: var(--indigo-dark); }
+    .callout.is-amber  { border-color: var(--amber-border); background-color: var(--amber-soft); color: var(--amber-dark); }
+    .callout.is-rose   { border-color: var(--rose-border); background-color: var(--rose-soft); color: var(--rose-dark); }
+
+    /* =========================================================================
+       5. TAB 1: 4-ROW SUMMARY SPEC TABLE
+       ========================================================================= */
+    .spec-table {
+      flex-shrink: 0;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.79rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .spec-table th, .spec-table td {
+      border: 1px solid var(--border-soft);
+      padding: 6px 10px;
+      text-align: left;
+    }
+    .spec-table th {
+      width: 120px;
+      background-color: var(--slate-soft);
+      font-weight: 800;
+      color: var(--cobalt);
+    }
+    .spec-table td {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       6. TAB 2: STEP LEDGER CARDS
+       ========================================================================= */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .step-card-btn {
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: all 0.13s ease;
+    }
+    .step-card-btn:hover { border-color: var(--cobalt); background-color: var(--cobalt-soft); }
+    .step-card-btn.done { border-color: var(--teal-border); background-color: var(--teal-soft); color: var(--teal-dark); }
+    .step-card-btn.active { border-color: var(--cobalt); background-color: var(--cobalt); color: #FFFFFF; }
+
+    .step-num-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--slate-soft);
+      color: var(--ink-secondary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-card-btn.done .step-num-dot { background-color: var(--teal); color: #FFFFFF; }
+    .step-card-btn.active .step-num-dot { background-color: #FFFFFF; color: var(--cobalt); }
+
+    /* =========================================================================
+       7. FIXED 1-LINE FOOTER (28px)
+       ========================================================================= */
+    .hpedu-footer {
+      flex-shrink: 0;
+      height: 28px;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR (56px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= -->
+  <header class="hpedu-nav">
+    <div class="hpedu-brand">
+      <div class="hpedu-logo-badge" aria-hidden="true">
+        <!-- LOCKED OFFICIAL VECTOR LOGO: HP_Symbol_Navy_Coral (viewBox 0 0 100 112) -->
+        <svg viewBox="0 0 100 112" width="28" height="30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 23 24 L 6 34 L 6 86 L 50 110 L 94 86 L 94 33 L 83 27 L 76 31 L 86 37 L 86 81 L 50 101 L 14 81 L 14 38 L 29 29 Z" fill="#0B2B4D" />
+          <polygon points="50,4 81,21 50,38 19,21" fill="#0B2B4D" />
+          <path d="M 72 24 L 75 23 L 76 34 L 77 36 L 78 43 L 71 43 L 72 36 L 73 34 Z" fill="#0B2B4D" />
+          <polygon points="34,33 49.5,42 49.5,51.5 34,42.5" fill="#FF6036" />
+          <polygon points="50.5,42 66,33 66,42.5 50.5,51.5" fill="#0B2B4D" />
+          <polygon points="20,41 29,36 29,63 40,63 40,51 49,56 49,97 40,92 40,72 29,72 29,85 20,80" fill="#0B2B4D" />
+          <path fill-rule="evenodd" d="M 51 56 L 75 45 L 82 49 L 82 72 L 75 78 L 60 78 L 60 92 L 51 97 Z M 62 60 L 73 54 L 73 69 L 62 69 Z" fill="#FF6036" />
+        </svg>
+      </div>
+      <span class="hpedu-wordmark"><span class="wm-coral">HPEdu</span><span class="wm-white">Verse</span></span>
+      <span class="hpedu-nav-sep" aria-hidden="true"></span>
+      <span class="hpedu-breadcrumb">MathLab ▸ Toán 6 (KNTT) ▸ Bài 18</span>
+    </div>
+
+    <div class="hpedu-nav-right">
+      <nav class="hpedu-tabs" role="tablist" aria-label="Các mô phỏng Bài 18">
+        <button type="button" role="tab" class="hpedu-tab active" data-tab="tab1" aria-selected="true">1. Khám phá &amp; Đo đạc</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab2" aria-selected="false">2. Vẽ hình từng bước</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab3" aria-selected="false">3. Lắp ghép &amp; Lát nền</button>
+      </nav>
+      <button type="button" class="hpedu-reset-btn" id="globalResetBtn" title="Đặt lại toàn bộ bài học" aria-label="Đặt lại">↻</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       FULL-VIEWPORT WORKSPACE (MATHLAB SUBJECT PALETTE ONLY)
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: KHÁM PHÁ & ĐO ĐẠC (HĐ1, HĐ2, HĐ4, HĐ5, HĐ6, BÀI 4.8)
+         ======================================================================= -->
+    <section id="tab1" class="tab-panel" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">1. Chọn hình phẳng cần khám phá</p>
+          <div class="seg-group cols-3" role="group" aria-label="Chọn hình phẳng">
+            <button type="button" class="seg-btn active t1-shape-btn" data-shape="tri">Tam giác đều</button>
+            <button type="button" class="seg-btn t1-shape-btn" data-shape="sq">Hình vuông</button>
+            <button type="button" class="seg-btn t1-shape-btn" data-shape="hex">Lục giác đều</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="t1Hd1Btn" style="width:100%; margin-top:6px;">
+            🔍 HĐ1: Phân biệt 3 tam giác (a, b, c)
+          </button>
+        </div>
+
+        <div id="t1StandardControls" style="display:flex; flex-direction:column; gap:8px;">
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Độ dài cạnh thực tế a</span>
+              <span class="val-pill tabular" id="t1SideVal">3,0 cm</span>
+            </div>
+            <input type="range" id="t1SideSlider" min="2" max="5" step="0.5" value="3" />
+          </div>
+
+          <div class="divider"></div>
+
+          <div>
+            <p class="sec-label">2. Dụng cụ đo &amp; Yếu tố hình học</p>
+
+            <!-- Ruler Toggle + Segment Picker -->
+            <label class="toggle-row" style="margin-bottom:5px;">
+              <span>📏 Thước thẳng milimét trong suốt</span>
+              <input type="checkbox" id="t1RulerChk" checked />
+            </label>
+            <div id="t1RulerTargetBox" class="sub-selector-box" style="margin-bottom:6px;">
+              <span style="font-size:0.7rem; font-weight:800; color:var(--cobalt);">Đo độ dài đoạn thẳng:</span>
+              <div class="btn-row tabular" id="t1RulerBtns"></div>
+            </div>
+
+            <!-- Protractor Toggle + Vertex Picker -->
+            <label class="toggle-row" style="margin-bottom:5px;">
+              <span>📐 Thước đo góc bán nguyệt (0°–180°)</span>
+              <input type="checkbox" id="t1ProtChk" checked />
+            </label>
+            <div id="t1ProtTargetBox" class="sub-selector-box" style="margin-bottom:6px;">
+              <span style="font-size:0.7rem; font-weight:800; color:var(--teal-dark);">Đặt tâm thước đo góc tại đỉnh:</span>
+              <div class="btn-row tabular" id="t1ProtBtns"></div>
+            </div>
+
+            <!-- Main Diagonals & Center O -->
+            <label id="t1MainDiagRow" class="toggle-row" style="margin-bottom:5px;">
+              <span id="t1MainDiagLbl">Đường chéo chính &amp; Tâm O</span>
+              <input type="checkbox" id="t1MainDiagChk" />
+            </label>
+
+            <!-- Sub Diagonals (Hexagon only) -->
+            <label id="t1SubDiagRow" class="toggle-row hidden">
+              <span>Đường chéo phụ (AC, BD, CE, DF, EA, FB)</span>
+              <input type="checkbox" id="t1SubDiagChk" />
+            </label>
+          </div>
+        </div>
+
+        <!-- HĐ1 Sub-controls when comparing 3 triangles -->
+        <div id="t1Hd1Controls" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+          <p class="sec-label">Chọn hình trong Hình 4.1 (SGK tr. 78)</p>
+          <div class="btn-row" id="t1Hd1PickBtns">
+            <button type="button" class="pill active" data-idx="0">Hình a (4; 4; 4 cm)</button>
+            <button type="button" class="pill" data-idx="1">Hình b (4; 4; 2,5 cm)</button>
+            <button type="button" class="pill" data-idx="2">Hình c (3; 4; 5 cm)</button>
+          </div>
+          <div class="callout is-amber" id="t1Hd1Explain" style="font-size:0.79rem;"></div>
+          <button type="button" class="btn btn-primary btn-sm" id="t1BackLabBtn">← Quay lại phòng đo đạc</button>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t1HeroTitle">Tam giác đều ABC · Cạnh a = 3,0 cm</div>
+          <span class="hero-pill hp-teal" id="t1HeroBadge">3 cạnh bằng nhau · 3 góc bằng 60°</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t1StageSvg" class="stage-svg" viewBox="0 0 860 360" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bản vẽ kỹ thuật đo cạnh và đo góc"></svg>
+        </div>
+
+        <!-- 4-Row Summary Specification Table -->
+        <table class="spec-table tabular" id="t1SpecTable"></table>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: VẼ HÌNH TỪNG BƯỚC (THỰC HÀNH 1 & THỰC HÀNH 2, TR. 78–79)
+         ======================================================================= -->
+    <section id="tab-tab2" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">1. Chọn quy trình dựng hình SGK (tr. 78–79)</p>
+          <div class="preset-stack tabular" id="t2ProcBtns">
+            <button type="button" class="pill active" data-proc="th1_eke">
+              <span>TH1 (SGK): Tam giác đều (3 cm) · Ê ke</span>
+              <span class="p-sub">3 bước</span>
+            </button>
+            <button type="button" class="pill" data-proc="th1_compa">
+              <span>TH1 (Mở rộng): Tam giác đều · Compa</span>
+              <span class="p-sub">4 bước</span>
+            </button>
+            <button type="button" class="pill" data-proc="th2_sq">
+              <span>TH2 (SGK): Hình vuông (4 cm) · Ê ke</span>
+              <span class="p-sub">4 bước</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+          <p class="sec-label">2. Điều khiển từng bước</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" id="t2PrevBtn" style="flex:1;">◀ Bước trước</button>
+            <button type="button" class="btn btn-primary btn-sm" id="t2NextBtn" style="flex:1;">Bước tiếp ▶</button>
+          </div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button type="button" class="btn btn-teal btn-sm" id="t2AutoBtn" style="flex:1;">▶ Tự động vẽ</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t2ResetBtn">↺ Làm lại</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="sec-label">3. Danh sách các bước thực hiện</p>
+          <div class="step-list tabular" id="t2StepList"></div>
+        </div>
+
+        <button type="button" class="btn btn-amber" id="t2VerifyBtn" style="margin-top:auto;">✓ Kiểm tra hình vừa vẽ</button>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t2HeroTitle">Thực hành 1 (tr. 78): Vẽ tam giác đều ABC cạnh 3 cm bằng Ê ke 60°</div>
+          <span class="hero-pill hp-cobalt" id="t2HeroBadge">Bước 1 / 3</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t2DrawSvg" class="stage-svg" viewBox="0 0 860 390" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mô phỏng dụng cụ vẽ hình kỹ thuật từng bước"></svg>
+        </div>
+
+        <div class="callout is-teal tabular" id="t2InstructionBar"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: LẮP GHÉP & LÁT NỀN PHẲNG (HĐ5, H.4.6, TR. 80, H.4.7, TR. 82)
+         ======================================================================= -->
+    <section id="tab-tab3" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chọn hoạt động thực hành</p>
+          <div class="seg-group cols-3" role="group" aria-label="Chọn hoạt động Tab 3">
+            <button type="button" class="seg-btn active t3-mode-btn" data-mode="hex">3A. Ghép lục giác</button>
+            <button type="button" class="seg-btn t3-mode-btn" data-mode="cut">3B. Cắt &amp; Chia bánh</button>
+            <button type="button" class="seg-btn t3-mode-btn" data-mode="tile">3C. Lát nền phẳng</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- MODE 3A CONTROLS: 6 TRIANGLES -> HEXAGON -->
+        <div id="t3CtrlHex" style="display:flex; flex-direction:column; gap:8px;">
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Số mảnh đã ghép vào tâm O</span>
+              <span class="val-pill tabular" id="t3HexCountPill">6 / 6 mảnh</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="t3HexToggleAllBtn" style="flex:1;">↔ Tách rời 6 mảnh</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-indigo" id="t3H46Btn">🔍 Soi Luyện tập (Hình 4.6, tr. 80)</button>
+
+          <div class="callout is-teal" style="font-size:0.77rem; margin-top:auto;">
+            <strong>HĐ5 &amp; Luyện tập (SGK tr. 80):</strong><br />
+            • Bấm vào từng mảnh tam giác đều để ghép hoặc tách.<br />
+            • Trong Hình 4.6 có <strong>6 tam giác đều nhỏ</strong> (quanh tâm O) và <strong>2 tam giác đều lớn</strong> (<strong>△ACE</strong> và <strong>△BDF</strong>) ⇒ tổng cộng <strong>8 tam giác đều</strong>!
+          </div>
+        </div>
+
+        <!-- MODE 3B CONTROLS: CUT & CAKE -->
+        <div id="t3CtrlCut" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+          <div>
+            <p class="sec-label">Chọn bài thực hành cắt ghép</p>
+            <div class="seg-group" id="t3CutSubGroup">
+              <button type="button" class="seg-btn active" data-sub="sq2">Cắt vuông → 2 vuông</button>
+              <button type="button" class="seg-btn" data-sub="cake">Cắt bánh (H.4.7)</button>
+            </div>
+          </div>
+
+          <!-- Sub 1: Square cut into 2 squares -->
+          <div id="t3Sq2Ctrl" style="display:flex; flex-direction:column; gap:7px;">
+            <p class="sec-label">Hoạt động (SGK tr. 80): Cắt theo 2 đường chéo</p>
+            <div class="preset-stack" id="t3Sq2StageBtns">
+              <button type="button" class="pill active" data-st="0"><span>1. Hình vuông gốc (4 mảnh)</span></button>
+              <button type="button" class="pill" data-st="1"><span>2. Cắt theo 2 đường chéo</span></button>
+              <button type="button" class="pill" data-st="2"><span>3. Ghép thành 2 hình vuông mới</span></button>
+            </div>
+          </div>
+
+          <!-- Sub 2: Hexagon Cake (Hình 4.7) -->
+          <div id="t3CakeCtrl" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+            <p class="sec-label">Thử thách nhỏ (Hình 4.7, SGK tr. 81)</p>
+            <div class="preset-stack" id="t3CakeCutBtns">
+              <button type="button" class="pill active" data-cut="6"><span>a) Chia đều cho 6 bạn</span><span class="p-sub">3 đường chéo</span></button>
+              <button type="button" class="pill" data-cut="12"><span>b) Chia đều cho 12 bạn</span><span class="p-sub">12 miếng đều</span></button>
+              <button type="button" class="pill" data-cut="4"><span>c) Chia đều cho 4 bạn</span><span class="p-sub">4 tứ giác đều</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 3C CONTROLS: TESSELLATION -->
+        <div id="t3CtrlTile" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+          <div>
+            <p class="sec-label">5 mẫu lát kín nền phẳng ("Em có biết?", tr. 82)</p>
+            <div class="preset-stack tabular" id="t3TilePresets">
+              <button type="button" class="pill active" data-pat="tri"><span>1. Gạch tam giác đều</span><span class="p-sub">6 × 60° = 360°</span></button>
+              <button type="button" class="pill" data-pat="sq"><span>2. Gạch hình vuông</span><span class="p-sub">4 × 90° = 360°</span></button>
+              <button type="button" class="pill" data-pat="hex"><span>3. Gạch lục giác đều (Tổ ong)</span><span class="p-sub">3 × 120° = 360°</span></button>
+              <button type="button" class="pill" data-pat="hex_tri"><span>4. Lục giác đều + Tam giác đều</span><span class="p-sub">2·120°+2·60°</span></button>
+              <button type="button" class="pill" data-pat="hex_sq_tri"><span>5. Lục giác + Vuông + Tam giác</span><span class="p-sub">120°+2·90°+60°</span></button>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span>🎯 Soi đỉnh chung (Tổng góc = 360°)</span>
+            <input type="checkbox" id="t3VertexZoomChk" checked />
+          </label>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t3HeroTitle">HĐ5 (SGK tr. 80): Lắp ghép 6 hình tam giác đều thành hình lục giác đều ABCDEF</div>
+          <span class="hero-pill hp-teal" id="t3HeroBadge">6 mảnh tam giác đều cạnh a</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t3StageSvg" class="stage-svg" viewBox="0 0 860 390" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sân khấu lắp ghép hình học và lát kín mặt phẳng"></svg>
+        </div>
+
+        <div class="callout is-teal tabular" id="t3Conclusion"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FIXED 1-LINE FOOTER (28px) -->
+  <footer class="hpedu-footer">
+    HPEduVerse · MathLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT — ZERO EXTERNAL DEPENDENCIES · HPEDU CORE READY
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. SHARED GEOMETRY HELPERS & HPEDU CORE EVENT BRIDGE
+         ===================================================================== */
+      const FILENAME = 'toan-06-kntt-b18-s01-hinh-tam-giac-deu-hinh-vuong-hinh-luc-giac-deu.html';
+      const DEG = Math.PI / 180;
+
+      function emitCoreEvent(action, detail) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'HPEDU_SIM_EVENT',
+              module: 'MathLab',
+              lesson: 'toan-06-kntt-b18',
+              payload: { action, ...detail }
+            }, '*');
+          }
+        } catch (_) {
+          /* Safe standalone fallback */
+        }
+      }
+
+      function fmtCm(val) {
+        return Number(val).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1').replace('.', ',');
+      }
+
+      function polar(cx, cy, r, deg) {
+        const rad = deg * DEG;
+        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+      }
+
+      function ptsStr(pts) {
+        return pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      }
+
+      /* =====================================================================
+         1. TOP NAVIGATION TABS & GLOBAL RESET
+         ===================================================================== */
+      const TAB_IDS = ['tab1', 'tab2', 'tab3'];
+      let activeTab = 'tab1';
+
+      function stopT2Auto() {
+        if (t2.autoTimer) { clearInterval(t2.autoTimer); t2.autoTimer = null; }
+        document.getElementById('t2AutoBtn').textContent = '▶ Tự động vẽ';
+      }
+
+      function switchTab(tabId) {
+        if (!TAB_IDS.includes(tabId)) return;
+        stopT2Auto();
+        activeTab = tabId;
+
+        document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+          const on = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', String(on));
+        });
+        TAB_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+        emitCoreEvent('tab_change', { tabId });
+      }
+
+      document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* =====================================================================
+         2. TAB 1: KHÁM PHÁ & ĐO ĐẠC (HĐ1, HĐ2, HĐ4, HĐ5, HĐ6, BÀI 4.8)
+         ===================================================================== */
+      const t1 = {
+        shape: 'tri',         // 'tri' | 'sq' | 'hex'
+        hd1Mode: false,       // true when comparing 3 triangles in Hình 4.1
+        hd1Selected: 0,       // 0, 1, 2
+        sideCm: 3.0,          // 2.0 .. 5.0
+        showRuler: true,
+        rulerTarget: 'AB',    // segment key
+        showProt: true,
+        protVertex: 0,        // vertex index 0..N-1
+        showMainDiag: false,
+        showSubDiag: false
+      };
+
+      const t1HeroTitle = document.getElementById('t1HeroTitle');
+      const t1HeroBadge = document.getElementById('t1HeroBadge');
+      const t1StageSvg = document.getElementById('t1StageSvg');
+      const t1SpecTable = document.getElementById('t1SpecTable');
+
+      function getShapeGeometry(shape, sideCm) {
+        const pxPerCm = 46; // 5 cm = 230 px -> always fits cleanly inside 860×360!
+        const s = sideCm * pxPerCm;
+        const cx = 410;
+
+        if (shape === 'tri') {
+          const h = (s * Math.sqrt(3)) / 2;
+          const cy = 192;
+          const A = { name: 'A', x: cx, y: cy - (2 / 3) * h };
+          const B = { name: 'B', x: cx - s / 2, y: cy + (1 / 3) * h };
+          const C = { name: 'C', x: cx + s / 2, y: cy + (1 / 3) * h };
+          return {
+            title: 'Tam giác đều ABC',
+            badge: '3 cạnh bằng nhau · 3 góc bằng 60°',
+            verts: [A, B, C],
+            center: { x: cx, y: cy },
+            sides: [
+              { key: 'AB', p1: A, p2: B, lenCm: sideCm, label: 'Cạnh AB' },
+              { key: 'BC', p1: B, p2: C, lenCm: sideCm, label: 'Cạnh BC' },
+              { key: 'CA', p1: C, p2: A, lenCm: sideCm, label: 'Cạnh CA' }
+            ],
+            mainDiags: [],
+            subDiags: [],
+            interiorDeg: 60,
+            pxPerCm
+          };
+        }
+
+        if (shape === 'sq') {
+          const cy = 182;
+          const half = s / 2;
+          // Order A (bottom-left), B (bottom-right), C (top-right), D (top-left) matching SGK H.4.3b
+          const A = { name: 'A', x: cx - half, y: cy + half };
+          const B = { name: 'B', x: cx + half, y: cy + half };
+          const C = { name: 'C', x: cx + half, y: cy - half };
+          const D = { name: 'D', x: cx - half, y: cy - half };
+          const diagCm = sideCm * Math.SQRT2;
+          return {
+            title: 'Hình vuông ABCD',
+            badge: '4 cạnh bằng nhau · 4 góc 90° · 2 đường chéo bằng nhau',
+            verts: [A, B, C, D],
+            center: { x: cx, y: cy },
+            sides: [
+              { key: 'AB', p1: A, p2: B, lenCm: sideCm, label: 'Cạnh AB' },
+              { key: 'BC', p1: B, p2: C, lenCm: sideCm, label: 'Cạnh BC' },
+              { key: 'AC', p1: A, p2: C, lenCm: diagCm, label: 'Đường chéo AC' },
+              { key: 'BD', p1: B, p2: D, lenCm: diagCm, label: 'Đường chéo BD' }
+            ],
+            mainDiags: [
+              { p1: A, p2: C, label: 'AC' },
+              { p1: B, p2: D, label: 'BD' }
+            ],
+            subDiags: [],
+            interiorDeg: 90,
+            pxPerCm
+          };
+        }
+
+        // Regular Hexagon ABCDEF (radius R = s, flat top/bottom like SGK H.4.4b)
+        const R = Math.min(132, s * 0.72); // keep comfortable margin inside 860×360
+        const effPxPerCm = R / sideCm;
+        const cy = 182;
+        const names = ['A', 'B', 'C', 'D', 'E', 'F'];
+        // Angles: A=-120°, B=-60°, C=0°, D=60°, E=120°, F=180° (matches SGK H.4.4b)
+        const degs = [-120, -60, 0, 60, 120, 180];
+        const verts = names.map((nm, i) => {
+          const pt = polar(cx, cy, R, degs[i]);
+          return { name: nm, x: pt.x, y: pt.y };
+        });
+        const [A, B, C, D, E, F] = verts;
+        return {
+          title: 'Hình lục giác đều ABCDEF',
+          badge: '6 cạnh bằng nhau · 6 góc bằng 120° · 3 đường chéo chính bằng nhau',
+          verts,
+          center: { x: cx, y: cy },
+          sides: [
+            { key: 'AB', p1: A, p2: B, lenCm: sideCm, label: 'Cạnh AB' },
+            { key: 'AD', p1: A, p2: D, lenCm: sideCm * 2, label: 'Đường chéo chính AD' },
+            { key: 'BE', p1: B, p2: E, lenCm: sideCm * 2, label: 'Đường chéo chính BE' },
+            { key: 'CF', p1: C, p2: F, lenCm: sideCm * 2, label: 'Đường chéo chính CF' }
+          ],
+          mainDiags: [
+            { p1: A, p2: D, label: 'AD' },
+            { p1: B, p2: E, label: 'BE' },
+            { p1: C, p2: F, label: 'CF' }
+          ],
+          subDiags: [
+            { p1: A, p2: C }, { p1: C, p2: E }, { p1: E, p2: A },
+            { p1: B, p2: D }, { p1: D, p2: F }, { p1: F, p2: B }
+          ],
+          interiorDeg: 120,
+          pxPerCm: effPxPerCm
+        };
+      }
+
+      /* Realistic Flat Acrylic Ruler SVG placed from p1 to p2 */
+      function buildRulerSvg(p1, p2, lenCm, pxPerCm) {
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+        const lenPx = Math.hypot(dx, dy);
+        const maxCm = Math.ceil(lenCm) + 0.5;
+        const rulerW = Math.max(lenPx + 28, maxCm * pxPerCm + 18);
+        const rulerH = 38;
+
+        let g = `<g transform="translate(${p1.x.toFixed(1)}, ${p1.y.toFixed(1)}) rotate(${angleDeg.toFixed(2)})">`;
+        // Acrylic Body (top edge sits right on segment p1 -> p2!)
+        g += `
+          <rect x="-10" y="2" width="${rulerW.toFixed(1)}" height="${rulerH}" rx="4" fill="#EFF6FF" fill-opacity="0.82" stroke="#1D4ED8" stroke-width="1.4" />
+          <line x1="-8" y1="4" x2="${(rulerW - 12).toFixed(1)}" y2="4" stroke="#FFFFFF" stroke-width="1.2" />
+        `;
+
+        // Millimeter & Centimeter Ticks
+        const totalMm = Math.floor(maxCm * 10);
+        for (let mm = 0; mm <= totalMm; mm++) {
+          const tx = (mm / 10) * pxPerCm;
+          const isCm = mm % 10 === 0;
+          const isHalf = mm % 5 === 0;
+          const tickH = isCm ? 13 : (isHalf ? 9 : 5);
+          g += `<line x1="${tx.toFixed(1)}" y1="2" x2="${tx.toFixed(1)}" y2="${2 + tickH}" stroke="#1E40AF" stroke-width="${isCm ? 1.4 : 0.8}" />`;
+          if (isCm) {
+            const cmVal = mm / 10;
+            g += `<text x="${tx.toFixed(1)}" y="27" text-anchor="middle" fill="#1E40AF" font-size="10" font-weight="800" font-family="Inter, sans-serif">${cmVal}</text>`;
+          }
+        }
+
+        // Measurement Pin at exact endpoint p2
+        g += `
+          <line x1="${lenPx.toFixed(1)}" y1="0" x2="${lenPx.toFixed(1)}" y2="${rulerH + 4}" stroke="#D97706" stroke-width="2" />
+          <circle cx="${lenPx.toFixed(1)}" cy="2" r="4" fill="#D97706" />
+        `;
+        g += '</g>';
+
+        // Upright Callout Pill near midpoint of ruler
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2;
+        const nx = -dy / Math.max(1, lenPx);
+        const ny = dx / Math.max(1, lenPx);
+        const pillX = Math.max(74, Math.min(786, mx + nx * 52));
+        const pillY = Math.max(22, Math.min(336, my + ny * 52));
+
+        g += `
+          <rect x="${(pillX - 58).toFixed(1)}" y="${(pillY - 12).toFixed(1)}" width="116" height="24" rx="12" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5" />
+          <text x="${pillX.toFixed(1)}" y="${(pillY + 4).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Đo được: ${fmtCm(lenCm)} cm</text>
+        `;
+        return g;
+      }
+
+      /* Realistic Semicircular Protractor 0°–180° aligned at vertex V */
+      function buildProtractorSvg(verts, vIdx, expectedDeg) {
+        const n = verts.length;
+        const V = verts[vIdx];
+        const prevV = verts[(vIdx - 1 + n) % n];
+        const nextV = verts[(vIdx + 1) % n];
+
+        // Compute angles from V to prevV and V to nextV
+        const a1 = Math.atan2(prevV.y - V.y, prevV.x - V.x);
+        const a2 = Math.atan2(nextV.y - V.y, nextV.x - V.x);
+
+        // Determine shortest counterclockwise sweep from startArm to endArm
+        let diff = a2 - a1;
+        while (diff <= -Math.PI) diff += 2 * Math.PI;
+        while (diff > Math.PI) diff -= 2 * Math.PI;
+
+        // Place protractor baseline along startArm so the interior angle sweeps into [0, 180°]
+        const startRad = diff >= 0 ? a1 : a2;
+        const sweepRad = Math.abs(diff);
+        const rotDeg = (startRad * 180) / Math.PI;
+        const R = 82;
+
+        // Interior sector arc inside protractor
+        const endArcX = R * 0.72 * Math.cos(sweepRad);
+        const endArcY = R * 0.72 * Math.sin(sweepRad);
+
+        let g = `<g transform="translate(${V.x.toFixed(1)}, ${V.y.toFixed(1)}) rotate(${rotDeg.toFixed(2)})">`;
+        // Semicircle in +Y half (since SVG Y points down, +angle sweeps clockwise into +Y)
+        g += `
+          <path d="M ${-R} 0 A ${R} ${R} 0 0 0 ${R} 0 Z" fill="#F0FDFA" fill-opacity="0.78" stroke="#0D9488" stroke-width="1.5" />
+          <path d="M ${-R * 0.45} 0 A ${R * 0.45} ${R * 0.45} 0 0 0 ${R * 0.45} 0 Z" fill="#FFFFFF" fill-opacity="0.6" stroke="#99F6E4" stroke-width="1" />
+          <!-- Shaded Measured Angle Sector -->
+          <path d="M 0 0 L ${(R * 0.72).toFixed(1)} 0 A ${(R * 0.72).toFixed(1)} ${(R * 0.72).toFixed(1)} 0 0 1 ${endArcX.toFixed(1)} ${endArcY.toFixed(1)} Z" fill="#0D9488" fill-opacity="0.28" stroke="#0D9488" stroke-width="1.8" />
+        `;
+
+        // Degree Ticks every 10° (0..180)
+        for (let deg = 0; deg <= 180; deg += 10) {
+          const rad = (deg * Math.PI) / 180;
+          const isMajor = deg % 30 === 0;
+          const rIn = isMajor ? R - 12 : R - 7;
+          const x1 = rIn * Math.cos(rad), y1 = rIn * Math.sin(rad);
+          const x2 = R * Math.cos(rad), y2 = R * Math.sin(rad);
+          g += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#0F766E" stroke-width="${isMajor ? 1.4 : 0.8}" />`;
+          if (deg % 30 === 0 && deg > 0 && deg < 180) {
+            const tx = (R - 21) * Math.cos(rad);
+            const ty = (R - 21) * Math.sin(rad);
+            g += `<text x="${tx.toFixed(1)}" y="${(ty + 3).toFixed(1)}" text-anchor="middle" fill="#0F766E" font-size="8.5" font-weight="800" font-family="Inter, sans-serif">${deg}°</text>`;
+          }
+        }
+
+        // Crosshair at Vertex
+        g += `
+          <circle cx="0" cy="0" r="4.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.4" />
+        </g>`;
+
+        // Upright Angle Value Badge near bisector
+        const bisector = startRad + sweepRad / 2;
+        const bx = Math.max(66, Math.min(794, V.x + Math.cos(bisector) * 54));
+        const by = Math.max(22, Math.min(336, V.y + Math.sin(bisector) * 54));
+        g += `
+          <rect x="${(bx - 46).toFixed(1)}" y="${(by - 12).toFixed(1)}" width="92" height="24" rx="12" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5" />
+          <text x="${bx.toFixed(1)}" y="${(by + 4).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Góc ${V.name} = ${expectedDeg}°</text>
+        `;
+        return g;
+      }
+
+      function renderT1() {
+        // Sync Shape Buttons
+        document.querySelectorAll('.t1-shape-btn').forEach((b) => {
+          b.classList.toggle('active', !t1.hd1Mode && b.dataset.shape === t1.shape);
+        });
+        document.getElementById('t1Hd1Btn').className = t1.hd1Mode ? 'btn btn-amber btn-sm' : 'btn btn-outline btn-sm';
+        document.getElementById('t1StandardControls').classList.toggle('hidden', t1.hd1Mode);
+        document.getElementById('t1Hd1Controls').classList.toggle('hidden', !t1.hd1Mode);
+
+        if (t1.hd1Mode) {
+          renderT1Hd1Comparison();
+          return;
+        }
+
+        const geo = getShapeGeometry(t1.shape, t1.sideCm);
+        document.getElementById('t1SideVal').textContent = `${fmtCm(t1.sideCm)} cm`;
+        document.getElementById('t1SideSlider').value = String(t1.sideCm);
+        document.getElementById('t1RulerChk').checked = t1.showRuler;
+        document.getElementById('t1ProtChk').checked = t1.showProt;
+        document.getElementById('t1RulerTargetBox').classList.toggle('hidden', !t1.showRuler);
+        document.getElementById('t1ProtTargetBox').classList.toggle('hidden', !t1.showProt);
+
+        // Show diagonal toggles appropriately
+        document.getElementById('t1MainDiagRow').classList.toggle('hidden', t1.shape === 'tri');
+        document.getElementById('t1SubDiagRow').classList.toggle('hidden', t1.shape !== 'hex');
+        document.getElementById('t1MainDiagLbl').textContent = t1.shape === 'hex'
+          ? '3 Đường chéo chính & Tâm O (Bài 4.8)'
+          : '2 Đường chéo AC, BD & Tâm O';
+        document.getElementById('t1MainDiagChk').checked = t1.showMainDiag;
+        document.getElementById('t1SubDiagChk').checked = t1.showSubDiag;
+
+        // Populate Ruler Target Buttons
+        if (!geo.sides.some((s) => s.key === t1.rulerTarget)) t1.rulerTarget = geo.sides[0].key;
+        const rBtns = document.getElementById('t1RulerBtns');
+        rBtns.innerHTML = '';
+        geo.sides.forEach((s) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill' + (s.key === t1.rulerTarget ? ' active' : '');
+          btn.textContent = s.label;
+          btn.addEventListener('click', () => { t1.rulerTarget = s.key; renderT1(); });
+          rBtns.appendChild(btn);
+        });
+
+        // Populate Protractor Vertex Buttons
+        if (t1.protVertex >= geo.verts.length) t1.protVertex = 0;
+        const pBtns = document.getElementById('t1ProtBtns');
+        pBtns.innerHTML = '';
+        geo.verts.forEach((v, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill' + (idx === t1.protVertex ? ' active' : '');
+          btn.textContent = `Đỉnh ${v.name}`;
+          btn.addEventListener('click', () => { t1.protVertex = idx; renderT1(); });
+          pBtns.appendChild(btn);
+        });
+
+        // Hero Bar
+        t1HeroTitle.innerHTML = `${geo.title} · Cạnh <span style="color:var(--cobalt);">a = ${fmtCm(t1.sideCm)} cm</span>`;
+        t1HeroBadge.className = 'hero-pill hp-teal';
+        t1HeroBadge.textContent = geo.badge;
+
+        // Build Technical Drawing SVG
+        let svg = `
+          <rect x="4" y="4" width="852" height="352" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <!-- Polygon Fill -->
+          <polygon points="${ptsStr(geo.verts)}" fill="#EFF6FF" fill-opacity="0.72" stroke="#1D4ED8" stroke-width="2.8" stroke-linejoin="round" />
+        `;
+
+        // Sub-diagonals (Hexagon)
+        if (t1.shape === 'hex' && t1.showSubDiag) {
+          geo.subDiags.forEach((d) => {
+            svg += `<line x1="${d.p1.x.toFixed(1)}" y1="${d.p1.y.toFixed(1)}" x2="${d.p2.x.toFixed(1)}" y2="${d.p2.y.toFixed(1)}" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.75" />`;
+          });
+        }
+
+        // Main diagonals & Center O
+        if (t1.shape !== 'tri' && t1.showMainDiag) {
+          geo.mainDiags.forEach((d) => {
+            svg += `<line x1="${d.p1.x.toFixed(1)}" y1="${d.p1.y.toFixed(1)}" x2="${d.p2.x.toFixed(1)}" y2="${d.p2.y.toFixed(1)}" stroke="#0D9488" stroke-width="2" stroke-dasharray="6 4" />`;
+          });
+          svg += `
+            <circle cx="${geo.center.x.toFixed(1)}" cy="${geo.center.y.toFixed(1)}" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.8" />
+            <text x="${(geo.center.x + 12).toFixed(1)}" y="${(geo.center.y - 8).toFixed(1)}" fill="#B45309" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">O</text>
+          `;
+          if (t1.shape === 'hex') {
+            svg += `
+              <rect x="18" y="16" width="320" height="44" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3" />
+              <text x="30" y="34" fill="#B45309" font-size="11" font-weight="800" font-family="Inter, sans-serif">Bài 4.8 (tr. 82): Đặt trạm biến áp tại tâm O</text>
+              <text x="30" y="50" fill="#92400E" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">OA = OB = OC = OD = OE = OF = ${fmtCm(t1.sideCm)} cm (đường chéo = ${fmtCm(t1.sideCm * 2)} cm)</text>
+            `;
+          }
+        }
+
+        // Equal-side Tick Marks on all edges
+        const nV = geo.verts.length;
+        for (let i = 0; i < nV; i++) {
+          const p1 = geo.verts[i], p2 = geo.verts[(i + 1) % nV];
+          const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+          const len = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+          const nx = -(p2.y - p1.y) / len, ny = (p2.x - p1.x) / len;
+          svg += `<line x1="${(mx - nx * 5).toFixed(1)}" y1="${(my - ny * 5).toFixed(1)}" x2="${(mx + nx * 5).toFixed(1)}" y2="${(my + ny * 5).toFixed(1)}" stroke="#0D9488" stroke-width="2.2" />`;
+        }
+
+        // Vertex Dots & Labels pushed radially outward from center
+        geo.verts.forEach((v, idx) => {
+          const vx = v.x - geo.center.x, vy = v.y - geo.center.y;
+          const dist = Math.max(1, Math.hypot(vx, vy));
+          const lx = v.x + (vx / dist) * 20;
+          const ly = v.y + (vy / dist) * 20 + 5;
+          const isProtV = t1.showProt && idx === t1.protVertex;
+          svg += `
+            <circle cx="${v.x.toFixed(1)}" cy="${v.y.toFixed(1)}" r="${isProtV ? 6.5 : 4.5}" fill="${isProtV ? '#0D9488' : '#1D4ED8'}" stroke="#FFFFFF" stroke-width="1.6" />
+            <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800" font-style="italic" font-family="Inter, sans-serif">${v.name}</text>
+          `;
+        });
+
+        // Protractor Overlay
+        if (t1.showProt) {
+          svg += buildProtractorSvg(geo.verts, t1.protVertex, geo.interiorDeg);
+        }
+
+        // Millimeter Ruler Overlay
+        if (t1.showRuler) {
+          const seg = geo.sides.find((s) => s.key === t1.rulerTarget) || geo.sides[0];
+          svg += buildRulerSvg(seg.p1, seg.p2, seg.lenCm, geo.pxPerCm);
+        }
+
+        t1StageSvg.innerHTML = svg;
+
+        // Update 4-Row Summary Table
+        if (t1.shape === 'tri') {
+          t1SpecTable.innerHTML = `
+            <tr><th>Đỉnh</th><td>3 đỉnh: A, B, C</td><th>Góc</th><td>3 góc bằng nhau, mỗi góc bằng <strong>60°</strong> (∠A = ∠B = ∠C = 60°)</td></tr>
+            <tr><th>Cạnh</th><td>3 cạnh bằng nhau: <strong>AB = BC = CA = ${fmtCm(t1.sideCm)} cm</strong></td><th>Đường chéo</th><td>Không có đường chéo (đa giác 3 cạnh)</td></tr>
+          `;
+        } else if (t1.shape === 'sq') {
+          t1SpecTable.innerHTML = `
+            <tr><th>Đỉnh</th><td>4 đỉnh: A, B, C, D</td><th>Góc</th><td>4 góc vuông bằng nhau, mỗi góc bằng <strong>90°</strong></td></tr>
+            <tr><th>Cạnh</th><td>4 cạnh bằng nhau: <strong>AB = BC = CD = DA = ${fmtCm(t1.sideCm)} cm</strong></td><th>Đường chéo</th><td>2 đường chéo bằng nhau: <strong>AC = BD ≈ ${fmtCm(t1.sideCm * Math.SQRT2)} cm</strong></td></tr>
+          `;
+        } else {
+          t1SpecTable.innerHTML = `
+            <tr><th>Đỉnh</th><td>6 đỉnh: A, B, C, D, E, F</td><th>Góc</th><td>6 góc bằng nhau, mỗi góc bằng <strong>120°</strong></td></tr>
+            <tr><th>Cạnh</th><td>6 cạnh bằng nhau: <strong>AB = BC = CD = DE = EF = FA = ${fmtCm(t1.sideCm)} cm</strong></td><th>Đường chéo</th><td>3 đường chéo chính bằng nhau: <strong>AD = BE = CF = ${fmtCm(t1.sideCm * 2)} cm</strong> (gấp đôi cạnh)</td></tr>
+          `;
+        }
+      }
+
+      /* HĐ1: Compare 3 Triangles from Hình 4.1 (SGK tr. 78) */
+      function renderT1Hd1Comparison() {
+        const items = [
+          {
+            name: 'Hình a',
+            isEqui: true,
+            sidesTxt: '4 cm · 4 cm · 4 cm',
+            anglesTxt: '60° · 60° · 60°',
+            desc: '<strong>✓ Hình a LÀ tam giác đều:</strong> Cả ba cạnh đều bằng 4 cm và ba góc đều bằng 60°.',
+            pts: [{ x: 150, y: 80 }, { x: 75, y: 210 }, { x: 225, y: 210 }]
+          },
+          {
+            name: 'Hình b',
+            isEqui: false,
+            sidesTxt: '4 cm · 4 cm · 2,5 cm',
+            anglesTxt: '72° · 72° · 36°',
+            desc: '<strong>✕ Hình b KHÔNG phải tam giác đều:</strong> Chỉ có hai cạnh bên bằng 4 cm, cạnh đáy dài 2,5 cm khác độ dài.',
+            pts: [{ x: 430, y: 74 }, { x: 382, y: 214 }, { x: 478, y: 214 }]
+          },
+          {
+            name: 'Hình c',
+            isEqui: false,
+            sidesTxt: '3 cm · 4 cm · 5 cm',
+            anglesTxt: '90° · 53° · 37°',
+            desc: '<strong>✕ Hình c KHÔNG phải tam giác đều:</strong> Ba cạnh có độ dài khác nhau (3 cm, 4 cm, 5 cm) và có một góc vuông 90°.',
+            pts: [{ x: 655, y: 92 }, { x: 655, y: 212 }, { x: 805, y: 212 }]
+          }
+        ];
+
+        const sel = items[t1.hd1Selected];
+        t1HeroTitle.textContent = 'Hoạt động 1 (Hình 4.1, SGK tr. 78): Nhận biết hình tam giác đều';
+        t1HeroBadge.className = `hero-pill ${sel.isEqui ? 'hp-teal' : 'hp-rose'}`;
+        t1HeroBadge.textContent = sel.isEqui ? 'Hình a: Là tam giác đều' : `${sel.name}: Không là tam giác đều`;
+
+        document.querySelectorAll('#t1Hd1PickBtns .pill').forEach((p) => {
+          p.classList.toggle('active', Number(p.dataset.idx) === t1.hd1Selected);
+        });
+        document.getElementById('t1Hd1Explain').innerHTML = sel.desc;
+
+        let svg = `<rect x="4" y="4" width="852" height="352" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+        items.forEach((it, idx) => {
+          const active = idx === t1.hd1Selected;
+          const cardX = 24 + idx * 278;
+          const stroke = it.isEqui ? '#0D9488' : '#DC2626';
+          const fill = it.isEqui ? '#F0FDFA' : '#FEF2F2';
+
+          svg += `
+            <g class="hd1-card" data-idx="${idx}" style="cursor:pointer;">
+              <rect x="${cardX}" y="22" width="256" height="316" rx="12" fill="${active ? fill : '#F8FAFC'}" stroke="${active ? stroke : '#CBD5E1'}" stroke-width="${active ? 2.4 : 1.3}" />
+              <rect x="${cardX + 76}" y="34" width="104" height="24" rx="12" fill="${it.isEqui ? '#0D9488' : '#64748B'}" />
+              <text x="${cardX + 128}" y="50" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800" font-family="Inter, sans-serif">${it.name}</text>
+
+              <polygon points="${ptsStr(it.pts)}" fill="#FFFFFF" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round" />
+
+              <text x="${cardX + 128}" y="252" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800" font-family="Inter, sans-serif">Cạnh: ${it.sidesTxt}</text>
+              <text x="${cardX + 128}" y="274" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Góc: ${it.anglesTxt}</text>
+
+              <rect x="${cardX + 26}" y="292" width="204" height="28" rx="7" fill="${it.isEqui ? '#0D9488' : '#DC2626'}" />
+              <text x="${cardX + 128}" y="310" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">${it.isEqui ? '✓ Tam giác đều' : '✕ Không là tam giác đều'}</text>
+            </g>
+          `;
+        });
+        t1StageSvg.innerHTML = svg;
+        t1StageSvg.querySelectorAll('.hd1-card').forEach((g) => {
+          g.addEventListener('click', () => { t1.hd1Selected = Number(g.dataset.idx); renderT1Hd1Comparison(); });
+        });
+
+        t1SpecTable.innerHTML = `
+          <tr><th>Nhận xét SGK</th><td colspan="3">Trong hình tam giác đều: <strong>Ba cạnh bằng nhau</strong> và <strong>Ba góc bằng nhau, mỗi góc bằng 60°</strong>.</td></tr>
+        `;
+      }
+
+      // Bind Tab 1 Events
+      document.querySelectorAll('.t1-shape-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t1.hd1Mode = false;
+          t1.shape = btn.dataset.shape;
+          t1.rulerTarget = 'AB';
+          t1.protVertex = 0;
+          renderT1();
+          emitCoreEvent('tab1_shape', { shape: t1.shape });
+        });
+      });
+      document.getElementById('t1Hd1Btn').addEventListener('click', () => { t1.hd1Mode = true; renderT1(); });
+      document.getElementById('t1BackLabBtn').addEventListener('click', () => { t1.hd1Mode = false; renderT1(); });
+      document.querySelectorAll('#t1Hd1PickBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.hd1Selected = Number(btn.dataset.idx); renderT1Hd1Comparison(); });
+      });
+      document.getElementById('t1SideSlider').addEventListener('input', (e) => { t1.sideCm = Number(e.target.value); renderT1(); });
+      document.getElementById('t1RulerChk').addEventListener('change', (e) => { t1.showRuler = e.target.checked; renderT1(); });
+      document.getElementById('t1ProtChk').addEventListener('change', (e) => { t1.showProt = e.target.checked; renderT1(); });
+      document.getElementById('t1MainDiagChk').addEventListener('change', (e) => { t1.showMainDiag = e.target.checked; renderT1(); });
+      document.getElementById('t1SubDiagChk').addEventListener('change', (e) => { t1.showSubDiag = e.target.checked; renderT1(); });
+
+      /* =====================================================================
+         3. TAB 2: VẼ HÌNH TỪNG BƯỚC (THỰC HÀNH 1 & THỰC HÀNH 2, TR. 78–79)
+         ===================================================================== */
+      const PROCEDURES = {
+        th1_eke: {
+          title: 'Thực hành 1 (tr. 78): Vẽ tam giác đều ABC cạnh 3 cm bằng Ê ke góc 60°',
+          steps: [
+            'Bước 1: Dùng thước thẳng vẽ đoạn thẳng AB = 3 cm.',
+            'Bước 2: Dùng ê ke có góc 60° đặt tại đỉnh A, vẽ tia Ax tạo góc BAx = 60°.',
+            'Bước 3: Dùng ê ke có góc 60° đặt tại đỉnh B, vẽ tia By tạo góc ABy = 60°. Tia Ax cắt By tại C, ta được tam giác đều ABC.'
+          ]
+        },
+        th1_compa: {
+          title: 'Thực hành 1 (Mở rộng — Câu hỏi bạn Pi, tr. 78): Vẽ tam giác đều ABC bằng Compa',
+          steps: [
+            'Bước 1: Dùng thước thẳng vẽ đoạn thẳng AB = 3 cm.',
+            'Bước 2: Mở compa khẩu độ đúng 3 cm, đặt kim nhọn tại tâm A, quay một cung tròn bán kính 3 cm.',
+            'Bước 3: Giữ nguyên khẩu độ 3 cm, đặt kim nhọn tại tâm B, quay cung tròn bán kính 3 cm cắt cung tròn thứ nhất tại C.',
+            'Bước 4: Dùng thước thẳng nối C với A và C với B, ta được tam giác đều ABC có AB = BC = CA = 3 cm.'
+          ]
+        },
+        th2_sq: {
+          title: 'Thực hành 2 (tr. 79): Vẽ hình vuông ABCD cạnh 4 cm bằng Ê ke góc 90°',
+          steps: [
+            'Bước 1: Dùng thước thẳng vẽ đoạn thẳng AB = 4 cm.',
+            'Bước 2: Dùng ê ke vẽ đường thẳng vuông góc với AB tại A, lấy điểm D trên đường thẳng đó sao cho AD = 4 cm.',
+            'Bước 3: Dùng ê ke vẽ đường thẳng vuông góc với AB tại B, lấy điểm C trên đường thẳng đó sao cho BC = 4 cm.',
+            'Bước 4: Dùng thước thẳng nối C với D, ta được hình vuông ABCD cạnh 4 cm.'
+          ]
+        }
+      };
+
+      const t2 = {
+        proc: 'th1_eke',
+        step: 1,
+        verified: false,
+        autoTimer: null
+      };
+
+      const t2DrawSvg = document.getElementById('t2DrawSvg');
+      const t2HeroTitle = document.getElementById('t2HeroTitle');
+      const t2HeroBadge = document.getElementById('t2HeroBadge');
+      const t2StepList = document.getElementById('t2StepList');
+      const t2InstructionBar = document.getElementById('t2InstructionBar');
+
+      /* Realistic Flat Drafting Tools (Ruler, Amber Set Square, Metal Compass, Wooden Pencil) */
+      function toolRulerSvg(x1, y1, x2, y2, cmTotal) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
+        const pxPerCm = len / cmTotal;
+        let g = `<g transform="translate(${x1.toFixed(1)}, ${y1.toFixed(1)}) rotate(${ang.toFixed(2)})">`;
+        g += `<rect x="-12" y="3" width="${(len + 24).toFixed(1)}" height="32" rx="4" fill="#EFF6FF" fill-opacity="0.84" stroke="#1D4ED8" stroke-width="1.4" />`;
+        for (let mm = 0; mm <= cmTotal * 10; mm++) {
+          const tx = (mm / 10) * pxPerCm;
+          const isCm = mm % 10 === 0;
+          g += `<line x1="${tx.toFixed(1)}" y1="3" x2="${tx.toFixed(1)}" y2="${isCm ? 14 : 9}" stroke="#1E40AF" stroke-width="${isCm ? 1.3 : 0.7}" />`;
+          if (isCm) {
+            g += `<text x="${tx.toFixed(1)}" y="27" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">${mm / 10}</text>`;
+          }
+        }
+        g += '</g>';
+        return g;
+      }
+
+      /* Amber Translucent Set Square (Ê ke) placed with corner at (vx, vy) */
+      function toolSetSquareSvg(vx, vy, rotDeg, flipX, modeAngle) {
+        // Draws 30-60-90 or 45-45-90 triangular set square with vertex at (0,0) and base along +X
+        const legX = 165;
+        const legY = modeAngle === 60 ? -165 * Math.tan(60 * DEG) : -165;
+        const scX = flipX ? -1 : 1;
+        return `
+          <g transform="translate(${vx.toFixed(1)}, ${vy.toFixed(1)}) rotate(${rotDeg.toFixed(1)}) scale(${scX}, 1)">
+            <polygon points="0,0 ${legX},0 0,${legY.toFixed(1)}" fill="#FEF3C7" fill-opacity="0.76" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round" />
+            <polygon points="22,-18 ${(legX * 0.56).toFixed(1)},-18 22,${(legY * 0.56).toFixed(1)}" fill="#FFFFFF" fill-opacity="0.8" stroke="#F59E0B" stroke-width="1.1" />
+            <path d="M 24 0 A 24 24 0 0 0 ${modeAngle === 60 ? '12,-20.8' : '0,-24'}" fill="#0D9488" fill-opacity="0.32" stroke="#0D9488" stroke-width="1.6" />
+          </g>
+        `;
+      }
+
+      /* Metal Drafting Compass with Needle at (cx, cy) and Pencil Tip at (px, py) */
+      function toolCompassSvg(cx, cy, px, py) {
+        const mx = (cx + px) / 2;
+        const my = (cy + py) / 2;
+        const dx = px - cx, dy = py - cy;
+        const dist = Math.max(1, Math.hypot(dx, dy));
+        // Hinge apex positioned above midpoint perpendicular to leg span
+        const nx = dy / dist, ny = -dx / dist;
+        const apexX = mx + nx * 112;
+        const apexY = my + ny * 112;
+        return `
+          <g>
+            <!-- Needle Leg -->
+            <line x1="${apexX.toFixed(1)}" y1="${apexY.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="#475569" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5" fill="#0F172A" />
+            <!-- Pencil Leg -->
+            <line x1="${apexX.toFixed(1)}" y1="${apexY.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#475569" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5" fill="#1D4ED8" />
+            <!-- Top Pivot Head & Handle -->
+            <circle cx="${apexX.toFixed(1)}" cy="${apexY.toFixed(1)}" r="9" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
+            <rect x="${(apexX - 3.5).toFixed(1)}" y="${(apexY - 24).toFixed(1)}" width="7" height="16" rx="3" fill="#334155" />
+          </g>
+        `;
+      }
+
+      /* Hexagonal Wooden Pencil with Tip at (tx, ty) */
+      function toolPencilSvg(tx, ty, tiltDeg) {
+        return `
+          <g transform="translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) rotate(${tiltDeg})">
+            <!-- Graphite Tip -->
+            <polygon points="0,0 6,-14 -6,-14" fill="#1E293B" />
+            <!-- Sharpened Wood Cone -->
+            <polygon points="6,-14 10,-26 -10,-26 -6,-14" fill="#FDE68A" stroke="#D97706" stroke-width="0.9" />
+            <!-- Amber Hexagonal Barrel -->
+            <rect x="-10" y="-108" width="20" height="82" fill="#F59E0B" stroke="#B45309" stroke-width="1.2" />
+            <line x1="-3.5" y1="-108" x2="-3.5" y2="-26" stroke="#FBBF24" stroke-width="1.2" />
+            <line x1="3.5" y1="-108" x2="3.5" y2="-26" stroke="#D97706" stroke-width="1.2" />
+            <!-- Metal Ferrule & Eraser -->
+            <rect x="-10" y="-116" width="20" height="8" fill="#CBD5E1" stroke="#64748B" stroke-width="1" />
+            <rect x="-10" y="-128" width="20" height="12" rx="4" fill="#FDA4AF" stroke="#E11D48" stroke-width="1" />
+          </g>
+        `;
+      }
+
+      function renderT2Draw() {
+        const cfg = PROCEDURES[t2.proc];
+        const maxS = cfg.steps.length;
+        if (t2.step > maxS) t2.step = maxS;
+        if (t2.step < 1) t2.step = 1;
+        const s = t2.step;
+
+        // Sync Left Controls
+        document.querySelectorAll('#t2ProcBtns .pill').forEach((p) => {
+          p.classList.toggle('active', p.dataset.proc === t2.proc);
+        });
+        document.getElementById('t2PrevBtn').disabled = s <= 1;
+        document.getElementById('t2NextBtn').disabled = s >= maxS;
+        document.getElementById('t2VerifyBtn').disabled = s < maxS;
+        document.getElementById('t2VerifyBtn').className = t2.verified ? 'btn btn-teal' : 'btn btn-amber';
+        document.getElementById('t2VerifyBtn').textContent = t2.verified ? '✓ Đã kiểm chứng chính xác!' : '✓ Kiểm tra hình vừa vẽ';
+
+        t2HeroTitle.textContent = cfg.title;
+        t2HeroBadge.className = `hero-pill ${s === maxS ? 'hp-teal' : 'hp-cobalt'}`;
+        t2HeroBadge.textContent = `Bước ${s} / ${maxS}`;
+
+        t2StepList.innerHTML = '';
+        cfg.steps.forEach((txt, idx) => {
+          const stNum = idx + 1;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-card-btn' + (stNum === s ? ' active' : (stNum < s ? ' done' : ''));
+          btn.innerHTML = `<span class="step-num-dot">${stNum}</span><span>${txt}</span>`;
+          btn.addEventListener('click', () => { stopT2Auto(); t2.step = stNum; t2.verified = false; renderT2Draw(); });
+          t2StepList.appendChild(btn);
+        });
+
+        t2InstructionBar.className = `callout ${t2.verified ? 'is-teal' : 'is-indigo'} tabular`;
+        t2InstructionBar.innerHTML = t2.verified
+          ? '<strong>✓ Kết quả kiểm tra:</strong> Các cạnh bằng nhau và các góc bằng nhau — hình vẽ hoàn toàn chính xác theo đúng quy trình SGK!'
+          : `<strong>${cfg.steps[s - 1]}</strong>`;
+
+        // Draw Technical Drafting Scene
+        let svg = `<rect x="4" y="4" width="852" height="382" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        if (t2.proc === 'th1_eke') {
+          const A = { x: 310, y: 292 };
+          const B = { x: 550, y: 292 }; // 240px = 3cm (80px/cm)
+          const h = (240 * Math.sqrt(3)) / 2;
+          const C = { x: 430, y: 292 - h };
+
+          // Step 1: Segment AB = 3cm
+          svg += `
+            <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" />
+            <circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#1D4ED8" />
+            <circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#1D4ED8" />
+            <text x="${A.x - 16}" y="${A.y + 6}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">A</text>
+            <text x="${B.x + 12}" y="${B.y + 6}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">B</text>
+            <text x="430" y="${A.y + 24}" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">3 cm</text>
+          `;
+
+          if (s === 1) {
+            svg += toolRulerSvg(A.x, A.y, B.x, B.y, 3);
+            svg += toolPencilSvg(B.x, B.y, 26);
+          }
+
+          // Step 2: Ray Ax at 60°
+          if (s >= 2) {
+            const rayEndX = A.x + Math.cos(-60 * DEG) * 290;
+            const rayEndY = A.y + Math.sin(-60 * DEG) * 290;
+            svg += `
+              <line x1="${A.x}" y1="${A.y}" x2="${rayEndX.toFixed(1)}" y2="${rayEndY.toFixed(1)}" stroke="#0D9488" stroke-width="2" stroke-dasharray="6 4" />
+              <text x="${(rayEndX - 10).toFixed(1)}" y="${(rayEndY - 6).toFixed(1)}" fill="#0F766E" font-size="14" font-weight="800" font-style="italic" font-family="Inter, sans-serif">x</text>
+              <path d="M ${A.x + 30} ${A.y} A 30 30 0 0 0 ${A.x + 15} ${(A.y - 26).toFixed(1)}" fill="none" stroke="#0D9488" stroke-width="2" />
+              <text x="${A.x + 42}" y="${A.y - 14}" fill="#0F766E" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">60°</text>
+            `;
+            if (s === 2) {
+              // Set square rotated so its 60° corner is at A!
+              // In toolSetSquareSvg(modeAngle=60), vertex (0,0) has 90° and vertex (legX, 0) has 60°.
+              // Easier: draw explicit 60° set square anchored at A with base along AB!
+              svg += `
+                <polygon points="${A.x},${A.y} ${A.x + 170},${A.y} ${A.x + 85},${(A.y - 147.2).toFixed(1)}" fill="#FEF3C7" fill-opacity="0.76" stroke="#D97706" stroke-width="1.8" />
+                <polygon points="${A.x + 32},${A.y - 18} ${A.x + 138},${A.y - 18} ${A.x + 85},${(A.y - 110).toFixed(1)}" fill="#FFFFFF" fill-opacity="0.82" stroke="#F59E0B" stroke-width="1.1" />
+              `;
+              svg += toolPencilSvg(C.x, C.y, 24);
+            }
+          }
+
+          // Step 3: Ray By at 60° intersecting Ax at C
+          if (s >= 3) {
+            const rayEndX = B.x + Math.cos(-120 * DEG) * 290;
+            const rayEndY = B.y + Math.sin(-120 * DEG) * 290;
+            svg += `
+              <line x1="${B.x}" y1="${B.y}" x2="${rayEndX.toFixed(1)}" y2="${rayEndY.toFixed(1)}" stroke="#0D9488" stroke-width="2" stroke-dasharray="6 4" />
+              <text x="${(rayEndX + 10).toFixed(1)}" y="${(rayEndY - 6).toFixed(1)}" fill="#0F766E" font-size="14" font-weight="800" font-style="italic" font-family="Inter, sans-serif">y</text>
+              <path d="M ${B.x - 30} ${B.y} A 30 30 0 0 1 ${B.x - 15} ${(B.y - 26).toFixed(1)}" fill="none" stroke="#0D9488" stroke-width="2" />
+              <text x="${B.x - 58}" y="${B.y - 14}" fill="#0F766E" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">60°</text>
+
+              <!-- Completed Triangle ABC -->
+              <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x.toFixed(1)},${C.y.toFixed(1)}" fill="#EFF6FF" fill-opacity="0.55" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" />
+              <circle cx="${C.x.toFixed(1)}" cy="${C.y.toFixed(1)}" r="5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.6" />
+              <text x="${C.x.toFixed(1)}" y="${(C.y - 12).toFixed(1)}" text-anchor="middle" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">C</text>
+            `;
+            if (s === 3 && !t2.verified) {
+              svg += `
+                <polygon points="${B.x},${B.y} ${B.x - 170},${B.y} ${B.x - 85},${(B.y - 147.2).toFixed(1)}" fill="#FEF3C7" fill-opacity="0.72" stroke="#D97706" stroke-width="1.8" />
+              `;
+            }
+          }
+
+          if (t2.verified) {
+            svg += `
+              <text x="430" y="${(C.y + 42).toFixed(1)}" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="800" font-family="Inter, sans-serif">∠C = 60° · AB = BC = CA = 3 cm ✓</text>
+            `;
+          }
+        } else if (t2.proc === 'th1_compa') {
+          const A = { x: 310, y: 292 };
+          const B = { x: 550, y: 292 };
+          const h = (240 * Math.sqrt(3)) / 2;
+          const C = { x: 430, y: 292 - h };
+
+          svg += `
+            <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" />
+            <circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#1D4ED8" />
+            <circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#1D4ED8" />
+            <text x="${A.x - 16}" y="${A.y + 6}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">A</text>
+            <text x="${B.x + 12}" y="${B.y + 6}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">B</text>
+            <text x="430" y="${A.y + 24}" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">3 cm</text>
+          `;
+
+          if (s === 1) {
+            svg += toolRulerSvg(A.x, A.y, B.x, B.y, 3);
+            svg += toolPencilSvg(B.x, B.y, 26);
+          }
+          if (s >= 2) {
+            // Arc centered at A, radius 240px
+            const pStart = polar(A.x, A.y, 240, -76);
+            const pEnd = polar(A.x, A.y, 240, -32);
+            svg += `<path d="M ${pStart.x.toFixed(1)} ${pStart.y.toFixed(1)} A 240 240 0 0 1 ${pEnd.x.toFixed(1)} ${pEnd.y.toFixed(1)}" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="6 4" />`;
+            if (s === 2) svg += toolCompassSvg(A.x, A.y, C.x, C.y);
+          }
+          if (s >= 3) {
+            // Arc centered at B, radius 240px
+            const pStart = polar(B.x, B.y, 240, -148);
+            const pEnd = polar(B.x, B.y, 240, -104);
+            svg += `
+              <path d="M ${pStart.x.toFixed(1)} ${pStart.y.toFixed(1)} A 240 240 0 0 1 ${pEnd.x.toFixed(1)} ${pEnd.y.toFixed(1)}" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="6 4" />
+              <circle cx="${C.x.toFixed(1)}" cy="${C.y.toFixed(1)}" r="5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.6" />
+              <text x="${C.x.toFixed(1)}" y="${(C.y - 12).toFixed(1)}" text-anchor="middle" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">C</text>
+            `;
+            if (s === 3) svg += toolCompassSvg(B.x, B.y, C.x, C.y);
+          }
+          if (s >= 4) {
+            svg += `
+              <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x.toFixed(1)},${C.y.toFixed(1)}" fill="#EFF6FF" fill-opacity="0.55" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" />
+            `;
+            if (!t2.verified) svg += toolPencilSvg(C.x, C.y, 24);
+          }
+          if (t2.verified) {
+            svg += `<text x="430" y="${(C.y + 46).toFixed(1)}" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="800" font-family="Inter, sans-serif">AC = BC = AB = 3 cm · ∠A = ∠B = ∠C = 60° ✓</text>`;
+          }
+        } else {
+          // TH2: Square ABCD side 4 cm (200px = 4cm -> 50px/cm)
+          const A = { x: 330, y: 296 };
+          const B = { x: 530, y: 296 };
+          const C = { x: 530, y: 96 };
+          const D = { x: 330, y: 96 };
+
+          svg += `
+            <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" />
+            <circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#1D4ED8" />
+            <circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#1D4ED8" />
+            <text x="${A.x - 16}" y="${A.y + 6}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">A</text>
+            <text x="${B.x + 12}" y="${B.y + 6}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">B</text>
+            <text x="430" y="${A.y + 24}" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">4 cm</text>
+          `;
+
+          if (s === 1) {
+            svg += toolRulerSvg(A.x, A.y, B.x, B.y, 4);
+            svg += toolPencilSvg(B.x, B.y, 26);
+          }
+          if (s >= 2) {
+            svg += `
+              <line x1="${A.x}" y1="${A.y}" x2="${D.x}" y2="${D.y}" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" />
+              <polyline points="${A.x},${A.y - 14} ${A.x + 14},${A.y - 14} ${A.x + 14},${A.y}" fill="none" stroke="#0D9488" stroke-width="1.8" />
+              <circle cx="${D.x}" cy="${D.y}" r="4.5" fill="#0D9488" />
+              <text x="${D.x - 16}" y="${D.y + 4}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">D</text>
+              <text x="${A.x - 28}" y="196" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">4 cm</text>
+            `;
+            if (s === 2) {
+              svg += toolSetSquareSvg(A.x, A.y, 0, false, 90);
+              svg += toolPencilSvg(D.x, D.y, 24);
+            }
+          }
+          if (s >= 3) {
+            svg += `
+              <line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" />
+              <polyline points="${B.x},${B.y - 14} ${B.x - 14},${B.y - 14} ${B.x - 14},${B.y}" fill="none" stroke="#0D9488" stroke-width="1.8" />
+              <circle cx="${C.x}" cy="${C.y}" r="4.5" fill="#0D9488" />
+              <text x="${C.x + 12}" y="${C.y + 4}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">C</text>
+              <text x="${B.x + 28}" y="196" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">4 cm</text>
+            `;
+            if (s === 3) {
+              svg += toolSetSquareSvg(B.x, B.y, 0, true, 90);
+              svg += toolPencilSvg(C.x, C.y, 24);
+            }
+          }
+          if (s >= 4) {
+            svg += `
+              <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}" fill="#EFF6FF" fill-opacity="0.52" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" />
+            `;
+            if (!t2.verified) {
+              svg += toolRulerSvg(D.x, D.y, C.x, C.y, 4);
+            }
+          }
+          if (t2.verified) {
+            svg += `
+              <line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5 4" />
+              <line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5 4" />
+              <text x="430" y="78" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="800" font-family="Inter, sans-serif">4 cạnh = 4 cm · 4 góc = 90° · 2 đường chéo bằng nhau ✓</text>
+            `;
+          }
+        }
+
+        t2DrawSvg.innerHTML = svg;
+      }
+
+      // Bind Tab 2 Events
+      document.querySelectorAll('#t2ProcBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopT2Auto();
+          t2.proc = btn.dataset.proc;
+          t2.step = 1;
+          t2.verified = false;
+          renderT2Draw();
+        });
+      });
+      document.getElementById('t2PrevBtn').addEventListener('click', () => {
+        stopT2Auto();
+        if (t2.step > 1) { t2.step--; t2.verified = false; renderT2Draw(); }
+      });
+      document.getElementById('t2NextBtn').addEventListener('click', () => {
+        stopT2Auto();
+        const maxS = PROCEDURES[t2.proc].steps.length;
+        if (t2.step < maxS) { t2.step++; renderT2Draw(); }
+      });
+      document.getElementById('t2AutoBtn').addEventListener('click', () => {
+        if (t2.autoTimer) { stopT2Auto(); return; }
+        const maxS = PROCEDURES[t2.proc].steps.length;
+        if (t2.step >= maxS) { t2.step = 1; t2.verified = false; renderT2Draw(); }
+        document.getElementById('t2AutoBtn').textContent = '⏸ Tạm dừng';
+        t2.autoTimer = setInterval(() => {
+          if (t2.step >= maxS) {
+            stopT2Auto();
+            emitCoreEvent('tab2_draw_complete', { proc: t2.proc });
+            return;
+          }
+          t2.step++;
+          renderT2Draw();
+        }, 1050);
+      });
+      document.getElementById('t2ResetBtn').addEventListener('click', () => {
+        stopT2Auto(); t2.step = 1; t2.verified = false; renderT2Draw();
+      });
+      document.getElementById('t2VerifyBtn').addEventListener('click', () => {
+        t2.verified = !t2.verified;
+        renderT2Draw();
+      });
+
+      /* =====================================================================
+         4. TAB 3: LẮP GHÉP & LÁT NỀN PHẲNG (HĐ5, H.4.6, TR. 80, H.4.7, TR. 82)
+         ===================================================================== */
+      const t3 = {
+        mode: 'hex',         // 'hex' | 'cut' | 'tile'
+        // 3A: 6 triangles -> Hexagon
+        hexJoined: [true, true, true, true, true, true],
+        showH46: false,
+        // 3B: Cut & Cake
+        cutSub: 'sq2',       // 'sq2' | 'cake'
+        sq2Stage: 0,         // 0: intact, 1: cut diagonals, 2: reassembled 2 squares
+        cakeShares: 6,       // 6 | 12 | 4
+        // 3C: Tessellation
+        tilePat: 'tri',      // 'tri' | 'sq' | 'hex' | 'hex_tri' | 'hex_sq_tri'
+        vertexZoom: true
+      };
+
+      const t3StageSvg = document.getElementById('t3StageSvg');
+      const t3HeroTitle = document.getElementById('t3HeroTitle');
+      const t3HeroBadge = document.getElementById('t3HeroBadge');
+      const t3Conclusion = document.getElementById('t3Conclusion');
+
+      function renderT3() {
+        document.querySelectorAll('.t3-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === t3.mode));
+        document.getElementById('t3CtrlHex').classList.toggle('hidden', t3.mode !== 'hex');
+        document.getElementById('t3CtrlCut').classList.toggle('hidden', t3.mode !== 'cut');
+        document.getElementById('t3CtrlTile').classList.toggle('hidden', t3.mode !== 'tile');
+
+        if (t3.mode === 'hex') renderT3Hex();
+        else if (t3.mode === 'cut') renderT3Cut();
+        else renderT3Tile();
+      }
+
+      /* --- MODE 3A: 6 EQUILATERAL TRIANGLES -> REGULAR HEXAGON (HĐ5 & H.4.6) --- */
+      function renderT3Hex() {
+        const joinedCount = t3.hexJoined.filter(Boolean).length;
+        const allJoined = joinedCount === 6;
+
+        document.getElementById('t3HexCountPill').textContent = `${joinedCount} / 6 mảnh`;
+        document.getElementById('t3HexToggleAllBtn').textContent = allJoined ? '↔ Tách rời 6 mảnh' : '⇥ Ghép tất cả 6 mảnh';
+        document.getElementById('t3H46Btn').className = t3.showH46 ? 'btn btn-teal' : 'btn btn-indigo';
+        document.getElementById('t3H46Btn').textContent = t3.showH46 ? '✓ Đang soi 8 tam giác (H.4.6)' : '🔍 Soi Luyện tập (Hình 4.6, tr. 80)';
+
+        t3HeroTitle.textContent = t3.showH46
+          ? 'Luyện tập (Hình 4.6, tr. 80): Đếm tất cả tam giác đều trong lục giác đều ABCDEF'
+          : 'HĐ5 (SGK tr. 80): Ghép 6 tam giác đều giống nhau thành hình lục giác đều ABCDEF';
+        t3HeroBadge.className = `hero-pill ${allJoined ? 'hp-teal' : 'hp-amber'}`;
+        t3HeroBadge.textContent = t3.showH46 ? '6 tam giác nhỏ + 2 tam giác lớn = 8 tam giác đều' : (allJoined ? '✓ Đã ghép kín lục giác đều' : `Đang ghép ${joinedCount}/6 mảnh`);
+
+        const cx = 430, cy = 195, R = 132;
+        const names = ['A', 'B', 'C', 'D', 'E', 'F'];
+        const degs = [-120, -60, 0, 60, 120, 180];
+        const triColors = [
+          { fill: '#DBEAFE', stroke: '#1D4ED8' },
+          { fill: '#CCFBF1', stroke: '#0D9488' },
+          { fill: '#E0E7FF', stroke: '#4F46E5' },
+          { fill: '#FEF3C7', stroke: '#D97706' },
+          { fill: '#E0F2FE', stroke: '#0284C7' },
+          { fill: '#D1FAE5', stroke: '#059669' }
+        ];
+
+        let svg = `<rect x="4" y="4" width="852" height="382" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        // Draw 6 triangles (click each to toggle explode/join!)
+        for (let i = 0; i < 6; i++) {
+          const joined = t3.hexJoined[i];
+          const midDeg = degs[i] + 30;
+          const shift = joined ? 0 : 28;
+          const off = polar(0, 0, shift, midDeg);
+
+          const pO = { x: cx + off.x, y: cy + off.y };
+          const p1 = polar(cx + off.x, cy + off.y, R, degs[i]);
+          const p2 = polar(cx + off.x, cy + off.y, R, degs[(i + 1) % 6]);
+          const centroid = { x: (pO.x + p1.x + p2.x) / 3, y: (pO.y + p1.y + p2.y) / 3 };
+          const col = triColors[i];
+
+          svg += `
+            <g class="hex-piece" data-idx="${i}" style="cursor:pointer;">
+              <polygon points="${ptsStr([pO, p1, p2])}" fill="${col.fill}" stroke="${col.stroke}" stroke-width="2.2" stroke-linejoin="round" />
+              <circle cx="${centroid.x.toFixed(1)}" cy="${centroid.y.toFixed(1)}" r="12" fill="#FFFFFF" stroke="${col.stroke}" stroke-width="1.3" />
+              <text x="${centroid.x.toFixed(1)}" y="${(centroid.y + 4).toFixed(1)}" text-anchor="middle" fill="${col.stroke}" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">${i + 1}</text>
+            </g>
+          `;
+        }
+
+        // Outer Vertex Labels & Center O when all joined
+        if (allJoined) {
+          names.forEach((nm, i) => {
+            const pt = polar(cx, cy, R + 20, degs[i]);
+            svg += `<text x="${pt.x.toFixed(1)}" y="${(pt.y + 5).toFixed(1)}" text-anchor="middle" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">${nm}</text>`;
+          });
+          svg += `
+            <circle cx="${cx}" cy="${cy}" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.8" />
+            <text x="${cx + 12}" y="${cy - 8}" fill="#B45309" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">O</text>
+          `;
+        }
+
+        // Luyện tập Hình 4.6 Overlay: 6 sub-diagonals + 2 large equilateral triangles ACE & BDF
+        if (allJoined && t3.showH46) {
+          const V = names.map((_, i) => polar(cx, cy, R, degs[i])); // A,B,C,D,E,F
+          svg += `
+            <polygon points="${ptsStr([V[0], V[2], V[4]])}" fill="none" stroke="#1D4ED8" stroke-width="3.2" stroke-dasharray="8 4" />
+            <polygon points="${ptsStr([V[1], V[3], V[5]])}" fill="none" stroke="#DC2626" stroke-width="3.2" stroke-dasharray="8 4" />
+            <rect x="18" y="18" width="236" height="62" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4" />
+            <text x="30" y="38" fill="#1D4ED8" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">• 6 tam giác đều nhỏ: OAB, OBC,…</text>
+            <text x="30" y="56" fill="#B91C1C" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">• 2 tam giác đều lớn: △ACE và △BDF</text>
+            <text x="30" y="72" fill="#0F766E" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">⇒ Tổng cộng: 6 + 2 = 8 tam giác đều!</text>
+          `;
+        }
+
+        t3StageSvg.innerHTML = svg;
+        t3StageSvg.querySelectorAll('.hex-piece').forEach((g) => {
+          g.addEventListener('click', () => {
+            const idx = Number(g.dataset.idx);
+            t3.hexJoined[idx] = !t3.hexJoined[idx];
+            if (!t3.hexJoined.every(Boolean)) t3.showH46 = false;
+            renderT3Hex();
+          });
+        });
+
+        t3Conclusion.className = 'callout is-teal tabular';
+        t3Conclusion.innerHTML = t3.showH46
+          ? '<strong>Đáp án Luyện tập (SGK tr. 80):</strong> Ngoài 6 tam giác đều nhỏ ghép quanh tâm O (<em>OAB, OBC, OCD, ODE, OEF, OFA</em>), nối các đường chéo phụ ta còn thấy thêm <strong>2 tam giác đều lớn là △ACE và △BDF</strong>.'
+          : '<strong>Nhận xét từ HĐ5 (tr. 80):</strong> Mỗi góc của lục giác đều bằng tổng 2 góc tam giác đều (<strong>60° + 60° = 120°</strong>), 6 cạnh đều bằng <strong>a</strong> và 3 đường chéo chính bằng <strong>2a</strong>.';
+      }
+
+      /* --- MODE 3B: CUT & REASSEMBLE (TR. 80) + HEXAGON CAKE (H.4.7 TR. 81) --- */
+      function renderT3Cut() {
+        document.querySelectorAll('#t3CutSubGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t3.cutSub));
+        document.getElementById('t3Sq2Ctrl').classList.toggle('hidden', t3.cutSub !== 'sq2');
+        document.getElementById('t3CakeCtrl').classList.toggle('hidden', t3.cutSub !== 'cake');
+
+        if (t3.cutSub === 'sq2') {
+          const st = t3.sq2Stage;
+          document.querySelectorAll('#t3Sq2StageBtns .pill').forEach((p) => p.classList.toggle('active', Number(p.dataset.st) === st));
+
+          t3HeroTitle.textContent = 'Hoạt động (SGK tr. 80): Cắt hình vuông theo 2 đường chéo ghép thành 2 hình vuông';
+          t3HeroBadge.className = 'hero-pill hp-teal';
+          t3HeroBadge.textContent = st === 0 ? '1 Hình vuông lớn' : (st === 1 ? '4 Tam giác vuông cân' : '✓ 2 Hình vuông nhỏ bằng nhau');
+
+          const colors = ['#DBEAFE', '#CCFBF1', '#E0E7FF', '#FEF3C7'];
+          const strokes = ['#1D4ED8', '#0D9488', '#4F46E5', '#D97706'];
+          let svg = `<rect x="4" y="4" width="852" height="382" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+          if (st === 0 || st === 1) {
+            const cx = 430, cy = 195, half = 116;
+            const gap = st === 1 ? 14 : 0;
+            // 4 triangles around center: Top (0), Right (1), Bottom (2), Left (3)
+            const tris = [
+              { pts: [{ x: cx, y: cy - gap }, { x: cx - half, y: cy - half - gap }, { x: cx + half, y: cy - half - gap }], lbl: { x: cx, y: cy - half * 0.62 - gap } },
+              { pts: [{ x: cx + gap, y: cy }, { x: cx + half + gap, y: cy - half }, { x: cx + half + gap, y: cy + half }], lbl: { x: cx + half * 0.62 + gap, y: cy + 4 } },
+              { pts: [{ x: cx, y: cy + gap }, { x: cx + half, y: cy + half + gap }, { x: cx - half, y: cy + half + gap }], lbl: { x: cx, y: cy + half * 0.62 + gap + 6 } },
+              { pts: [{ x: cx - gap, y: cy }, { x: cx - half - gap, y: cy + half }, { x: cx - half - gap, y: cy - half }], lbl: { x: cx - half * 0.62 - gap, y: cy + 4 } }
+            ];
+            tris.forEach((tr, i) => {
+              svg += `
+                <polygon points="${ptsStr(tr.pts)}" fill="${colors[i]}" stroke="${strokes[i]}" stroke-width="2.2" stroke-linejoin="round" />
+                <text x="${tr.lbl.x.toFixed(1)}" y="${tr.lbl.y.toFixed(1)}" text-anchor="middle" fill="${strokes[i]}" font-size="13" font-weight="800" font-family="Inter, sans-serif">Mảnh ${i + 1}</text>
+              `;
+            });
+            if (st === 1) {
+              svg += `<text x="430" y="366" text-anchor="middle" fill="#DC2626" font-size="12" font-weight="800" font-family="Inter, sans-serif">✂ Đã cắt theo 2 đường chéo thành 4 tam giác vuông cân bằng nhau!</text>`;
+            }
+          } else {
+            // Reassembled into 2 smaller squares (each side = half * sqrt(2) ≈ 164px)
+            const sqS = 164;
+            const yTop = 195 - sqS / 2;
+            const xL = 204;
+            const xR = 492;
+
+            // Left Square: Mảnh 1 (top-left) + Mảnh 3 (bottom-right)
+            svg += `
+              <polygon points="${xL},${yTop} ${xL + sqS},${yTop} ${xL},${yTop + sqS}" fill="${colors[0]}" stroke="${strokes[0]}" stroke-width="2.2" stroke-linejoin="round" />
+              <text x="${xL + 48}" y="${yTop + 52}" text-anchor="middle" fill="${strokes[0]}" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">Mảnh 1</text>
+
+              <polygon points="${xL + sqS},${yTop + sqS} ${xL + sqS},${yTop} ${xL},${yTop + sqS}" fill="${colors[2]}" stroke="${strokes[2]}" stroke-width="2.2" stroke-linejoin="round" />
+              <text x="${xL + sqS - 48}" y="${yTop + sqS - 42}" text-anchor="middle" fill="${strokes[2]}" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">Mảnh 3</text>
+              <text x="${xL + sqS / 2}" y="${yTop + sqS + 26}" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800" font-family="Inter, sans-serif">Hình vuông 1</text>
+
+              <!-- Right Square: Mảnh 2 (top-right) + Mảnh 4 (bottom-left) -->
+              <polygon points="${xR + sqS},${yTop} ${xR + sqS},${yTop + sqS} ${xR},${yTop}" fill="${colors[1]}" stroke="${strokes[1]}" stroke-width="2.2" stroke-linejoin="round" />
+              <text x="${xR + sqS - 48}" y="${yTop + 52}" text-anchor="middle" fill="${strokes[1]}" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">Mảnh 2</text>
+
+              <polygon points="${xR},${yTop + sqS} ${xR},${yTop} ${xR + sqS},${yTop + sqS}" fill="${colors[3]}" stroke="${strokes[3]}" stroke-width="2.2" stroke-linejoin="round" />
+              <text x="${xR + 48}" y="${yTop + sqS - 42}" text-anchor="middle" fill="${strokes[3]}" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">Mảnh 4</text>
+              <text x="${xR + sqS / 2}" y="${yTop + sqS + 26}" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800" font-family="Inter, sans-serif">Hình vuông 2</text>
+            `;
+          }
+
+          t3StageSvg.innerHTML = svg;
+          t3Conclusion.className = 'callout is-teal tabular';
+          t3Conclusion.innerHTML = '<strong>Hoạt động (SGK tr. 80):</strong> Hai đường chéo của hình vuông vuông góc và cắt nhau tại trung điểm mỗi đường, chia hình vuông thành <strong>4 tam giác vuông cân</strong> bằng nhau. Ghép từng cặp 2 tam giác theo cạnh huyền ta được <strong>2 hình vuông bằng nhau</strong>!';
+        } else {
+          // Hexagon Cake Cutting Challenge (Hình 4.7, SGK tr. 81)
+          const k = t3.cakeShares;
+          document.querySelectorAll('#t3CakeCutBtns .pill').forEach((p) => p.classList.toggle('active', Number(p.dataset.cut) === k));
+
+          t3HeroTitle.textContent = `Thử thách nhỏ (Hình 4.7, tr. 81): Cắt mặt bánh lục giác đều chia đều cho ${k} bạn`;
+          t3HeroBadge.className = 'hero-pill hp-amber';
+          t3HeroBadge.textContent = `${k} phần bằng nhau`;
+
+          const cx = 430, cy = 195, R = 136;
+          const degs = [-120, -60, 0, 60, 120, 180];
+          const V = degs.map((d) => polar(cx, cy, R, d)); // A,B,C,D,E,F
+
+          let svg = `
+            <rect x="4" y="4" width="852" height="382" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+            <!-- Serving Platter Ring -->
+            <circle cx="${cx}" cy="${cy}" r="${R + 28}" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" />
+            <!-- Cake Base -->
+            <polygon points="${ptsStr(V)}" fill="#FFFBEB" stroke="#D97706" stroke-width="3" stroke-linejoin="round" />
+          `;
+
+          if (k === 6) {
+            // 3 Main Diagonals -> 6 equilateral triangle slices
+            for (let i = 0; i < 6; i++) {
+              const p1 = V[i], p2 = V[(i + 1) % 6];
+              const m = { x: (cx + p1.x + p2.x) / 3, y: (cy + p1.y + p2.y) / 3 };
+              svg += `
+                <polygon points="${ptsStr([{ x: cx, y: cy }, p1, p2])}" fill="${i % 2 === 0 ? '#FEF3C7' : '#FFFBEB'}" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 4" />
+                <circle cx="${m.x.toFixed(1)}" cy="${m.y.toFixed(1)}" r="13" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4" />
+                <text x="${m.x.toFixed(1)}" y="${(m.y + 4.5).toFixed(1)}" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800" font-family="Inter, sans-serif">${i + 1}</text>
+              `;
+            }
+          } else if (k === 12) {
+            // 3 Main Diagonals + 6 Apothem lines -> 12 right-triangle slices
+            for (let i = 0; i < 6; i++) {
+              const p1 = V[i], p2 = V[(i + 1) % 6];
+              const mid = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+              const m1 = { x: (cx + p1.x + mid.x) / 3, y: (cy + p1.y + mid.y) / 3 };
+              const m2 = { x: (cx + mid.x + p2.x) / 3, y: (cy + mid.y + p2.y) / 3 };
+              svg += `
+                <polygon points="${ptsStr([{ x: cx, y: cy }, p1, mid])}" fill="#FEF3C7" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5 3" />
+                <polygon points="${ptsStr([{ x: cx, y: cy }, mid, p2])}" fill="#EFF6FF" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5 3" />
+                <text x="${m1.x.toFixed(1)}" y="${(m1.y + 4).toFixed(1)}" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">${i * 2 + 1}</text>
+                <text x="${m2.x.toFixed(1)}" y="${(m2.y + 4).toFixed(1)}" text-anchor="middle" fill="#1D4ED8" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">${i * 2 + 2}</text>
+              `;
+            }
+          } else {
+            // k === 4: Cut along diagonal FC (horizontal) and perpendicular line through O (vertical, midpoints of AB & ED)!
+            // V = [A(-120°), B(-60°), C(0°), D(60°), E(120°), F(180°)]
+            const midAB = { x: (V[0].x + V[1].x) / 2, y: (V[0].y + V[1].y) / 2 }; // top midpoint (cx, cy - h)
+            const midED = { x: (V[3].x + V[4].x) / 2, y: (V[3].y + V[4].y) / 2 }; // bottom midpoint (cx, cy + h)
+            const quads = [
+              { pts: [{ x: cx, y: cy }, midAB, V[0], V[5]], fill: '#EFF6FF', stroke: '#1D4ED8', lbl: 'Phần 1' },
+              { pts: [{ x: cx, y: cy }, V[2], V[1], midAB], fill: '#F0FDFA', stroke: '#0D9488', lbl: 'Phần 2' },
+              { pts: [{ x: cx, y: cy }, midED, V[3], V[2]], fill: '#EEF2FF', stroke: '#4F46E5', lbl: 'Phần 3' },
+              { pts: [{ x: cx, y: cy }, V[5], V[4], midED], fill: '#FFFBEB', stroke: '#D97706', lbl: 'Phần 4' }
+            ];
+            quads.forEach((qd) => {
+              const gx = qd.pts.reduce((s, p) => s + p.x, 0) / 4;
+              const gy = qd.pts.reduce((s, p) => s + p.y, 0) / 4;
+              svg += `
+                <polygon points="${ptsStr(qd.pts)}" fill="${qd.fill}" stroke="${qd.stroke}" stroke-width="2" />
+                <text x="${gx.toFixed(1)}" y="${(gy + 4).toFixed(1)}" text-anchor="middle" fill="${qd.stroke}" font-size="12" font-weight="800" font-family="Inter, sans-serif">${qd.lbl}</text>
+              `;
+            });
+            // Perpendicular Cut Lines through O
+            svg += `
+              <line x1="${V[5].x}" y1="${V[5].y}" x2="${V[2].x}" y2="${V[2].y}" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="7 4" />
+              <line x1="${midAB.x}" y1="${midAB.y}" x2="${midED.x}" y2="${midED.y}" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="7 4" />
+            `;
+          }
+
+          svg += `
+            <polygon points="${ptsStr(V)}" fill="none" stroke="#B45309" stroke-width="2.8" stroke-linejoin="round" />
+            <circle cx="${cx}" cy="${cy}" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6" />
+          `;
+
+          t3StageSvg.innerHTML = svg;
+
+          const cakeExplain = {
+            6:  '<strong>a) Chia đều cho 6 bạn:</strong> Cắt theo <strong>3 đường chéo chính</strong> đi qua tâm O, ta được <strong>6 miếng tam giác đều</strong> bằng nhau.',
+            12: '<strong>b) Chia đều cho 12 bạn:</strong> Cắt theo <strong>3 đường chéo chính</strong> và nối tâm O với <strong>trung điểm 6 cạnh</strong>, ta được <strong>12 miếng tam giác vuông</strong> bằng nhau.',
+            4:  '<strong>c) Chia đều cho 4 bạn:</strong> Cắt theo <strong>1 đường chéo chính</strong> và <strong>1 đường vuông góc qua tâm O</strong> (nối trung điểm 2 cạnh đối), ta được <strong>4 phần tứ giác bằng nhau</strong>.'
+          };
+          t3Conclusion.className = 'callout is-amber tabular';
+          t3Conclusion.innerHTML = cakeExplain[k];
+        }
+      }
+
+      /* --- MODE 3C: ARCHITECTURAL TESSELLATIONS ("EM CÓ BIẾT?", TR. 82) --- */
+      function renderT3Tile() {
+        const pat = t3.tilePat;
+        document.querySelectorAll('#t3TilePresets .pill').forEach((p) => p.classList.toggle('active', p.dataset.pat === pat));
+        document.getElementById('t3VertexZoomChk').checked = t3.vertexZoom;
+
+        const meta = {
+          tri:        { title: 'Lát kín nền bằng gạch Tam giác đều (SGK tr. 82)', badge: '6 × 60° = 360° (Khít 100%)', eq: '60° + 60° + 60° + 60° + 60° + 60° = 360°', note: 'Tại mỗi đỉnh chung có đúng 6 viên gạch tam giác đều ghép khít quanh 360° không tạo kẽ hở.' },
+          sq:         { title: 'Lát kín nền bằng gạch Hình vuông (SGK tr. 82)', badge: '4 × 90° = 360° (Khít 100%)', eq: '90° + 90° + 90° + 90° = 360°', note: 'Tại mỗi đỉnh chung có đúng 4 viên gạch hình vuông gặp nhau tạo thành góc đầy 360°.' },
+          hex:        { title: 'Lát kín nền bằng gạch Lục giác đều — Cấu trúc tổ ong (SGK tr. 81–82)', badge: '3 × 120° = 360° (Khít 100%)', eq: '120° + 120° + 120° = 360°', note: 'Tại mỗi đỉnh chung có đúng 3 viên gạch lục giác đều ghép khít (120° × 3 = 360°) — tiết kiệm nguyên liệu nhất trong tự nhiên!' },
+          hex_tri:    { title: 'Lát kết hợp Lục giác đều và Tam giác đều (SGK tr. 82)', badge: '2×120° + 2×60° = 360°', eq: '120° + 60° + 120° + 60° = 360°', note: 'Tại mỗi đỉnh chung có 2 góc lục giác đều (120°) xen kẽ 2 góc tam giác đều (60°), tổng đúng bằng 360°.' },
+          hex_sq_tri: { title: 'Lát kết hợp Lục giác đều, Hình vuông và Tam giác đều (SGK tr. 82)', badge: '120° + 2×90° + 60° = 360°', eq: '120° + 90° + 60° + 90° = 360°', note: 'Tại mỗi đỉnh chung có 1 lục giác đều (120°), 2 hình vuông (90°) và 1 tam giác đều (60°) ghép khít quanh 360°.' }
+        }[pat];
+
+        t3HeroTitle.textContent = meta.title;
+        t3HeroBadge.className = 'hero-pill hp-teal';
+        t3HeroBadge.textContent = meta.badge;
+
+        let svg = `
+          <defs>
+            <clipPath id="floorClip"><rect x="14" y="14" width="832" height="362" rx="10" /></clipPath>
+          </defs>
+          <rect x="4" y="4" width="852" height="382" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <g clip-path="url(#floorClip)">
+        `;
+
+        let zoomV = { x: 430, y: 195 };
+        let zoomSectors = [];
+
+        if (pat === 'tri') {
+          const s = 68;
+          const h = (s * Math.sqrt(3)) / 2;
+          const baseX = 430 - 6 * s;
+          const baseY = 195 - 3 * h;
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 13; c++) {
+              const x0 = baseX + c * s + (r % 2 !== 0 ? s / 2 : 0);
+              const y0 = baseY + r * h;
+              // Upward triangle
+              svg += `<polygon points="${x0.toFixed(1)},${(y0 + h).toFixed(1)} ${(x0 + s).toFixed(1)},${(y0 + h).toFixed(1)} ${(x0 + s / 2).toFixed(1)},${y0.toFixed(1)}" fill="#DBEAFE" stroke="#FFFFFF" stroke-width="2" />`;
+              // Downward triangle
+              svg += `<polygon points="${(x0 + s / 2).toFixed(1)},${y0.toFixed(1)} ${(x0 + 1.5 * s).toFixed(1)},${y0.toFixed(1)} ${(x0 + s).toFixed(1)},${(y0 + h).toFixed(1)}" fill="#CCFBF1" stroke="#FFFFFF" stroke-width="2" />`;
+            }
+          }
+          zoomV = { x: 430, y: 195 };
+          zoomSectors = [
+            { a1: 0, a2: 60, deg: '60°', col: '#1D4ED8' },
+            { a1: 60, a2: 120, deg: '60°', col: '#0D9488' },
+            { a1: 120, a2: 180, deg: '60°', col: '#1D4ED8' },
+            { a1: 180, a2: 240, deg: '60°', col: '#0D9488' },
+            { a1: 240, a2: 300, deg: '60°', col: '#1D4ED8' },
+            { a1: 300, a2: 360, deg: '60°', col: '#0D9488' }
+          ];
+        } else if (pat === 'sq') {
+          const s = 68;
+          const x0 = 430 - 6 * s;
+          const y0 = 195 - 3 * s;
+          for (let r = 0; r < 6; r++) {
+            for (let c = 0; c < 13; c++) {
+              const x = x0 + c * s, y = y0 + r * s;
+              const isAlt = (r + c) % 2 === 1;
+              svg += `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${isAlt ? '#DBEAFE' : '#EEF2FF'}" stroke="#FFFFFF" stroke-width="2.2" />`;
+            }
+          }
+          zoomV = { x: 430, y: 195 };
+          zoomSectors = [
+            { a1: 0, a2: 90, deg: '90°', col: '#1D4ED8' },
+            { a1: 90, a2: 180, deg: '90°', col: '#4F46E5' },
+            { a1: 180, a2: 270, deg: '90°', col: '#1D4ED8' },
+            { a1: 270, a2: 360, deg: '90°', col: '#4F46E5' }
+          ];
+        } else if (pat === 'hex') {
+          // Honeycomb regular hexagons (pointy-top or flat-top)
+          const R = 52;
+          const dx = R * 1.5;
+          const dy = R * Math.sqrt(3);
+          const hexCols = ['#FEF3C7', '#DBEAFE', '#CCFBF1'];
+          for (let col = -6; col <= 6; col++) {
+            for (let row = -3; row <= 3; row++) {
+              const cx = 430 + col * dx;
+              const cy = 195 + row * dy + (Math.abs(col) % 2 === 1 ? dy / 2 : 0);
+              const pts = [0, 60, 120, 180, 240, 300].map((d) => polar(cx, cy, R, d));
+              const cIdx = ((col + row) % 3 + 3) % 3;
+              svg += `<polygon points="${ptsStr(pts)}" fill="${hexCols[cIdx]}" stroke="#FFFFFF" stroke-width="2.4" />`;
+            }
+          }
+          // Rightmost vertex of center hexagon (430 + R, 195) is shared by 3 hexagons!
+          zoomV = { x: 430 + R, y: 195 };
+          zoomSectors = [
+            { a1: 120, a2: 240, deg: '120°', col: '#D97706' },
+            { a1: 240, a2: 360, deg: '120°', col: '#1D4ED8' },
+            { a1: 0,   a2: 120, deg: '120°', col: '#0D9488' }
+          ];
+        } else if (pat === 'hex_tri') {
+          // Trihexagonal tiling (3.6.3.6): Regular hexagons + equilateral triangles
+          const R = 54;
+          const dx = R * 2;
+          const dy = R * Math.sqrt(3);
+          for (let row = -3; row <= 3; row++) {
+            for (let col = -5; col <= 5; col++) {
+              const cx = 430 + col * dx + (Math.abs(row) % 2 === 1 ? R : 0);
+              const cy = 195 + row * dy;
+              const pts = [0, 60, 120, 180, 240, 300].map((d) => polar(cx, cy, R, d));
+              svg += `<polygon points="${ptsStr(pts)}" fill="#DBEAFE" stroke="#FFFFFF" stroke-width="2.2" />`;
+              // Adjacent equilateral triangles on right-upper and right-lower faces
+              const tUp = [pts[0], pts[5], { x: pts[0].x + R, y: pts[0].y }];
+              const tDn = [pts[0], pts[1], { x: pts[0].x + R, y: pts[0].y }];
+              svg += `<polygon points="${ptsStr(tUp)}" fill="#FCE7F3" stroke="#FFFFFF" stroke-width="2.2" />`;
+              svg += `<polygon points="${ptsStr(tDn)}" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="2.2" />`;
+            }
+          }
+          zoomV = { x: 430 + R, y: 195 };
+          zoomSectors = [
+            { a1: 120, a2: 240, deg: '120°', col: '#1D4ED8' },
+            { a1: 240, a2: 300, deg: '60°',  col: '#DB2777' },
+            { a1: 300, a2: 60,  deg: '120°', col: '#1D4ED8' },
+            { a1: 60,  a2: 120, deg: '60°',  col: '#D97706' }
+          ];
+        } else {
+          // Rhombitrihexagonal tiling (3.4.6.4): Central hexagon + 6 squares on edges + 6 triangles in corners
+          const R = 52;
+          const hTri = (R * Math.sqrt(3)) / 2;
+          const stepX = R * (1 + Math.sqrt(3));
+          const stepY = R * (1.5 + Math.sqrt(3) / 2);
+
+          for (let row = -2; row <= 2; row++) {
+            for (let col = -3; col <= 3; col++) {
+              const cx = 430 + col * stepX + (Math.abs(row) % 2 === 1 ? stepX / 2 : 0);
+              const cy = 195 + row * stepY;
+              // Pointy-top hexagon (vertices at 30, 90, 150, 210, 270, 330)
+              const H = [30, 90, 150, 210, 270, 330].map((d) => polar(cx, cy, R, d));
+              svg += `<polygon points="${ptsStr(H)}" fill="#DBEAFE" stroke="#FFFFFF" stroke-width="2" />`;
+
+              // 6 Squares attached to each edge of the hexagon
+              for (let e = 0; e < 6; e++) {
+                const p1 = H[e], p2 = H[(e + 1) % 6];
+                const outAngle = (e * 60 + 60) * DEG;
+                const ox = Math.cos(outAngle) * R, oy = Math.sin(outAngle) * R;
+                const sqPts = [p1, p2, { x: p2.x + ox, y: p2.y + oy }, { x: p1.x + ox, y: p1.y + oy }];
+                svg += `<polygon points="${ptsStr(sqPts)}" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="2" />`;
+              }
+              // 6 Triangles filling the gaps between adjacent squares
+              for (let e = 0; e < 6; e++) {
+                const v = H[e];
+                const aLeft = (e * 60) * DEG;
+                const aRight = (e * 60 + 60) * DEG;
+                const pL = { x: v.x + Math.cos(aLeft) * R, y: v.y + Math.sin(aLeft) * R };
+                const pR = { x: v.x + Math.cos(aRight) * R, y: v.y + Math.sin(aRight) * R };
+                svg += `<polygon points="${ptsStr([v, pL, pR])}" fill="#FCE7F3" stroke="#FFFFFF" stroke-width="2" />`;
+              }
+            }
+          }
+          // Vertex H[0] (angle 30° from center 430, 195) meets: Hexagon (120°), Square (90°), Triangle (60°), Square (90°)!
+          zoomV = polar(430, 195, R, 30);
+          zoomSectors = [
+            { a1: 150, a2: 270, deg: '120°', col: '#1D4ED8' },
+            { a1: 270, a2: 360, deg: '90°',  col: '#D97706' },
+            { a1: 0,   a2: 60,  deg: '60°',  col: '#DB2777' },
+            { a1: 60,  a2: 150, deg: '90°',  col: '#D97706' }
+          ];
+        }
+
+        svg += '</g>';
+
+        // Vertex Zoom Magnifier Circle (360° angle sum proof!)
+        if (t3.vertexZoom) {
+          const zR = 64;
+          svg += `
+            <circle cx="${zoomV.x.toFixed(1)}" cy="${zoomV.y.toFixed(1)}" r="${zR}" fill="#FFFFFF" fill-opacity="0.86" stroke="#0F172A" stroke-width="2.6" />
+          `;
+          zoomSectors.forEach((sec) => {
+            const pStart = polar(zoomV.x, zoomV.y, zR - 6, sec.a1);
+            const pEnd = polar(zoomV.x, zoomV.y, zR - 6, sec.a2);
+            let midDeg = (sec.a1 + sec.a2) / 2;
+            if (sec.a2 < sec.a1) midDeg = ((sec.a1 + sec.a2 + 360) / 2) % 360;
+            const pLbl = polar(zoomV.x, zoomV.y, zR * 0.56, midDeg);
+
+            svg += `
+              <path d="M ${zoomV.x.toFixed(1)} ${zoomV.y.toFixed(1)} L ${pStart.x.toFixed(1)} ${pStart.y.toFixed(1)} A ${zR - 6} ${zR - 6} 0 0 1 ${pEnd.x.toFixed(1)} ${pEnd.y.toFixed(1)} Z" fill="${sec.col}" fill-opacity="0.22" stroke="${sec.col}" stroke-width="1.6" />
+              <text x="${pLbl.x.toFixed(1)}" y="${(pLbl.y + 3.5).toFixed(1)}" text-anchor="middle" fill="${sec.col}" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">${sec.deg}</text>
+            `;
+          });
+          svg += `
+            <circle cx="${zoomV.x.toFixed(1)}" cy="${zoomV.y.toFixed(1)}" r="4.5" fill="#0F172A" />
+            <rect x="${(zoomV.x - 122).toFixed(1)}" y="${Math.min(346, zoomV.y + zR + 8).toFixed(1)}" width="244" height="26" rx="13" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5" />
+            <text x="${zoomV.x.toFixed(1)}" y="${Math.min(363, zoomV.y + zR + 25).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">${meta.eq}</text>
+          `;
+        }
+
+        t3StageSvg.innerHTML = svg;
+
+        t3Conclusion.className = 'callout is-teal tabular';
+        t3Conclusion.innerHTML = `<strong>Tổng góc quanh một đỉnh chung = ${meta.eq}:</strong> ${meta.note}`;
+      }
+
+      // Bind Tab 3 Events
+      document.querySelectorAll('.t3-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t3.mode = btn.dataset.mode;
+          renderT3();
+          emitCoreEvent('tab3_mode', { mode: t3.mode });
+        });
+      });
+
+      document.getElementById('t3HexToggleAllBtn').addEventListener('click', () => {
+        const allIn = t3.hexJoined.every(Boolean);
+        t3.hexJoined = Array(6).fill(!allIn);
+        if (allIn) t3.showH46 = false;
+        renderT3Hex();
+      });
+      document.getElementById('t3H46Btn').addEventListener('click', () => {
+        t3.hexJoined = [true, true, true, true, true, true];
+        t3.showH46 = !t3.showH46;
+        renderT3Hex();
+      });
+
+      document.querySelectorAll('#t3CutSubGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.cutSub = btn.dataset.sub; renderT3Cut(); });
+      });
+      document.querySelectorAll('#t3Sq2StageBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.sq2Stage = Number(btn.dataset.st); renderT3Cut(); });
+      });
+      document.querySelectorAll('#t3CakeCutBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.cakeShares = Number(btn.dataset.cut); renderT3Cut(); });
+      });
+
+      document.querySelectorAll('#t3TilePresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.tilePat = btn.dataset.pat; renderT3Tile(); });
+      });
+      document.getElementById('t3VertexZoomChk').addEventListener('change', (e) => {
+        t3.vertexZoom = e.target.checked;
+        renderT3Tile();
+      });
+
+      /* =====================================================================
+         5. HPEDU CORE PUBLIC API & INITIALIZATION
+         ===================================================================== */
+      function resetAllModules() {
+        stopT2Auto();
+
+        t1.shape = 'tri'; t1.hd1Mode = false; t1.hd1Selected = 0; t1.sideCm = 3.0;
+        t1.showRuler = true; t1.rulerTarget = 'AB'; t1.showProt = true; t1.protVertex = 0;
+        t1.showMainDiag = false; t1.showSubDiag = false;
+        renderT1();
+
+        t2.proc = 'th1_eke'; t2.step = 1; t2.verified = false;
+        renderT2Draw();
+
+        t3.mode = 'hex'; t3.hexJoined = [true, true, true, true, true, true]; t3.showH46 = false;
+        t3.cutSub = 'sq2'; t3.sq2Stage = 0; t3.cakeShares = 6;
+        t3.tilePat = 'tri'; t3.vertexZoom = true;
+        renderT3();
+
+        switchTab('tab1');
+        emitCoreEvent('reset_all', {});
+      }
+
+      document.getElementById('globalResetBtn').addEventListener('click', resetAllModules);
+
+      window.HPEduSimAPI = {
+        getInfo() {
+          return {
+            brand: 'HPEduVerse',
+            branch: 'HPEdu Learn',
+            module: 'MathLab',
+            grade: 6,
+            book: 'Kết nối tri thức với cuộc sống (Tập 1)',
+            lesson: 'toan-06-kntt-b18',
+            filename: FILENAME,
+            title: 'Bài 18: Hình tam giác đều. Hình vuông. Hình lục giác đều',
+            tabs: TAB_IDS,
+            currentTab
+          };
+        },
+        setTab(tabId) {
+          switchTab(tabId);
+        },
+        reset() {
+          resetAllModules();
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderT1();
+          renderT2Draw();
+          renderT3();
+        } catch (err) {
+          console.error('MathLab Bai 18 init error:', err);
+        }
+      });
+    })();
+  </script>
+<script src="../../../js/ve-trang-chu.js" data-home="../../../index.html" data-pos="bl" defer></script>
+</body>
+</html>```

@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse · MathLab — Toán 6 (KNTT) · Bài 22: Hình có tâm đối xứng</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STRICT BRAND NAV vs. MATHLAB SUBJECT PALETTE
+       Flat Geometric Minimalist · ZERO CSS/SVG Gradients · 100% Offline-First
+       ========================================================================= */
+    :root {
+      /* --- EXCLUSIVE TOP NAVIGATION BRAND TOKENS (NEVER USED OUTSIDE .hpedu-nav) --- */
+      --nav-navy: #0B2B4D;
+      --nav-coral: #FF6036;
+      --nav-white: #FFFFFF;
+      --nav-muted: #CBD5E1;
+
+      /* --- MATHLAB WORKSPACE & SUBJECT PALETTE --- */
+      --bg-canvas: #F4F7FB;
+      --bg-grid: #E6EDF6;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+
+      /* Primary Math — Royal Cobalt */
+      --cobalt: #1D4ED8;
+      --cobalt-hover: #1E40AF;
+      --cobalt-soft: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+
+      /* Verified / Overlap Match / Success — Emerald Teal */
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      /* Secondary / Rotated Foreground / Diagonals — Indigo */
+      --indigo: #4F46E5;
+      --indigo-dark: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      /* Brass Pin O / Protractor / Highlight — Amber */
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      /* Mismatch / No Center / Cut Path — Rose */
+      --rose: #DC2626;
+      --rose-dark: #B91C1C;
+      --rose-soft: #FEF2F2;
+      --rose-border: #FECACA;
+
+      --slate-soft: #F1F5F9;
+
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      /* 24px × 24px math graph paper via inline SVG pattern (ZERO gradients) */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%23E6EDF6' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 24px 24px;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 960px) {
+      html, body {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    button, input { font-family: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       2. TOP NAVIGATION BAR (54px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= */
+    .hpedu-nav {
+      flex-shrink: 0;
+      height: 54px;
+      background-color: var(--nav-navy);
+      color: var(--nav-white);
+      border-bottom: 1px solid #071E38;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .hpedu-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    /* Locked White Badge (34×34px, radius 8px) with HP_Symbol_Navy_Coral */
+    .hpedu-logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: var(--nav-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-wordmark {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+      flex-shrink: 0;
+    }
+    .hpedu-wordmark .wm-coral { color: var(--nav-coral); }
+    .hpedu-wordmark .wm-white { color: var(--nav-white); }
+
+    .hpedu-nav-sep {
+      width: 1px;
+      height: 18px;
+      background-color: rgba(203, 213, 225, 0.34);
+      flex-shrink: 0;
+    }
+
+    .hpedu-breadcrumb {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--nav-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hpedu-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hpedu-tabs::-webkit-scrollbar { display: none; }
+
+    .hpedu-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(255, 255, 255, 0.07);
+      color: var(--nav-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .hpedu-tab:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--nav-white);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .hpedu-tab.active {
+      background-color: var(--nav-coral);
+      border-color: var(--nav-coral);
+      color: var(--nav-white);
+      font-weight: 700;
+    }
+
+    .hpedu-reset-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--nav-white);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .hpedu-reset-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 1180px) {
+      .hpedu-breadcrumb { max-width: 210px; }
+    }
+
+    @media (max-width: 959px) {
+      .hpedu-nav {
+        height: auto;
+        min-height: 54px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hpedu-nav-right { width: 100%; justify-content: space-between; }
+      .hpedu-tabs { flex: 1; }
+      .hpedu-tab { flex: 1 1 auto; padding: 8px 9px; font-size: 0.76rem; }
+      .hpedu-breadcrumb { max-width: none; font-size: 0.74rem; }
+    }
+
+    /* =========================================================================
+       3. FULL-VIEWPORT WORKSPACE (~30% LEFT CONTROLS + ~70% RIGHT STAGE)
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+    }
+
+    .tab-panel {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 960px) {
+      .tab-panel {
+        grid-template-columns: clamp(304px, 29vw, 376px) 1fr;
+        overflow: hidden;
+      }
+    }
+
+    .ctrl-pane {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .stage-pane {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    @media (min-width: 960px) {
+      .ctrl-pane, .stage-pane {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #CBD5E1 transparent;
+      }
+    }
+
+    .sec-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 4px;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. SHARED MATHLAB CONTROLS (ZERO BRAND NAVY/CORAL, ZERO GRADIENTS)
+       ========================================================================= */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-group.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .seg-btn {
+      padding: 6px 5px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.13s ease, color 0.13s ease;
+    }
+    .seg-btn:hover:not(.active) { color: var(--cobalt); }
+    .seg-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease, transform 0.1s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-teal:hover:not(:disabled) { background-color: var(--teal-dark); }
+
+    .btn-indigo {
+      background-color: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+    .btn-indigo:hover:not(:disabled) { background-color: var(--indigo-dark); }
+
+    .btn-amber {
+      background-color: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+    .btn-amber:hover:not(:disabled) { background-color: var(--amber-dark); }
+
+    .btn-rose {
+      background-color: var(--rose);
+      border-color: var(--rose);
+      color: #FFFFFF;
+    }
+    .btn-rose:hover:not(:disabled) { background-color: var(--rose-dark); }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--cobalt-soft);
+      border-color: var(--cobalt);
+    }
+
+    .btn-ghost {
+      background-color: var(--slate-soft);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #E2E8F0;
+      color: var(--ink);
+    }
+
+    .btn-sm { padding: 5px 8px; font-size: 0.74rem; }
+
+    .pill {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+    .pill.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .preset-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .preset-stack .pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      text-align: left;
+    }
+    .pill .p-sub {
+      font-size: 0.68rem;
+      opacity: 0.82;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Parameter Control Box */
+    .param-box {
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .param-name {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .val-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      min-width: 48px;
+      text-align: center;
+    }
+    .val-pill.vp-amber { background-color: var(--amber); }
+    .val-pill.vp-teal  { background-color: var(--teal); }
+    .val-pill.vp-rose  { background-color: var(--rose); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      height: 6px;
+      margin: 0;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .toggle-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Hero Bar, Stage & Callout */
+    .hero-bar {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .hero-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .hp-teal   { background-color: var(--teal); color: #FFFFFF; }
+    .hp-cobalt { background-color: var(--cobalt); color: #FFFFFF; }
+    .hp-indigo { background-color: var(--indigo); color: #FFFFFF; }
+    .hp-amber  { background-color: var(--amber); color: #FFFFFF; }
+    .hp-rose   { background-color: var(--rose); color: #FFFFFF; }
+
+    .svg-stage-wrap {
+      flex: 1;
+      min-height: 255px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    .callout {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.44;
+    }
+    .callout.is-teal   { border-color: var(--teal-border); background-color: var(--teal-soft); color: var(--teal-dark); }
+    .callout.is-indigo { border-color: var(--indigo-border); background-color: var(--indigo-soft); color: var(--indigo-dark); }
+    .callout.is-amber  { border-color: var(--amber-border); background-color: var(--amber-soft); color: var(--amber-dark); }
+    .callout.is-rose   { border-color: var(--rose-border); background-color: var(--rose-soft); color: var(--rose-dark); }
+
+    /* =========================================================================
+       5. TAB 1B: LETTER TILES H, K, M, N, X
+       ========================================================================= */
+    .letter-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .letter-tile {
+      height: 36px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+    .letter-tile:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .letter-tile.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .letter-tile.is-none { border-color: var(--rose-border); color: var(--rose); }
+    .letter-tile.is-none.active { background-color: var(--rose); border-color: var(--rose); color: #FFFFFF; }
+
+    /* =========================================================================
+       6. TAB 2 & 3 GRIDS & STEP CARDS
+       ========================================================================= */
+    .shape-grid-2x3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .shape-grid-2x3 .pill {
+      text-align: center;
+      padding: 6px 5px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .grid-4-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .grid-4-row .pill {
+      text-align: center;
+      padding: 6px 4px;
+      font-weight: 800;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .step-card-btn {
+      width: 100%;
+      text-align: left;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.12s ease;
+    }
+    .step-card-btn:hover { border-color: var(--cobalt); background-color: var(--cobalt-soft); }
+    .step-card-btn.done { border-color: var(--teal-border); background-color: var(--teal-soft); color: var(--teal-dark); }
+    .step-card-btn.active { border-color: var(--cobalt); background-color: var(--cobalt); color: #FFFFFF; }
+    .step-num-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background-color: var(--slate-soft);
+      color: var(--ink-secondary);
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-card-btn.done .step-num-dot { background-color: var(--teal); color: #FFFFFF; }
+    .step-card-btn.active .step-num-dot { background-color: #FFFFFF; color: var(--cobalt); }
+
+    /* =========================================================================
+       7. FIXED 1-LINE FOOTER (28px)
+       ========================================================================= */
+    .hpedu-footer {
+      flex-shrink: 0;
+      height: 28px;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR (54px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= -->
+  <header class="hpedu-nav">
+    <div class="hpedu-brand">
+      <div class="hpedu-logo-badge" aria-hidden="true">
+        <!-- LOCKED OFFICIAL VECTOR LOGO: HP_Symbol_Navy_Coral (viewBox="0 0 450 500") -->
+        <svg viewBox="0 0 450 500" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 102 108 L 28 151 L 28 386 L 221 497 L 414 386 L 414 148 L 366 120 L 336 138 L 380 163 L 380 366 L 221 458 L 62 366 L 62 170 L 130 130 Z" fill="#0B2B4D" />
+          <polygon points="225,18 358,95 225,171 92,95" fill="#0B2B4D" />
+          <path d="M 320 110 L 332 103 L 335 152 L 338 158 L 340 190 L 316 190 L 318 158 L 321 152 Z" fill="#0B2B4D" />
+          <polygon points="151,148 221,188 221,231 151,191" fill="#FF6036" />
+          <polygon points="223,188 294,148 294,191 223,231" fill="#0B2B4D" />
+          <polygon points="88,187 126,165 126,284 179,284 179,227 216,249 216,437 179,415 179,324 126,324 126,383 88,361" fill="#0B2B4D" />
+          <path fill-rule="evenodd" d="M 224 249 L 330 199 L 360 217 L 360 321 L 329 348 L 263 348 L 263 414 L 224 436 Z M 272 269 L 321 241 L 321 307 L 272 307 Z" fill="#FF6036" />
+        </svg>
+      </div>
+      <span class="hpedu-wordmark"><span class="wm-coral">HPEdu</span><span class="wm-white">Verse</span></span>
+      <span class="hpedu-nav-sep" aria-hidden="true"></span>
+      <span class="hpedu-breadcrumb">MathLab ▸ Toán 6 (KNTT) ▸ Bài 22: Hình có tâm đối xứng</span>
+    </div>
+
+    <div class="hpedu-nav-right">
+      <nav class="hpedu-tabs" role="tablist" aria-label="Các mô phỏng Bài 22">
+        <button type="button" role="tab" class="hpedu-tab active" data-tab="tab1" aria-selected="true">1. Khái niệm &amp; Quay nửa vòng</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab2" aria-selected="false">2. Tâm đối xứng hình phẳng</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab3" aria-selected="false">3. Gấp cắt &amp; Vẽ thêm hình</button>
+      </nav>
+      <button type="button" class="hpedu-reset-btn" id="globalResetBtn" title="Đặt lại toàn bộ bài học" aria-label="Đặt lại">↻</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       FULL-VIEWPORT WORKSPACE (MATHLAB SUBJECT PALETTE ONLY)
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: KHÁI NIỆM & QUAY NỬA VÒNG (HĐ1, HĐ2, H.5.6–5.7, LUYỆN TẬP 1)
+         ======================================================================= -->
+    <section id="tab1" class="tab-panel" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 1">
+            <button type="button" class="seg-btn active t1-sub-btn" data-sub="concept">1A. Quay nửa vòng (HĐ1–2)</button>
+            <button type="button" class="seg-btn t1-sub-btn" data-sub="lt1">1B. Luyện tập 1 (tr. 104)</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 1A: CONCEPT PRESETS -->
+        <div id="t1CtrlConcept" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Chọn mẫu hình chuẩn SGK (tr. 103–104)</p>
+          <div class="preset-stack" id="t1ConceptList">
+            <button type="button" class="pill active" data-sh="pin2"><span>🌀 Chong chóng 2 cánh (HĐ1, H.5.6)</span><span class="p-sub">Có tâm O</span></button>
+            <button type="button" class="pill" data-sh="circle"><span>⭕ Hình tròn tâm O (HĐ2, H.5.7a)</span><span class="p-sub">Có tâm O</span></button>
+            <button type="button" class="pill" data-sh="pin3"><span>⚠ Chong chóng 3 cánh (H.5.7b)</span><span class="p-sub">Không tâm O</span></button>
+            <button type="button" class="pill" data-sh="pin4"><span>✦ Chong chóng 4 cánh (H.5.7c)</span><span class="p-sub">Có tâm O</span></button>
+            <button type="button" class="pill" data-sh="drum"><span>🌞 Họa tiết Trống đồng Đông Sơn</span><span class="p-sub">Có tâm O</span></button>
+          </div>
+        </div>
+
+        <!-- SUB-MODE 1B: LUYỆN TẬP 1 -->
+        <div id="t1CtrlLt1" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <div>
+            <p class="sec-label">1. Đoạn thẳng &amp; 5 chữ cái in hoa (LT1, tr. 104)</p>
+            <button type="button" class="pill active" data-lt="SEG" style="width:100%; margin-bottom:5px; text-align:left;">
+              <span>📏 Đoạn thẳng AB (Trung điểm O là tâm đối xứng)</span>
+            </button>
+            <div class="letter-grid-5" id="t1Lt1LetterBtns">
+              <button type="button" class="letter-tile" data-lt="L_H">H</button>
+              <button type="button" class="letter-tile is-none" data-lt="L_K">K</button>
+              <button type="button" class="letter-tile is-none" data-lt="L_M">M</button>
+              <button type="button" class="letter-tile" data-lt="L_N">N</button>
+              <button type="button" class="letter-tile" data-lt="L_X">X</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="sec-label">2. Biển báo &amp; Biểu tượng thực tế (LT1 a, b, c, d)</p>
+            <div class="preset-stack" id="t1Lt1SignBtns">
+              <button type="button" class="pill" data-lt="S_A"><span>a) Biển cấm đỗ xe (chữ X)</span><span class="p-sub">Có tâm O</span></button>
+              <button type="button" class="pill" data-lt="S_B"><span>b) Biển cảnh báo chấm than (!)</span><span class="p-sub">Không tâm O</span></button>
+              <button type="button" class="pill" data-lt="S_C"><span>c) Hoa văn kiến trúc đối xứng</span><span class="p-sub">Có tâm O</span></button>
+              <button type="button" class="pill" data-lt="S_D"><span>d) Biển vòng xuyến 3 mũi tên</span><span class="p-sub">Không tâm O</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Universal Rotation Slider & Controls -->
+        <div class="param-box">
+          <div class="param-top">
+            <span class="param-name">Góc quay θ quanh đinh ghim O (0° → 180°)</span>
+            <span class="val-pill vp-amber tabular" id="t1RotVal">0°</span>
+          </div>
+          <input type="range" id="t1RotSlider" min="0" max="180" step="2" value="0" />
+          <div class="btn-row">
+            <button type="button" class="btn btn-teal" id="t1SpinBtn" style="flex:1;">▶ Quay nửa vòng (180°)</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t1Reset0Btn">↺ Đặt lại 0°</button>
+          </div>
+          <div style="font-size:0.71rem; color:var(--ink-muted); font-weight:600;">
+            * Kéo trực tiếp tay cầm <strong>A</strong> trên hình vẽ hoặc kéo thanh trượt góc quay θ.
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t1HeroTitle">HĐ1 (Hình 5.6, tr. 103): Chong chóng 2 cánh quay quanh đinh ghim O</div>
+          <span class="hero-pill hp-teal" id="t1HeroBadge">Có tâm đối xứng O</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t1StageSvg" class="stage-svg" viewBox="0 0 860 365" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bàn thực hành quay nửa vòng kiểm tra tâm đối xứng"></svg>
+        </div>
+
+        <div class="callout is-teal tabular" id="t1Conclusion"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: TÂM ĐỐI XỨNG CỦA HÌNH PHẲNG (HĐ3–4, THỬ THÁCH NHỎ, BÀI 5.6, 5.11)
+         ======================================================================= -->
+    <section id="tab2" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 2">
+            <button type="button" class="seg-btn active t2-sub-btn" data-sub="poly">2A. Đa giác (HĐ3–4)</button>
+            <button type="button" class="seg-btn t2-sub-btn" data-sub="quiz">2B. Thử thách &amp; 5.6, 5.11</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 2A: POLYGONS -->
+        <div id="t2CtrlPoly" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Chọn hình phẳng (SGK tr. 105–106)</p>
+          <div class="shape-grid-2x3" id="t2PolyBtns">
+            <button type="button" class="pill active" data-sh="para">Hình bình hành (HĐ3)</button>
+            <button type="button" class="pill" data-sh="rect">Hình chữ nhật (HĐ4)</button>
+            <button type="button" class="pill" data-sh="rhom">Hình thoi (HĐ4)</button>
+            <button type="button" class="pill" data-sh="sq">Hình vuông (HĐ4)</button>
+            <button type="button" class="pill" data-sh="hex">Lục giác đều (HĐ4)</button>
+            <button type="button" class="pill" data-sh="tri_bad">⚠ Tam giác đều (NX)</button>
+          </div>
+
+          <label class="toggle-row">
+            <span>Hiện các đường chéo cắt nhau tại O</span>
+            <input type="checkbox" id="t2DiagChk" checked />
+          </label>
+
+          <label class="toggle-row" style="border-color:var(--rose-border); background-color:var(--rose-soft);">
+            <span style="color:var(--rose-dark);">⚠ Thử dời đinh ghim lệch sang O'</span>
+            <input type="checkbox" id="t2OffPinChk" />
+          </label>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Góc quay θ quanh đinh ghim (0° → 180°)</span>
+              <span class="val-pill vp-amber tabular" id="t2RotVal">0°</span>
+            </div>
+            <input type="range" id="t2RotSlider" min="0" max="180" step="2" value="0" />
+            <div class="btn-row">
+              <button type="button" class="btn btn-teal" id="t2SpinBtn" style="flex:1;">▶ Quay 180° quanh O</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="t2Reset0Btn">↺ 0°</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-MODE 2B: THỬ THÁCH NHỎ, BÀI 5.6 & BÀI 5.11 -->
+        <div id="t2CtrlQuiz" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <div>
+            <p class="sec-label">1. Thử thách nhỏ (SGK tr. 106)</p>
+            <div class="preset-stack" id="t2ChallengeBtns">
+              <button type="button" class="pill active" data-q="ch_star6"><span>⭐ Ngôi sao sáu cánh đều</span><span class="p-sub">Có tâm O</span></button>
+              <button type="button" class="pill" data-q="ch_asean"><span>🌾 Biểu tượng ASEAN (Bó lúa 10 thân)</span><span class="p-sub">Không tâm O</span></button>
+              <button type="button" class="pill" data-q="ch_snow"><span>❄ Bông tuyết 6 nhánh đều</span><span class="p-sub">Có tâm O</span></button>
+            </div>
+          </div>
+
+          <div>
+            <p class="sec-label">2. Bài 5.6 (tr. 107): Điểm O có là tâm đối xứng?</p>
+            <div class="grid-4-row" id="t2B56Btns">
+              <button type="button" class="pill" data-q="b56a">5.6a</button>
+              <button type="button" class="pill" data-q="b56b">5.6b</button>
+              <button type="button" class="pill" data-q="b56c">5.6c</button>
+              <button type="button" class="pill" data-q="b56d">5.6d</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="sec-label">3. Bài 5.11 (tr. 108): Trục ĐX vs Tâm ĐX</p>
+            <div class="shape-grid-2x3" id="t2B511Btns">
+              <button type="button" class="pill" data-q="b511_tri">Tam giác đều</button>
+              <button type="button" class="pill" data-q="b511_fan">Cánh quạt 2 cánh</button>
+              <button type="button" class="pill" data-q="b511_heart">Trái tim</button>
+              <button type="button" class="pill" data-q="b511_kite">Cánh diều</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-teal" id="t2QuizSpinBtn">▶ Quay thử 180° quanh điểm O</button>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t2HeroTitle">HĐ3 (SGK tr. 105): Hình bình hành ABCD — Giao điểm O của hai đường chéo</div>
+          <span class="hero-pill hp-teal" id="t2HeroBadge">Có tâm đối xứng O</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t2StageSvg" class="stage-svg" viewBox="0 0 860 365" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sân khấu kiểm tra tâm đối xứng của hình phẳng"></svg>
+        </div>
+
+        <div class="callout is-teal tabular" id="t2Conclusion"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: GẤP CẮT & VẼ THÊM HÌNH CÓ TÂM ĐỐI XỨNG (TH1–2, LT2, BÀI 5.9)
+         ======================================================================= -->
+    <section id="tab3" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 3">
+            <button type="button" class="seg-btn active t3-sub-btn" data-sub="fold">3A. Gấp 2 lần cắt hoa (TH1–2)</button>
+            <button type="button" class="seg-btn t3-sub-btn" data-sub="draw">3B. Vẽ đối xứng qua O (LT2)</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 3A: FOLD TWICE & CUT -->
+        <div id="t3CtrlFold" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Chọn mẫu thực hành gấp &amp; cắt (tr. 105)</p>
+          <div class="seg-group" id="t3FoldPresetGroup">
+            <button type="button" class="seg-btn active" data-fp="flower">TH1: Hoa 4 cánh (H.5.8)</button>
+            <button type="button" class="seg-btn" data-fp="clover">TH2: Cỏ bốn lá (H.5.9)</button>
+          </div>
+
+          <p class="sec-label" style="margin-top:2px;">Quy trình 4 bước gấp giấy 2 lần &amp; cắt</p>
+          <div class="step-list" id="t3FoldStepList"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="t3FoldNextBtn" style="flex:1;">Bước tiếp ▶</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t3FoldResetBtn">↺ Từ đầu</button>
+          </div>
+
+          <button type="button" class="btn btn-teal" id="t3Verify180Btn" style="margin-top:auto;">▶ Quay 180° kiểm chứng tâm O</button>
+        </div>
+
+        <!-- SUB-MODE 3B: COMPLETE CENTRALLY SYMMETRIC FIGURE ON GRID (LT2 & BÀI 5.9) -->
+        <div id="t3CtrlDraw" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Chọn bài tập vẽ trên lưới ô vuông (tr. 106–107)</p>
+          <div class="preset-stack tabular" id="t3GridTaskBtns">
+            <button type="button" class="pill active" data-gt="lt2a"><span>Luyện tập 2a (tr. 106)</span><span class="p-sub">O ở đỉnh góc</span></button>
+            <button type="button" class="pill" data-gt="lt2b"><span>Luyện tập 2b (tr. 106)</span><span class="p-sub">O trên cạnh</span></button>
+            <button type="button" class="pill" data-gt="b59a"><span>Bài 5.9a (tr. 107)</span><span class="p-sub">Nửa mũi tên</span></button>
+            <button type="button" class="pill" data-gt="b59b"><span>Bài 5.9b (tr. 107)</span><span class="p-sub">Đa giác bậc thang</span></button>
+          </div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Số đỉnh ảnh P' đã dựng đối xứng qua O</span>
+              <span class="val-pill vp-teal tabular" id="t3VertProgressPill">0 / 5</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="t3StepRayBtn" style="flex:1;">+ Dựng 1 điểm đối xứng</button>
+              <button type="button" class="btn btn-teal btn-sm" id="t3AutoBuildBtn" style="flex:1;">▶ Tự động dựng đối xứng qua O</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="t3ClearRaysBtn">↺ Xóa nét dựng</button>
+          </div>
+
+          <div class="callout is-indigo" style="font-size:0.75rem; margin-top:auto;">
+            <strong>Cách dựng thủ công:</strong> Bấm trực tiếp vào từng đỉnh <strong>P</strong> của nửa hình bên trái trên lưới ô vuông 10×10 để bắn tia đối xứng qua tâm <strong>O</strong> sao cho <strong>OP = OP'</strong>!
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t3HeroTitle">Thực hành 1 (Hình 5.8, tr. 105): Gấp giấy 2 lần cắt bông hoa bốn cánh</div>
+          <span class="hero-pill hp-teal" id="t3HeroBadge">Bước 4 / 4 · Tâm đối xứng O</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t3StageSvg" class="stage-svg" viewBox="0 0 860 365" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bàn thực hành gấp cắt và vẽ thêm hình có tâm đối xứng"></svg>
+        </div>
+
+        <div class="callout is-teal tabular" id="t3Conclusion"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FIXED 1-LINE FOOTER (28px) -->
+  <footer class="hpedu-footer">
+    HPEduVerse · MathLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT — ZERO EXTERNAL DEPENDENCIES · HPEDU CORE READY
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. SHARED GEOMETRY HELPERS & HPEDU CORE EVENT BRIDGE
+         ===================================================================== */
+      const FILENAME = 'toan-06-kntt-b22-s01-hinh-co-tam-doi-xung.html';
+      const DEG = Math.PI / 180;
+
+      function emitCoreEvent(action, detail) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'HPEDU_SIM_EVENT',
+              module: 'MathLab',
+              lesson: 'toan-06-kntt-b22-s01',
+              payload: { action, ...detail }
+            }, '*');
+          }
+        } catch (_) {
+          /* Safe standalone fallback */
+        }
+      }
+
+      function ptsStr(pts) {
+        return pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      }
+
+      function polar(cx, cy, r, deg) {
+        const rad = deg * DEG;
+        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+      }
+
+      function clientToSvg(svgEl, cx, cy) {
+        const pt = svgEl.createSVGPoint();
+        pt.x = cx; pt.y = cy;
+        const ctm = svgEl.getScreenCTM();
+        if (!ctm) return { x: 0, y: 0 };
+        return pt.matrixTransform(ctm.inverse());
+      }
+
+      /* Realistic Flat Brass Thumbtack Pinned at Center (cx, cy) */
+      function drawBrassPinSvg(cx, cy, label) {
+        return `
+          <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">
+            <ellipse cx="2.5" cy="4.5" rx="9" ry="6" fill="rgba(15,23,42,0.22)" />
+            <circle cx="0" cy="0" r="8.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2" />
+            <circle cx="0" cy="0" r="4.5" fill="#FDE68A" />
+            <circle cx="0" cy="0" r="1.8" fill="#78350F" />
+            ${label ? `
+              <rect x="12" y="-12" width="24" height="20" rx="5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2" />
+              <text x="24" y="2" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">${label}</text>
+            ` : ''}
+          </g>
+        `;
+      }
+
+      /* Realistic Flat Steel Scissors Icon */
+      function drawScissorsSvg(x, y, angDeg) {
+        return `
+          <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angDeg.toFixed(1)})">
+            <line x1="-18" y1="-5" x2="14" y2="4" stroke="#475569" stroke-width="2.4" stroke-linecap="round" />
+            <line x1="-18" y1="5" x2="14" y2="-4" stroke="#475569" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="0" cy="0" r="2.2" fill="#0F172A" />
+            <circle cx="-22" cy="-7" r="5.5" fill="none" stroke="#DC2626" stroke-width="2" />
+            <circle cx="-22" cy="7" r="5.5" fill="none" stroke="#DC2626" stroke-width="2" />
+          </g>
+        `;
+      }
+
+      /* =====================================================================
+         1. TOP NAVIGATION TABS & GLOBAL RESET
+         ===================================================================== */
+      const TAB_IDS = ['tab1', 'tab2', 'tab3'];
+      let activeTab = 'tab1';
+
+      function stopAllTimers() {
+        if (t1.spinRaf) { cancelAnimationFrame(t1.spinRaf); t1.spinRaf = null; }
+        if (t2.spinRaf) { cancelAnimationFrame(t2.spinRaf); t2.spinRaf = null; }
+        if (t3.verifyRaf) { cancelAnimationFrame(t3.verifyRaf); t3.verifyRaf = null; }
+        if (t3.buildTimer) { clearInterval(t3.buildTimer); t3.buildTimer = null; }
+      }
+
+      function switchTab(tabId) {
+        if (!TAB_IDS.includes(tabId)) return;
+        stopAllTimers();
+        activeTab = tabId;
+
+        document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+          const on = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', String(on));
+        });
+        TAB_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+        emitCoreEvent('tab_change', { tabId });
+      }
+
+      document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* =====================================================================
+         2. TAB 1: KHÁI NIỆM & QUAY NỬA VÒNG (HĐ1, HĐ2, H.5.6–5.7, LUYỆN TẬP 1)
+         ======================================================================= */
+      function buildPinwheelPolys(blades, rOuter) {
+        const polys = [];
+        const step = 360 / blades;
+        for (let i = 0; i < blades; i++) {
+          const base = -90 + i * step;
+          const p0 = { x: 0, y: 0 };
+          const p1 = polar(0, 0, rOuter * 0.54, base - 26);
+          const p2 = polar(0, 0, rOuter, base);
+          const p3 = polar(0, 0, rOuter * 0.44, base + 22);
+          polys.push([p0, p1, p2, p3]);
+        }
+        return polys;
+      }
+
+      function buildT1ItemSpec(key) {
+        if (key === 'pin2') {
+          return {
+            title: 'HĐ1 (Hình 5.6, tr. 103): Chong chóng 2 cánh quay quanh đinh ghim O',
+            hasCenter: true,
+            polys: buildPinwheelPolys(2, 124),
+            handleStartDeg: -90,
+            handleR: 124,
+            explainYes: '<strong>Định nghĩa (SGK tr. 104):</strong> Khi quay chong chóng 2 cánh nửa vòng (<strong>180°</strong>) quanh điểm <strong>O</strong>, vị trí mới của chong chóng <strong>chồng khít</strong> với vị trí ban đầu ⇒ Chong chóng 2 cánh là <strong>hình có tâm đối xứng</strong> và <strong>O</strong> là tâm đối xứng của nó!',
+            explainNo: ''
+          };
+        }
+        if (key === 'circle') {
+          const pts = [];
+          for (let i = 0; i < 48; i++) pts.push(polar(0, 0, 114, i * 7.5));
+          return {
+            title: 'HĐ2 (Hình 5.7a, tr. 103–104): Hình tròn tâm O quay nửa vòng (180°)',
+            hasCenter: true,
+            polys: [pts],
+            handleStartDeg: 0,
+            handleR: 114,
+            explainYes: '<strong>HĐ2 · Hình 5.7a:</strong> Khi quay hình tròn nửa vòng (<strong>180°</strong>) quanh tâm <strong>O</strong>, điểm A trên đường tròn biến thành điểm đối xứng A\' qua O, hình tròn mới <strong>chồng khít</strong> với hình ban đầu ⇒ <strong>Hình tròn có tâm đối xứng là tâm O</strong>!',
+            explainNo: ''
+          };
+        }
+        if (key === 'pin3') {
+          return {
+            title: 'HĐ2 (Hình 5.7b, tr. 103–104): Chong chóng 3 cánh quay nửa vòng (180°)',
+            hasCenter: false,
+            polys: buildPinwheelPolys(3, 124),
+            handleStartDeg: -90,
+            handleR: 124,
+            explainYes: '',
+            explainNo: '<strong>HĐ2 · Hình 5.7b (Phản ví dụ):</strong> Chong chóng 3 cánh chỉ trùng khít khi quay 120° hoặc 240°. Khi quay đúng <strong>nửa vòng (180°)</strong>, 3 cánh chĩa ngược hướng (viền đỏ) <strong>không chồng khít</strong> ⇒ Chong chóng 3 cánh <strong>không có tâm đối xứng</strong>!'
+          };
+        }
+        if (key === 'pin4') {
+          return {
+            title: 'HĐ2 (Hình 5.7c, tr. 103–104): Chong chóng 4 cánh quay nửa vòng (180°)',
+            hasCenter: true,
+            polys: buildPinwheelPolys(4, 124),
+            handleStartDeg: -90,
+            handleR: 124,
+            explainYes: '<strong>HĐ2 · Hình 5.7c:</strong> Khi quay chong chóng 4 cánh nửa vòng (<strong>180°</strong>) quanh tâm <strong>O</strong>, bốn cánh quay đổi chỗ chéo nhau và <strong>chồng khít</strong> hoàn toàn ⇒ Chong chóng 4 cánh <strong>có tâm đối xứng O</strong>!',
+            explainNo: ''
+          };
+        }
+        if (key === 'drum') {
+          const pts = [];
+          for (let i = 0; i < 16; i++) {
+            pts.push(polar(0, 0, i % 2 === 0 ? 122 : 66, -90 + i * 22.5));
+          }
+          return {
+            title: 'Thực tế (tr. 103): Họa tiết ngôi sao 8 cánh Trống đồng Đông Sơn',
+            hasCenter: true,
+            polys: [pts],
+            handleStartDeg: -90,
+            handleR: 122,
+            explainYes: '<strong>Ứng dụng thực tế (SGK tr. 103):</strong> Họa tiết mặt trống đồng Đông Sơn và hoa văn kiến trúc cổ có tâm đối xứng ngay tại tâm vòng tròn!',
+            explainNo: ''
+          };
+        }
+
+        // Sub-mode 1B: Luyện tập 1 (tr. 104)
+        if (key === 'SEG') {
+          return {
+            title: 'Luyện tập 1.1 (tr. 104): Đoạn thẳng AB và trung điểm O',
+            hasCenter: true,
+            isSegment: true,
+            polys: [],
+            handleStartDeg: 0,
+            handleR: 132,
+            explainYes: '<strong>Luyện tập 1.1 (SGK tr. 104):</strong> Khi quay đoạn thẳng <strong>AB</strong> nửa vòng (<strong>180°</strong>) quanh trung điểm <strong>O</strong>, đầu mút A đổi chỗ cho B và B đổi chỗ cho A ⇒ <strong>Trung điểm O là tâm đối xứng của đoạn thẳng AB</strong>!',
+            explainNo: ''
+          };
+        }
+        if (key === 'L_H') {
+          return {
+            title: 'Luyện tập 1.2 (tr. 104): Chữ cái H — Có tâm đối xứng O',
+            hasCenter: true,
+            polys: [[
+              { x: -74, y: -102 }, { x: -38, y: -102 }, { x: -38, y: -18 }, { x: 38, y: -18 },
+              { x: 38, y: -102 }, { x: 74, y: -102 }, { x: 74, y: 102 }, { x: 38, y: 102 },
+              { x: 38, y: 18 }, { x: -38, y: 18 }, { x: -38, y: 102 }, { x: -74, y: 102 }
+            ]],
+            handleStartDeg: -54,
+            handleR: 126,
+            explainYes: '<strong>Chữ cái H:</strong> Khi quay 180° quanh tâm <strong>O</strong>, chữ H <strong>chồng khít</strong> với chính nó ⇒ Chữ <strong>H</strong> là hình có tâm đối xứng!',
+            explainNo: ''
+          };
+        }
+        if (key === 'L_K') {
+          return {
+            title: 'Luyện tập 1.2 (tr. 104): Chữ cái K — Không có tâm đối xứng',
+            hasCenter: false,
+            polys: [[
+              { x: -68, y: -102 }, { x: -32, y: -102 }, { x: -32, y: -14 },
+              { x: 36, y: -102 }, { x: 78, y: -102 }, { x: 8, y: -6 },
+              { x: 82, y: 102 }, { x: 38, y: 102 }, { x: -32, y: 12 },
+              { x: -32, y: 102 }, { x: -68, y: 102 }
+            ]],
+            handleStartDeg: -52,
+            handleR: 128,
+            explainYes: '',
+            explainNo: '<strong>Chữ cái K:</strong> Khi quay 180°, nét thẳng đứng của chữ K lật sang bên phải trong khi hai nhánh chéo quay sang trái ⇒ <strong>Không chồng khít</strong> (Chữ K không có tâm đối xứng).'
+          };
+        }
+        if (key === 'L_M') {
+          return {
+            title: 'Luyện tập 1.2 (tr. 104): Chữ cái M — Không có tâm đối xứng',
+            hasCenter: false,
+            polys: [[
+              { x: -86, y: 102 }, { x: -86, y: -102 }, { x: -50, y: -102 },
+              { x: 0, y: -14 }, { x: 50, y: -102 }, { x: 86, y: -102 },
+              { x: 86, y: 102 }, { x: 52, y: 102 }, { x: 52, y: -38 },
+              { x: 0, y: 46 }, { x: -52, y: -38 }, { x: -52, y: 102 }
+            ]],
+            handleStartDeg: -50,
+            handleR: 132,
+            explainYes: '',
+            explainNo: '<strong>Chữ cái M:</strong> Khi quay 180°, chữ M lộn ngược thành hình chữ W ⇒ <strong>Không chồng khít</strong> (Chữ M có trục đối xứng nhưng không có tâm đối xứng).'
+          };
+        }
+        if (key === 'L_N') {
+          return {
+            title: 'Luyện tập 1.2 (tr. 104): Chữ cái N — Có tâm đối xứng O',
+            hasCenter: true,
+            polys: [[
+              { x: -74, y: 102 }, { x: -74, y: -102 }, { x: -40, y: -102 },
+              { x: 40, y: 36 }, { x: 40, y: -102 }, { x: 74, y: -102 },
+              { x: 74, y: 102 }, { x: 40, y: 102 }, { x: -40, y: -36 }, { x: -40, y: 102 }
+            ]],
+            handleStartDeg: -54,
+            handleR: 126,
+            explainYes: '<strong>Chữ cái N:</strong> N là chữ cái kinh điển <strong>không có trục đối xứng nhưng lại CÓ tâm đối xứng O</strong> — quay 180° hai nét đứng và nét chéo chồng khít hoàn toàn!',
+            explainNo: ''
+          };
+        }
+        if (key === 'L_X') {
+          return {
+            title: 'Luyện tập 1.2 (tr. 104): Chữ cái X — Có tâm đối xứng O',
+            hasCenter: true,
+            polys: [[
+              { x: -78, y: -102 }, { x: -38, y: -102 }, { x: 0, y: -32 },
+              { x: 38, y: -102 }, { x: 78, y: -102 }, { x: 22, y: 0 },
+              { x: 78, y: 102 }, { x: 38, y: 102 }, { x: 0, y: 32 },
+              { x: -38, y: 102 }, { x: -78, y: 102 }, { x: -22, y: 0 }
+            ]],
+            handleStartDeg: -52,
+            handleR: 128,
+            explainYes: '<strong>Chữ cái X:</strong> Khi quay 180° quanh giao điểm O của hai nét chéo, chữ X <strong>chồng khít</strong> với chính nó ⇒ Chữ <strong>X</strong> có tâm đối xứng O!',
+            explainNo: ''
+          };
+        }
+        if (key === 'S_A') {
+          const ring = [];
+          for (let i = 0; i < 40; i++) ring.push(polar(0, 0, 114, i * 9));
+          const xCross = [
+            { x: -64, y: -80 }, { x: -46, y: -96 }, { x: 0, y: -26 },
+            { x: 46, y: -96 }, { x: 64, y: -80 }, { x: 18, y: 0 },
+            { x: 64, y: 80 }, { x: 46, y: 96 }, { x: 0, y: 26 },
+            { x: -46, y: 96 }, { x: -64, y: 80 }, { x: -18, y: 0 }
+          ];
+          return {
+            title: 'Luyện tập 1 Hình a (tr. 104): Biển cấm đỗ xe chữ X — Có tâm đối xứng O',
+            hasCenter: true,
+            polys: [ring, xCross],
+            handleStartDeg: -45,
+            handleR: 114,
+            explainYes: '<strong>Hình a (Biển cấm đỗ xe chữ X):</strong> Khi quay nửa vòng (180°) quanh tâm biển báo O, hình tròn và chữ X <strong>chồng khít</strong> hoàn toàn ⇒ <strong>Có tâm đối xứng</strong>!',
+            explainNo: ''
+          };
+        }
+        if (key === 'S_B') {
+          const tri = [{ x: 0, y: -112 }, { x: 110, y: 86 }, { x: -110, y: 86 }];
+          const bar = [{ x: -12, y: -48 }, { x: 12, y: -48 }, { x: 8, y: 24 }, { x: -8, y: 24 }];
+          const dot = [{ x: -11, y: 42 }, { x: 11, y: 42 }, { x: 11, y: 64 }, { x: -11, y: 64 }];
+          return {
+            title: 'Luyện tập 1 Hình b (tr. 104): Biển cảnh báo (!) — Không có tâm đối xứng',
+            hasCenter: false,
+            polys: [tri, bar, dot],
+            handleStartDeg: -90,
+            handleR: 112,
+            explainYes: '',
+            explainNo: '<strong>Hình b (Biển cảnh báo):</strong> Khi quay 180°, đỉnh nhọn tam giác chĩa xuống dưới và dấu chấm than lộn ngược ⇒ <strong>Không chồng khít</strong> (Không có tâm đối xứng).'
+          };
+        }
+        if (key === 'S_C') {
+          const sq1 = [{ x: -84, y: -84 }, { x: 84, y: -84 }, { x: 84, y: 84 }, { x: -84, y: 84 }];
+          const sq2 = [0, 90, 180, 270].map((d) => polar(0, 0, 118, d));
+          return {
+            title: 'Luyện tập 1 Hình c (tr. 104): Hoa văn kiến trúc đối xứng — Có tâm đối xứng O',
+            hasCenter: true,
+            polys: [sq1, sq2],
+            handleStartDeg: -45,
+            handleR: 118,
+            explainYes: '<strong>Hình c (Hoa văn kiến trúc):</strong> Hai hình vuông lồng nhau đồng tâm O chồng khít hoàn toàn khi quay 180° ⇒ <strong>Có tâm đối xứng</strong>!',
+            explainNo: ''
+          };
+        }
+
+        // S_D: Roundabout sign with 3 arrows
+        const ring = [];
+        for (let i = 0; i < 40; i++) ring.push(polar(0, 0, 114, i * 9));
+        const arrows3 = buildPinwheelPolys(3, 86);
+        return {
+          title: 'Luyện tập 1 Hình d (tr. 104): Biển vòng xuyến 3 mũi tên — Không có tâm đối xứng',
+          hasCenter: false,
+          polys: [ring, ...arrows3],
+          handleStartDeg: -90,
+          handleR: 114,
+          explainYes: '',
+          explainNo: '<strong>Hình d (Biển vòng xuyến 3 mũi tên):</strong> Tương tự chong chóng 3 cánh, 3 mũi tên chỉ trùng khi quay 120°, còn khi quay <strong>180°</strong> thì lệch hướng ⇒ <strong>Không có tâm đối xứng</strong>!'
+        };
+      }
+
+      const t1 = {
+        sub: 'concept',       // 'concept' | 'lt1'
+        conceptKey: 'pin2',
+        lt1Key: 'SEG',
+        rotDeg: 0,            // 0..180
+        draggingHandle: false,
+        spinRaf: null
+      };
+
+      const t1HeroTitle = document.getElementById('t1HeroTitle');
+      const t1HeroBadge = document.getElementById('t1HeroBadge');
+      const t1StageSvg = document.getElementById('t1StageSvg');
+      const t1Conclusion = document.getElementById('t1Conclusion');
+      const t1SpinBtn = document.getElementById('t1SpinBtn');
+
+      function renderT1() {
+        document.querySelectorAll('.t1-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t1.sub));
+        document.getElementById('t1CtrlConcept').classList.toggle('hidden', t1.sub !== 'concept');
+        document.getElementById('t1CtrlLt1').classList.toggle('hidden', t1.sub !== 'lt1');
+
+        const activeKey = t1.sub === 'concept' ? t1.conceptKey : t1.lt1Key;
+        const spec = buildT1ItemSpec(activeKey);
+
+        if (t1.sub === 'concept') {
+          document.querySelectorAll('#t1ConceptList .pill').forEach((p) => p.classList.toggle('active', p.dataset.sh === t1.conceptKey));
+        } else {
+          document.querySelectorAll('#t1Lt1LetterBtns .letter-tile, #t1Lt1SignBtns .pill, #t1CtrlLt1 [data-lt="SEG"]').forEach((b) => {
+            b.classList.toggle('active', b.dataset.lt === t1.lt1Key);
+          });
+        }
+
+        const degInt = Math.round(t1.rotDeg);
+        document.getElementById('t1RotVal').textContent = `${degInt}°`;
+        document.getElementById('t1RotSlider').value = String(degInt);
+        t1SpinBtn.textContent = degInt >= 178 ? '↺ Đặt lại 0°' : '▶ Quay nửa vòng (180°)';
+
+        t1HeroTitle.textContent = spec.title;
+        if (degInt >= 176) {
+          t1HeroBadge.className = `hero-pill ${spec.hasCenter ? 'hp-teal' : 'hp-rose'}`;
+          t1HeroBadge.textContent = spec.hasCenter ? '✓ Chồng khít 100% · Có tâm đối xứng O' : '✕ Lệch nhau · Không có tâm đối xứng';
+        } else {
+          t1HeroBadge.className = `hero-pill ${spec.hasCenter ? 'hp-cobalt' : 'hp-amber'}`;
+          t1HeroBadge.textContent = `Góc quay: ${degInt}° / 180°`;
+        }
+
+        const cx = 430, cy = 186;
+        const at180 = degInt >= 176;
+
+        let svg = `
+          <rect x="4" y="4" width="852" height="357" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <!-- Warm Technical Workbench Mat -->
+          <rect x="172" y="22" width="516" height="328" rx="14" fill="#EFE6D5" stroke="#C6B293" stroke-width="1.6" />
+          <rect x="204" y="36" width="452" height="300" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+          <circle cx="${cx}" cy="${cy}" r="136" fill="none" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4 4" />
+        `;
+
+        if (spec.isSegment) {
+          const half = 132;
+          const A0 = { x: cx - half, y: cy };
+          const B0 = { x: cx + half, y: cy };
+          const rad = degInt * DEG;
+          const A1 = { x: cx - half * Math.cos(rad), y: cy - half * Math.sin(rad) };
+          const B1 = { x: cx + half * Math.cos(rad), y: cy + half * Math.sin(rad) };
+
+          svg += `
+            <line x1="${A0.x}" y1="${A0.y}" x2="${B0.x}" y2="${B0.y}" stroke="#0D9488" stroke-width="4" stroke-dasharray="7 5" opacity="0.65" />
+            <circle cx="${A0.x}" cy="${A0.y}" r="5.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
+            <circle cx="${B0.x}" cy="${B0.y}" r="5.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
+            <text x="${A0.x}" y="${A0.y + 24}" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">A</text>
+            <text x="${B0.x}" y="${B0.y + 24}" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">B</text>
+
+            <path d="M ${A0.x} ${A0.y} A ${half} ${half} 0 0 1 ${B0.x} ${B0.y}" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5 3" />
+
+            <line x1="${A1.x.toFixed(1)}" y1="${A1.y.toFixed(1)}" x2="${B1.x.toFixed(1)}" y2="${B1.y.toFixed(1)}" stroke="${at180 ? '#0D9488' : '#1D4ED8'}" stroke-width="5" stroke-linecap="round" />
+            <circle cx="${B1.x.toFixed(1)}" cy="${B1.y.toFixed(1)}" r="6" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.6" />
+            <circle id="t1DragHandleA" cx="${A1.x.toFixed(1)}" cy="${A1.y.toFixed(1)}" r="10" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.4" style="cursor:grab;" />
+            <text x="${A1.x.toFixed(1)}" y="${(A1.y - 15).toFixed(1)}" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">A'</text>
+            <text x="${B1.x.toFixed(1)}" y="${(B1.y - 15).toFixed(1)}" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="800" font-family="Inter, sans-serif">B'</text>
+          `;
+        } else {
+          // 1) Ghost Blueprint Outline (Dashed Emerald Teal)
+          svg += `<g transform="translate(${cx}, ${cy})">`;
+          spec.polys.forEach((poly) => {
+            svg += `<polygon points="${ptsStr(poly)}" fill="#F0FDFA" fill-opacity="0.65" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round" />`;
+          });
+          svg += `</g>`;
+
+          // 2) Rotating Foreground Shape
+          const fgFill = at180 ? (spec.hasCenter ? '#0D9488' : '#DC2626') : '#4F46E5';
+          const fgStroke = at180 ? (spec.hasCenter ? '#0F766E' : '#B91C1C') : '#1D4ED8';
+          svg += `<g transform="translate(${cx}, ${cy}) rotate(${degInt})">`;
+          spec.polys.forEach((poly, idx) => {
+            const isRing = (activeKey === 'S_A' || activeKey === 'S_D') && idx === 0;
+            svg += `<polygon points="${ptsStr(poly)}" fill="${isRing ? 'none' : fgFill}" fill-opacity="${isRing ? '0' : '0.42'}" stroke="${fgStroke}" stroke-width="${isRing ? 4 : 2.6}" stroke-linejoin="round" />`;
+          });
+          svg += `</g>`;
+
+          // 3) Trajectory Arc from Point A -> A'
+          const pA0 = polar(cx, cy, spec.handleR, spec.handleStartDeg);
+          const pA1 = polar(cx, cy, spec.handleR, spec.handleStartDeg + degInt);
+          const pA180 = polar(cx, cy, spec.handleR, spec.handleStartDeg + 180);
+
+          svg += `
+            <path d="M ${pA0.x.toFixed(1)} ${pA0.y.toFixed(1)} A ${spec.handleR} ${spec.handleR} 0 0 1 ${pA180.x.toFixed(1)} ${pA180.y.toFixed(1)}" fill="none" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.65" />
+            <circle cx="${pA0.x.toFixed(1)}" cy="${pA0.y.toFixed(1)}" r="4.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5" />
+            <text x="${(pA0.x + 12).toFixed(1)}" y="${(pA0.y - 6).toFixed(1)}" fill="#0F766E" font-size="12" font-weight="800" font-style="italic" font-family="Inter, sans-serif">A</text>
+
+            <g id="t1DragHandleA" style="cursor:grab;">
+              <circle cx="${pA1.x.toFixed(1)}" cy="${pA1.y.toFixed(1)}" r="16" fill="transparent" />
+              <circle cx="${pA1.x.toFixed(1)}" cy="${pA1.y.toFixed(1)}" r="8" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.2" />
+              <text x="${(pA1.x + 14).toFixed(1)}" y="${(pA1.y + 4).toFixed(1)}" fill="#1D4ED8" font-size="12" font-weight="800" font-style="italic" font-family="Inter, sans-serif">A'</text>
+            </g>
+          `;
+        }
+
+        // Brass Thumbtack Pinned at Center O
+        svg += drawBrassPinSvg(cx, cy, 'O');
+
+        if (at180) {
+          const vCol = spec.hasCenter ? '#0D9488' : '#DC2626';
+          const vTxt = spec.hasCenter ? '✓ CHỒNG KHÍT 100%!' : '✕ LỆCH NHAU (KHÔNG KHÍT)';
+          svg += `
+            <rect x="216" y="46" width="214" height="28" rx="14" fill="${vCol}" />
+            <text x="323" y="64" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">${vTxt}</text>
+          `;
+        } else {
+          svg += `
+            <rect x="216" y="46" width="174" height="24" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3" />
+            <text x="303" y="62" text-anchor="middle" fill="#B45309" font-size="11" font-weight="800" font-family="Inter, sans-serif">Góc quay θ = ${degInt}° / 180°</text>
+          `;
+        }
+
+        t1StageSvg.innerHTML = svg;
+
+        const handleA = document.getElementById('t1DragHandleA');
+        if (handleA) {
+          handleA.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            stopAllTimers();
+            t1.draggingHandle = true;
+            try { t1StageSvg.setPointerCapture(e.pointerId); } catch (_) {}
+          });
+        }
+
+        t1Conclusion.className = `callout ${spec.hasCenter ? 'is-teal' : 'is-rose'} tabular`;
+        t1Conclusion.innerHTML = spec.hasCenter ? spec.explainYes : spec.explainNo;
+      }
+
+      t1StageSvg.addEventListener('pointermove', (e) => {
+        if (!t1.draggingHandle) return;
+        const pt = clientToSvg(t1StageSvg, e.clientX, e.clientY);
+        const cx = 430, cy = 186;
+        const activeKey = t1.sub === 'concept' ? t1.conceptKey : t1.lt1Key;
+        const spec = buildT1ItemSpec(activeKey);
+        const curDeg = (Math.atan2(pt.y - cy, pt.x - cx) * 180) / Math.PI;
+        let delta = ((curDeg - spec.handleStartDeg) % 360 + 360) % 360;
+        if (delta > 180) delta = delta > 270 ? 0 : 180;
+        t1.rotDeg = Math.round(delta);
+        renderT1();
+      });
+
+      function stopT1Drag(e) {
+        if (!t1.draggingHandle) return;
+        t1.draggingHandle = false;
+        try { if (e && e.pointerId != null) t1StageSvg.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      t1StageSvg.addEventListener('pointerup', stopT1Drag);
+      t1StageSvg.addEventListener('pointercancel', stopT1Drag);
+
+      function runT1Spin180() {
+        stopAllTimers();
+        const target = t1.rotDeg >= 178 ? 0 : 180;
+        const startA = t1.rotDeg;
+        const t0 = performance.now();
+        const dur = 880;
+        function frame(now) {
+          const u = Math.min(1, (now - t0) / dur);
+          const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+          t1.rotDeg = startA + (target - startA) * ease;
+          renderT1();
+          if (u < 1) {
+            t1.spinRaf = requestAnimationFrame(frame);
+          } else {
+            t1.rotDeg = target;
+            t1.spinRaf = null;
+            renderT1();
+            emitCoreEvent('tab1_spin_complete', { angle: target });
+          }
+        }
+        t1.spinRaf = requestAnimationFrame(frame);
+      }
+
+      // Bind Tab 1 Events
+      document.querySelectorAll('.t1-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { stopAllTimers(); t1.sub = btn.dataset.sub; t1.rotDeg = 0; renderT1(); });
+      });
+      document.querySelectorAll('#t1ConceptList .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { stopAllTimers(); t1.conceptKey = btn.dataset.sh; t1.rotDeg = 0; renderT1(); });
+      });
+      document.querySelectorAll('#t1Lt1LetterBtns .letter-tile, #t1Lt1SignBtns .pill, #t1CtrlLt1 [data-lt="SEG"]').forEach((btn) => {
+        btn.addEventListener('click', () => { stopAllTimers(); t1.lt1Key = btn.dataset.lt; t1.rotDeg = 0; renderT1(); });
+      });
+      document.getElementById('t1RotSlider').addEventListener('input', (e) => { stopAllTimers(); t1.rotDeg = Number(e.target.value); renderT1(); });
+      t1SpinBtn.addEventListener('click', runT1Spin180);
+      document.getElementById('t1Reset0Btn').addEventListener('click', () => { stopAllTimers(); t1.rotDeg = 0; renderT1(); });
+
+      /* =====================================================================
+         3. TAB 2: TÂM ĐỐI XỨNG CỦA HÌNH PHẲNG (HĐ3–4, THỬ THÁCH, BÀI 5.6, 5.11)
+         ===================================================================== */
+      const T2_POLY_SPECS = {
+        para: {
+          title: 'HĐ3 (SGK tr. 105): Hình bình hành ABCD — Giao điểm O của hai đường chéo',
+          hasCenter: true,
+          pts: [{ x: -135, y: 74 }, { x: 75, y: 74 }, { x: 135, y: -74 }, { x: -75, y: -74 }],
+          labels: ['A', 'D', 'C', 'B'],
+          diags: [[0, 2], [1, 3]],
+          explain: '<strong>HĐ3 (SGK tr. 105):</strong> Tâm đối xứng của hình bình hành ABCD là <strong>giao điểm O của hai đường chéo AC và BD</strong> (khi quay 180° quanh O, đỉnh A ↔ C và B ↔ D).'
+        },
+        rect: {
+          title: 'HĐ4 (SGK tr. 105): Hình chữ nhật ABCD — Tâm đối xứng là giao điểm hai đường chéo',
+          hasCenter: true,
+          pts: [{ x: -138, y: -84 }, { x: 138, y: -84 }, { x: 138, y: 84 }, { x: -138, y: 84 }],
+          labels: ['A', 'B', 'C', 'D'],
+          diags: [[0, 2], [1, 3]],
+          explain: '<strong>HĐ4 (SGK tr. 105):</strong> Tâm đối xứng của hình chữ nhật ABCD là <strong>giao điểm O của hai đường chéo AC và BD</strong>.'
+        },
+        rhom: {
+          title: 'HĐ4 (SGK tr. 105): Hình thoi ABCD — Tâm đối xứng là giao điểm hai đường chéo',
+          hasCenter: true,
+          pts: [{ x: -152, y: 0 }, { x: 0, y: -92 }, { x: 152, y: 0 }, { x: 0, y: 92 }],
+          labels: ['A', 'B', 'C', 'D'],
+          diags: [[0, 2], [1, 3]],
+          explain: '<strong>HĐ4 (SGK tr. 105):</strong> Tâm đối xứng của hình thoi ABCD là <strong>giao điểm O của hai đường chéo vuông góc AC và BD</strong>.'
+        },
+        sq: {
+          title: 'HĐ4 (SGK tr. 105): Hình vuông ABCD — Tâm đối xứng là giao điểm hai đường chéo',
+          hasCenter: true,
+          pts: [{ x: -102, y: -102 }, { x: 102, y: -102 }, { x: 102, y: 102 }, { x: -102, y: 102 }],
+          labels: ['A', 'B', 'C', 'D'],
+          diags: [[0, 2], [1, 3]],
+          explain: '<strong>HĐ4 (SGK tr. 105):</strong> Tâm đối xứng của hình vuông ABCD là <strong>giao điểm O của hai đường chéo AC và BD</strong>.'
+        },
+        hex: {
+          title: 'HĐ4 (SGK tr. 105): Hình lục giác đều ABCDEF — Tâm đối xứng là giao điểm các đường chéo chính',
+          hasCenter: true,
+          pts: [-120, -60, 0, 60, 120, 180].map((d) => polar(0, 0, 122, d)),
+          labels: ['A', 'B', 'C', 'D', 'E', 'F'],
+          diags: [[0, 3], [1, 4], [2, 5]],
+          explain: '<strong>HĐ4 (SGK tr. 105):</strong> Tâm đối xứng của hình lục giác đều ABCDEF là <strong>giao điểm O của ba đường chéo chính AD, BE, CF</strong>.'
+        },
+        tri_bad: {
+          title: 'Nhận xét (SGK tr. 106): Tam giác đều ABC — Không có tâm đối xứng',
+          hasCenter: false,
+          pts: [-90, 30, 150].map((d) => polar(0, 16, 124, d)),
+          labels: ['A', 'C', 'B'],
+          diags: [],
+          explain: '<strong>Nhận xét (SGK tr. 106):</strong> <em>"Cũng có hình không có tâm đối xứng như hình tam giác đều…"</em> — Khi quay 180°, đỉnh A chĩa xuống dưới nên không trùng khít với tam giác ban đầu!'
+        }
+      };
+
+      const T2_QUIZ_SPECS = {
+        ch_star6: {
+          title: 'Thử thách nhỏ (tr. 106): Ngôi sao sáu cánh đều — Có tâm đối xứng O',
+          hasCenter: true,
+          grid: false,
+          polys: [Array.from({ length: 12 }, (_, i) => polar(0, 0, i % 2 === 0 ? 124 : 66, -90 + i * 30))],
+          explain: '<strong>Thử thách nhỏ · Ngôi sao sáu cánh đều:</strong> Có <strong>tâm đối xứng</strong> ngay tại tâm O của ngôi sao!'
+        },
+        ch_asean: {
+          title: 'Thử thách nhỏ (tr. 106): Biểu tượng ASEAN (Bó lúa 10 thân) — Không có tâm đối xứng',
+          hasCenter: false,
+          grid: false,
+          isAsean: true,
+          polys: [],
+          explain: '<strong>Thử thách nhỏ · Biểu tượng ASEAN (tr. 106):</strong> <strong>Không có tâm đối xứng</strong> vì phần ngọn lúa tỏa xòe phía trên khác với phần gốc bó buộc phía dưới (quay 180° sẽ lộn ngược!).'
+        },
+        ch_snow: {
+          title: 'Thử thách nhỏ (tr. 106): Bông tuyết 6 nhánh đều — Có tâm đối xứng O',
+          hasCenter: true,
+          grid: false,
+          isSnow: true,
+          polys: [],
+          explain: '<strong>Thử thách nhỏ · Bông tuyết 6 nhánh đều:</strong> Có <strong>tâm đối xứng</strong> ngay tại tâm O của bông tuyết!'
+        },
+        b56a: {
+          title: 'Bài 5.6a (SGK tr. 107): Điểm O cho trước có phải là tâm đối xứng không?',
+          hasCenter: false,
+          grid: true,
+          polys: [[{ x: -102, y: -68 }, { x: 102, y: -68 }, { x: 102, y: 0 }, { x: -34, y: 0 }, { x: -34, y: 68 }, { x: -102, y: 68 }]],
+          explain: '<strong>Đáp án Bài 5.6a:</strong> Điểm O <strong>KHÔNG phải</strong> là tâm đối xứng (khi quay 180° quanh O, phần chân bên trái lật sang góc trên bên phải).'
+        },
+        b56b: {
+          title: 'Bài 5.6b (SGK tr. 107): Điểm O cho trước có phải là tâm đối xứng không?',
+          hasCenter: true,
+          grid: true,
+          polys: [[{ x: -102, y: -68 }, { x: 34, y: -68 }, { x: 34, y: 0 }, { x: 102, y: 0 }, { x: 102, y: 68 }, { x: -34, y: 68 }, { x: -34, y: 0 }, { x: -102, y: 0 }]],
+          explain: '<strong>Đáp án Bài 5.6b:</strong> Điểm O <strong>LÀ tâm đối xứng</strong> của hình (hai bậc đối xứng qua tâm O chồng khít khi quay 180°).'
+        },
+        b56c: {
+          title: 'Bài 5.6c (SGK tr. 107): Điểm O cho trước có phải là tâm đối xứng không?',
+          hasCenter: true,
+          grid: true,
+          polys: [[{ x: -34, y: -102 }, { x: 34, y: -102 }, { x: 34, y: -34 }, { x: 102, y: -34 }, { x: 102, y: 34 }, { x: 34, y: 34 }, { x: 34, y: 102 }, { x: -34, y: 102 }, { x: -34, y: 34 }, { x: -102, y: 34 }, { x: -102, y: -34 }, { x: -34, y: -34 }]],
+          explain: '<strong>Đáp án Bài 5.6c:</strong> Điểm O <strong>LÀ tâm đối xứng</strong> của hình chữ thập cân đối!'
+        },
+        b56d: {
+          title: 'Bài 5.6d (SGK tr. 107): Điểm O cho trước có phải là tâm đối xứng không?',
+          hasCenter: false,
+          grid: true,
+          polys: [[{ x: -102, y: -68 }, { x: 102, y: -68 }, { x: 102, y: 0 }, { x: 34, y: 0 }, { x: 34, y: 68 }, { x: -34, y: 68 }, { x: -34, y: 0 }, { x: -102, y: 0 }]],
+          explain: '<strong>Đáp án Bài 5.6d:</strong> Điểm O <strong>KHÔNG phải</strong> là tâm đối xứng (hình chữ T có trục đối xứng nhưng không có tâm đối xứng).'
+        },
+        b511_tri: {
+          title: 'Bài 5.11 (tr. 108): Tam giác đều — Có trục đối xứng (3 trục), KHÔNG có tâm đối xứng',
+          hasCenter: false,
+          grid: false,
+          polys: [[-90, 30, 150].map((d) => polar(0, 16, 120, d))],
+          explain: '<strong>Bài 5.11 · Tam giác đều:</strong> Là hình <strong>có trục đối xứng</strong> (3 trục) nhưng <strong>không có tâm đối xứng</strong>.'
+        },
+        b511_fan: {
+          title: 'Bài 5.11 (tr. 108): Cánh quạt chong chóng 2 cánh — CÓ tâm đối xứng, KHÔNG có trục đối xứng',
+          hasCenter: true,
+          grid: false,
+          polys: buildPinwheelPolys(2, 124),
+          explain: '<strong>Bài 5.11 · Cánh quạt 2 cánh:</strong> Là hình <strong>có tâm đối xứng O</strong> nhưng <strong>không có trục đối xứng</strong> (nếu gấp đôi theo bất kì đường thẳng nào đều bị lệch cánh)!'
+        },
+        b511_heart: {
+          title: 'Bài 5.11 (tr. 108): Trái tim — Có trục đối xứng (1 trục), KHÔNG có tâm đối xứng',
+          hasCenter: false,
+          grid: false,
+          polys: [(() => {
+            const r = [];
+            for (let t = 0; t <= 24; t++) {
+              const ang = (t / 24) * Math.PI;
+              r.push({ x: 6.4 * 16 * Math.pow(Math.sin(ang), 3), y: -6.4 * (13 * Math.cos(ang) - 5 * Math.cos(2 * ang) - 2 * Math.cos(3 * ang) - Math.cos(4 * ang)) - 12 });
+            }
+            return r.concat(r.slice(1, -1).reverse().map((p) => ({ x: -p.x, y: p.y })));
+          })()],
+          explain: '<strong>Bài 5.11 · Trái tim:</strong> Có <strong>1 trục đối xứng thẳng đứng</strong> nhưng <strong>không có tâm đối xứng</strong>.'
+        },
+        b511_kite: {
+          title: 'Bài 5.11 (tr. 108): Cánh diều — Có trục đối xứng (1 trục), KHÔNG có tâm đối xứng',
+          hasCenter: false,
+          grid: false,
+          polys: [[{ x: 0, y: -116 }, { x: 84, y: -24 }, { x: 0, y: 116 }, { x: -84, y: -24 }]],
+          explain: '<strong>Bài 5.11 · Cánh diều:</strong> Có <strong>1 trục đối xứng thẳng đứng</strong> nhưng <strong>không có tâm đối xứng</strong>.'
+        }
+      };
+
+      const t2 = {
+        sub: 'poly',          // 'poly' | 'quiz'
+        polyKey: 'para',
+        quizKey: 'ch_star6',
+        showDiags: true,
+        offPin: false,
+        rotDeg: 0,
+        spinRaf: null
+      };
+
+      const t2HeroTitle = document.getElementById('t2HeroTitle');
+      const t2HeroBadge = document.getElementById('t2HeroBadge');
+      const t2StageSvg = document.getElementById('t2StageSvg');
+      const t2Conclusion = document.getElementById('t2Conclusion');
+
+      function renderT2() {
+        document.querySelectorAll('.t2-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t2.sub));
+        document.getElementById('t2CtrlPoly').classList.toggle('hidden', t2.sub !== 'poly');
+        document.getElementById('t2CtrlQuiz').classList.toggle('hidden', t2.sub !== 'quiz');
+
+        if (t2.sub === 'poly') {
+          document.querySelectorAll('#t2PolyBtns .pill').forEach((p) => p.classList.toggle('active', p.dataset.sh === t2.polyKey));
+          document.getElementById('t2DiagChk').checked = t2.showDiags;
+          document.getElementById('t2OffPinChk').checked = t2.offPin;
+          document.getElementById('t2RotVal').textContent = `${Math.round(t2.rotDeg)}°`;
+          document.getElementById('t2RotSlider').value = String(Math.round(t2.rotDeg));
+          document.getElementById('t2SpinBtn').textContent = t2.rotDeg >= 178 ? '↺ Đặt lại 0°' : '▶ Quay 180° quanh O';
+          renderT2PolySvg();
+        } else {
+          document.querySelectorAll('#t2ChallengeBtns .pill, #t2B56Btns .pill, #t2B511Btns .pill').forEach((b) => {
+            b.classList.toggle('active', b.dataset.q === t2.quizKey);
+          });
+          document.getElementById('t2QuizSpinBtn').textContent = t2.rotDeg >= 178 ? '↺ Đặt lại 0°' : '▶ Quay thử 180° quanh điểm O';
+          renderT2QuizSvg();
+        }
+      }
+
+      function renderT2PolySvg() {
+        const spec = T2_POLY_SPECS[t2.polyKey];
+        const cx = 430, cy = 186;
+        const deg = Math.round(t2.rotDeg);
+        const at180 = deg >= 176;
+        const validOverlap = spec.hasCenter && !t2.offPin;
+
+        const pinX = t2.offPin ? cx + 46 : cx;
+        const pinY = t2.offPin ? cy - 28 : cy;
+
+        t2HeroTitle.textContent = spec.title;
+        if (t2.offPin) {
+          t2HeroBadge.className = 'hero-pill hp-rose';
+          t2HeroBadge.textContent = "⚠ Đã dời tâm ghim sang O' (Lệch!)";
+        } else {
+          t2HeroBadge.className = `hero-pill ${spec.hasCenter ? 'hp-teal' : 'hp-rose'}`;
+          t2HeroBadge.textContent = spec.hasCenter ? 'Có tâm đối xứng O' : 'Không có tâm đối xứng';
+        }
+
+        const basePts = spec.pts.map((p) => ({ x: cx + p.x, y: cy + p.y }));
+        let svg = `
+          <rect x="4" y="4" width="852" height="357" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <polygon points="${ptsStr(basePts)}" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round" />
+        `;
+
+        if (t2.showDiags && spec.diags.length > 0) {
+          spec.diags.forEach(([i, j]) => {
+            svg += `<line x1="${basePts[i].x.toFixed(1)}" y1="${basePts[i].y.toFixed(1)}" x2="${basePts[j].x.toFixed(1)}" y2="${basePts[j].y.toFixed(1)}" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="5 4" />`;
+          });
+        }
+
+        const fgFill = at180 ? (validOverlap ? '#0D9488' : '#DC2626') : '#4F46E5';
+        const fgStroke = at180 ? (validOverlap ? '#0F766E' : '#B91C1C') : '#1D4ED8';
+        svg += `
+          <g transform="translate(${pinX}, ${pinY}) rotate(${deg}) translate(${-pinX}, ${-pinY})">
+            <polygon points="${ptsStr(basePts)}" fill="${fgFill}" fill-opacity="0.42" stroke="${fgStroke}" stroke-width="2.6" stroke-linejoin="round" />
+          </g>
+        `;
+
+        basePts.forEach((pt, idx) => {
+          const dx = pt.x - cx, dy = pt.y - cy;
+          const d = Math.max(1, Math.hypot(dx, dy));
+          svg += `<text x="${(pt.x + (dx / d) * 18).toFixed(1)}" y="${(pt.y + (dy / d) * 18 + 5).toFixed(1)}" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800" font-style="italic" font-family="Inter, sans-serif">${spec.labels[idx]}</text>`;
+        });
+
+        svg += drawBrassPinSvg(pinX, pinY, t2.offPin ? "O'" : 'O');
+
+        if (at180) {
+          const bg = validOverlap ? '#0D9488' : '#DC2626';
+          const txt = validOverlap ? '✓ CHỒNG KHÍT 100%!' : '✕ KHÔNG CHỒNG KHÍT!';
+          svg += `
+            <rect x="20" y="18" width="210" height="28" rx="14" fill="${bg}" />
+            <text x="125" y="36" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">${txt}</text>
+          `;
+        }
+
+        t2StageSvg.innerHTML = svg;
+
+        if (t2.offPin) {
+          t2Conclusion.className = 'callout is-rose tabular';
+          t2Conclusion.innerHTML = "<strong>Tâm đối xứng là duy nhất:</strong> Khi dời đinh ghim lệch khỏi giao điểm O của hai đường chéo sang O', hình quay 180° bị lệch hẳn ra ngoài — chứng tỏ <strong>O là tâm đối xứng duy nhất</strong>!";
+        } else {
+          t2Conclusion.className = `callout ${spec.hasCenter ? 'is-teal' : 'is-rose'} tabular`;
+          t2Conclusion.innerHTML = spec.explain;
+        }
+      }
+
+      function drawAseanEmblemGroup() {
+        let g = `
+          <circle cx="0" cy="0" r="118" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="4" />
+          <circle cx="0" cy="0" r="106" fill="#FFFFFF" stroke="#D97706" stroke-width="2" />
+          <circle cx="0" cy="0" r="94" fill="#DC2626" />
+        `;
+        for (let i = -4; i <= 4; i++) {
+          const topX = i * 11;
+          const botX = i * 4.5;
+          g += `<line x1="${botX}" y1="62" x2="${topX}" y2="-56" stroke="#FDE68A" stroke-width="4" stroke-linecap="round" />`;
+          g += `<circle cx="${topX}" cy="-62" r="3.5" fill="#FDE68A" />`;
+        }
+        g += `<rect x="-26" y="28" width="52" height="10" rx="4" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2" />`;
+        return g;
+      }
+
+      function drawSnowflakeGroup() {
+        let g = '';
+        for (let i = 0; i < 6; i++) {
+          const deg = i * 60;
+          g += `
+            <g transform="rotate(${deg})">
+              <line x1="0" y1="0" x2="0" y2="-118" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" />
+              <polyline points="-22,-58 0,-42 22,-58" fill="none" stroke="#0D9488" stroke-width="3.2" stroke-linecap="round" />
+              <polyline points="-16,-88 0,-74 16,-88" fill="none" stroke="#0D9488" stroke-width="3" stroke-linecap="round" />
+            </g>
+          `;
+        }
+        g += `<circle cx="0" cy="0" r="14" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5" />`;
+        return g;
+      }
+
+      function renderT2QuizSvg() {
+        const spec = T2_QUIZ_SPECS[t2.quizKey];
+        const cx = 430, cy = 186;
+        const deg = Math.round(t2.rotDeg);
+        const at180 = deg >= 176;
+
+        t2HeroTitle.textContent = spec.title;
+        t2HeroBadge.className = `hero-pill ${spec.hasCenter ? 'hp-teal' : 'hp-rose'}`;
+        t2HeroBadge.textContent = spec.hasCenter ? 'Có tâm đối xứng O' : 'Không có tâm đối xứng';
+
+        let svg = `<rect x="4" y="4" width="852" height="357" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        if (spec.grid) {
+          const cell = 34;
+          const cols = 10, rows = 8;
+          const gx0 = cx - (cols / 2) * cell;
+          const gy0 = cy - (rows / 2) * cell;
+          for (let r = 0; r <= rows; r++) {
+            svg += `<line x1="${gx0}" y1="${gy0 + r * cell}" x2="${gx0 + cols * cell}" y2="${gy0 + r * cell}" stroke="#CBD5E1" stroke-width="1.1" />`;
+          }
+          for (let c = 0; c <= cols; c++) {
+            svg += `<line x1="${gx0 + c * cell}" y1="${gy0}" x2="${gx0 + c * cell}" y2="${gy0 + rows * cell}" stroke="#CBD5E1" stroke-width="1.1" />`;
+          }
+        }
+
+        if (spec.isAsean) {
+          svg += `<g transform="translate(${cx}, ${cy})" opacity="0.32">${drawAseanEmblemGroup()}</g>`;
+          svg += `<g transform="translate(${cx}, ${cy}) rotate(${deg})">${drawAseanEmblemGroup()}</g>`;
+        } else if (spec.isSnow) {
+          svg += `<g transform="translate(${cx}, ${cy})" opacity="0.32">${drawSnowflakeGroup()}</g>`;
+          svg += `<g transform="translate(${cx}, ${cy}) rotate(${deg})">${drawSnowflakeGroup()}</g>`;
+        } else {
+          svg += `<g transform="translate(${cx}, ${cy})">`;
+          spec.polys.forEach((p) => {
+            svg += `<polygon points="${ptsStr(p)}" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round" />`;
+          });
+          svg += `</g>`;
+
+          const fgFill = at180 ? (spec.hasCenter ? '#0D9488' : '#DC2626') : '#4F46E5';
+          const fgStroke = at180 ? (spec.hasCenter ? '#0F766E' : '#B91C1C') : '#1D4ED8';
+          svg += `<g transform="translate(${cx}, ${cy}) rotate(${deg})">`;
+          spec.polys.forEach((p) => {
+            svg += `<polygon points="${ptsStr(p)}" fill="${fgFill}" fill-opacity="0.44" stroke="${fgStroke}" stroke-width="2.6" stroke-linejoin="round" />`;
+          });
+          svg += `</g>`;
+        }
+
+        svg += drawBrassPinSvg(cx, cy, 'O');
+
+        if (at180) {
+          const bg = spec.hasCenter ? '#0D9488' : '#DC2626';
+          const txt = spec.hasCenter ? '✓ CHỒNG KHÍT 100%!' : '✕ LỆCH NHAU!';
+          svg += `
+            <rect x="20" y="18" width="196" height="28" rx="14" fill="${bg}" />
+            <text x="118" y="36" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">${txt}</text>
+          `;
+        }
+
+        t2StageSvg.innerHTML = svg;
+        t2Conclusion.className = `callout ${spec.hasCenter ? 'is-teal' : 'is-rose'} tabular`;
+        t2Conclusion.innerHTML = spec.explain;
+      }
+
+      function runT2Spin180() {
+        stopAllTimers();
+        const target = t2.rotDeg >= 178 ? 0 : 180;
+        const startA = t2.rotDeg;
+        const t0 = performance.now();
+        const dur = 860;
+        function frame(now) {
+          const u = Math.min(1, (now - t0) / dur);
+          const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+          t2.rotDeg = startA + (target - startA) * ease;
+          renderT2();
+          if (u < 1) t2.spinRaf = requestAnimationFrame(frame);
+          else { t2.rotDeg = target; t2.spinRaf = null; renderT2(); }
+        }
+        t2.spinRaf = requestAnimationFrame(frame);
+      }
+
+      // Bind Tab 2 Events
+      document.querySelectorAll('.t2-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { stopAllTimers(); t2.sub = btn.dataset.sub; t2.rotDeg = 0; renderT2(); });
+      });
+      document.querySelectorAll('#t2PolyBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { stopAllTimers(); t2.polyKey = btn.dataset.sh; t2.offPin = false; t2.rotDeg = 0; renderT2(); });
+      });
+      document.getElementById('t2DiagChk').addEventListener('change', (e) => { t2.showDiags = e.target.checked; renderT2(); });
+      document.getElementById('t2OffPinChk').addEventListener('change', (e) => { stopAllTimers(); t2.offPin = e.target.checked; renderT2(); });
+      document.getElementById('t2RotSlider').addEventListener('input', (e) => { stopAllTimers(); t2.rotDeg = Number(e.target.value); renderT2(); });
+      document.getElementById('t2SpinBtn').addEventListener('click', runT2Spin180);
+      document.getElementById('t2Reset0Btn').addEventListener('click', () => { stopAllTimers(); t2.rotDeg = 0; renderT2(); });
+
+      document.querySelectorAll('#t2ChallengeBtns .pill, #t2B56Btns .pill, #t2B511Btns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { stopAllTimers(); t2.quizKey = btn.dataset.q; t2.rotDeg = 0; renderT2(); });
+      });
+      document.getElementById('t2QuizSpinBtn').addEventListener('click', runT2Spin180);
+
+      /* =====================================================================
+         4. TAB 3: GẤP CẮT & VẼ THÊM HÌNH CÓ TÂM ĐỐI XỨNG (TH1–2, LT2, BÀI 5.9)
+         ===================================================================== */
+      const FOLD_CUT_SPECS = {
+        flower: {
+          title: 'Thực hành 1 (Hình 5.8, tr. 105): Gấp giấy 2 lần cắt bông hoa bốn cánh',
+          steps: [
+            'Bước 1: Chuẩn bị tờ giấy hình vuông cạnh 4 cm với hai đường gấp ngang và dọc.',
+            'Bước 2: Gấp đôi tờ giấy theo chiều ngang, rồi gấp đôi tiếp theo chiều dọc tạo ô vuông 1/4 có góc đỉnh O.',
+            'Bước 3: Vẽ đường cong cánh hoa nối hai cạnh góc vuông tại O và dùng kéo cắt theo nét vẽ.',
+            'Bước 4: Mở tờ giấy ra, ta được bông hoa bốn cánh nhận đỉnh O làm tâm đối xứng!'
+          ],
+          quadCurve: 'M 0 -106 C 34 -106, 44 -48, 22 -22 C 48 -44, 106 -34, 106 0 L 0 0 Z',
+          fullCurves: [0, 90, 180, 270],
+          note: '<strong>Thực hành 1 (Hình 5.8, tr. 105):</strong> Bông hoa bốn cánh mở ra vừa có <strong>4 trục đối xứng</strong>, vừa có <strong>tâm đối xứng O</strong>!'
+        },
+        clover: {
+          title: 'Thực hành 2 (Hình 5.9, tr. 105): Gấp giấy 2 lần cắt hình cỏ bốn lá',
+          steps: [
+            'Bước 1: Chuẩn bị tờ giấy hình vuông cạnh 4 cm.',
+            'Bước 2: Gấp đôi tờ giấy 2 lần liên tiếp tạo ô vuông góc O (4 lớp giấy chồng khít).',
+            'Bước 3: Vẽ nét cắt hình lá kép chéo góc O và dùng kéo cắt theo đường vẽ.',
+            'Bước 4: Mở tờ giấy ra, ta được hình cỏ bốn lá có tâm đối xứng O!'
+          ],
+          quadCurve: 'M 0 -30 C 12 -98, 62 -114, 76 -76 C 114 -62, 98 -12, 30 0 L 0 0 Z',
+          fullCurves: [0, 90, 180, 270],
+          note: '<strong>Thực hành 2 (Hình 5.9, tr. 105):</strong> Bấm <strong>"▶ Quay 180° kiểm chứng tâm O"</strong> để thấy cỏ bốn lá chồng khít hoàn toàn khi quay nửa vòng!'
+        }
+      };
+
+      const GRID_TASKS = {
+        lt2a: {
+          title: 'Luyện tập 2a (SGK tr. 106): Vẽ thêm để nhận điểm O làm tâm đối xứng',
+          givenPts: [{ x: 0, y: 0 }, { x: -2, y: 0 }, { x: -2, y: -1 }, { x: -3, y: -1 }, { x: -3, y: -3 }, { x: 0, y: -3 }],
+          activeVerts: [1, 2, 3, 4, 5],
+          note: '<strong>Luyện tập 2a (tr. 106):</strong> Với mỗi đỉnh P của nửa hình đã cho, lấy đối xứng qua O (<strong>P\' = (−x, −y)</strong>) rồi nối liền tạo thành hình hoàn chỉnh nhận O làm tâm đối xứng!'
+        },
+        lt2b: {
+          title: 'Luyện tập 2b (SGK tr. 106): Vẽ thêm để nhận điểm O làm tâm đối xứng',
+          givenPts: [{ x: -3, y: 0 }, { x: -3, y: -2 }, { x: -1, y: -2 }, { x: -1, y: -3 }, { x: 2, y: -3 }, { x: 2, y: 0 }],
+          activeVerts: [0, 1, 2, 3, 4, 5],
+          note: '<strong>Luyện tập 2b (tr. 106):</strong> Quay nửa vòng (180°) toàn bộ nửa hình phía trên quanh tâm O sang phía dưới ta được hình có tâm đối xứng O!'
+        },
+        b59a: {
+          title: 'Bài 5.9a (SGK tr. 107): Vẽ thêm để nhận điểm O làm tâm đối xứng',
+          givenPts: [{ x: 0, y: -3 }, { x: -2, y: -1 }, { x: -1, y: -1 }, { x: -1, y: 2 }, { x: 0, y: 2 }],
+          activeVerts: [0, 1, 2, 3, 4],
+          note: '<strong>Bài 5.9a (tr. 107):</strong> Mỗi điểm P ở nửa bên trái được lấy đối xứng qua O sang nửa bên phải sao cho O là trung điểm đoạn PP\'.'
+        },
+        b59b: {
+          title: 'Bài 5.9b (SGK tr. 107): Vẽ thêm để nhận điểm O làm tâm đối xứng',
+          givenPts: [
+            { x: 0, y: -3 }, { x: -2, y: -3 }, { x: -2, y: -1 }, { x: -4, y: -1 },
+            { x: -4, y: 1 }, { x: -2, y: 1 }, { x: -2, y: 3 }, { x: 0, y: 3 }
+          ],
+          activeVerts: [1, 2, 3, 4, 5, 6],
+          note: '<strong>Bài 5.9b (tr. 107):</strong> Đã hoàn thiện hình đa giác đối xứng tâm O trên lưới ô vuông 10×10!'
+        }
+      };
+
+      const t3 = {
+        sub: 'fold',          // 'fold' | 'draw'
+        foldPreset: 'flower', // 'flower' | 'clover'
+        foldStep: 4,          // 1..4
+        verifyDeg: 0,
+        verifyRaf: null,
+        // 3B
+        gridTask: 'lt2a',
+        revealedVerts: new Set(),
+        selectedVertIdx: null,
+        buildTimer: null
+      };
+
+      const t3HeroTitle = document.getElementById('t3HeroTitle');
+      const t3HeroBadge = document.getElementById('t3HeroBadge');
+      const t3StageSvg = document.getElementById('t3StageSvg');
+      const t3Conclusion = document.getElementById('t3Conclusion');
+
+      function renderT3() {
+        document.querySelectorAll('.t3-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t3.sub));
+        document.getElementById('t3CtrlFold').classList.toggle('hidden', t3.sub !== 'fold');
+        document.getElementById('t3CtrlDraw').classList.toggle('hidden', t3.sub !== 'draw');
+
+        if (t3.sub === 'fold') renderT3Fold();
+        else renderT3Draw();
+      }
+
+      function renderT3Fold() {
+        const spec = FOLD_CUT_SPECS[t3.foldPreset];
+        const s = t3.foldStep;
+
+        document.querySelectorAll('#t3FoldPresetGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.fp === t3.foldPreset));
+        document.getElementById('t3FoldNextBtn').disabled = s >= 4;
+        document.getElementById('t3Verify180Btn').disabled = s < 4;
+
+        const host = document.getElementById('t3FoldStepList');
+        host.innerHTML = '';
+        spec.steps.forEach((txt, idx) => {
+          const n = idx + 1;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-card-btn' + (n === s ? ' active' : (n < s ? ' done' : ''));
+          btn.innerHTML = `<span class="step-num-dot">${n}</span><span>${txt}</span>`;
+          btn.addEventListener('click', () => { stopAllTimers(); t3.foldStep = n; t3.verifyDeg = 0; renderT3Fold(); });
+          host.appendChild(btn);
+        });
+
+        t3HeroTitle.textContent = spec.title;
+        t3HeroBadge.className = `hero-pill ${s === 4 ? 'hp-teal' : 'hp-cobalt'}`;
+        t3HeroBadge.textContent = s === 4 ? 'Bước 4 / 4 · Tâm đối xứng O' : `Bước ${s} / 4`;
+
+        const cx = 430, cy = 186;
+        const half = 122;
+
+        let svg = `<rect x="4" y="4" width="852" height="357" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        if (s === 1) {
+          svg += `
+            <rect x="${cx - half}" y="${cy - half}" width="${half * 2}" height="${half * 2}" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.4" />
+            <line x1="${cx}" y1="${cy - half - 14}" x2="${cx}" y2="${cy + half + 14}" stroke="#D97706" stroke-width="2.2" stroke-dasharray="6 4" />
+            <line x1="${cx - half - 14}" y1="${cy}" x2="${cx + half + 14}" y2="${cy}" stroke="#D97706" stroke-width="2.2" stroke-dasharray="6 4" />
+            <text x="${cx}" y="${cy - half - 20}" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800" font-family="Inter, sans-serif">Tờ giấy vuông 4 cm × 4 cm (2 đường nếp gấp vuông góc)</text>
+          `;
+        } else if (s === 2 || s === 3) {
+          const ox = cx - half / 2;
+          const oy = cy + half / 2;
+          svg += `
+            <rect x="${ox - half}" y="${oy - half * 2}" width="${half * 2}" height="${half * 2}" rx="6" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4" />
+            <rect x="${ox}" y="${oy - half}" width="${half}" height="${half}" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.4" />
+            <polyline points="${ox},${oy - 16} ${ox + 16},${oy - 16} ${ox + 16},${oy}" fill="none" stroke="#0D9488" stroke-width="2" />
+            ${drawBrassPinSvg(ox, oy, 'O')}
+          `;
+          if (s === 3) {
+            svg += `
+              <g transform="translate(${ox}, ${oy})">
+                <path d="${spec.quadCurve}" fill="#0D9488" fill-opacity="0.35" stroke="#DC2626" stroke-width="2.8" stroke-dasharray="6 4" />
+              </g>
+              ${drawScissorsSvg(ox + 68, oy - 68, -45)}
+            `;
+          }
+        } else {
+          const rot = Math.round(t3.verifyDeg);
+          svg += `
+            <rect x="${cx - half}" y="${cy - half}" width="${half * 2}" height="${half * 2}" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4" />
+            <g transform="translate(${cx}, ${cy})" opacity="0.35">
+              ${spec.fullCurves.map((deg) => `<path d="${spec.quadCurve}" transform="rotate(${deg})" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />`).join('')}
+            </g>
+            <g transform="translate(${cx}, ${cy}) rotate(${rot})">
+              ${spec.fullCurves.map((deg) => `<path d="${spec.quadCurve}" transform="rotate(${deg})" fill="#0D9488" fill-opacity="0.82" stroke="#0F766E" stroke-width="2.2" />`).join('')}
+            </g>
+            <line x1="${cx}" y1="${cy - half - 10}" x2="${cx}" y2="${cy + half + 10}" stroke="#D97706" stroke-width="1.6" stroke-dasharray="5 4" />
+            <line x1="${cx - half - 10}" y1="${cy}" x2="${cx + half + 10}" y2="${cy}" stroke="#D97706" stroke-width="1.6" stroke-dasharray="5 4" />
+            ${drawBrassPinSvg(cx, cy, 'O')}
+          `;
+          if (rot >= 176) {
+            svg += `
+              <rect x="20" y="18" width="234" height="28" rx="14" fill="#0D9488" />
+              <text x="137" y="36" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">✓ Quay 180° chồng khít 100%!</text>
+            `;
+          }
+        }
+
+        t3StageSvg.innerHTML = svg;
+        t3Conclusion.className = 'callout is-teal tabular';
+        t3Conclusion.innerHTML = spec.note;
+      }
+
+      /* Sub-mode 3B: Complete Centrally Symmetric Shape on 10×10 Unit Grid */
+      function initT3GridTask(taskKey) {
+        stopAllTimers();
+        t3.gridTask = taskKey;
+        t3.revealedVerts.clear();
+        t3.selectedVertIdx = null;
+        renderT3Draw();
+      }
+
+      function renderT3Draw() {
+        const task = GRID_TASKS[t3.gridTask];
+        const totalNeed = task.activeVerts.length;
+        const doneCount = t3.revealedVerts.size;
+        const allDone = doneCount === totalNeed;
+
+        document.querySelectorAll('#t3GridTaskBtns .pill').forEach((p) => p.classList.toggle('active', p.dataset.gt === t3.gridTask));
+        document.getElementById('t3VertProgressPill').textContent = `${doneCount} / ${totalNeed}`;
+        document.getElementById('t3StepRayBtn').disabled = allDone;
+
+        t3HeroTitle.textContent = task.title;
+        t3HeroBadge.className = `hero-pill ${allDone ? 'hp-teal' : 'hp-indigo'}`;
+        t3HeroBadge.textContent = allDone ? '★ Đã hoàn thành hình đối xứng tâm O!' : `Đã dựng ${doneCount}/${totalNeed} điểm đối xứng`;
+
+        const cx = 430, cy = 186;
+        const cell = 31; // 10×10 grid = 310×310 px
+        const cols = 10, rows = 10;
+        const gx0 = cx - (cols / 2) * cell;
+        const gy0 = cy - (rows / 2) * cell;
+        const toPx = (pt) => ({ x: cx + pt.x * cell, y: cy + pt.y * cell });
+
+        let svg = `<rect x="4" y="4" width="852" height="357" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        // 10×10 Unit Grid Lines
+        for (let r = 0; r <= rows; r++) {
+          svg += `<line x1="${gx0}" y1="${gy0 + r * cell}" x2="${gx0 + cols * cell}" y2="${gy0 + r * cell}" stroke="#CBD5E1" stroke-width="1.1" />`;
+        }
+        for (let c = 0; c <= cols; c++) {
+          svg += `<line x1="${gx0 + c * cell}" y1="${gy0}" x2="${gx0 + c * cell}" y2="${gy0 + rows * cell}" stroke="#CBD5E1" stroke-width="1.1" />`;
+        }
+
+        // Given Half-Shape Polygon
+        const givenStage = task.givenPts.map(toPx);
+        svg += `<polygon points="${ptsStr(givenStage)}" fill="#DBEAFE" fill-opacity="0.82" stroke="#1D4ED8" stroke-width="2.8" stroke-linejoin="round" />`;
+
+        // Symmetric Reflected Half-Shape (when all vertices are revealed!)
+        const symGridPts = task.givenPts.map((p) => ({ x: -p.x, y: -p.y }));
+        const symStage = symGridPts.map(toPx);
+        if (allDone) {
+          svg += `<polygon points="${ptsStr(symStage)}" fill="#CCFBF1" fill-opacity="0.82" stroke="#0D9488" stroke-width="2.8" stroke-linejoin="round" />`;
+        }
+
+        // Draw dashed point-reflection construction rays P -- O -- P' for revealed vertices
+        task.activeVerts.forEach((vIdx) => {
+          if (!t3.revealedVerts.has(vIdx)) return;
+          const p1 = givenStage[vIdx];
+          const p2 = symStage[vIdx];
+          const isSel = t3.selectedVertIdx === vIdx;
+          svg += `
+            <line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${isSel ? '#D97706' : '#4F46E5'}" stroke-width="${isSel ? 2.4 : 1.6}" stroke-dasharray="5 3" />
+            <circle cx="${p2.x.toFixed(1)}" cy="${p2.y.toFixed(1)}" r="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.8" />
+          `;
+        });
+
+        // Draw partial connecting polyline for revealed symmetric vertices
+        if (!allDone && t3.revealedVerts.size >= 2) {
+          const orderedSym = task.givenPts
+            .map((p, idx) => ({ pt: symStage[idx], vis: t3.revealedVerts.has(idx) || (p.x === 0 && p.y === 0) }))
+            .filter((item) => item.vis)
+            .map((item) => item.pt);
+          if (orderedSym.length >= 2) {
+            svg += `<polyline points="${ptsStr(orderedSym)}" fill="none" stroke="#0D9488" stroke-width="2.6" stroke-linejoin="round" />`;
+          }
+        }
+
+        // Clickable Vertex Handles on Given Half-Shape
+        task.activeVerts.forEach((vIdx) => {
+          const p = givenStage[vIdx];
+          const done = t3.revealedVerts.has(vIdx);
+          svg += `
+            <g class="t3-grid-vert" data-vidx="${vIdx}" style="cursor:pointer;">
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="15" fill="transparent" />
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="${done ? '#0D9488' : '#1D4ED8'}" stroke="#FFFFFF" stroke-width="2" />
+            </g>
+          `;
+        });
+
+        // Pinned Center O
+        svg += drawBrassPinSvg(cx, cy, 'O');
+
+        t3StageSvg.innerHTML = svg;
+        t3StageSvg.querySelectorAll('.t3-grid-vert').forEach((g) => {
+          g.addEventListener('click', () => {
+            const vIdx = Number(g.dataset.vidx);
+            t3.revealedVerts.add(vIdx);
+            t3.selectedVertIdx = vIdx;
+            renderT3Draw();
+          });
+        });
+
+        t3Conclusion.className = `callout ${allDone ? 'is-teal' : 'is-indigo'} tabular`;
+        t3Conclusion.innerHTML = allDone
+          ? task.note
+          : 'Bấm vào từng nút đỉnh màu xanh trên nửa hình ban đầu (hoặc bấm <strong>"+ Dựng 1 điểm đối xứng"</strong>) để lấy điểm đối xứng qua tâm <strong>O</strong>.';
+      }
+
+      // Bind Tab 3 Events
+      document.querySelectorAll('.t3-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { stopAllTimers(); t3.sub = btn.dataset.sub; renderT3(); });
+      });
+      document.querySelectorAll('#t3FoldPresetGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { stopAllTimers(); t3.foldPreset = btn.dataset.fp; t3.foldStep = 4; t3.verifyDeg = 0; renderT3Fold(); });
+      });
+      document.getElementById('t3FoldNextBtn').addEventListener('click', () => {
+        stopAllTimers(); if (t3.foldStep < 4) { t3.foldStep++; renderT3Fold(); }
+      });
+      document.getElementById('t3FoldResetBtn').addEventListener('click', () => {
+        stopAllTimers(); t3.foldStep = 1; t3.verifyDeg = 0; renderT3Fold();
+      });
+      document.getElementById('t3Verify180Btn').addEventListener('click', () => {
+        stopAllTimers();
+        const target = t3.verifyDeg >= 176 ? 0 : 180;
+        const startA = t3.verifyDeg;
+        const t0 = performance.now();
+        function frame(now) {
+          const u = Math.min(1, (now - t0) / 820);
+          const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+          t3.verifyDeg = startA + (target - startA) * ease;
+          renderT3Fold();
+          if (u < 1) t3.verifyRaf = requestAnimationFrame(frame);
+          else { t3.verifyDeg = target; t3.verifyRaf = null; renderT3Fold(); }
+        }
+        t3.verifyRaf = requestAnimationFrame(frame);
+      });
+
+      document.querySelectorAll('#t3GridTaskBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => initT3GridTask(btn.dataset.gt));
+      });
+      document.getElementById('t3StepRayBtn').addEventListener('click', () => {
+        stopAllTimers();
+        const task = GRID_TASKS[t3.gridTask];
+        const nextV = task.activeVerts.find((v) => !t3.revealedVerts.has(v));
+        if (nextV !== undefined) {
+          t3.revealedVerts.add(nextV);
+          t3.selectedVertIdx = nextV;
+          renderT3Draw();
+        }
+      });
+      document.getElementById('t3AutoBuildBtn').addEventListener('click', () => {
+        stopAllTimers();
+        const task = GRID_TASKS[t3.gridTask];
+        t3.revealedVerts.clear();
+        let i = 0;
+        t3.buildTimer = setInterval(() => {
+          if (i >= task.activeVerts.length) {
+            stopAllTimers();
+            t3.selectedVertIdx = null;
+            renderT3Draw();
+            emitCoreEvent('tab3_grid_complete', { task: t3.gridTask });
+            return;
+          }
+          const v = task.activeVerts[i++];
+          t3.revealedVerts.add(v);
+          t3.selectedVertIdx = v;
+          renderT3Draw();
+        }, 380);
+      });
+      document.getElementById('t3ClearRaysBtn').addEventListener('click', () => initT3GridTask(t3.gridTask));
+
+      /* =====================================================================
+         5. HPEDU CORE PUBLIC API & INITIALIZATION
+         ===================================================================== */
+      function resetAllModules() {
+        stopAllTimers();
+
+        t1.sub = 'concept'; t1.conceptKey = 'pin2'; t1.lt1Key = 'SEG'; t1.rotDeg = 0;
+        renderT1();
+
+        t2.sub = 'poly'; t2.polyKey = 'para'; t2.quizKey = 'ch_star6';
+        t2.showDiags = true; t2.offPin = false; t2.rotDeg = 0;
+        renderT2();
+
+        t3.sub = 'fold'; t3.foldPreset = 'flower'; t3.foldStep = 4; t3.verifyDeg = 0;
+        initT3GridTask('lt2a');
+        renderT3();
+
+        switchTab('tab1');
+        emitCoreEvent('reset_all', {});
+      }
+
+      document.getElementById('globalResetBtn').addEventListener('click', resetAllModules);
+
+      window.HPEduSimAPI = {
+        getInfo() {
+          return {
+            brand: 'HPEduVerse',
+            branch: 'HPEdu Learn',
+            module: 'MathLab',
+            grade: 6,
+            book: 'Kết nối tri thức với cuộc sống (Tập 1)',
+            lesson: 'toan-06-kntt-b22-s01',
+            filename: FILENAME,
+            title: 'Bài 22: Hình có tâm đối xứng',
+            tabs: TAB_IDS,
+            currentTab
+          };
+        },
+        setTab(tabId) {
+          switchTab(tabId);
+        },
+        reset() {
+          resetAllModules();
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderT1();
+          renderT2();
+          initT3GridTask('lt2a');
+          renderT3();
+        } catch (err) {
+          console.error('MathLab Bai 22 init error:', err);
+        }
+      });
+    })();
+  </script>
+<script src="../../../js/ve-trang-chu.js" data-home="../../../index.html" data-pos="bl" defer></script>
+</body>
+</html>

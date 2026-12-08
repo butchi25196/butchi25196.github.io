@@ -1,0 +1,3117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse · MathLab — Toán 6 · Bài 14: Phép cộng và phép trừ số nguyên</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STRICT BRAND NAV vs. MATHLAB SUBJECT PALETTE
+       100% Offline-First · Full-Viewport 100vw × 100dvh · Zero External CDNs
+       ========================================================================= */
+    :root {
+      /* --- EXCLUSIVE TOP NAVIGATION BRAND TOKENS (NEVER USED OUTSIDE .hpedu-nav) --- */
+      --nav-navy: #0B2B4D;
+      --nav-coral: #FF6036;
+      --nav-white: #FFFFFF;
+      --nav-muted: #CBD5E1;
+
+      /* --- MATHLAB WORKSPACE & SUBJECT PALETTE --- */
+      --bg-canvas: #F4F7FB;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+
+      /* Positive / Primary Math — Royal Cobalt */
+      --cobalt: #1D4ED8;
+      --cobalt-hover: #1E40AF;
+      --cobalt-soft: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+
+      /* Negative / Opposite — Rose */
+      --rose: #DC2626;
+      --rose-dark: #B91C1C;
+      --rose-soft: #FEF2F2;
+      --rose-border: #FECACA;
+
+      /* Result / Zero-Pair / Correct — Emerald Teal */
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      /* Secondary / Transform — Indigo */
+      --indigo: #4F46E5;
+      --indigo-dark: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      /* Highlight / Caution / Zero — Amber */
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --slate-soft: #F1F5F9;
+
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      /* 24px × 24px crisp math graph paper via inline SVG pattern */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%23E6EDF6' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 24px 24px;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 960px) {
+      html, body {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    button, input { font-family: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       2. TOP NAVIGATION BAR (54px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= */
+    .hpedu-nav {
+      flex-shrink: 0;
+      height: 54px;
+      background-color: var(--nav-navy);
+      color: var(--nav-white);
+      border-bottom: 1px solid #071E38;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 50;
+    }
+
+    .hpedu-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    /* Locked White Badge (36×36, radius 8px, padding 3px) with HP_Symbol_Navy_Coral */
+    .hpedu-logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background-color: var(--nav-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-wordmark {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+      flex-shrink: 0;
+    }
+    .hpedu-wordmark .wm-coral { color: var(--nav-coral); }
+    .hpedu-wordmark .wm-white { color: var(--nav-white); }
+
+    .hpedu-nav-sep {
+      width: 1px;
+      height: 18px;
+      background-color: rgba(203, 213, 225, 0.32);
+      flex-shrink: 0;
+    }
+
+    .hpedu-breadcrumb {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--nav-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hpedu-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hpedu-tabs::-webkit-scrollbar { display: none; }
+
+    .hpedu-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.81rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .hpedu-tab:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: var(--nav-white);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .hpedu-tab.active {
+      background-color: var(--nav-coral);
+      border-color: var(--nav-coral);
+      color: var(--nav-white);
+      font-weight: 700;
+    }
+
+    @media (max-width: 1080px) {
+      .hpedu-breadcrumb { max-width: 240px; }
+    }
+
+    @media (max-width: 959px) {
+      .hpedu-nav {
+        height: auto;
+        min-height: 54px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hpedu-tabs { width: 100%; }
+      .hpedu-tab { flex: 1 1 auto; padding: 8px 10px; font-size: 0.78rem; }
+      .hpedu-breadcrumb { font-size: 0.74rem; max-width: none; }
+    }
+
+    /* =========================================================================
+       3. FULL-VIEWPORT WORKSPACE (330px LEFT CONTROLS + 1fr RIGHT STAGE)
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+    }
+
+    .tab-panel {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 960px) {
+      .tab-panel {
+        grid-template-columns: 330px 1fr;
+        overflow: hidden;
+      }
+    }
+
+    .ctrl-pane {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 0;
+    }
+
+    .stage-pane {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 0;
+    }
+
+    @media (min-width: 960px) {
+      .ctrl-pane, .stage-pane {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #CBD5E1 transparent;
+      }
+    }
+
+    .sec-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 5px;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. SHARED FLAT MATHLAB CONTROLS (ZERO BRAND NAVY/CORAL)
+       ========================================================================= */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-group.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .seg-btn {
+      padding: 6px 5px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.13s ease, color 0.13s ease;
+    }
+    .seg-btn:hover:not(.active) { color: var(--cobalt); }
+    .seg-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+    }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-teal:hover:not(:disabled) { background-color: var(--teal-dark); }
+
+    .btn-indigo {
+      background-color: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+    .btn-indigo:hover:not(:disabled) { background-color: var(--indigo-dark); }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--cobalt-soft);
+      border-color: var(--cobalt);
+    }
+
+    .btn-ghost {
+      background-color: var(--slate-soft);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #E2E8F0;
+      color: var(--ink);
+    }
+
+    .btn-sm { padding: 5px 8px; font-size: 0.74rem; }
+
+    .pill {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+    .pill.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Parameter Control Box */
+    .param-box {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .param-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .val-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      min-width: 36px;
+      text-align: center;
+    }
+    .vp-pos  { background-color: var(--cobalt); }
+    .vp-neg  { background-color: var(--rose); }
+    .vp-zero { background-color: var(--amber); }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+
+    .stepper button {
+      width: 26px;
+      height: 24px;
+      border: none;
+      background-color: var(--slate-soft);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stepper button:hover:not(:disabled) {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .stepper .step-read {
+      min-width: 40px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      height: 6px;
+      margin: 0;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .toggle-row input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Tranh luận Box */
+    .debate-box {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--indigo-border);
+      background-color: var(--indigo-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--ink);
+    }
+
+    /* Hero Bar, Chambers & Callouts */
+    .hero-bar {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .hero-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .hp-teal   { background-color: var(--teal); color: #FFFFFF; }
+    .hp-cobalt { background-color: var(--cobalt); color: #FFFFFF; }
+    .hp-rose   { background-color: var(--rose); color: #FFFFFF; }
+    .hp-indigo { background-color: var(--indigo); color: #FFFFFF; }
+    .hp-amber  { background-color: var(--amber); color: #FFFFFF; }
+
+    .svg-chamber {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+
+    .svg-chamber.draggable { touch-action: none; }
+    .svg-chamber.grow-1 { flex: 1.15; min-height: 185px; }
+    .svg-chamber.grow-2 { flex: 0.95; min-height: 145px; }
+    .svg-chamber.full-h { flex: 1; min-height: 270px; }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    .drag-handle { cursor: grab; }
+    .drag-handle:active { cursor: grabbing; }
+
+    .rule-strip {
+      flex-shrink: 0;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--teal);
+      background-color: var(--teal-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 14px;
+      font-size: 0.82rem;
+    }
+    .rule-strip.is-cobalt { border-color: var(--cobalt-border); background-color: var(--cobalt-soft); }
+    .rule-strip.is-indigo { border-color: var(--indigo-border); background-color: var(--indigo-soft); }
+    .rule-strip.is-amber  { border-color: var(--amber-border); background-color: var(--amber-soft); }
+
+    .rule-eq {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+    .rule-strip.is-cobalt .rule-eq { color: var(--cobalt); }
+    .rule-strip.is-indigo .rule-eq { color: var(--indigo-dark); }
+    .rule-strip.is-amber  .rule-eq { color: var(--amber-dark); }
+
+    .anatomy-strip {
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border);
+      background-color: var(--bg-canvas);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .ana-chip {
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 800;
+    }
+    .ana-sign-pos { background-color: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-border); }
+    .ana-sign-neg { background-color: var(--rose-soft); color: var(--rose-dark); border: 1px solid var(--rose-border); }
+    .ana-nat      { background-color: var(--amber-soft); color: var(--amber-dark); border: 1px solid var(--amber-border); }
+
+    /* =========================================================================
+       5. TAB 2: MECHANICAL FLIP HINGE MACHINE & HĐ8 STAIRCASE TABLE
+       ========================================================================= */
+    .transform-panel {
+      flex-shrink: 0;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    @media (min-width: 780px) {
+      .transform-panel { grid-template-columns: 1.25fr 1fr; }
+    }
+
+    .mech-eq-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      perspective: 700px;
+    }
+
+    .mech-card {
+      min-width: 60px;
+      height: 54px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background-color: var(--surface);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.28rem;
+      font-weight: 800;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mech-card .mc-sub {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      opacity: 0.78;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .mech-card.mc-a-pos  { border-color: var(--cobalt); background-color: var(--cobalt-soft); color: var(--cobalt); }
+    .mech-card.mc-a-neg  { border-color: var(--rose);   background-color: var(--rose-soft);   color: var(--rose-dark); }
+    .mech-card.mc-a-zero { border-color: var(--amber);  background-color: var(--amber-soft);  color: var(--amber-dark); }
+
+    .mech-card.mc-op {
+      min-width: 48px;
+      border-color: var(--indigo);
+      background-color: var(--indigo-soft);
+      color: var(--indigo-dark);
+    }
+    .mech-card.mc-op.is-flipped {
+      border-color: var(--teal);
+      background-color: var(--teal);
+      color: #FFFFFF;
+      transform: rotateX(360deg);
+    }
+
+    .mech-card.mc-b {
+      border-color: var(--indigo);
+      background-color: var(--surface);
+      color: var(--indigo-dark);
+    }
+    .mech-card.mc-b.is-flipped {
+      border-color: var(--teal);
+      background-color: var(--teal-soft);
+      color: var(--teal-dark);
+      transform: rotateY(360deg);
+    }
+
+    .mech-card.mc-res {
+      border-color: var(--teal);
+      background-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    /* Mode B: HĐ8 Ladder Layout */
+    .ladder-split {
+      flex: 1;
+      min-height: 260px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 780px) {
+      .ladder-split { grid-template-columns: 310px 1fr; }
+    }
+
+    .ladder-table-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .ladder-row-btn {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.14s ease;
+    }
+    .ladder-row-btn:hover { border-color: var(--cobalt); background-color: var(--cobalt-soft); }
+    .ladder-row-btn.active {
+      border-color: var(--cobalt);
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .ladder-row-btn.is-locked {
+      opacity: 0.42;
+      border-style: dashed;
+    }
+    .ladder-res-tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .lr-pos  { background-color: var(--cobalt-soft); color: var(--cobalt); }
+    .lr-zero { background-color: var(--amber-soft); color: var(--amber-dark); }
+    .lr-neg  { background-color: var(--rose-soft); color: var(--rose-dark); }
+    .ladder-row-btn.active .ladder-res-tag {
+      background-color: #FFFFFF;
+      color: var(--cobalt);
+    }
+
+    /* =========================================================================
+       6. TAB 3: REAL-WORLD LABS & ANIMATIONS
+       ========================================================================= */
+    @keyframes waveShift {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-48px); }
+    }
+    .water-ripple-anim {
+      animation: waveShift 3.6s linear infinite;
+    }
+
+    @keyframes bubbleFloat {
+      0%   { transform: translateY(0px); opacity: 0.85; }
+      100% { transform: translateY(-28px); opacity: 0; }
+    }
+    .bubble-anim-1 { animation: bubbleFloat 1.8s ease-out infinite; }
+    .bubble-anim-2 { animation: bubbleFloat 2.3s ease-out 0.6s infinite; }
+
+    .solution-card {
+      flex-shrink: 0;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--teal);
+      background-color: var(--teal-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+    .solution-card .sol-eq {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    /* =========================================================================
+       7. MINIMAL FOOTER (28px) — NEUTRAL MATHLAB
+       ========================================================================= */
+    .hpedu-footer {
+      flex-shrink: 0;
+      height: 28px;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR (54px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= -->
+  <header class="hpedu-nav">
+    <div class="hpedu-brand">
+      <div class="hpedu-logo-badge" aria-hidden="true">
+        <!-- LOCKED OFFICIAL VECTOR LOGO: HP_Symbol_Navy_Coral -->
+        <svg viewBox="0 0 442 510" width="28" height="30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 102 108 L 28 151 L 28 386 L 221 497 L 414 386 L 414 148 L 366 120 L 336 138 L 380 163 L 380 366 L 221 458 L 62 366 L 62 170 L 130 130 Z" fill="#0B2B4D" />
+          <polygon points="225,18 358,95 225,171 92,95" fill="#0B2B4D" />
+          <path d="M 320 110 L 332 103 L 335 152 L 338 158 L 340 190 L 316 190 L 318 158 L 321 152 Z" fill="#0B2B4D" />
+          <polygon points="151,148 221,188 221,231 151,191" fill="#FF6036" />
+          <polygon points="223,188 294,148 294,191 223,231" fill="#0B2B4D" />
+          <polygon points="88,187 126,165 126,284 179,284 179,227 216,249 216,437 179,415 179,324 126,324 126,383 88,361" fill="#0B2B4D" />
+          <path fill-rule="evenodd" d="M 224 249 L 330 199 L 360 217 L 360 321 L 329 348 L 263 348 L 263 414 L 224 436 Z M 272 269 L 321 241 L 321 307 L 272 307 Z" fill="#FF6036" />
+        </svg>
+      </div>
+      <span class="hpedu-wordmark"><span class="wm-coral">HPEdu</span><span class="wm-white">Verse</span></span>
+      <span class="hpedu-nav-sep" aria-hidden="true"></span>
+      <span class="hpedu-breadcrumb">MathLab ▸ Toán 6 (KNTT) ▸ Bài 14: Phép cộng và phép trừ số nguyên</span>
+    </div>
+
+    <nav class="hpedu-tabs" role="tablist" aria-label="Các mô phỏng Bài 14">
+      <button type="button" role="tab" class="hpedu-tab active" data-tab="add" aria-selected="true">1. Cộng số nguyên</button>
+      <button type="button" role="tab" class="hpedu-tab" data-tab="sub" aria-selected="false">2. Phép trừ &amp; Số đối</button>
+      <button type="button" role="tab" class="hpedu-tab" data-tab="real" aria-selected="false">3. Ứng dụng thực tế</button>
+    </nav>
+  </header>
+
+  <!-- =========================================================================
+       FULL-VIEWPORT MAIN WORKSPACE (MATHLAB SUBJECT PALETTE ONLY)
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: CỘNG SỐ NGUYÊN (SGK TR. 62–64: H.3.8–H.3.16, HĐ1–4, VD1–2)
+         ======================================================================= -->
+    <section id="tab-add" class="tab-panel" role="tabpanel">
+      <!-- LEFT CONTROL PANEL -->
+      <aside class="ctrl-pane">
+        <!-- Slider + Stepper a -->
+        <div class="param-box">
+          <div class="param-top">
+            <span class="param-name">Số thứ nhất (a)</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="val-pill vp-neg tabular" id="t1APill">−3</span>
+              <div class="stepper tabular">
+                <button type="button" id="t1ADec" aria-label="Giảm a">−</button>
+                <button type="button" id="t1AInc" aria-label="Tăng a">+</button>
+              </div>
+            </div>
+          </div>
+          <input type="range" id="t1ASlider" min="-12" max="12" value="-3" />
+        </div>
+
+        <!-- Slider + Stepper b -->
+        <div class="param-box">
+          <div class="param-top">
+            <span class="param-name">Số thứ hai (b)</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="val-pill vp-neg tabular" id="t1BPill">−5</span>
+              <div class="stepper tabular">
+                <button type="button" id="t1BDec" aria-label="Giảm b">−</button>
+                <button type="button" id="t1BInc" aria-label="Tăng b">+</button>
+              </div>
+            </div>
+          </div>
+          <input type="range" id="t1BSlider" min="-12" max="12" value="-5" />
+        </div>
+
+        <!-- Quick SGK Presets -->
+        <div>
+          <p class="sec-label">Ví dụ chuẩn SGK (tr. 62–64)</p>
+          <div class="btn-row tabular" id="t1Presets">
+            <button type="button" class="pill active" data-a="-3" data-b="-5">Mẫu Sơn: (−3) + (−5)</button>
+            <button type="button" class="pill" data-a="-5" data-b="3">Paris (a): (−5) + 3</button>
+            <button type="button" class="pill" data-a="-5" data-b="8">Paris (b): (−5) + 8</button>
+            <button type="button" class="pill" data-a="-5" data-b="5">Số đối: (−5) + 5</button>
+            <button type="button" class="pill" data-a="9" data-b="-5">VD2: 9 + (−5)</button>
+            <button type="button" class="pill" data-a="-12" data-b="9">VD2: (−12) + 9</button>
+            <button type="button" class="pill" data-a="3" data-b="5">Dương: 3 + 5</button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="t1PlayBtn" style="flex:1;">▶ Chạy từng bước</button>
+          <button type="button" class="btn btn-outline btn-sm" id="t1SwapBtn">⇄ Đổi chỗ a ↔ b</button>
+        </div>
+
+        <label class="toggle-row">
+          <span>Hiện cặp triệt tiêu (+1 / −1)</span>
+          <input type="checkbox" id="t1ChipsChk" checked />
+        </label>
+
+        <label class="toggle-row">
+          <span>Phân tích Phần dấu / Phần số tự nhiên</span>
+          <input type="checkbox" id="t1AnatomyChk" />
+        </label>
+
+        <div class="divider"></div>
+
+        <!-- Tranh luận Box (SGK tr. 64) -->
+        <div class="debate-box tabular">
+          <div><strong>Tranh luận (SGK tr. 64):</strong> Tổng hai số nguyên khác dấu là số dương hay số âm?</div>
+          <div class="btn-row" id="t1DebateBtns">
+            <button type="button" class="pill" data-a="9" data-b="-5">Ra Dương (9+(−5))</button>
+            <button type="button" class="pill" data-a="-12" data-b="9">Ra Âm ((−12)+9)</button>
+            <button type="button" class="pill" data-a="-5" data-b="5">Bằng 0 ((−5)+5)</button>
+          </div>
+          <div style="font-size:0.72rem; color:var(--indigo-dark); font-weight:700;">
+            ⇒ Tùy thuộc số nào có phần số tự nhiên lớn hơn (có thể dương, âm hoặc bằng 0)!
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT VISUAL STAGE -->
+      <div class="stage-pane">
+        <!-- Hero Bar -->
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t1HeroTitle">Cộng hai số nguyên âm: (−3) + (−5) = −8</div>
+          <span class="hero-pill hp-teal" id="t1HeroBadge">Cùng dấu âm</span>
+        </div>
+
+        <!-- Top Chamber: Precision Interactive Number Line SVG -->
+        <div class="svg-chamber draggable grow-1">
+          <svg id="t1LineSvg" class="stage-svg" viewBox="0 0 860 220" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trục số minh họa phép cộng hai số nguyên"></svg>
+        </div>
+
+        <!-- Middle Chamber: Realistic Integer Chips Tray (+1 / -1) -->
+        <div class="svg-chamber grow-2" id="t1ChipsChamber">
+          <svg id="t1ChipsSvg" class="stage-svg" viewBox="0 0 860 158" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Khay thẻ tích điện cộng số nguyên"></svg>
+        </div>
+
+        <!-- Optional Anatomy Pill Strip (H.3.9) -->
+        <div id="t1AnatomyStrip" class="anatomy-strip tabular hidden"></div>
+
+        <!-- Bottom Formula & Rule Strip -->
+        <div class="rule-strip tabular" id="t1RuleStrip">
+          <div class="rule-eq" id="t1RuleEq"></div>
+          <div style="font-size:0.79rem; font-weight:600; color:var(--ink-secondary);" id="t1RuleText"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: PHÉP TRỪ & SỐ ĐỐI — a − b = a + (−b) (SGK TR. 65–66)
+         ======================================================================= -->
+    <section id="tab-sub" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROL PANEL -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ khám phá phép trừ</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 2">
+            <button type="button" class="seg-btn active t2-mode-btn" data-mode="machine">A. Cỗ máy đổi dấu</button>
+            <button type="button" class="seg-btn t2-mode-btn" data-mode="ladder">B. Bậc thang (HĐ8)</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- MODE A CONTROLS -->
+        <div id="t2CtrlMachine" style="display:flex; flex-direction:column; gap:9px;">
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Số bị trừ (a)</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="val-pill vp-pos tabular" id="t2APill">+5</span>
+                <div class="stepper tabular">
+                  <button type="button" id="t2ADec" aria-label="Giảm a">−</button>
+                  <button type="button" id="t2AInc" aria-label="Tăng a">+</button>
+                </div>
+              </div>
+            </div>
+            <input type="range" id="t2ASlider" min="-12" max="12" value="5" />
+          </div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Số trừ (b)</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="val-pill vp-neg tabular" id="t2BPill">−3</span>
+                <div class="stepper tabular">
+                  <button type="button" id="t2BDec" aria-label="Giảm b">−</button>
+                  <button type="button" id="t2BInc" aria-label="Tăng b">+</button>
+                </div>
+              </div>
+            </div>
+            <input type="range" id="t2BSlider" min="-12" max="12" value="-3" />
+          </div>
+
+          <div>
+            <p class="sec-label">Ví dụ chuẩn SGK (tr. 65–66)</p>
+            <div class="btn-row tabular" id="t2Presets">
+              <button type="button" class="pill active" data-a="5" data-b="-3">LT5a: 5 − (−3)</button>
+              <button type="button" class="pill" data-a="7" data-b="10">VD4a: 7 − 10</button>
+              <button type="button" class="pill" data-a="-7" data-b="8">LT5b: (−7) − 8</button>
+              <button type="button" class="pill" data-a="5" data-b="2">HĐ7: 5 − 2</button>
+              <button type="button" class="pill" data-a="9" data-b="-2">3.12a: 9 − (−2)</button>
+              <button type="button" class="pill" data-a="-6" data-b="-10">3.12d: (−6) − (−10)</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <button type="button" class="btn btn-indigo" id="t2FlipBtn">⇄ Chuyển phép trừ thành cộng số đối</button>
+          <button type="button" class="btn btn-primary" id="t2Anim3Btn">▶ Chạy hoạt ảnh 3 bước</button>
+
+          <div class="rule-strip is-amber tabular" style="padding:8px 10px; font-size:0.76rem;">
+            <div><strong>Quy tắc trừ (SGK tr. 65):</strong> Muốn trừ số nguyên <strong>a</strong> cho số nguyên <strong>b</strong>, ta cộng <strong>a</strong> với số đối của <strong>b</strong>: <strong>a − b = a + (−b)</strong>.</div>
+          </div>
+        </div>
+
+        <!-- MODE B CONTROLS: HĐ8 LADDER -->
+        <div id="t2CtrlLadder" class="hidden" style="display:flex; flex-direction:column; gap:9px;">
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Số cố định a (−3 → 6)</span>
+              <span class="val-pill vp-pos tabular" id="t2LadAPill">3</span>
+            </div>
+            <input type="range" id="t2LadASlider" min="-3" max="6" value="3" />
+          </div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Số dòng đang mở (1 → 5)</span>
+              <span class="val-pill vp-pos tabular" id="t2LadStepPill">5 / 5</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="t2LadNextBtn" style="flex:1;">Mở dòng tiếp →</button>
+              <button type="button" class="btn btn-teal btn-sm" id="t2LadAllBtn">Mở cả 5</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="t2LadResetBtn">↺</button>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span>Hiện cột chuyển a + (−b)</span>
+            <input type="checkbox" id="t2LadColChk" checked />
+          </label>
+
+          <div class="rule-strip is-indigo tabular" style="padding:8px 10px; font-size:0.76rem;">
+            <div><strong>HĐ8 (SGK tr. 65):</strong> Quan sát 3 dòng đầu rồi dự đoán kết quả 2 dòng cuối khi số trừ tăng dần qua mốc <strong>0</strong> sang miền âm!</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT VISUAL STAGE -->
+      <div class="stage-pane">
+        <!-- STAGE MODE A: MECHANICAL FLIP + NUMBER LINE -->
+        <div id="t2StageMachine" style="display:flex; flex-direction:column; gap:9px; flex:1; min-height:0;">
+          <div class="hero-bar tabular">
+            <div class="hero-title" id="t2HeroTitle">Phép trừ số nguyên: 5 − (−3) = 5 + 3 = 8</div>
+            <span class="hero-pill hp-teal" id="t2HeroBadge">Đã chuyển sang cộng số đối</span>
+          </div>
+
+          <!-- Mechanical Transformation Panel + Mini Mirror Axis -->
+          <div class="transform-panel tabular">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
+              <span class="sec-label" style="margin:0;" id="t2MechStepLabel">Cỗ máy đổi dấu: a − b ⟶ a + (−b)</span>
+              <div class="mech-eq-row" id="t2MechRow"></div>
+            </div>
+            <div>
+              <svg id="t2MirrorSvg" viewBox="0 0 360 96" width="100%" height="92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trục gương tìm số đối của b"></svg>
+            </div>
+          </div>
+
+          <!-- Main Interactive Number Line SVG -->
+          <div class="svg-chamber full-h">
+            <svg id="t2LineSvg" class="stage-svg" viewBox="0 0 860 230" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trục số minh họa phép trừ số nguyên"></svg>
+          </div>
+
+          <!-- Rule & Reverse Verification Strip -->
+          <div class="rule-strip tabular" id="t2RuleStrip">
+            <div class="rule-eq" id="t2RuleEq"></div>
+            <div style="font-size:0.79rem; font-weight:700; color:var(--cobalt);" id="t2VerifyTxt"></div>
+          </div>
+        </div>
+
+        <!-- STAGE MODE B: HĐ8 LADDER -->
+        <div id="t2StageLadder" class="hidden" style="display:flex; flex-direction:column; gap:9px; flex:1; min-height:0;">
+          <div class="hero-bar tabular">
+            <div class="hero-title" id="t2LadHero">Quy luật bậc thang (HĐ8, SGK tr. 65) — Xuất phát từ a = 3</div>
+            <span class="hero-pill hp-cobalt" id="t2LadBadge">Tăng số trừ +1 ⇒ lùi trái 1 đơn vị</span>
+          </div>
+
+          <div class="ladder-split">
+            <div class="ladder-table-card tabular" id="t2LadTable"></div>
+            <div class="svg-chamber" style="min-height:260px;">
+              <svg id="t2LadSvg" class="stage-svg" viewBox="0 0 540 310" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trục số bậc thang HĐ8"></svg>
+            </div>
+          </div>
+
+          <div class="rule-strip tabular" id="t2LadRuleStrip">
+            <div class="rule-eq" id="t2LadRuleEq"></div>
+            <div style="font-size:0.79rem; font-weight:600; color:var(--ink-secondary);">Bấm vào từng dòng trong bảng để làm nổi bật mũi tên tương ứng trên trục số.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: ỨNG DỤNG THỰC TẾ CHÂN THỰC (SGK TR. 62–66)
+         ======================================================================= -->
+    <section id="tab-real" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROL PANEL -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chọn phòng thí nghiệm thực tế SGK</p>
+          <div class="seg-group cols-3" role="group" aria-label="Chọn kịch bản thực tế">
+            <button type="button" class="seg-btn active t3-sc-btn" data-sc="ocean">🚢 Tàu ngầm</button>
+            <button type="button" class="seg-btn t3-sc-btn" data-sc="temp">🌡️ Nhiệt độ</button>
+            <button type="button" class="seg-btn t3-sc-btn" data-sc="boats">🚤 Hai ca nô</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SCENARIO 1 CONTROLS: OCEAN -->
+        <div id="t3CtrlOcean" style="display:flex; flex-direction:column; gap:9px;">
+          <div>
+            <p class="sec-label">Bài toán chuẩn SGK (tr. 63–64)</p>
+            <div class="btn-row tabular" id="t3OceanPresets">
+              <button type="button" class="pill active" data-preset="sub">VD1: Tàu ngầm (−135 + (−45))</button>
+              <button type="button" class="pill" data-preset="probe">VD2: Máy thăm dò (−946 + 55)</button>
+            </div>
+          </div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Độ cao ban đầu B (m)</span>
+              <span class="val-pill vp-neg tabular" id="t3H0Pill">−135 m</span>
+            </div>
+            <input type="range" id="t3H0Slider" min="-1000" max="-20" step="1" value="-135" />
+          </div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Thay đổi độ cao Δh (m)</span>
+              <span class="val-pill vp-neg tabular" id="t3DhPill">−45 m</span>
+            </div>
+            <input type="range" id="t3DhSlider" min="-200" max="200" step="1" value="-45" />
+            <div style="font-size:0.71rem; color:var(--ink-muted); font-weight:600;">Âm (−): lặn sâu thêm · Dương (+): nổi lên</div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="t3OceanPlayBtn" style="flex:1;">▶ Chạy di chuyển</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t3OceanResetBtn">↺ Đặt lại</button>
+          </div>
+        </div>
+
+        <!-- SCENARIO 2 CONTROLS: TEMPERATURE -->
+        <div id="t3CtrlTemp" class="hidden" style="display:flex; flex-direction:column; gap:9px;">
+          <div>
+            <p class="sec-label">Bài toán chuẩn SGK (tr. 62, 63, 66)</p>
+            <div class="btn-row tabular" id="t3TempPresets">
+              <button type="button" class="pill active" data-preset="plane">VD3: Máy bay (−48°C) &amp; Sân bay (27°C)</button>
+              <button type="button" class="pill" data-preset="mauson">Mở đầu: Mẫu Sơn (−3°C giảm 5°C)</button>
+              <button type="button" class="pill" data-preset="paris">Paris: (−5°C tăng 8°C)</button>
+            </div>
+          </div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name" id="t3T1Lbl">Nhiệt độ 1 (°C)</span>
+              <span class="val-pill vp-neg tabular" id="t3T1Pill">−48°C</span>
+            </div>
+            <input type="range" id="t3T1Slider" min="-60" max="45" value="-48" />
+          </div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name" id="t3T2Lbl">Nhiệt độ 2 (°C)</span>
+              <span class="val-pill vp-pos tabular" id="t3T2Pill">+27°C</span>
+            </div>
+            <input type="range" id="t3T2Slider" min="-60" max="45" value="27" />
+          </div>
+
+          <label class="toggle-row">
+            <span>Hiện thước đo chênh lệch qua mốc 0°C</span>
+            <input type="checkbox" id="t3CaliperChk" checked />
+          </label>
+        </div>
+
+        <!-- SCENARIO 3 CONTROLS: TWO BOATS (BÀI 3.13) -->
+        <div id="t3CtrlBoats" class="hidden" style="display:flex; flex-direction:column; gap:9px;">
+          <div>
+            <p class="sec-label">Bài 3.13 (SGK tr. 66): Hai ca nô từ C</p>
+            <div class="btn-row tabular" id="t3BoatPresets">
+              <button type="button" class="pill active" data-v1="11" data-v2="6">Câu a: Cùng chiều (+11, +6)</button>
+              <button type="button" class="pill" data-v1="11" data-v2="-6">Câu b: Ngược chiều (+11, −6)</button>
+            </div>
+          </div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Vận tốc ca nô 1 (v₁)</span>
+              <span class="val-pill vp-pos tabular" id="t3V1Pill">+11 km/h</span>
+            </div>
+            <input type="range" id="t3V1Slider" min="-15" max="15" value="11" />
+          </div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Vận tốc ca nô 2 (v₂)</span>
+              <span class="val-pill vp-pos tabular" id="t3V2Pill">+6 km/h</span>
+            </div>
+            <input type="range" id="t3V2Slider" min="-15" max="15" value="6" />
+          </div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Thời gian di chuyển t</span>
+              <span class="val-pill vp-pos tabular" id="t3TimePill">1,0 giờ</span>
+            </div>
+            <input type="range" id="t3TimeSlider" min="0" max="100" value="100" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="t3BoatPlayBtn" style="flex:1;">▶ Chạy 1 giờ</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t3BoatResetBtn">↺ Đặt lại</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT VISUAL STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t3HeroTitle">Vận dụng 1 (H.3.12, tr. 63): Tàu ngầm lặn xuống đáy biển</div>
+          <span class="hero-pill hp-teal" id="t3HeroBadge">Độ cao điểm A: −180 m</span>
+        </div>
+
+        <div class="svg-chamber full-h">
+          <svg id="t3SceneSvg" class="stage-svg" viewBox="0 0 860 390" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mô phỏng ứng dụng thực tế phép cộng và trừ số nguyên"></svg>
+        </div>
+
+        <div class="solution-card tabular" id="t3SolutionCard"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MINIMAL 28px FOOTER -->
+  <footer class="hpedu-footer">
+    HPEduVerse · MathLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT — 100% OFFLINE · HPEDU CORE INTEGRATION READY
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. CORE HELPERS & HPEDU CORE EVENT BRIDGE
+         ===================================================================== */
+      const LESSON_ID = 'toan-06-kntt-b14-s01';
+      const FILE_NAME = 'toan-06-kntt-b14-s01-phep-cong-va-phep-tru-so-nguyen.html';
+
+      function emitCoreEvent(action, detail) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'HPEDU_SIM_EVENT',
+              module: 'MathLab',
+              lesson: LESSON_ID,
+              payload: { action, ...detail }
+            }, '*');
+          }
+        } catch (_) {
+          /* Safe standalone offline fallback */
+        }
+      }
+
+      // Proper minus sign U+2212
+      function fmtN(n) {
+        const v = Math.trunc(Number(n) || 0);
+        if (v < 0) return `−${Math.abs(v)}`;
+        return String(v);
+      }
+
+      function fmtSigned(n) {
+        const v = Math.trunc(Number(n) || 0);
+        if (v > 0) return `+${v}`;
+        if (v < 0) return `−${Math.abs(v)}`;
+        return '0';
+      }
+
+      function fmtParen(n) {
+        const v = Math.trunc(Number(n) || 0);
+        return v < 0 ? `(−${Math.abs(v)})` : String(v);
+      }
+
+      function signPillClass(n) {
+        return n > 0 ? 'vp-pos' : (n < 0 ? 'vp-neg' : 'vp-zero');
+      }
+
+      function signColor(n) {
+        return n > 0 ? '#1D4ED8' : (n < 0 ? '#DC2626' : '#D97706');
+      }
+
+      function clientToSvg(svgEl, clientX, clientY) {
+        const pt = svgEl.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        const ctm = svgEl.getScreenCTM();
+        if (!ctm) return { x: 0, y: 0 };
+        return pt.matrixTransform(ctm.inverse());
+      }
+
+      /* =====================================================================
+         1. TOP NAVIGATION TABS & GLOBAL ANIMATION CLEANUP
+         ===================================================================== */
+      const TAB_IDS = ['add', 'sub', 'real'];
+      let currentTab = 'add';
+
+      function stopAllAnimations() {
+        stopT1Anim();
+        stopT2Anim();
+        stopT3Anim();
+      }
+
+      function switchTab(tabId) {
+        if (!TAB_IDS.includes(tabId)) return;
+        stopAllAnimations();
+        currentTab = tabId;
+        document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+          const on = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', String(on));
+        });
+        TAB_IDS.forEach((id) => {
+          const el = document.getElementById(`tab-${id}`);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+        emitCoreEvent('tab_change', { tabId });
+      }
+
+      document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* =====================================================================
+         2. TAB 1: CỘNG SỐ NGUYÊN (NUMBER LINE + ZERO-PAIR CHIPS TRAY)
+         ===================================================================== */
+      const t1 = {
+        a: -3,
+        b: -5,
+        showChips: true,
+        showAnatomy: false,
+        // Animation progress: step1T (0..1 arrow 0->a), step2T (0..1 arrow a->a+b), cancelT (0..1 zero-pair cancellation)
+        step1T: 1,
+        step2T: 1,
+        cancelT: 1,
+        animating: false,
+        rafId: null,
+        draggingA: false,
+        bounds: { min: -12, max: 12 }
+      };
+
+      const t1LineSvg = document.getElementById('t1LineSvg');
+      const t1ChipsSvg = document.getElementById('t1ChipsSvg');
+      const t1ChipsChamber = document.getElementById('t1ChipsChamber');
+      const t1AnatomyStrip = document.getElementById('t1AnatomyStrip');
+      const t1HeroTitle = document.getElementById('t1HeroTitle');
+      const t1HeroBadge = document.getElementById('t1HeroBadge');
+      const t1RuleStrip = document.getElementById('t1RuleStrip');
+      const t1RuleEq = document.getElementById('t1RuleEq');
+      const t1RuleText = document.getElementById('t1RuleText');
+      const t1PlayBtn = document.getElementById('t1PlayBtn');
+
+      function stopT1Anim() {
+        t1.animating = false;
+        if (t1.rafId) { cancelAnimationFrame(t1.rafId); t1.rafId = null; }
+        t1PlayBtn.textContent = '▶ Chạy từng bước';
+      }
+
+      function computeLineBounds(vals) {
+        const minV = Math.min(0, ...vals);
+        const maxV = Math.max(0, ...vals);
+        const lo = Math.min(-10, minV - 2);
+        const hi = Math.max(10, maxV + 2);
+        return { min: lo, max: hi };
+      }
+
+      function renderT1() {
+        const { a, b } = t1;
+        const sum = a + b;
+        t1.bounds = computeLineBounds([a, sum]);
+
+        // Sync Left Controls
+        const aPill = document.getElementById('t1APill');
+        const bPill = document.getElementById('t1BPill');
+        aPill.textContent = fmtSigned(a);
+        aPill.className = `val-pill ${signPillClass(a)} tabular`;
+        bPill.textContent = fmtSigned(b);
+        bPill.className = `val-pill ${signPillClass(b)} tabular`;
+        document.getElementById('t1ASlider').value = String(a);
+        document.getElementById('t1BSlider').value = String(b);
+        document.getElementById('t1ADec').disabled = a <= -12;
+        document.getElementById('t1AInc').disabled = a >= 12;
+        document.getElementById('t1BDec').disabled = b <= -12;
+        document.getElementById('t1BInc').disabled = b >= 12;
+
+        document.querySelectorAll('#t1Presets .pill, #t1DebateBtns .pill').forEach((p) => {
+          p.classList.toggle('active', Number(p.dataset.a) === a && Number(p.dataset.b) === b);
+        });
+
+        t1ChipsChamber.classList.toggle('hidden', !t1.showChips);
+
+        // Hero Bar
+        const expr = `${fmtParen(a)} + ${fmtParen(b)} = ${fmtN(sum)}`;
+        let caseTag = '';
+        let badgeCls = 'hp-teal';
+        if (a === 0 || b === 0) { caseTag = 'Cộng với số 0'; badgeCls = 'hp-amber'; }
+        else if (a + b === 0) { caseTag = 'Hai số đối nhau (= 0)'; badgeCls = 'hp-teal'; }
+        else if (a > 0 && b > 0) { caseTag = 'Cùng dấu dương'; badgeCls = 'hp-cobalt'; }
+        else if (a < 0 && b < 0) { caseTag = 'Cùng dấu âm'; badgeCls = 'hp-rose'; }
+        else { caseTag = 'Khác dấu'; badgeCls = 'hp-indigo'; }
+
+        t1HeroTitle.innerHTML = `Phép cộng: <span style="color:var(--cobalt);">${expr}</span>`;
+        t1HeroBadge.className = `hero-pill ${badgeCls}`;
+        t1HeroBadge.textContent = caseTag;
+
+        // Anatomy Strip (H.3.9)
+        if (t1.showAnatomy) {
+          t1AnatomyStrip.classList.remove('hidden');
+          const fmtAna = (val) => {
+            if (val === 0) return `<strong>0</strong> <span class="ana-chip ana-nat">Không dấu</span>`;
+            const sCls = val > 0 ? 'ana-sign-pos' : 'ana-sign-neg';
+            const sTxt = val > 0 ? '+' : '−';
+            return `<strong>${fmtN(val)}</strong> = <span class="ana-chip ${sCls}">Phần dấu: ${sTxt}</span> + <span class="ana-chip ana-nat">Phần số tự nhiên: ${Math.abs(val)}</span>`;
+          };
+          t1AnatomyStrip.innerHTML = `${fmtAna(a)} <span style="color:var(--border);">|</span> ${fmtAna(b)}`;
+        } else {
+          t1AnatomyStrip.classList.add('hidden');
+        }
+
+        // Render SVG Chambers
+        renderT1LineSvg();
+        if (t1.showChips) renderT1ChipsSvg();
+
+        // Bottom Rule Strip
+        const absA = Math.abs(a), absB = Math.abs(b);
+        if (a === 0 || b === 0) {
+          t1RuleStrip.className = 'rule-strip is-amber tabular';
+          t1RuleEq.textContent = `${fmtParen(a)} + ${fmtParen(b)} = ${fmtN(sum)}`;
+          t1RuleText.textContent = 'Chú ý: Mọi số nguyên cộng với 0 đều bằng chính nó (a + 0 = 0 + a = a).';
+        } else if (a + b === 0) {
+          t1RuleStrip.className = 'rule-strip tabular';
+          t1RuleEq.textContent = `${fmtParen(a)} + ${fmtParen(b)} = 0`;
+          t1RuleText.textContent = 'Quy tắc: Tổng của hai số nguyên đối nhau luôn bằng 0.';
+        } else if (a > 0 && b > 0) {
+          t1RuleStrip.className = 'rule-strip is-cobalt tabular';
+          t1RuleEq.textContent = `${a} + ${b} = ${sum}`;
+          t1RuleText.textContent = 'Cộng hai số nguyên dương tương tự cộng hai số tự nhiên (đi sang phải).';
+        } else if (a < 0 && b < 0) {
+          t1RuleStrip.className = 'rule-strip tabular';
+          t1RuleEq.textContent = `${fmtParen(a)} + ${fmtParen(b)} = −(${absA} + ${absB}) = ${fmtN(sum)}`;
+          t1RuleText.textContent = 'Quy tắc: Cộng phần số tự nhiên của hai số rồi đặt dấu "−" trước kết quả.';
+        } else {
+          const big = Math.max(absA, absB), small = Math.min(absA, absB);
+          const signStr = sum > 0 ? '' : '−';
+          t1RuleStrip.className = 'rule-strip is-indigo tabular';
+          t1RuleEq.textContent = `${fmtParen(a)} + ${fmtParen(b)} = ${signStr}(${big} − ${small}) = ${fmtN(sum)}  (vì ${big} > ${small})`;
+          t1RuleText.textContent = 'Quy tắc khác dấu: Lấy hiệu hai phần số tự nhiên, đặt dấu của số có phần số tự nhiên lớn hơn.';
+        }
+      }
+
+      function renderT1LineSvg() {
+        const { a, b, step1T, step2T, bounds } = t1;
+        const sum = a + b;
+        const xMin = 44, xMax = 816;
+        const yAxis = 152;
+        const vToX = (v) => xMin + ((v - bounds.min) / (bounds.max - bounds.min)) * (xMax - xMin);
+
+        const x0 = vToX(0);
+        const curA = a * step1T;
+        const xA = vToX(curA);
+        const xAFinal = vToX(a);
+        const curSum = a + b * step2T;
+        const xSum = vToX(curSum);
+        const span = bounds.max - bounds.min;
+        const lblStep = span > 26 ? 2 : 1;
+
+        let svg = `
+          <defs>
+            <linearGradient id="rulerBar1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F8FAFC" />
+              <stop offset="100%" stop-color="#E2E8F0" />
+            </linearGradient>
+            <marker id="arrCob1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8" />
+            </marker>
+            <marker id="arrRose1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
+            </marker>
+            <marker id="arrAxisR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+            </marker>
+          </defs>
+
+          <!-- Background Frame -->
+          <rect x="4" y="4" width="852" height="212" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+
+          <!-- Subtle Negative (Rose tint) & Positive (Cobalt tint) Zones -->
+          <rect x="12" y="12" width="${Math.max(0, x0 - 12).toFixed(1)}" height="196" rx="6" fill="#FEF2F2" fill-opacity="0.45" />
+          <rect x="${x0.toFixed(1)}" y="12" width="${Math.max(0, 848 - x0).toFixed(1)}" height="196" rx="6" fill="#EFF6FF" fill-opacity="0.45" />
+
+          <text x="22" y="28" fill="#DC2626" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">← Chiều âm (−)</text>
+          <text x="838" y="28" text-anchor="end" fill="#1D4ED8" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">Chiều dương (+) →</text>
+
+          <!-- Metallic Engineering Ruler Band -->
+          <rect x="24" y="${yAxis - 7}" width="812" height="14" rx="4" fill="url(#rulerBar1)" stroke="#94A3B8" stroke-width="1" />
+          <line x1="20" y1="${yAxis}" x2="836" y2="${yAxis}" stroke="#334155" stroke-width="2.4" marker-end="url(#arrAxisR)" />
+        `;
+
+        // Integer Ticks (clickable to set point a directly!)
+        for (let v = bounds.min; v <= bounds.max; v++) {
+          const tx = vToX(v);
+          const isZero = v === 0;
+          const isClickable = v >= -12 && v <= 12;
+          const showLbl = isZero || v === a || v === sum || (v % lblStep === 0);
+          svg += `
+            <g class="${isClickable ? 't1-tick-hit' : ''}" data-v="${v}" style="cursor:${isClickable ? 'pointer' : 'default'};">
+              ${isClickable ? `<rect x="${(tx - 10).toFixed(1)}" y="${yAxis - 14}" width="20" height="42" fill="transparent" />` : ''}
+              <line x1="${tx.toFixed(1)}" y1="${yAxis - (isZero ? 11 : 6)}" x2="${tx.toFixed(1)}" y2="${yAxis + (isZero ? 11 : 6)}" stroke="${isZero ? '#D97706' : '#475569'}" stroke-width="${isZero ? 2.8 : 1.3}" />
+              ${showLbl ? `<text x="${tx.toFixed(1)}" y="${yAxis + 25}" text-anchor="middle" fill="${isZero ? '#B45309' : (v === sum && step2T >= 0.98 ? '#0F766E' : '#475569')}" font-size="${isZero ? 12 : 10}" font-weight="${isZero || v === sum ? 800 : 700}" font-family="Inter, sans-serif">${fmtN(v)}</text>` : ''}
+            </g>
+          `;
+        }
+
+        // Origin O marker
+        svg += `
+          <circle cx="${x0.toFixed(1)}" cy="${yAxis}" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.8" />
+          <text x="${x0.toFixed(1)}" y="${yAxis + 42}" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">O</text>
+        `;
+
+        // Opposite-Numbers Symmetry Highlight when a + b === 0 and a !== 0
+        if (sum === 0 && a !== 0 && step2T >= 0.98) {
+          const xNeg = vToX(-Math.abs(a));
+          const xPos = vToX(Math.abs(a));
+          svg += `
+            <path d="M ${xNeg.toFixed(1)} ${yAxis + 30} Q ${((xNeg + x0) / 2).toFixed(1)} ${yAxis + 62} ${x0.toFixed(1)} ${yAxis + 30}" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="4 3" />
+            <path d="M ${x0.toFixed(1)} ${yAxis + 30} Q ${((x0 + xPos) / 2).toFixed(1)} ${yAxis + 62} ${xPos.toFixed(1)} ${yAxis + 30}" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="4 3" />
+            <rect x="${(x0 - 154).toFixed(1)}" y="191" width="308" height="20" rx="10" fill="#0D9488" />
+            <text x="${x0.toFixed(1)}" y="204.5" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">Hai số đối nhau — khoảng cách tới O bằng nhau (${Math.abs(a)} đv)</text>
+          `;
+        }
+
+        // STEP 1 ARROW: 0 -> a (y = 104)
+        const yArr1 = 106;
+        const colA = signColor(a);
+        const arrA = a > 0 ? 'url(#arrCob1)' : 'url(#arrRose1)';
+        if (step1T > 0.02) {
+          svg += `<line x1="${x0.toFixed(1)}" y1="${yArr1}" x2="${x0.toFixed(1)}" y2="${yAxis}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3" />`;
+          svg += `<line x1="${xA.toFixed(1)}" y1="${yArr1}" x2="${xA.toFixed(1)}" y2="${yAxis}" stroke="${colA}" stroke-width="1.4" stroke-dasharray="3 3" />`;
+          if (Math.abs(xA - x0) > 6) {
+            const xEnd1 = a > 0 ? xA - 3 : xA + 3;
+            svg += `<line x1="${x0.toFixed(1)}" y1="${yArr1}" x2="${xEnd1.toFixed(1)}" y2="${yArr1}" stroke="${colA}" stroke-width="3" marker-end="${arrA}" />`;
+          }
+          const xm1 = (x0 + xA) / 2;
+          svg += `
+            <rect x="${(xm1 - 28).toFixed(1)}" y="${yArr1 - 24}" width="56" height="20" rx="6" fill="${a > 0 ? '#EFF6FF' : (a < 0 ? '#FEF2F2' : '#FFFBEB')}" stroke="${colA}" stroke-width="1.4" />
+            <text x="${xm1.toFixed(1)}" y="${yArr1 - 10}" text-anchor="middle" fill="${colA}" font-size="11" font-weight="800" font-family="Inter, sans-serif">a = ${fmtSigned(a)}</text>
+          `;
+        }
+
+        // STEP 2 ARROW: a -> a + b (y = 60)
+        const yArr2 = 58;
+        const colB = signColor(b);
+        const arrB = b > 0 ? 'url(#arrCob1)' : 'url(#arrRose1)';
+        if (step2T > 0.02) {
+          svg += `<line x1="${xAFinal.toFixed(1)}" y1="${yArr2}" x2="${xAFinal.toFixed(1)}" y2="${yArr1}" stroke="${colB}" stroke-width="1.3" stroke-dasharray="3 3" />`;
+          svg += `<line x1="${xSum.toFixed(1)}" y1="${yArr2}" x2="${xSum.toFixed(1)}" y2="${yAxis}" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="3 3" />`;
+          if (Math.abs(xSum - xAFinal) > 6) {
+            const xEnd2 = b > 0 ? xSum - 3 : xSum + 3;
+            svg += `<line x1="${xAFinal.toFixed(1)}" y1="${yArr2}" x2="${xEnd2.toFixed(1)}" y2="${yArr2}" stroke="${colB}" stroke-width="3.2" marker-end="${arrB}" />`;
+          }
+          const xm2 = (xAFinal + xSum) / 2;
+          const bLbl = b === 0 ? '+ 0' : (b > 0 ? `+${b} (sang phải)` : `+(−${Math.abs(b)}) (sang trái)`);
+          const wB = bLbl.length * 6.4 + 14;
+          const clampedXm2 = Math.max(20 + wB / 2, Math.min(840 - wB / 2, xm2));
+          svg += `
+            <rect x="${(clampedXm2 - wB / 2).toFixed(1)}" y="${yArr2 - 26}" width="${wB.toFixed(1)}" height="21" rx="6" fill="${b > 0 ? '#EFF6FF' : (b < 0 ? '#FEF2F2' : '#FFFBEB')}" stroke="${colB}" stroke-width="1.4" />
+            <text x="${clampedXm2.toFixed(1)}" y="${yArr2 - 12}" text-anchor="middle" fill="${colB}" font-size="11" font-weight="800" font-family="Inter, sans-serif">${bLbl}</text>
+          `;
+        }
+
+        // Draggable Pin A at (xAFinal, yAxis)
+        if (step1T >= 0.98) {
+          svg += `
+            <g class="drag-handle" id="t1PinA">
+              <circle cx="${xAFinal.toFixed(1)}" cy="${yAxis}" r="18" fill="transparent" />
+              <circle cx="${xAFinal.toFixed(1)}" cy="${yAxis}" r="8" fill="${colA}" stroke="#FFFFFF" stroke-width="2.2" />
+              <text x="${xAFinal.toFixed(1)}" y="${yAxis - 13}" text-anchor="middle" fill="${colA}" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">A</text>
+            </g>
+          `;
+        }
+
+        // Glowing Emerald Teal Result Pin B = a + b
+        if (step2T >= 0.98) {
+          const xRes = vToX(sum);
+          const sameAsA = sum === a;
+          svg += `
+            <circle cx="${xRes.toFixed(1)}" cy="${yAxis}" r="15" fill="#0D9488" opacity="0.22" />
+            <circle cx="${xRes.toFixed(1)}" cy="${yAxis}" r="9" fill="#0D9488" stroke="#FFFFFF" stroke-width="2.4" />
+            <rect x="${Math.max(14, Math.min(766, xRes - 40)).toFixed(1)}" y="${sameAsA ? yAxis - 44 : yAxis - 36}" width="80" height="22" rx="11" fill="#0D9488" />
+            <text x="${Math.max(54, Math.min(806, xRes)).toFixed(1)}" y="${(sameAsA ? yAxis - 29.5 : yAxis - 21.5)}" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">B = ${fmtN(sum)}</text>
+          `;
+        }
+
+        t1LineSvg.innerHTML = svg;
+
+        // Bind drag on Pin A and clicks on ticks
+        const pinA = document.getElementById('t1PinA');
+        if (pinA) {
+          pinA.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            stopT1Anim();
+            t1.step1T = 1; t1.step2T = 1; t1.cancelT = 1;
+            t1.draggingA = true;
+            try { t1LineSvg.setPointerCapture(e.pointerId); } catch (_) {}
+          });
+        }
+        t1LineSvg.querySelectorAll('.t1-tick-hit').forEach((g) => {
+          g.addEventListener('click', () => {
+            stopT1Anim();
+            t1.a = Number(g.dataset.v);
+            t1.step1T = 1; t1.step2T = 1; t1.cancelT = 1;
+            renderT1();
+          });
+        });
+      }
+
+      t1LineSvg.addEventListener('pointermove', (e) => {
+        if (!t1.draggingA) return;
+        const pt = clientToSvg(t1LineSvg, e.clientX, e.clientY);
+        const frac = (pt.x - 44) / (816 - 44);
+        const val = Math.max(-12, Math.min(12, Math.round(t1.bounds.min + frac * (t1.bounds.max - t1.bounds.min))));
+        if (val !== t1.a) {
+          t1.a = val;
+          renderT1();
+        }
+      });
+
+      function stopT1Drag(e) {
+        if (!t1.draggingA) return;
+        t1.draggingA = false;
+        try { if (e && e.pointerId != null) t1LineSvg.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      t1LineSvg.addEventListener('pointerup', stopT1Drag);
+      t1LineSvg.addEventListener('pointercancel', stopT1Drag);
+
+      /* Metallic Bevelled Integer Disc (+1 Cobalt / -1 Rose) */
+      function chipDiscSvg(cx, cy, r, isPos, opacity) {
+        const op = opacity != null ? ` opacity="${opacity.toFixed(2)}"` : '';
+        const fill = isPos ? 'url(#discPos)' : 'url(#discNeg)';
+        const stroke = isPos ? '#1E3A8A' : '#991B1B';
+        const label = isPos ? '+1' : '−1';
+        return `
+          <g${op}>
+            <ellipse cx="${(cx + 1.2).toFixed(1)}" cy="${(cy + 2.4).toFixed(1)}" rx="${r}" ry="${(r * 0.92).toFixed(1)}" fill="rgba(15,23,42,0.18)" />
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.5" />
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r - 3.2).toFixed(1)}" fill="none" stroke="#FFFFFF" stroke-width="0.9" opacity="0.55" />
+            <text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="${r >= 13 ? 11 : 9.5}" font-weight="800" font-family="Inter, sans-serif">${label}</text>
+          </g>
+        `;
+      }
+
+      function renderT1ChipsSvg() {
+        const { a, b, cancelT } = t1;
+        const posCount = (a > 0 ? a : 0) + (b > 0 ? b : 0);
+        const negCount = (a < 0 ? -a : 0) + (b < 0 ? -b : 0);
+        const zeroPairs = Math.min(posCount, negCount);
+        const remPos = posCount - zeroPairs;
+        const remNeg = negCount - zeroPairs;
+
+        let svg = `
+          <defs>
+            <linearGradient id="trayWood" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F7F3EA" />
+              <stop offset="100%" stop-color="#EAE1D0" />
+            </linearGradient>
+            <radialGradient id="discPos" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#60A5FA" />
+              <stop offset="65%" stop-color="#2563EB" />
+              <stop offset="100%" stop-color="#1E40AF" />
+            </radialGradient>
+            <radialGradient id="discNeg" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#F87171" />
+              <stop offset="65%" stop-color="#DC2626" />
+              <stop offset="100%" stop-color="#991B1B" />
+            </radialGradient>
+          </defs>
+
+          <!-- Tactile Wooden Laboratory Tray -->
+          <rect x="4" y="4" width="852" height="150" rx="10" fill="url(#trayWood)" stroke="#CFC2AC" stroke-width="1.8" />
+          <rect x="14" y="12" width="832" height="134" rx="7" fill="#FFFFFF" fill-opacity="0.62" stroke="#DCD2C0" stroke-width="1.2" />
+          <text x="26" y="30" fill="#475569" font-size="11" font-weight="800" font-family="Inter, sans-serif">KHAY THẺ TÍCH ĐIỆN (+1 / −1) — TRỰC QUAN HÓA CẶP TRIỆT TIÊU</text>
+        `;
+
+        if (posCount === 0 && negCount === 0) {
+          svg += `<text x="430" y="92" text-anchor="middle" fill="#64748B" font-size="13" font-weight="700" font-family="Inter, sans-serif">Không có thẻ nào trong khay (0 + 0 = 0)</text>`;
+        } else if (zeroPairs === 0) {
+          // Same sign (all positive or all negative) — show two groups merging cleanly!
+          const isPos = posCount > 0;
+          const cntA = Math.abs(a);
+          const cntB = Math.abs(b);
+          const total = cntA + cntB;
+          const r = total > 18 ? 11.5 : 13.5;
+          const maxCols = Math.min(12, Math.max(cntA, cntB, total <= 12 ? total : Math.ceil(total / 2)));
+
+          if (cntA > 0 && cntB > 0) {
+            const gapBetween = 34 * (1 - cancelT * 0.72);
+            const singleRow = total <= 14;
+            if (singleRow) {
+              const step = r * 2 + 7;
+              const wA = cntA * step - 7;
+              const wB = cntB * step - 7;
+              const totW = wA + wB + gapBetween;
+              const xStart = 430 - totW / 2;
+              const cy = 82;
+
+              // Cluster A frame
+              svg += `<rect x="${(xStart - 7).toFixed(1)}" y="${cy - r - 9}" width="${(wA + 14).toFixed(1)}" height="${r * 2 + 18}" rx="8" fill="${isPos ? '#EFF6FF' : '#FEF2F2'}" stroke="${isPos ? '#93C5FD' : '#FCA5A5'}" stroke-width="1.3" stroke-dasharray="4 3" />`;
+              for (let i = 0; i < cntA; i++) svg += chipDiscSvg(xStart + i * step + r, cy, r, isPos, 1);
+
+              // Cluster B frame
+              const xBStart = xStart + wA + gapBetween;
+              svg += `<rect x="${(xBStart - 7).toFixed(1)}" y="${cy - r - 9}" width="${(wB + 14).toFixed(1)}" height="${r * 2 + 18}" rx="8" fill="${isPos ? '#EFF6FF' : '#FEF2F2'}" stroke="${isPos ? '#93C5FD' : '#FCA5A5'}" stroke-width="1.3" stroke-dasharray="4 3" />`;
+              for (let j = 0; j < cntB; j++) svg += chipDiscSvg(xBStart + j * step + r, cy, r, isPos, 1);
+            } else {
+              // Two tidy rows (up to 12 per row)
+              const step = r * 2 + 8;
+              const row1W = cntA * step - 8;
+              const row2W = cntB * step - 8;
+              const x1 = 430 - row1W / 2;
+              const x2 = 430 - row2W / 2;
+              for (let i = 0; i < cntA; i++) svg += chipDiscSvg(x1 + i * step + r, 62, r, isPos, 1);
+              for (let j = 0; j < cntB; j++) svg += chipDiscSvg(x2 + j * step + r, 102, r, isPos, 1);
+            }
+          } else {
+            // One of a or b is 0
+            const step = r * 2 + 8;
+            const totW = total * step - 8;
+            const x1 = 430 - totW / 2;
+            for (let i = 0; i < total; i++) svg += chipDiscSvg(x1 + i * step + r, 82, r, isPos, 1);
+          }
+
+          svg += `
+            <rect x="290" y="122" width="280" height="22" rx="11" fill="${isPos ? '#1D4ED8' : '#DC2626'}" />
+            <text x="430" y="136.5" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">Gộp cùng dấu: ${total} thẻ (${isPos ? '+1' : '−1'}) = ${fmtN(a + b)}</text>
+          `;
+        } else {
+          // OPPOSITE SIGNS — Zero-Pair Cancellation Chamber!
+          const remCount = remPos + remNeg;
+          const remIsPos = remPos > 0;
+          const leftBoxW = remCount > 0 ? 454 : 808;
+          const r = zeroPairs > 8 ? 11.5 : 13;
+
+          // Zero-pair capsules on left
+          const capW = r * 2 + 12;
+          const capGap = Math.min(12, Math.max(4, (leftBoxW - 36 - zeroPairs * capW) / Math.max(1, zeroPairs - 1)));
+          const totalCapsW = zeroPairs * capW + (zeroPairs - 1) * capGap;
+          const startCapX = 24 + (leftBoxW - totalCapsW) / 2;
+          const spreadY = (1 - cancelT) * 14;
+          const fadeOp = 1 - cancelT * 0.62;
+
+          svg += `
+            <rect x="24" y="38" width="${leftBoxW}" height="96" rx="9" fill="#F0FDFA" fill-opacity="0.72" stroke="#5EEAD4" stroke-width="1.3" />
+            <text x="${(24 + leftBoxW / 2).toFixed(1)}" y="128" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">${zeroPairs} cặp triệt tiêu (+1) + (−1) = 0</text>
+          `;
+
+          for (let i = 0; i < zeroPairs; i++) {
+            const cx = startCapX + i * (capW + capGap) + capW / 2;
+            const yTop = 65 - spreadY;
+            const yBot = 95 + spreadY;
+
+            // Emerald dashed capsule appearing as cancelT -> 1
+            if (cancelT > 0.25) {
+              svg += `
+                <rect x="${(cx - r - 3).toFixed(1)}" y="46" width="${(r * 2 + 6).toFixed(1)}" height="68" rx="${r + 3}" fill="#CCFBF1" fill-opacity="${(cancelT * 0.45).toFixed(2)}" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="3 2" />
+              `;
+            }
+            svg += chipDiscSvg(cx, yTop, r, true, fadeOp);
+            svg += chipDiscSvg(cx, yBot, r, false, fadeOp);
+            if (cancelT > 0.72) {
+              svg += `
+                <rect x="${(cx - 11).toFixed(1)}" y="73" width="22" height="14" rx="7" fill="#0D9488" />
+                <text x="${cx.toFixed(1)}" y="83" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800" font-family="Inter, sans-serif">=0</text>
+              `;
+            }
+          }
+
+          // Surviving Remaining Discs on Right (Vivid Highlight!)
+          if (remCount > 0) {
+            const rx0 = 492;
+            const rw = 344;
+            const remCol = remIsPos ? '#1D4ED8' : '#DC2626';
+            const remSoft = remIsPos ? '#EFF6FF' : '#FEF2F2';
+
+            svg += `
+              <rect x="${rx0}" y="38" width="${rw}" height="96" rx="9" fill="${remSoft}" stroke="${remCol}" stroke-width="2" />
+              <text x="${rx0 + rw / 2}" y="128" text-anchor="middle" fill="${remCol}" font-size="11" font-weight="800" font-family="Inter, sans-serif">Còn lại: ${remCount} thẻ (${remIsPos ? '+1' : '−1'}) ⇒ Kết quả = ${fmtN(a + b)}</text>
+            `;
+
+            const rRem = remCount > 8 ? 11.5 : 13.5;
+            const perRow = remCount <= 7 ? remCount : Math.ceil(remCount / 2);
+            const rows = remCount <= 7 ? 1 : 2;
+            const stepX = rRem * 2 + 8;
+
+            for (let i = 0; i < remCount; i++) {
+              const row = Math.floor(i / perRow);
+              const col = i % perRow;
+              const inThisRow = row === rows - 1 ? remCount - row * perRow : perRow;
+              const rowW = inThisRow * stepX - 8;
+              const sx = rx0 + (rw - rowW) / 2 + col * stepX + rRem;
+              const sy = rows === 1 ? 80 : (row === 0 ? 64 : 96);
+              svg += chipDiscSvg(sx, sy, rRem, remIsPos, 1);
+            }
+          }
+        }
+
+        t1ChipsSvg.innerHTML = svg;
+      }
+
+      function playT1StepByStep() {
+        stopT1Anim();
+        t1.animating = true;
+        t1.step1T = 0; t1.step2T = 0; t1.cancelT = 0;
+        t1PlayBtn.textContent = '⏸ Đang chạy...';
+        const t0 = performance.now();
+
+        function frame(now) {
+          if (!t1.animating) return;
+          const ms = now - t0;
+          // Phase 1 (0..650ms): arrow 0 -> a
+          t1.step1T = Math.min(1, ms / 650);
+          // Phase 2 (750..1450ms): arrow a -> a + b
+          t1.step2T = ms < 750 ? 0 : Math.min(1, (ms - 750) / 700);
+          // Phase 3 (1500..2100ms): zero-pair cancellation
+          t1.cancelT = ms < 1500 ? 0 : Math.min(1, (ms - 1500) / 600);
+
+          renderT1LineSvg();
+          if (t1.showChips) renderT1ChipsSvg();
+
+          if (ms < 2150) {
+            t1.rafId = requestAnimationFrame(frame);
+          } else {
+            t1.step1T = 1; t1.step2T = 1; t1.cancelT = 1;
+            stopT1Anim();
+            renderT1();
+            emitCoreEvent('tab1_play_complete', { a: t1.a, b: t1.b, sum: t1.a + t1.b });
+          }
+        }
+        t1.rafId = requestAnimationFrame(frame);
+      }
+
+      // Bind Tab 1 Events
+      function onT1ParamChange() {
+        stopT1Anim();
+        t1.step1T = 1; t1.step2T = 1; t1.cancelT = 1;
+        renderT1();
+      }
+      document.getElementById('t1ASlider').addEventListener('input', (e) => { t1.a = Number(e.target.value); onT1ParamChange(); });
+      document.getElementById('t1BSlider').addEventListener('input', (e) => { t1.b = Number(e.target.value); onT1ParamChange(); });
+      document.getElementById('t1ADec').addEventListener('click', () => { if (t1.a > -12) { t1.a--; onT1ParamChange(); } });
+      document.getElementById('t1AInc').addEventListener('click', () => { if (t1.a < 12) { t1.a++; onT1ParamChange(); } });
+      document.getElementById('t1BDec').addEventListener('click', () => { if (t1.b > -12) { t1.b--; onT1ParamChange(); } });
+      document.getElementById('t1BInc').addEventListener('click', () => { if (t1.b < 12) { t1.b++; onT1ParamChange(); } });
+
+      document.querySelectorAll('#t1Presets .pill, #t1DebateBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t1.a = Number(btn.dataset.a);
+          t1.b = Number(btn.dataset.b);
+          playT1StepByStep();
+        });
+      });
+
+      t1PlayBtn.addEventListener('click', playT1StepByStep);
+      document.getElementById('t1SwapBtn').addEventListener('click', () => {
+        const tmp = t1.a; t1.a = t1.b; t1.b = tmp;
+        playT1StepByStep();
+        emitCoreEvent('tab1_commutative_swap', { a: t1.a, b: t1.b });
+      });
+      document.getElementById('t1ChipsChk').addEventListener('change', (e) => { t1.showChips = e.target.checked; renderT1(); });
+      document.getElementById('t1AnatomyChk').addEventListener('change', (e) => { t1.showAnatomy = e.target.checked; renderT1(); });
+
+      /* =====================================================================
+         3. TAB 2: PHÉP TRỪ & SỐ ĐỐI (MODE A: FLIP MACHINE | MODE B: HĐ8 LADDER)
+         ===================================================================== */
+      const t2 = {
+        mode: 'machine',    // 'machine' | 'ladder'
+        a: 5,
+        b: -3,
+        transformed: true,  // false = raw a - b, true = a + (-b)
+        animStage: 3,       // 1: keep a, 2: flip -b -> +(-b), 3: add on number line
+        vecT: 1,
+        mirrorT: 1,
+        rafId: null,
+        timers: [],
+        // Mode B (HĐ8 Ladder)
+        ladA: 3,
+        ladOpen: 5,         // 1..5 visible rows
+        ladSelected: 4,     // 1..5 selected row (b value)
+        ladShowAddCol: true
+      };
+
+      const t2HeroTitle = document.getElementById('t2HeroTitle');
+      const t2HeroBadge = document.getElementById('t2HeroBadge');
+      const t2MechStepLabel = document.getElementById('t2MechStepLabel');
+      const t2MechRow = document.getElementById('t2MechRow');
+      const t2MirrorSvg = document.getElementById('t2MirrorSvg');
+      const t2LineSvg = document.getElementById('t2LineSvg');
+      const t2RuleEq = document.getElementById('t2RuleEq');
+      const t2VerifyTxt = document.getElementById('t2VerifyTxt');
+      const t2FlipBtn = document.getElementById('t2FlipBtn');
+
+      function stopT2Anim() {
+        t2.timers.forEach((id) => clearTimeout(id));
+        t2.timers = [];
+        if (t2.rafId) { cancelAnimationFrame(t2.rafId); t2.rafId = null; }
+      }
+
+      function renderT2Machine() {
+        const { a, b, transformed, animStage } = t2;
+        const oppB = -b;
+        const res = a - b;
+
+        // Sync Controls
+        const aPill = document.getElementById('t2APill');
+        const bPill = document.getElementById('t2BPill');
+        aPill.textContent = fmtSigned(a);
+        aPill.className = `val-pill ${signPillClass(a)} tabular`;
+        bPill.textContent = fmtSigned(b);
+        bPill.className = `val-pill ${signPillClass(b)} tabular`;
+        document.getElementById('t2ASlider').value = String(a);
+        document.getElementById('t2BSlider').value = String(b);
+        document.getElementById('t2ADec').disabled = a <= -12;
+        document.getElementById('t2AInc').disabled = a >= 12;
+        document.getElementById('t2BDec').disabled = b <= -12;
+        document.getElementById('t2BInc').disabled = b >= 12;
+
+        document.querySelectorAll('#t2Presets .pill').forEach((p) => {
+          p.classList.toggle('active', Number(p.dataset.a) === a && Number(p.dataset.b) === b);
+        });
+
+        t2FlipBtn.textContent = transformed
+          ? '↺ Quay lại dạng phép trừ (a − b)'
+          : '⇄ Chuyển phép trừ thành cộng số đối';
+
+        // Hero Bar
+        const subExpr = `${fmtParen(a)} − ${fmtParen(b)}`;
+        const addExpr = `${fmtParen(a)} + ${fmtParen(oppB)}`;
+        t2HeroTitle.innerHTML = transformed
+          ? `Quy tắc trừ: <span style="color:var(--indigo);">${subExpr}</span> = <span style="color:var(--teal-dark);">${addExpr} = ${fmtN(res)}</span>`
+          : `Phép trừ ban đầu: <span style="color:var(--indigo);">${subExpr}</span> (bấm nút đổi dấu để chuyển về phép cộng)`;
+        t2HeroBadge.className = `hero-pill ${transformed ? 'hp-teal' : 'hp-indigo'}`;
+        t2HeroBadge.textContent = transformed ? `Số đối của ${fmtN(b)} là ${fmtSigned(oppB)}` : 'Chưa chuyển đổi';
+
+        // Mechanical Transformation Cards
+        const aCls = a > 0 ? 'mc-a-pos' : (a < 0 ? 'mc-a-neg' : 'mc-a-zero');
+        const showFlip = transformed && animStage >= 2;
+        const showRes = transformed && animStage >= 3;
+
+        if (!transformed) t2MechStepLabel.textContent = 'Trạng thái ban đầu: Phép trừ a − b';
+        else if (animStage === 1) t2MechStepLabel.textContent = 'Bước 1: Giữ nguyên số bị trừ a';
+        else if (animStage === 2) t2MechStepLabel.textContent = `Bước 2: Lật "− ${fmtParen(b)}" thành "+ ${fmtParen(oppB)}" (cộng số đối)`;
+        else t2MechStepLabel.textContent = 'Bước 3: Thực hiện phép cộng số nguyên trên trục số';
+
+        t2MechRow.innerHTML = `
+          <div class="mech-card ${aCls}">
+            <span class="mc-sub">Giữ a</span>
+            <span>${fmtParen(a)}</span>
+          </div>
+          <div class="mech-card mc-op ${showFlip ? 'is-flipped' : ''}">
+            <span class="mc-sub">${showFlip ? 'Đổi +' : 'Trừ'}</span>
+            <span>${showFlip ? '+' : '−'}</span>
+          </div>
+          <div class="mech-card mc-b ${showFlip ? 'is-flipped' : ''}">
+            <span class="mc-sub">${showFlip ? 'Số đối −b' : 'Số trừ b'}</span>
+            <span>${showFlip ? fmtParen(oppB) : fmtParen(b)}</span>
+          </div>
+          <span style="font-size:1.35rem; font-weight:800; color:var(--ink-muted);">=</span>
+          <div class="mech-card mc-res" style="opacity:${showRes ? '1' : '0.32'};">
+            <span class="mc-sub">Hiệu</span>
+            <span>${showRes ? fmtN(res) : '?'}</span>
+          </div>
+        `;
+
+        renderT2MirrorSvg();
+        renderT2LineSvg();
+
+        // Bottom Rule & Reverse Check (SGK tr. 65 sidebar: Nếu b + x = a thì x = a - b)
+        t2RuleEq.textContent = `${subExpr} = ${addExpr} = ${fmtN(res)}`;
+        t2VerifyTxt.textContent = `✓ Kiểm tra ngược: ${fmtParen(b)} + ${fmtParen(res)} = ${fmtN(a)}`;
+      }
+
+      function renderT2MirrorSvg() {
+        const { b, transformed, mirrorT } = t2;
+        const oppB = -b;
+        const maxAbs = Math.max(5, Math.abs(b) + 1);
+        const xMin = 28, xMax = 332;
+        const yAx = 60;
+        const vToX = (v) => xMin + ((v + maxAbs) / (2 * maxAbs)) * (xMax - xMin);
+        const x0 = vToX(0);
+        const xB = vToX(b);
+        const xOpp = vToX(oppB);
+        const colB = signColor(b);
+        const colOpp = signColor(oppB);
+
+        let svg = `
+          <defs>
+            <marker id="arrMir" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488" />
+            </marker>
+          </defs>
+          <rect x="2" y="2" width="356" height="92" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+          <text x="180" y="17" text-anchor="middle" fill="#475569" font-size="10" font-weight="800" font-family="Inter, sans-serif">
+            ${b < 0 ? `Gương số đối qua O: −(${fmtN(b)}) = +${oppB}` : (b > 0 ? `Gương số đối qua O: số đối của ${b} là −${b}` : 'Số đối của 0 là chính nó (0)')}
+          </text>
+          <line x1="20" y1="${yAx}" x2="340" y2="${yAx}" stroke="#64748B" stroke-width="2" />
+          <line x1="${x0}" y1="24" x2="${x0}" y2="82" stroke="#D97706" stroke-width="1.6" stroke-dasharray="3 3" />
+          <circle cx="${x0}" cy="${yAx}" r="4.5" fill="#D97706" />
+          <text x="${x0}" y="86" text-anchor="middle" fill="#B45309" font-size="10" font-weight="800" font-family="Inter, sans-serif">O (0)</text>
+
+          <!-- Original b dot -->
+          <circle cx="${xB.toFixed(1)}" cy="${yAx}" r="6.5" fill="${colB}" stroke="#FFFFFF" stroke-width="1.6" />
+          <text x="${xB.toFixed(1)}" y="${yAx + 18}" text-anchor="middle" fill="${colB}" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">b=${fmtN(b)}</text>
+        `;
+
+        if (transformed && b !== 0 && mirrorT > 0.05) {
+          svg += `
+            <path d="M ${xB.toFixed(1)} ${yAx - 7} Q ${x0.toFixed(1)} 16 ${xOpp.toFixed(1)} ${yAx - 9}" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrMir)" opacity="${mirrorT.toFixed(2)}" />
+            <circle cx="${xOpp.toFixed(1)}" cy="${yAx}" r="7" fill="${colOpp}" stroke="#FFFFFF" stroke-width="1.8" opacity="${mirrorT.toFixed(2)}" />
+            <text x="${xOpp.toFixed(1)}" y="${yAx + 18}" text-anchor="middle" fill="${colOpp}" font-size="10.5" font-weight="800" font-family="Inter, sans-serif" opacity="${mirrorT.toFixed(2)}">−b=${fmtSigned(oppB)}</text>
+          `;
+        }
+
+        t2MirrorSvg.innerHTML = svg;
+      }
+
+      function renderT2LineSvg() {
+        const { a, b, transformed, animStage, vecT } = t2;
+        const oppB = -b;
+        const res = a - b;
+        const bounds = computeLineBounds([a, res]);
+        const xMin = 44, xMax = 816;
+        const yAxis = 158;
+        const vToX = (v) => xMin + ((v - bounds.min) / (bounds.max - bounds.min)) * (xMax - xMin);
+
+        const x0 = vToX(0);
+        const xA = vToX(a);
+        const curRes = a + oppB * vecT;
+        const xCur = vToX(curRes);
+        const span = bounds.max - bounds.min;
+        const lblStep = span > 26 ? 2 : 1;
+
+        let svg = `
+          <defs>
+            <marker id="arrAx2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+            </marker>
+            <marker id="arrCob2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8" />
+            </marker>
+            <marker id="arrRose2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
+            </marker>
+            <marker id="arrTeal2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488" />
+            </marker>
+          </defs>
+
+          <rect x="4" y="4" width="852" height="222" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+          <rect x="12" y="12" width="${Math.max(0, x0 - 12).toFixed(1)}" height="206" rx="6" fill="#FEF2F2" fill-opacity="0.38" />
+          <rect x="${x0.toFixed(1)}" y="12" width="${Math.max(0, 848 - x0).toFixed(1)}" height="206" rx="6" fill="#EFF6FF" fill-opacity="0.38" />
+
+          <line x1="20" y1="${yAxis}" x2="836" y2="${yAxis}" stroke="#334155" stroke-width="2.6" marker-end="url(#arrAx2)" />
+        `;
+
+        for (let v = bounds.min; v <= bounds.max; v++) {
+          const tx = vToX(v);
+          const isZero = v === 0;
+          const showLbl = isZero || v === a || (transformed && v === res) || v % lblStep === 0;
+          svg += `<line x1="${tx.toFixed(1)}" y1="${yAxis - (isZero ? 11 : 6)}" x2="${tx.toFixed(1)}" y2="${yAxis + (isZero ? 11 : 6)}" stroke="${isZero ? '#D97706' : '#475569'}" stroke-width="${isZero ? 2.8 : 1.3}" />`;
+          if (showLbl) {
+            svg += `<text x="${tx.toFixed(1)}" y="${yAxis + 25}" text-anchor="middle" fill="${isZero ? '#B45309' : (transformed && v === res ? '#0F766E' : '#475569')}" font-size="${isZero ? 12 : 10}" font-weight="${isZero || v === res ? 800 : 700}" font-family="Inter, sans-serif">${fmtN(v)}</text>`;
+          }
+        }
+
+        svg += `<circle cx="${x0.toFixed(1)}" cy="${yAxis}" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.8" />`;
+
+        // Vector 0 -> a
+        const yA = 114;
+        const colA = signColor(a);
+        svg += `<line x1="${x0.toFixed(1)}" y1="${yA}" x2="${x0.toFixed(1)}" y2="${yAxis}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3" />`;
+        svg += `<line x1="${xA.toFixed(1)}" y1="${yA}" x2="${xA.toFixed(1)}" y2="${yAxis}" stroke="${colA}" stroke-width="1.4" stroke-dasharray="3 3" />`;
+        if (Math.abs(xA - x0) > 6) {
+          svg += `<line x1="${x0.toFixed(1)}" y1="${yA}" x2="${(a > 0 ? xA - 3 : xA + 3).toFixed(1)}" y2="${yA}" stroke="${colA}" stroke-width="2.8" marker-end="${a > 0 ? 'url(#arrCob2)' : 'url(#arrRose2)'}" />`;
+        }
+        svg += `<circle cx="${xA.toFixed(1)}" cy="${yAxis}" r="7.5" fill="${colA}" stroke="#FFFFFF" stroke-width="2" />`;
+        svg += `
+          <rect x="${((x0 + xA) / 2 - 26).toFixed(1)}" y="${yA - 22}" width="52" height="19" rx="5" fill="#FFFFFF" stroke="${colA}" stroke-width="1.3" />
+          <text x="${((x0 + xA) / 2).toFixed(1)}" y="${yA - 9}" text-anchor="middle" fill="${colA}" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">a = ${fmtN(a)}</text>
+        `;
+
+        if (!transformed) {
+          // Intended subtraction indicator before flipping
+          const txt = `Cần trừ ${fmtParen(b)} — bấm "Chuyển phép trừ thành cộng số đối"`;
+          svg += `
+            <rect x="210" y="34" width="440" height="32" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.6" stroke-dasharray="5 3" />
+            <text x="430" y="54" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="800" font-family="Inter, sans-serif">${txt}</text>
+          `;
+        } else if (animStage >= 3 && vecT > 0.02) {
+          // Animated vector +(−b) from a to a − b
+          const yB = 64;
+          const dirRight = oppB > 0;
+          const vCol = oppB > 0 ? '#0D9488' : (oppB < 0 ? '#DC2626' : '#D97706');
+          const vArr = oppB > 0 ? 'url(#arrTeal2)' : 'url(#arrRose2)';
+
+          svg += `<line x1="${xA.toFixed(1)}" y1="${yB}" x2="${xA.toFixed(1)}" y2="${yA}" stroke="${vCol}" stroke-width="1.3" stroke-dasharray="3 3" />`;
+          svg += `<line x1="${xCur.toFixed(1)}" y1="${yB}" x2="${xCur.toFixed(1)}" y2="${yAxis}" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="3 3" />`;
+          if (Math.abs(xCur - xA) > 6) {
+            svg += `<line x1="${xA.toFixed(1)}" y1="${yB}" x2="${(dirRight ? xCur - 3 : xCur + 3).toFixed(1)}" y2="${yB}" stroke="${vCol}" stroke-width="3.4" marker-end="${vArr}" />`;
+          }
+
+          // Directional Callout Pill
+          let callTxt = '';
+          if (b < 0) callTxt = `Trừ (${fmtN(b)}) = cộng số đối (+${oppB}) → đi sang PHẢI ${oppB} đơn vị!`;
+          else if (b > 0) callTxt = `Trừ ${b} = cộng số đối (−${b}) → đi sang TRÁI ${b} đơn vị!`;
+          else callTxt = 'Trừ 0 → đứng nguyên tại chỗ!';
+
+          svg += `
+            <rect x="190" y="18" width="480" height="26" rx="13" fill="${b < 0 ? '#F0FDFA' : (b > 0 ? '#FEF2F2' : '#FFFBEB')}" stroke="${vCol}" stroke-width="1.5" />
+            <text x="430" y="35" text-anchor="middle" fill="${vCol}" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">${callTxt}</text>
+          `;
+
+          if (vecT >= 0.98) {
+            const xRes = vToX(res);
+            svg += `
+              <circle cx="${xRes.toFixed(1)}" cy="${yAxis}" r="14" fill="#0D9488" opacity="0.22" />
+              <circle cx="${xRes.toFixed(1)}" cy="${yAxis}" r="8.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="2.2" />
+              <rect x="${Math.max(14, Math.min(762, xRes - 42)).toFixed(1)}" y="${yAxis + 32}" width="84" height="22" rx="11" fill="#0D9488" />
+              <text x="${Math.max(56, Math.min(804, xRes)).toFixed(1)}" y="${yAxis + 46.5}" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">KQ = ${fmtN(res)}</text>
+            `;
+          }
+        }
+
+        t2LineSvg.innerHTML = svg;
+      }
+
+      function playT2Anim3Steps() {
+        stopT2Anim();
+        t2.transformed = false;
+        t2.animStage = 1;
+        t2.mirrorT = 0;
+        t2.vecT = 0;
+        renderT2Machine();
+
+        t2.timers.push(setTimeout(() => {
+          t2.transformed = true;
+          t2.animStage = 2;
+          t2.mirrorT = 1;
+          renderT2Machine();
+        }, 620));
+
+        t2.timers.push(setTimeout(() => {
+          t2.animStage = 3;
+          const t0 = performance.now();
+          function step(now) {
+            t2.vecT = Math.min(1, (now - t0) / 680);
+            renderT2LineSvg();
+            if (t2.vecT < 1) {
+              t2.rafId = requestAnimationFrame(step);
+            } else {
+              t2.vecT = 1;
+              t2.rafId = null;
+              renderT2Machine();
+              emitCoreEvent('tab2_anim_complete', { a: t2.a, b: t2.b, res: t2.a - t2.b });
+            }
+          }
+          t2.rafId = requestAnimationFrame(step);
+        }, 1450));
+      }
+
+      /* --- MODE B: HĐ8 STAIRCASE LADDER --- */
+      function renderT2Ladder() {
+        const a = t2.ladA;
+        const open = t2.ladOpen;
+        if (t2.ladSelected > open) t2.ladSelected = open;
+
+        document.getElementById('t2LadAPill').textContent = fmtN(a);
+        document.getElementById('t2LadAPill').className = `val-pill ${signPillClass(a)} tabular`;
+        document.getElementById('t2LadASlider').value = String(a);
+        document.getElementById('t2LadStepPill').textContent = `${open} / 5`;
+        document.getElementById('t2LadNextBtn').disabled = open >= 5;
+        document.getElementById('t2LadColChk').checked = t2.ladShowAddCol;
+
+        document.getElementById('t2LadHero').innerHTML = `Quy luật bậc thang (HĐ8, SGK tr. 65) — Xuất phát từ <span style="color:var(--cobalt);">a = ${fmtN(a)}</span>`;
+
+        // Left 5-row structured pattern table
+        const tbl = document.getElementById('t2LadTable');
+        tbl.innerHTML = '';
+        for (let b = 1; b <= 5; b++) {
+          const isOpen = b <= open;
+          const res = a - b;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ladder-row-btn' + (isOpen && b === t2.ladSelected ? ' active' : '') + (!isOpen ? ' is-locked' : '');
+          const addPart = t2.ladShowAddCol ? ` = ${fmtParen(a)} + (−${b})` : '';
+          const resCls = res > 0 ? 'lr-pos' : (res === 0 ? 'lr-zero' : 'lr-neg');
+          btn.innerHTML = `
+            <span>${fmtN(a)} − ${b}${isOpen ? addPart : ''}</span>
+            <span class="ladder-res-tag ${resCls}">${isOpen ? `= ${fmtN(res)}` : '= ?'}</span>
+          `;
+          btn.addEventListener('click', () => {
+            if (!isOpen) t2.ladOpen = b;
+            t2.ladSelected = b;
+            renderT2Ladder();
+          });
+          tbl.appendChild(btn);
+        }
+
+        // Right Stacked Staircase Number Line SVG
+        const minV = Math.min(-4, a - 6);
+        const maxV = Math.max(5, a + 2);
+        const xMin = 36, xMax = 504;
+        const yAxis = 258;
+        const vToX = (v) => xMin + ((v - minV) / (maxV - minV)) * (xMax - xMin);
+        const x0 = vToX(0);
+        const xA = vToX(a);
+
+        let svg = `
+          <defs>
+            <marker id="arrLadAx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+            </marker>
+            <marker id="arrLadR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
+            </marker>
+            <marker id="arrLadC" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8" />
+            </marker>
+          </defs>
+          <rect x="4" y="4" width="532" height="302" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+          <rect x="10" y="10" width="${Math.max(0, x0 - 10).toFixed(1)}" height="290" rx="6" fill="#FEF2F2" fill-opacity="0.48" />
+          <line x1="${x0.toFixed(1)}" y1="16" x2="${x0.toFixed(1)}" y2="${yAxis}" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4 3" />
+          <line x1="${xA.toFixed(1)}" y1="22" x2="${xA.toFixed(1)}" y2="${yAxis}" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="4 3" />
+
+          <text x="${xA.toFixed(1)}" y="18" text-anchor="middle" fill="#1D4ED8" font-size="11" font-weight="800" font-family="Inter, sans-serif">Xuất phát a = ${fmtN(a)}</text>
+
+          <line x1="18" y1="${yAxis}" x2="522" y2="${yAxis}" stroke="#334155" stroke-width="2.4" marker-end="url(#arrLadAx)" />
+        `;
+
+        for (let v = minV; v <= maxV; v++) {
+          const tx = vToX(v);
+          const isZero = v === 0;
+          svg += `
+            <line x1="${tx.toFixed(1)}" y1="${yAxis - (isZero ? 9 : 5)}" x2="${tx.toFixed(1)}" y2="${yAxis + (isZero ? 9 : 5)}" stroke="${isZero ? '#D97706' : '#475569'}" stroke-width="${isZero ? 2.6 : 1.3}" />
+            <text x="${tx.toFixed(1)}" y="${yAxis + 22}" text-anchor="middle" fill="${isZero ? '#B45309' : '#475569'}" font-size="${isZero ? 11.5 : 10}" font-weight="${isZero ? 800 : 700}" font-family="Inter, sans-serif">${fmtN(v)}</text>
+          `;
+        }
+
+        // Stacked horizontal arrows for b = 1..open
+        for (let b = 1; b <= open; b++) {
+          const y = 48 + (b - 1) * 40;
+          const res = a - b;
+          const xEnd = vToX(res);
+          const sel = b === t2.ladSelected;
+          const col = sel ? '#DC2626' : '#1D4ED8';
+          const op = sel ? '1' : '0.42';
+
+          svg += `
+            <g opacity="${op}">
+              <line x1="${xA.toFixed(1)}" y1="${y}" x2="${(xEnd + 4).toFixed(1)}" y2="${y}" stroke="${col}" stroke-width="${sel ? 3.4 : 2.2}" marker-end="${sel ? 'url(#arrLadR)' : 'url(#arrLadC)'}" />
+              <line x1="${xEnd.toFixed(1)}" y1="${y}" x2="${xEnd.toFixed(1)}" y2="${yAxis}" stroke="${col}" stroke-width="${sel ? 1.8 : 1}" stroke-dasharray="3 3" />
+              <circle cx="${xEnd.toFixed(1)}" cy="${yAxis}" r="${sel ? 7 : 4.5}" fill="${col}" stroke="#FFFFFF" stroke-width="1.6" />
+              <rect x="${((xA + xEnd) / 2 - 22).toFixed(1)}" y="${y - 19}" width="44" height="16" rx="5" fill="#FFFFFF" stroke="${col}" stroke-width="1.2" />
+              <text x="${((xA + xEnd) / 2).toFixed(1)}" y="${y - 7.5}" text-anchor="middle" fill="${col}" font-size="10" font-weight="800" font-family="Inter, sans-serif">−${b}</text>
+            </g>
+          `;
+        }
+
+        document.getElementById('t2LadSvg').innerHTML = svg;
+
+        const selB = t2.ladSelected;
+        document.getElementById('t2LadRuleEq').textContent = `${fmtN(a)} − ${selB} = ${fmtParen(a)} + (−${selB}) = ${fmtN(a - selB)}`;
+      }
+
+      // Bind Tab 2 Events
+      document.querySelectorAll('.t2-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopT2Anim();
+          t2.mode = btn.dataset.mode;
+          document.querySelectorAll('.t2-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === t2.mode));
+          document.getElementById('t2CtrlMachine').classList.toggle('hidden', t2.mode !== 'machine');
+          document.getElementById('t2StageMachine').classList.toggle('hidden', t2.mode !== 'machine');
+          document.getElementById('t2CtrlLadder').classList.toggle('hidden', t2.mode !== 'ladder');
+          document.getElementById('t2StageLadder').classList.toggle('hidden', t2.mode !== 'ladder');
+          if (t2.mode === 'machine') renderT2Machine();
+          else renderT2Ladder();
+          emitCoreEvent('tab2_mode', { mode: t2.mode });
+        });
+      });
+
+      function onT2MachineChange() {
+        stopT2Anim();
+        t2.animStage = 3; t2.vecT = 1; t2.mirrorT = 1;
+        renderT2Machine();
+      }
+      document.getElementById('t2ASlider').addEventListener('input', (e) => { t2.a = Number(e.target.value); onT2MachineChange(); });
+      document.getElementById('t2BSlider').addEventListener('input', (e) => { t2.b = Number(e.target.value); onT2MachineChange(); });
+      document.getElementById('t2ADec').addEventListener('click', () => { if (t2.a > -12) { t2.a--; onT2MachineChange(); } });
+      document.getElementById('t2AInc').addEventListener('click', () => { if (t2.a < 12) { t2.a++; onT2MachineChange(); } });
+      document.getElementById('t2BDec').addEventListener('click', () => { if (t2.b > -12) { t2.b--; onT2MachineChange(); } });
+      document.getElementById('t2BInc').addEventListener('click', () => { if (t2.b < 12) { t2.b++; onT2MachineChange(); } });
+
+      document.querySelectorAll('#t2Presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t2.a = Number(btn.dataset.a);
+          t2.b = Number(btn.dataset.b);
+          playT2Anim3Steps();
+        });
+      });
+
+      t2FlipBtn.addEventListener('click', () => {
+        stopT2Anim();
+        t2.transformed = !t2.transformed;
+        t2.animStage = 3; t2.vecT = 1; t2.mirrorT = 1;
+        renderT2Machine();
+        emitCoreEvent('tab2_flip_toggle', { transformed: t2.transformed, a: t2.a, b: t2.b });
+      });
+      document.getElementById('t2Anim3Btn').addEventListener('click', playT2Anim3Steps);
+
+      document.getElementById('t2LadASlider').addEventListener('input', (e) => { t2.ladA = Number(e.target.value); renderT2Ladder(); });
+      document.getElementById('t2LadNextBtn').addEventListener('click', () => { if (t2.ladOpen < 5) { t2.ladOpen++; t2.ladSelected = t2.ladOpen; renderT2Ladder(); } });
+      document.getElementById('t2LadAllBtn').addEventListener('click', () => { t2.ladOpen = 5; t2.ladSelected = 5; renderT2Ladder(); });
+      document.getElementById('t2LadResetBtn').addEventListener('click', () => { t2.ladOpen = 1; t2.ladSelected = 1; renderT2Ladder(); });
+      document.getElementById('t2LadColChk').addEventListener('change', (e) => { t2.ladShowAddCol = e.target.checked; renderT2Ladder(); });
+
+      /* =====================================================================
+         4. TAB 3: ỨNG DỤNG THỰC TẾ CHÂN THỰC (OCEAN | TEMP | BOATS)
+         ===================================================================== */
+      const t3 = {
+        sc: 'ocean',        // 'ocean' | 'temp' | 'boats'
+        // Scenario 1: Ocean
+        oceanPreset: 'sub', // 'sub' (VD1) | 'probe' (VD2)
+        h0: -135,
+        dh: -45,
+        oceanT: 1,          // 0..1 progress
+        // Scenario 2: Temperature
+        tempPreset: 'plane',// 'plane' | 'mauson' | 'paris'
+        t1: -48,
+        t2: 27,
+        showCaliper: true,
+        // Scenario 3: Two Boats (Bài 3.13)
+        v1: 11,
+        v2: 6,
+        boatTime: 1.0,      // 0..1 hour
+        rafId: null
+      };
+
+      const t3HeroTitle = document.getElementById('t3HeroTitle');
+      const t3HeroBadge = document.getElementById('t3HeroBadge');
+      const t3SceneSvg = document.getElementById('t3SceneSvg');
+      const t3SolutionCard = document.getElementById('t3SolutionCard');
+
+      function stopT3Anim() {
+        if (t3.rafId) { cancelAnimationFrame(t3.rafId); t3.rafId = null; }
+        document.getElementById('t3OceanPlayBtn').textContent = '▶ Chạy di chuyển';
+        document.getElementById('t3BoatPlayBtn').textContent = '▶ Chạy 1 giờ';
+      }
+
+      function renderT3() {
+        document.querySelectorAll('.t3-sc-btn').forEach((b) => b.classList.toggle('active', b.dataset.sc === t3.sc));
+        document.getElementById('t3CtrlOcean').classList.toggle('hidden', t3.sc !== 'ocean');
+        document.getElementById('t3CtrlTemp').classList.toggle('hidden', t3.sc !== 'temp');
+        document.getElementById('t3CtrlBoats').classList.toggle('hidden', t3.sc !== 'boats');
+
+        if (t3.sc === 'ocean') renderOcean();
+        else if (t3.sc === 'temp') renderTempLab();
+        else renderBoatsLab();
+      }
+
+      /* --- SCENARIO 1: SUBMARINE & DEEP-SEA PROBE (VD1 H.3.12 & VD2) --- */
+      function renderOcean() {
+        const { h0, dh, oceanT, oceanPreset } = t3;
+        const hFinal = Math.min(0, h0 + dh);
+        const effDh = hFinal - h0;
+        const curH = h0 + effDh * oceanT;
+
+        document.getElementById('t3H0Pill').textContent = `${fmtN(h0)} m`;
+        document.getElementById('t3H0Slider').value = String(h0);
+        const dhPill = document.getElementById('t3DhPill');
+        dhPill.textContent = `${fmtSigned(dh)} m`;
+        dhPill.className = `val-pill ${signPillClass(dh)} tabular`;
+        document.getElementById('t3DhSlider').value = String(dh);
+
+        document.querySelectorAll('#t3OceanPresets .pill').forEach((p) => {
+          p.classList.toggle('active', p.dataset.preset === oceanPreset);
+        });
+
+        const isProbe = oceanPreset === 'probe';
+        t3HeroTitle.innerHTML = isProbe
+          ? `Vận dụng 2 (tr. 64): Máy thăm dò đáy biển từ <span style="color:var(--rose);">${fmtN(h0)} m</span> ${effDh >= 0 ? 'nổi lên' : 'lặn thêm'} ${Math.abs(effDh)} m`
+          : `Vận dụng 1 (H.3.12, tr. 63): Tàu ngầm từ điểm B (<span style="color:var(--rose);">${fmtN(h0)} m</span>) ${effDh < 0 ? 'lặn xuống' : 'nổi lên'} điểm A`;
+        t3HeroBadge.className = 'hero-pill hp-teal';
+        t3HeroBadge.textContent = `Độ cao cuối: ${fmtN(hFinal)} m`;
+
+        // Adaptive depth scale (0m at y=98, maxDepth at y=346)
+        const maxDepth = Math.max(220, Math.ceil((Math.max(Math.abs(h0), Math.abs(hFinal)) + 40) / 50) * 50);
+        const ySea = 98;
+        const yFloor = 346;
+        const depthToY = (h) => ySea + (Math.abs(Math.min(0, h)) / maxDepth) * (yFloor - ySea);
+
+        const yB = depthToY(h0);
+        const yA = depthToY(hFinal);
+        const yCur = depthToY(curH);
+        const axisX = 128;
+
+        let svg = `
+          <defs>
+            <linearGradient id="skyOc" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#BAE6FD" />
+              <stop offset="100%" stop-color="#F0F9FF" />
+            </linearGradient>
+            <linearGradient id="waterOc" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38BDF8" />
+              <stop offset="35%" stop-color="#0284C7" />
+              <stop offset="78%" stop-color="#1E3A8A" />
+              <stop offset="100%" stop-color="#0F172A" />
+            </linearGradient>
+            <linearGradient id="subSteel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#94A3B8" />
+              <stop offset="50%" stop-color="#475569" />
+              <stop offset="100%" stop-color="#1E293B" />
+            </linearGradient>
+            <linearGradient id="probeGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FDE68A" />
+              <stop offset="55%" stop-color="#F59E0B" />
+              <stop offset="100%" stop-color="#B45309" />
+            </linearGradient>
+            <linearGradient id="headBeam" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.58" />
+              <stop offset="100%" stop-color="#FEF08A" stop-opacity="0" />
+            </linearGradient>
+            <clipPath id="ocClip"><rect x="6" y="6" width="848" height="378" rx="10" /></clipPath>
+          </defs>
+
+          <g clip-path="url(#ocClip)">
+            <!-- Sky & Soft Clouds -->
+            <rect x="6" y="6" width="848" height="${ySea - 6}" fill="url(#skyOc)" />
+            <g fill="#FFFFFF" opacity="0.88">
+              <rect x="220" y="26" width="84" height="18" rx="9" />
+              <circle cx="246" cy="26" r="13" /><circle cx="272" cy="23" r="16" />
+              <rect x="596" y="32" width="76" height="16" rx="8" />
+              <circle cx="622" cy="32" r="12" /><circle cx="644" cy="29" r="14" />
+            </g>
+
+            <!-- Ocean Water -->
+            <rect x="6" y="${ySea}" width="848" height="${384 - ySea}" fill="url(#waterOc)" />
+
+            <!-- Animated Surface Waves -->
+            <g class="water-ripple-anim">
+              <path d="M 0 ${ySea} q 12 -4 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity="0.85" />
+            </g>
+
+            <!-- Rocky Seafloor Silhouette -->
+            <path d="M 6 356 L 96 346 L 210 356 L 348 342 L 490 358 L 650 344 L 774 352 L 854 344 L 854 384 L 6 384 Z" fill="#1E293B" stroke="#334155" stroke-width="1.4" />
+
+            <!-- Sea Level Baseline 0 m -->
+            <line x1="6" y1="${ySea}" x2="854" y2="${ySea}" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="6 4" />
+            <rect x="148" y="${ySea - 25}" width="128" height="21" rx="6" fill="#FFFFFF" fill-opacity="0.92" stroke="#0D9488" stroke-width="1.2" />
+            <text x="212" y="${ySea - 11}" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="800" font-family="Inter, sans-serif">Mực nước biển (0 m)</text>
+
+            <!-- Vertical Precision Depth Axis (Left, x=128) -->
+            <line x1="${axisX}" y1="22" x2="${axisX}" y2="366" stroke="#FFFFFF" stroke-width="2.6" />
+            <polygon points="${axisX},16 ${axisX - 5},26 ${axisX + 5},26" fill="#0F172A" />
+            <circle cx="${axisX}" cy="${ySea}" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2" />
+            <text x="${axisX - 12}" y="${ySea + 4}" text-anchor="end" fill="#0F172A" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">O (0 m)</text>
+
+            <!-- Point B (Initial) & Point A (Final) on Depth Axis -->
+            <line x1="${axisX}" y1="${yB.toFixed(1)}" x2="360" y2="${yB.toFixed(1)}" stroke="#93C5FD" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.8" />
+            <circle cx="${axisX}" cy="${yB.toFixed(1)}" r="6" fill="#60A5FA" stroke="#FFFFFF" stroke-width="1.8" />
+            <rect x="16" y="${(yB - 12).toFixed(1)}" width="100" height="23" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#1D4ED8" stroke-width="1.4" />
+            <text x="66" y="${(yB + 3.5).toFixed(1)}" text-anchor="middle" fill="#1D4ED8" font-size="11" font-weight="800" font-family="Inter, sans-serif">B: ${fmtN(h0)} m</text>
+
+            <line x1="${axisX}" y1="${yA.toFixed(1)}" x2="360" y2="${yA.toFixed(1)}" stroke="#5EEAD4" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.85" />
+            <circle cx="${axisX}" cy="${yA.toFixed(1)}" r="6.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.8" />
+            <rect x="16" y="${(Math.abs(yA - yB) < 26 ? (yA >= yB ? yB + 16 : yB - 38) : yA - 12).toFixed(1)}" width="100" height="23" rx="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.4" />
+            <text x="66" y="${(Math.abs(yA - yB) < 26 ? (yA >= yB ? yB + 31.5 : yB - 22.5) : yA + 3.5).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">A: ${fmtN(hFinal)} m</text>
+
+            <!-- Delta-h Vertical Dimension Arrow between B and A -->
+            ${Math.abs(yA - yB) > 10 ? `
+              <line x1="252" y1="${yB.toFixed(1)}" x2="252" y2="${yA.toFixed(1)}" stroke="${effDh < 0 ? '#FCA5A5' : '#5EEAD4'}" stroke-width="3" />
+              <polygon points="252,${yA.toFixed(1)} 246,${(effDh < 0 ? yA - 9 : yA + 9).toFixed(1)} 258,${(effDh < 0 ? yA - 9 : yA + 9).toFixed(1)}" fill="${effDh < 0 ? '#FCA5A5' : '#5EEAD4'}" />
+              <rect x="176" y="${((yA + yB) / 2 - 11).toFixed(1)}" width="142" height="22" rx="11" fill="${effDh < 0 ? '#DC2626' : '#0D9488'}" stroke="#FFFFFF" stroke-width="1.2" />
+              <text x="247" y="${((yA + yB) / 2 + 3.5).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">${effDh < 0 ? `Lặn thêm ${Math.abs(effDh)} m` : `Nổi lên ${effDh} m`}</text>
+            ` : ''}
+
+            <!-- Vessel: Detailed Submarine OR Deep-Sea Scientific Probe -->
+            <g transform="translate(460, ${yCur.toFixed(1)})">
+              <!-- Rising Bubbles -->
+              <circle cx="-62" cy="-12" r="4" fill="#E0F2FE" class="bubble-anim-1" />
+              <circle cx="-70" cy="0" r="2.8" fill="#BAE6FD" class="bubble-anim-2" />
+              <circle cx="-54" cy="-4" r="2.2" fill="#FFFFFF" class="bubble-anim-1" />
+
+              <!-- Headlight Beam -->
+              <polygon points="64,-4 210,-36 210,32 64,6" fill="url(#headBeam)" />
+
+              ${isProbe ? `
+                <!-- Yellow-Amber Deep-Sea Research Probe -->
+                <rect x="-46" y="-22" width="92" height="44" rx="18" fill="url(#probeGold)" stroke="#78350F" stroke-width="1.8" />
+                <circle cx="22" cy="-2" r="14" fill="#BAE6FD" stroke="#0F172A" stroke-width="2" />
+                <circle cx="26" cy="-6" r="4" fill="#FFFFFF" opacity="0.7" />
+                <!-- Mechanical Sampling Arm -->
+                <path d="M 42 12 L 62 22 L 74 16 M 62 22 L 72 28" fill="none" stroke="#CBD5E1" stroke-width="2.6" stroke-linecap="round" />
+                <!-- Top Thruster Dome & Sonar Rings -->
+                <rect x="-18" y="-32" width="36" height="12" rx="4" fill="#334155" />
+                <path d="M -14 28 Q 0 36 14 28 M -24 34 Q 0 46 24 34" fill="none" stroke="#5EEAD4" stroke-width="1.8" opacity="0.8" />
+              ` : `
+                <!-- Realistic Naval Submarine -->
+                <!-- Conning Tower & Periscope -->
+                <path d="M -8 -18 L -4 -38 L 22 -38 L 26 -18 Z" fill="url(#subSteel)" stroke="#0F172A" stroke-width="1.5" />
+                <path d="M 8 -38 L 8 -50 L 18 -50" fill="none" stroke="#E2E8F0" stroke-width="2.6" stroke-linecap="round" />
+                <!-- Tail Fins & Propeller -->
+                <polygon points="-64,-18 -46,-10 -46,10 -64,18" fill="#334155" stroke="#0F172A" stroke-width="1.2" />
+                <rect x="-71" y="-12" width="5" height="24" rx="2.5" fill="#F59E0B" />
+                <!-- Main Hull -->
+                <ellipse cx="4" cy="0" rx="64" ry="20" fill="url(#subSteel)" stroke="#0F172A" stroke-width="1.6" />
+                <path d="M -42 -9 Q 4 -15 50 -9" fill="none" stroke="#CBD5E1" stroke-width="2" opacity="0.55" />
+                <!-- Glowing Portholes -->
+                <circle cx="-18" cy="-1" r="5" fill="#FEF08A" stroke="#1E293B" stroke-width="1.5" />
+                <circle cx="4" cy="-1" r="5" fill="#FEF08A" stroke="#1E293B" stroke-width="1.5" />
+                <circle cx="26" cy="-1" r="5" fill="#FEF08A" stroke="#1E293B" stroke-width="1.5" />
+              `}
+            </g>
+
+            <!-- Live Sonar Depth HUD (Top Right) -->
+            <rect x="640" y="18" width="202" height="68" rx="9" fill="#0F172A" fill-opacity="0.86" stroke="#38BDF8" stroke-width="1.5" />
+            <text x="654" y="37" fill="#7DD3FC" font-size="10" font-weight="800" font-family="Inter, sans-serif">SONAR ĐO ĐỘ SÂU TRỰC TIẾP</text>
+            <text x="654" y="64" fill="#FFFFFF" font-size="22" font-weight="800" font-family="Inter, sans-serif">${fmtN(Math.round(curH))} m</text>
+            <text x="828" y="64" text-anchor="end" fill="#5EEAD4" font-size="11" font-weight="700" font-family="Inter, sans-serif">${effDh < 0 ? '▼ Đang lặn' : (effDh > 0 ? '▲ Đang nổi' : '● Giữ độ sâu')}</text>
+          </g>
+        `;
+
+        t3SceneSvg.innerHTML = svg;
+
+        // 2-line SGK Solution Card
+        const verb = effDh < 0 ? `lặn sâu thêm ${Math.abs(effDh)} m (tăng ${fmtN(effDh)} m)` : `nổi lên ${effDh} m (tăng +${effDh} m)`;
+        t3SolutionCard.innerHTML = `
+          <div>• Ban đầu ở độ cao <strong>${fmtN(h0)} m</strong>, sau đó ${verb}.</div>
+          <div class="sol-eq">Độ cao mới: ${fmtParen(h0)} + ${fmtParen(effDh)} = ${fmtN(hFinal)} (m)</div>
+        `;
+      }
+
+      /* --- SCENARIO 2: TEMPERATURE, AIRPLANE & CALIPER (VD3, MẪU SƠN, PARIS) --- */
+      function renderTempLab() {
+        const { tempPreset, t1: temp1, t2: temp2, showCaliper } = t3;
+        const isPlane = tempPreset === 'plane';
+        const isMauSon = tempPreset === 'mauson';
+
+        document.querySelectorAll('#t3TempPresets .pill').forEach((p) => {
+          p.classList.toggle('active', p.dataset.preset === tempPreset);
+        });
+        document.getElementById('t3T1Lbl').textContent = isPlane ? 'Nhiệt độ ngoài máy bay (°C)' : 'Nhiệt độ ban đầu (°C)';
+        document.getElementById('t3T2Lbl').textContent = isPlane ? 'Nhiệt độ sân bay (°C)' : 'Nhiệt độ thay đổi Δt (°C)';
+
+        const p1 = document.getElementById('t3T1Pill');
+        const p2 = document.getElementById('t3T2Pill');
+        p1.textContent = `${fmtSigned(temp1)}°C`;
+        p1.className = `val-pill ${signPillClass(temp1)} tabular`;
+        p2.textContent = `${fmtSigned(temp2)}°C`;
+        p2.className = `val-pill ${signPillClass(temp2)} tabular`;
+        document.getElementById('t3T1Slider').value = String(temp1);
+        document.getElementById('t3T2Slider').value = String(temp2);
+        document.getElementById('t3CaliperChk').checked = showCaliper;
+
+        // Compute target endpoints for thermometer
+        const tLow = isPlane ? Math.min(temp1, temp2) : temp1;
+        const tHigh = isPlane ? Math.max(temp1, temp2) : Math.max(-60, Math.min(45, temp1 + temp2));
+        const finalTemp = isPlane ? (tHigh - tLow) : (temp1 + temp2);
+
+        if (isPlane) {
+          t3HeroTitle.innerHTML = `Vận dụng 3 (tr. 66): Chênh lệch nhiệt độ máy bay (<span style="color:var(--rose);">${fmtN(temp1)}°C</span>) &amp; sân bay (<span style="color:var(--cobalt);">${fmtN(temp2)}°C</span>)`;
+          t3HeroBadge.className = 'hero-pill hp-teal';
+          t3HeroBadge.textContent = `Chênh lệch: ${Math.abs(temp2 - temp1)}°C`;
+        } else {
+          t3HeroTitle.innerHTML = isMauSon
+            ? `Bài toán Mở đầu (tr. 62): Đỉnh Mẫu Sơn từ ${fmtN(temp1)}°C thay đổi ${fmtSigned(temp2)}°C`
+            : `Hoạt động 3–4 (tr. 63): Nhiệt độ tại Paris từ ${fmtN(temp1)}°C thay đổi ${fmtSigned(temp2)}°C`;
+          t3HeroBadge.className = `hero-pill ${finalTemp < 0 ? 'hp-rose' : 'hp-cobalt'}`;
+          t3HeroBadge.textContent = `Nhiệt độ mới: ${fmtSigned(finalTemp)}°C`;
+        }
+
+        // Split Realistic SVG: Left Atmosphere Scene (x=14..450) + Right Precision Glass Thermometer (x=466..848)
+        const yTTop = 44;  // +50°C
+        const yTBot = 324; // -60°C (110° span -> 2.545px/°C)
+        const degToY = (d) => yTTop + ((50 - Math.max(-60, Math.min(50, d))) / 110) * (yTBot - yTTop);
+        const y0 = degToY(0);
+        const yA = degToY(isPlane ? temp1 : temp1);
+        const yB = degToY(isPlane ? temp2 : finalTemp);
+        const thX = 564;
+
+        let svg = `
+          <defs>
+            <linearGradient id="atmoSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E3A8A" />
+              <stop offset="48%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#E0F2FE" />
+            </linearGradient>
+            <linearGradient id="snowSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#CBD5E1" />
+              <stop offset="100%" stop-color="#F1F5F9" />
+            </linearGradient>
+            <linearGradient id="mercGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DC2626" />
+              <stop offset="100%" stop-color="#991B1B" />
+            </linearGradient>
+            <linearGradient id="glassGlaze" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65" />
+              <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.45" />
+            </linearGradient>
+            <clipPath id="leftSceneClip"><rect x="14" y="14" width="440" height="362" rx="9" /></clipPath>
+          </defs>
+
+          <rect x="4" y="4" width="852" height="382" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+
+          <!-- LEFT SCENE PANEL -->
+          <g clip-path="url(#leftSceneClip)">
+            ${isPlane ? `
+              <rect x="14" y="14" width="440" height="362" fill="url(#atmoSky)" />
+              <!-- High Altitude Clouds -->
+              <g fill="#FFFFFF" opacity="0.72">
+                <rect x="40" y="178" width="120" height="22" rx="11" /><circle cx="76" cy="178" r="16" /><circle cx="112" cy="174" r="20" />
+                <rect x="278" y="206" width="136" height="24" rx="12" /><circle cx="318" cy="206" r="18" /><circle cx="356" cy="202" r="22" />
+              </g>
+              <!-- Detailed Commercial Jetliner at 10 000 m -->
+              <g transform="translate(226, 98)">
+                <path d="M -88 0 C -60 -13 42 -14 84 0 C 94 3 92 10 78 12 L -74 12 C -86 12 -92 6 -88 0 Z" fill="#F8FAFC" stroke="#475569" stroke-width="1.5" />
+                <!-- Tail Fin -->
+                <path d="M -68 -4 L -94 -34 L -72 -34 L -48 -6 Z" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1.2" />
+                <!-- Swept Wing & Engine -->
+                <path d="M 10 4 L -26 32 L -4 32 L 34 6 Z" fill="#CBD5E1" stroke="#64748B" stroke-width="1.3" />
+                <rect x="2" y="14" width="22" height="10" rx="4" fill="#475569" />
+                <!-- Cockpit & Cabin Windows -->
+                <path d="M 60 -5 L 74 -3 L 70 2 L 58 1 Z" fill="#0F172A" />
+                ${Array.from({ length: 10 }, (_, i) => `<circle cx="${-46 + i * 10}" cy="-1" r="2.2" fill="#1D4ED8" />`).join('')}
+              </g>
+              <rect x="30" y="30" width="212" height="44" rx="8" fill="#0F172A" fill-opacity="0.72" stroke="#93C5FD" stroke-width="1.2" />
+              <text x="42" y="48" fill="#BAE6FD" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">ĐỘ CAO 10 000 m</text>
+              <text x="42" y="66" fill="#FFFFFF" font-size="14" font-weight="800" font-family="Inter, sans-serif">Bên ngoài: ${fmtSigned(temp1)}°C</text>
+
+              <!-- Airport Runway Below -->
+              <rect x="14" y="314" width="440" height="62" fill="#10B981" />
+              <polygon points="84,314 384,314 434,376 34,376" fill="#475569" />
+              <line x1="234" y1="322" x2="234" y2="372" stroke="#F8FAFC" stroke-width="3.5" stroke-dasharray="10 8" />
+              <rect x="220" y="256" width="214" height="44" rx="8" fill="#FFFFFF" fill-opacity="0.94" stroke="#0D9488" stroke-width="1.6" />
+              <text x="234" y="274" fill="#0F766E" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">TẠI SÂN BAY KHI HẠ CÁNH</text>
+              <text x="234" y="292" fill="#1D4ED8" font-size="14" font-weight="800" font-family="Inter, sans-serif">Nhiệt độ: ${fmtSigned(temp2)}°C</text>
+            ` : `
+              <rect x="14" y="14" width="440" height="362" fill="url(#snowSky)" />
+              <!-- Snowy Mountain Peak (Mẫu Sơn) / Winter City -->
+              <polygon points="14,376 140,148 258,284 356,126 454,376" fill="#64748B" />
+              <polygon points="140,148 106,210 138,196 156,214 178,202" fill="#FFFFFF" />
+              <polygon points="356,126 318,198 352,184 374,204 396,190" fill="#FFFFFF" />
+              <!-- Snowflakes -->
+              ${[[80,68],[168,54],[246,92],[312,58],[402,88],[64,140],[268,158]].map(([sx, sy]) => `<circle cx="${sx}" cy="${sy}" r="3.5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8" />`).join('')}
+
+              <rect x="34" y="34" width="398" height="72" rx="10" fill="#FFFFFF" fill-opacity="0.94" stroke="#1D4ED8" stroke-width="1.6" />
+              <text x="233" y="58" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="800" font-family="Inter, sans-serif">${isMauSon ? 'ĐỈNH MẪU SƠN (LẠNG SƠN) — MÙA ĐÔNG' : 'THÀNH PHỐ PARIS — DỰ BÁO THỜI TIẾT'}</text>
+              <text x="233" y="84" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="800" font-family="Inter, sans-serif">Ban đầu: ${fmtSigned(temp1)}°C  →  Thay đổi: ${fmtSigned(temp2)}°C  →  Mới: ${fmtSigned(finalTemp)}°C</text>
+            `}
+          </g>
+
+          <!-- RIGHT PRECISION GLASS THERMOMETER & STEEL CALIPER PANEL -->
+          <rect x="466" y="14" width="380" height="362" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+          <rect x="${thX - 42}" y="24" width="84" height="342" rx="18" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.6" />
+          <text x="${thX + 24}" y="39" fill="#334155" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">°C</text>
+
+          <!-- 0°C Freezing Baseline -->
+          <line x1="476" y1="${y0.toFixed(1)}" x2="836" y2="${y0.toFixed(1)}" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5 3" />
+        `;
+
+        // Thermometer Graduation Ticks (-60°C .. +50°C)
+        for (let d = -60; d <= 50; d += 10) {
+          const ty = degToY(d);
+          const isZ = d === 0;
+          svg += `
+            <line x1="${thX - 24}" y1="${ty.toFixed(1)}" x2="${thX - 12}" y2="${ty.toFixed(1)}" stroke="${isZ ? '#0F766E' : '#475569'}" stroke-width="${isZ ? 2.2 : 1.3}" />
+            <text x="${thX - 48}" y="${(ty + 3.5).toFixed(1)}" text-anchor="end" fill="${isZ ? '#0F766E' : (d < 0 ? '#DC2626' : '#1D4ED8')}" font-size="${isZ ? 11.5 : 10}" font-weight="800" font-family="Inter, sans-serif">${fmtN(d)}°</text>
+          `;
+        }
+
+        // Glass Capillary + Mercury Column up to max highlighted temp
+        const yColTop = Math.min(yA, yB);
+        svg += `
+          <rect x="${thX - 9}" y="${yTTop - 6}" width="18" height="${yTBot - yTTop + 26}" rx="9" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4" />
+          <rect x="${thX - 5.5}" y="${yColTop.toFixed(1)}" width="11" height="${(342 - yColTop).toFixed(1)}" rx="5" fill="url(#mercGrad)" />
+          <circle cx="${thX}" cy="346" r="16" fill="url(#mercGrad)" stroke="#475569" stroke-width="1.6" />
+          <rect x="${thX - 9}" y="${yTTop - 6}" width="18" height="${yTBot - yTTop + 22}" rx="9" fill="url(#glassGlaze)" />
+
+          <!-- Markers for Temp A & Temp B -->
+          <circle cx="${thX}" cy="${yA.toFixed(1)}" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6" />
+          <line x1="${thX + 10}" y1="${yA.toFixed(1)}" x2="${thX + 52}" y2="${yA.toFixed(1)}" stroke="#DC2626" stroke-width="2" />
+          <rect x="${thX + 52}" y="${(yA - 11).toFixed(1)}" width="74" height="22" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4" />
+          <text x="${thX + 89}" y="${(yA + 3.5).toFixed(1)}" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="800" font-family="Inter, sans-serif">${fmtN(temp1)}°C</text>
+
+          <circle cx="${thX}" cy="${yB.toFixed(1)}" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.6" />
+          <line x1="${thX + 10}" y1="${yB.toFixed(1)}" x2="${thX + 52}" y2="${yB.toFixed(1)}" stroke="#1D4ED8" stroke-width="2" />
+          <rect x="${thX + 52}" y="${(Math.abs(yB - yA) < 24 ? (yB <= yA ? yA - 28 : yA + 14) : yB - 11).toFixed(1)}" width="74" height="22" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4" />
+          <text x="${thX + 89}" y="${(Math.abs(yB - yA) < 24 ? (yB <= yA ? yA - 13.5 : yA + 28.5) : yB + 3.5).toFixed(1)}" text-anchor="middle" fill="#1D4ED8" font-size="11" font-weight="800" font-family="Inter, sans-serif">${fmtN(isPlane ? temp2 : finalTemp)}°C</text>
+        `;
+
+        // External Steel Caliper Measuring Gap Across 0°C!
+        if (showCaliper) {
+          const valHigh = Math.max(temp1, isPlane ? temp2 : finalTemp);
+          const valLow = Math.min(temp1, isPlane ? temp2 : finalTemp);
+          const yTopC = degToY(valHigh);
+          const yBotC = degToY(valLow);
+          const calX = 716;
+          const totalGap = valHigh - valLow;
+
+          svg += `
+            <line x1="${calX}" y1="${yTopC.toFixed(1)}" x2="${calX}" y2="${yBotC.toFixed(1)}" stroke="#0D9488" stroke-width="3" />
+            <line x1="${calX - 10}" y1="${yTopC.toFixed(1)}" x2="${calX + 10}" y2="${yTopC.toFixed(1)}" stroke="#0D9488" stroke-width="2.4" />
+            <line x1="${calX - 10}" y1="${yBotC.toFixed(1)}" x2="${calX + 10}" y2="${yBotC.toFixed(1)}" stroke="#0D9488" stroke-width="2.4" />
+          `;
+
+          if (valHigh > 0 && valLow < 0) {
+            // Split above 0°C and below 0°C explicitly!
+            svg += `
+              <circle cx="${calX}" cy="${y0.toFixed(1)}" r="4.5" fill="#D97706" />
+              <rect x="${calX + 12}" y="${((yTopC + y0) / 2 - 11).toFixed(1)}" width="106" height="22" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.2" />
+              <text x="${calX + 65}" y="${((yTopC + y0) / 2 + 3.5).toFixed(1)}" text-anchor="middle" fill="#1D4ED8" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">Trên 0°: ${valHigh}°</text>
+
+              <rect x="${calX + 12}" y="${((y0 + yBotC) / 2 - 11).toFixed(1)}" width="106" height="22" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2" />
+              <text x="${calX + 65}" y="${((y0 + yBotC) / 2 + 3.5).toFixed(1)}" text-anchor="middle" fill="#DC2626" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">Dưới 0°: ${Math.abs(valLow)}°</text>
+
+              <rect x="${calX + 6}" y="334" width="118" height="26" rx="13" fill="#0D9488" />
+              <text x="${calX + 65}" y="351" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Tổng: ${totalGap}°C</text>
+            `;
+          } else {
+            svg += `
+              <rect x="${calX + 12}" y="${((yTopC + yBotC) / 2 - 12).toFixed(1)}" width="106" height="24" rx="12" fill="#0D9488" />
+              <text x="${calX + 65}" y="${((yTopC + yBotC) / 2 + 4).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">Cách: ${totalGap}°C</text>
+            `;
+          }
+        }
+
+        t3SceneSvg.innerHTML = svg;
+
+        // Solution Card
+        if (isPlane) {
+          const hi = Math.max(temp1, temp2), lo = Math.min(temp1, temp2);
+          t3SolutionCard.innerHTML = `
+            <div>• Hiệu giữa nhiệt độ lớn hơn (${fmtN(hi)}°C) và nhiệt độ nhỏ hơn (${fmtN(lo)}°C):</div>
+            <div class="sol-eq">${fmtParen(hi)} − ${fmtParen(lo)} = ${fmtParen(hi)} + ${fmtParen(-lo)} = ${hi - lo}°C</div>
+          `;
+        } else {
+          t3SolutionCard.innerHTML = `
+            <div>• Nhiệt độ ban đầu là <strong>${fmtN(temp1)}°C</strong>, thay đổi <strong>${fmtSigned(temp2)}°C</strong>.</div>
+            <div class="sol-eq">Nhiệt độ mới: ${fmtParen(temp1)} + ${fmtParen(temp2)} = ${fmtN(finalTemp)}°C</div>
+          `;
+        }
+      }
+
+      /* --- SCENARIO 3: TWO SPEEDBOATS ON RIVER (BÀI 3.13 TR. 66) --- */
+      function speedboatSvg(x, y, dir, hullCol, label) {
+        const flip = dir < 0 ? -1 : 1;
+        return `
+          <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+            <g transform="scale(${flip}, 1)">
+              <!-- Animated V-shaped White Water Wake behind stern -->
+              ${dir !== 0 ? `
+                <path d="M -26 -2 L -68 -16 M -26 2 L -68 16" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.72" stroke-dasharray="6 4" />
+                <path d="M -28 0 L -54 0" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+              ` : ''}
+              <!-- Speedboat Hull (Top-Down) -->
+              <path d="M -26 -11 L 10 -11 Q 26 -9 34 0 Q 26 9 10 11 L -26 11 Q -30 0 -26 -11 Z" fill="${hullCol}" stroke="#0F172A" stroke-width="1.4" />
+              <!-- Windshield & Deck -->
+              <path d="M -16 -7 L 6 -7 Q 15 0 6 7 L -16 7 Z" fill="#F8FAFC" opacity="0.9" />
+              <path d="M 4 -6 Q 13 0 4 6 L 9 6 Q 18 0 9 -6 Z" fill="#38BDF8" />
+            </g>
+            <!-- Upright Label -->
+            <rect x="-15" y="-29" width="30" height="16" rx="5" fill="${hullCol}" stroke="#FFFFFF" stroke-width="1.3" />
+            <text x="0" y="-17.5" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800" font-family="Inter, sans-serif">${label}</text>
+          </g>
+        `;
+      }
+
+      function renderBoatsLab() {
+        const { v1, v2, boatTime } = t3;
+        const x1 = v1 * boatTime;
+        const x2 = v2 * boatTime;
+        const dist = Math.abs(x1 - x2);
+        const dist1h = Math.abs(v1 - v2);
+
+        const p1 = document.getElementById('t3V1Pill');
+        const p2 = document.getElementById('t3V2Pill');
+        p1.textContent = `${fmtSigned(v1)} km/h`;
+        p1.className = `val-pill ${signPillClass(v1)} tabular`;
+        p2.textContent = `${fmtSigned(v2)} km/h`;
+        p2.className = `val-pill ${signPillClass(v2)} tabular`;
+        document.getElementById('t3V1Slider').value = String(v1);
+        document.getElementById('t3V2Slider').value = String(v2);
+        document.getElementById('t3TimeSlider').value = String(Math.round(boatTime * 100));
+        document.getElementById('t3TimePill').textContent = `${boatTime.toFixed(1).replace('.', ',')} giờ`;
+
+        document.querySelectorAll('#t3BoatPresets .pill').forEach((p) => {
+          p.classList.toggle('active', Number(p.dataset.v1) === v1 && Number(p.dataset.v2) === v2);
+        });
+
+        t3HeroTitle.innerHTML = `Bài 3.13 (tr. 66): Hai ca nô xuất phát từ C · v₁ = ${fmtSigned(v1)}, v₂ = ${fmtSigned(v2)} km/h`;
+        t3HeroBadge.className = 'hero-pill hp-teal';
+        t3HeroBadge.textContent = `Khoảng cách lúc t=${boatTime.toFixed(1).replace('.', ',')}h: ${dist.toFixed(1).replace(/\.0$/, '').replace('.', ',')} km`;
+
+        const xMin = 64, xMax = 796;
+        const kmToX = (km) => xMin + ((km + 16) / 32) * (xMax - xMin);
+        const xC = kmToX(0);
+        const px1 = kmToX(x1);
+        const px2 = kmToX(x2);
+
+        let svg = `
+          <defs>
+            <linearGradient id="riverFlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284C7" />
+              <stop offset="50%" stop-color="#0EA5E9" />
+              <stop offset="100%" stop-color="#0284C7" />
+            </linearGradient>
+            <clipPath id="rivClip"><rect x="6" y="6" width="848" height="378" rx="10" /></clipPath>
+          </defs>
+
+          <g clip-path="url(#rivClip)">
+            <!-- Top & Bottom Lush Green Riverbanks -->
+            <rect x="6" y="6" width="848" height="92" fill="#86EFAC" />
+            <rect x="6" y="294" width="848" height="90" fill="#86EFAC" />
+            <rect x="6" y="92" width="848" height="8" fill="#D4A373" />
+            <rect x="6" y="292" width="848" height="8" fill="#D4A373" />
+
+            <!-- Flowing River Channel -->
+            <rect x="6" y="100" width="848" height="192" fill="url(#riverFlow)" />
+
+            <!-- Subtle Animated Water Ripples -->
+            <g class="water-ripple-anim" stroke="#E0F2FE" stroke-width="1.8" opacity="0.4" stroke-linecap="round">
+              <line x1="20" y1="136" x2="90" y2="136" /><line x1="180" y1="136" x2="260" y2="136" /><line x1="420" y1="136" x2="510" y2="136" /><line x1="680" y1="136" x2="770" y2="136" />
+              <line x1="90" y1="252" x2="170" y2="252" /><line x1="310" y1="252" x2="400" y2="252" /><line x1="560" y1="252" x2="640" y2="252" /><line x1="740" y1="252" x2="820" y2="252" />
+            </g>
+
+            <!-- Shore Markers A (Left, Negative) & B (Right, Positive) -->
+            <rect x="18" y="20" width="176" height="28" rx="7" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6" />
+            <text x="106" y="38" text-anchor="middle" fill="#B91C1C" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">← Phía A (Chiều âm −)</text>
+
+            <rect x="666" y="20" width="176" height="28" rx="7" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6" />
+            <text x="754" y="38" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Phía B (Chiều dương +) →</text>
+
+            <!-- Central Wooden Pier C (Origin O = 0 km) -->
+            <rect x="${xC - 16}" y="76" width="32" height="24" rx="4" fill="#92400E" stroke="#451A03" stroke-width="1.4" />
+            <line x1="${xC}" y1="100" x2="${xC}" y2="292" stroke="#FDE68A" stroke-width="2" stroke-dasharray="5 4" />
+            <rect x="${xC - 56}" y="20" width="112" height="28" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" />
+            <text x="${xC}" y="38" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Bến C (Gốc O = 0)</text>
+
+            <!-- Kilometer Scale Ruler along Bottom Riverbank (y=318) -->
+            <rect x="34" y="308" width="792" height="30" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4" />
+            ${Array.from({ length: 33 }, (_, i) => {
+              const km = i - 16;
+              const tx = kmToX(km);
+              const major = km % 2 === 0;
+              const isZ = km === 0;
+              return `
+                <line x1="${tx.toFixed(1)}" y1="308" x2="${tx.toFixed(1)}" y2="${major ? 320 : 315}" stroke="${isZ ? '#D97706' : '#475569'}" stroke-width="${isZ ? 2.4 : 1.2}" />
+                ${major && Math.abs(km) <= 16 ? `<text x="${tx.toFixed(1)}" y="333" text-anchor="middle" fill="${isZ ? '#B45309' : '#334155'}" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">${fmtN(km)}</text>` : ''}
+              `;
+            }).join('')}
+            <text x="430" y="356" text-anchor="middle" fill="#065F46" font-size="11" font-weight="800" font-family="Inter, sans-serif">Trục tọa độ dọc bờ sông (đơn vị: km)</text>
+
+            <!-- Live Distance Caliper Bar between Boat 1 and Boat 2 -->
+            <line x1="${px1.toFixed(1)}" y1="158" x2="${px1.toFixed(1)}" y2="268" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="3 3" />
+            <line x1="${px2.toFixed(1)}" y1="224" x2="${px2.toFixed(1)}" y2="268" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="3 3" />
+            ${Math.abs(px1 - px2) > 4 ? `
+              <line x1="${Math.min(px1, px2).toFixed(1)}" y1="268" x2="${Math.max(px1, px2).toFixed(1)}" y2="268" stroke="#FDE68A" stroke-width="3.5" />
+              <circle cx="${px1.toFixed(1)}" cy="268" r="4.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5" />
+              <circle cx="${px2.toFixed(1)}" cy="268" r="4.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5" />
+            ` : ''}
+            <rect x="${Math.max(80, Math.min(620, (px1 + px2) / 2 - 84)).toFixed(1)}" y="255" width="168" height="25" rx="12.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5" />
+            <text x="${Math.max(164, Math.min(704, (px1 + px2) / 2)).toFixed(1)}" y="271.5" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Cách nhau: ${dist.toFixed(1).replace(/\.0$/, '').replace('.', ',')} km</text>
+
+            <!-- Boat 1 (Lane 1, y=154) & Boat 2 (Lane 2, y=220) -->
+            ${speedboatSvg(px1, 154, v1, '#1D4ED8', '1')}
+            ${speedboatSvg(px2, 220, v2, v2 < 0 ? '#DC2626' : '#4F46E5', '2')}
+          </g>
+        `;
+
+        t3SceneSvg.innerHTML = svg;
+
+        const bigV = Math.max(v1, v2), smV = Math.min(v1, v2);
+        const dirDesc = (v1 * v2 > 0) ? 'đi cùng chiều' : (v1 * v2 < 0 ? 'đi ngược chiều về hai phía A và B' : 'có một ca nô đứng yên');
+        t3SolutionCard.innerHTML = `
+          <div>• Sau 1 giờ, ca nô 1 ở vị trí <strong>${fmtSigned(v1)} km</strong>, ca nô 2 ở vị trí <strong>${fmtSigned(v2)} km</strong> (${dirDesc}).</div>
+          <div class="sol-eq">Khoảng cách sau 1 giờ: ${fmtParen(bigV)} − ${fmtParen(smV)} = ${fmtParen(bigV)} + ${fmtParen(-smV)} = ${dist1h} (km)</div>
+        `;
+      }
+
+      // Bind Tab 3 Events
+      document.querySelectorAll('.t3-sc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopT3Anim();
+          t3.sc = btn.dataset.sc;
+          renderT3();
+          emitCoreEvent('tab3_scenario', { scenario: t3.sc });
+        });
+      });
+
+      document.querySelectorAll('#t3OceanPresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopT3Anim();
+          t3.oceanPreset = btn.dataset.preset;
+          if (t3.oceanPreset === 'sub') { t3.h0 = -135; t3.dh = -45; }
+          else { t3.h0 = -946; t3.dh = 55; }
+          t3.oceanT = 1;
+          renderOcean();
+        });
+      });
+      document.getElementById('t3H0Slider').addEventListener('input', (e) => { stopT3Anim(); t3.h0 = Number(e.target.value); t3.oceanT = 1; renderOcean(); });
+      document.getElementById('t3DhSlider').addEventListener('input', (e) => { stopT3Anim(); t3.dh = Number(e.target.value); t3.oceanT = 1; renderOcean(); });
+
+      document.getElementById('t3OceanPlayBtn').addEventListener('click', () => {
+        stopT3Anim();
+        t3.oceanT = 0;
+        document.getElementById('t3OceanPlayBtn').textContent = '⏸ Đang chạy...';
+        const start = performance.now();
+        function frame(now) {
+          const u = Math.min(1, (now - start) / 1400);
+          t3.oceanT = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+          renderOcean();
+          if (u < 1) t3.rafId = requestAnimationFrame(frame);
+          else { t3.oceanT = 1; stopT3Anim(); renderOcean(); }
+        }
+        t3.rafId = requestAnimationFrame(frame);
+      });
+      document.getElementById('t3OceanResetBtn').addEventListener('click', () => { stopT3Anim(); t3.oceanT = 0; renderOcean(); });
+
+      document.querySelectorAll('#t3TempPresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t3.tempPreset = btn.dataset.preset;
+          if (t3.tempPreset === 'plane') { t3.t1 = -48; t3.t2 = 27; }
+          else if (t3.tempPreset === 'mauson') { t3.t1 = -3; t3.t2 = -5; }
+          else { t3.t1 = -5; t3.t2 = 8; }
+          renderTempLab();
+        });
+      });
+      document.getElementById('t3T1Slider').addEventListener('input', (e) => { t3.t1 = Number(e.target.value); renderTempLab(); });
+      document.getElementById('t3T2Slider').addEventListener('input', (e) => { t3.t2 = Number(e.target.value); renderTempLab(); });
+      document.getElementById('t3CaliperChk').addEventListener('change', (e) => { t3.showCaliper = e.target.checked; renderTempLab(); });
+
+      document.querySelectorAll('#t3BoatPresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopT3Anim();
+          t3.v1 = Number(btn.dataset.v1);
+          t3.v2 = Number(btn.dataset.v2);
+          t3.boatTime = 1.0;
+          renderBoatsLab();
+        });
+      });
+      document.getElementById('t3V1Slider').addEventListener('input', (e) => { stopT3Anim(); t3.v1 = Number(e.target.value); renderBoatsLab(); });
+      document.getElementById('t3V2Slider').addEventListener('input', (e) => { stopT3Anim(); t3.v2 = Number(e.target.value); renderBoatsLab(); });
+      document.getElementById('t3TimeSlider').addEventListener('input', (e) => { stopT3Anim(); t3.boatTime = Number(e.target.value) / 100; renderBoatsLab(); });
+
+      document.getElementById('t3BoatPlayBtn').addEventListener('click', () => {
+        stopT3Anim();
+        t3.boatTime = 0;
+        document.getElementById('t3BoatPlayBtn').textContent = '⏸ Đang chạy...';
+        const start = performance.now();
+        function frame(now) {
+          const u = Math.min(1, (now - start) / 1600);
+          t3.boatTime = u;
+          renderBoatsLab();
+          if (u < 1) t3.rafId = requestAnimationFrame(frame);
+          else { t3.boatTime = 1.0; stopT3Anim(); renderBoatsLab(); }
+        }
+        t3.rafId = requestAnimationFrame(frame);
+      });
+      document.getElementById('t3BoatResetBtn').addEventListener('click', () => { stopT3Anim(); t3.boatTime = 0; renderBoatsLab(); });
+
+      /* =====================================================================
+         5. HPEDU CORE PUBLIC API & INITIALIZATION
+         ===================================================================== */
+      window.HPEduSimAPI = {
+        getInfo() {
+          return {
+            brand: 'HPEduVerse',
+            branch: 'HPEdu Learn',
+            module: 'MathLab',
+            grade: 6,
+            book: 'Kết nối tri thức với cuộc sống (Tập 1)',
+            lesson: LESSON_ID,
+            file: FILE_NAME,
+            title: 'Bài 14: Phép cộng và phép trừ số nguyên',
+            tabs: TAB_IDS,
+            currentTab
+          };
+        },
+        setTab(tabId) {
+          switchTab(tabId);
+        },
+        reset() {
+          stopAllAnimations();
+
+          // Reset Tab 1
+          t1.a = -3; t1.b = -5; t1.showChips = true; t1.showAnatomy = false;
+          t1.step1T = 1; t1.step2T = 1; t1.cancelT = 1;
+          document.getElementById('t1ChipsChk').checked = true;
+          document.getElementById('t1AnatomyChk').checked = false;
+          renderT1();
+
+          // Reset Tab 2
+          t2.mode = 'machine'; t2.a = 5; t2.b = -3; t2.transformed = true;
+          t2.animStage = 3; t2.vecT = 1; t2.mirrorT = 1;
+          t2.ladA = 3; t2.ladOpen = 5; t2.ladSelected = 4; t2.ladShowAddCol = true;
+          document.querySelectorAll('.t2-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === 'machine'));
+          document.getElementById('t2CtrlMachine').classList.remove('hidden');
+          document.getElementById('t2StageMachine').classList.remove('hidden');
+          document.getElementById('t2CtrlLadder').classList.add('hidden');
+          document.getElementById('t2StageLadder').classList.add('hidden');
+          renderT2Machine();
+          renderT2Ladder();
+
+          // Reset Tab 3
+          t3.sc = 'ocean'; t3.oceanPreset = 'sub'; t3.h0 = -135; t3.dh = -45; t3.oceanT = 1;
+          t3.tempPreset = 'plane'; t3.t1 = -48; t3.t2 = 27; t3.showCaliper = true;
+          t3.v1 = 11; t3.v2 = 6; t3.boatTime = 1.0;
+          renderT3();
+
+          switchTab('add');
+          emitCoreEvent('reset_all', {});
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderT1();
+          renderT2Machine();
+          renderT2Ladder();
+          renderT3();
+        } catch (err) {
+          console.error('MathLab Bai 14 Init Error:', err);
+        }
+      });
+    })();
+  </script>
+<script src="../../../js/ve-trang-chu.js" data-home="../../../index.html" data-pos="bl" defer></script>
+</body>
+</html>

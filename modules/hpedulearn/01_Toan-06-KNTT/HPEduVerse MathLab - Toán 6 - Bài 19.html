@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse · MathLab — Toán 6 · Bài 19: Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STRICT BRAND NAV vs. MATHLAB SUBJECT PALETTE
+       Flat Geometric Minimalist · ZERO CSS/SVG Gradients · 100% Offline-First
+       ========================================================================= */
+    :root {
+      /* --- EXCLUSIVE TOP NAVIGATION BRAND TOKENS (NEVER USED OUTSIDE .hpedu-nav) --- */
+      --nav-navy: #0B2B4D;
+      --nav-coral: #FF6036;
+      --nav-white: #FFFFFF;
+      --nav-muted: #CBD5E1;
+
+      /* --- MATHLAB WORKSPACE & SUBJECT PALETTE --- */
+      --bg-canvas: #F4F7FB;
+      --bg-grid: #E6EDF6;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+
+      /* Primary Math — Royal Cobalt */
+      --cobalt: #1D4ED8;
+      --cobalt-hover: #1E40AF;
+      --cobalt-soft: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+
+      /* Verified / Angle Arc / Success — Emerald Teal */
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      /* Secondary / Diagonals / Rhombus — Indigo */
+      --indigo: #4F46E5;
+      --indigo-dark: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      /* Set Square / Center O / Highlight — Amber */
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      /* Cut Lines / Non-Equilateral / Alert — Rose */
+      --rose: #DC2626;
+      --rose-dark: #B91C1C;
+      --rose-soft: #FEF2F2;
+      --rose-border: #FECACA;
+
+      --slate-soft: #F1F5F9;
+
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      /* 24px × 24px math graph paper via inline SVG pattern (ZERO CSS gradients) */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%23E6EDF6' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 24px 24px;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 980px) {
+      html, body {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    button, input { font-family: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       2. TOP NAVIGATION BAR (56px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= */
+    .hpedu-nav {
+      flex-shrink: 0;
+      height: 56px;
+      background-color: var(--nav-navy);
+      color: var(--nav-white);
+      border-bottom: 1px solid #071E38;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .hpedu-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    /* Locked White Badge (36×36px, radius 8px, padding 3px) with HP_Symbol_Navy_Coral */
+    .hpedu-logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background-color: var(--nav-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-wordmark {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+      flex-shrink: 0;
+    }
+    .hpedu-wordmark .wm-coral { color: var(--nav-coral); }
+    .hpedu-wordmark .wm-white { color: var(--nav-white); }
+
+    .hpedu-nav-sep {
+      width: 1px;
+      height: 18px;
+      background-color: rgba(203, 213, 225, 0.34);
+      flex-shrink: 0;
+    }
+
+    .hpedu-breadcrumb {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--nav-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hpedu-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hpedu-tabs::-webkit-scrollbar { display: none; }
+
+    .hpedu-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(255, 255, 255, 0.07);
+      color: var(--nav-muted);
+      font-size: 0.81rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .hpedu-tab:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--nav-white);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .hpedu-tab.active {
+      background-color: var(--nav-coral);
+      border-color: var(--nav-coral);
+      color: var(--nav-white);
+      font-weight: 700;
+    }
+
+    .hpedu-reset-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--nav-white);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .hpedu-reset-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 979px) {
+      .hpedu-nav {
+        height: auto;
+        min-height: 56px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hpedu-nav-right { width: 100%; justify-content: space-between; }
+      .hpedu-tabs { flex: 1; }
+      .hpedu-tab { flex: 1 1 auto; padding: 8px 9px; font-size: 0.77rem; }
+      .hpedu-breadcrumb { font-size: 0.74rem; }
+    }
+
+    /* =========================================================================
+       3. FULL-VIEWPORT WORKSPACE (~31% LEFT CONTROLS [max 390px] + ~69% STAGE)
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+    }
+
+    .tab-panel {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 980px) {
+      .tab-panel {
+        grid-template-columns: minmax(305px, min(31vw, 390px)) 1fr;
+        overflow: hidden;
+      }
+    }
+
+    .ctrl-pane {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 0;
+    }
+
+    .stage-pane {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    @media (min-width: 980px) {
+      .ctrl-pane, .stage-pane {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #CBD5E1 transparent;
+      }
+    }
+
+    .sec-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 5px;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. SHARED MATHLAB CONTROLS (ZERO BRAND NAVY/CORAL, ZERO GRADIENTS)
+       ========================================================================= */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-group.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .seg-btn {
+      padding: 6px 5px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.13s ease, color 0.13s ease;
+    }
+    .seg-btn:hover:not(.active) { color: var(--cobalt); }
+    .seg-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease, transform 0.1s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-teal:hover:not(:disabled) { background-color: var(--teal-dark); }
+
+    .btn-indigo {
+      background-color: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+    .btn-indigo:hover:not(:disabled) { background-color: var(--indigo-dark); }
+
+    .btn-amber {
+      background-color: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+    .btn-amber:hover:not(:disabled) { background-color: var(--amber-dark); }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--cobalt-soft);
+      border-color: var(--cobalt);
+    }
+
+    .btn-ghost {
+      background-color: var(--slate-soft);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #E2E8F0;
+      color: var(--ink);
+    }
+
+    .btn-sm { padding: 5px 8px; font-size: 0.74rem; }
+
+    .pill {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+    .pill.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .shape-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .shape-grid-2x2 .pill {
+      text-align: center;
+      padding: 7px 6px;
+      font-weight: 700;
+    }
+
+    .preset-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .preset-stack .pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      text-align: left;
+    }
+    .pill .p-sub {
+      font-size: 0.68rem;
+      opacity: 0.82;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Parameter Control Box */
+    .param-box {
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .param-name {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .val-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      min-width: 50px;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      height: 6px;
+      margin: 0;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .toggle-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sub-selector-box {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px dashed var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Hero Bar & Callout */
+    .hero-bar {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .hero-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .hp-teal   { background-color: var(--teal); color: #FFFFFF; }
+    .hp-cobalt { background-color: var(--cobalt); color: #FFFFFF; }
+    .hp-indigo { background-color: var(--indigo); color: #FFFFFF; }
+    .hp-amber  { background-color: var(--amber); color: #FFFFFF; }
+    .hp-rose   { background-color: var(--rose); color: #FFFFFF; }
+
+    .svg-stage-wrap {
+      flex: 1;
+      min-height: 245px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    .callout {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.44;
+    }
+    .callout.is-teal   { border-color: var(--teal-border); background-color: var(--teal-soft); color: var(--teal-dark); }
+    .callout.is-indigo { border-color: var(--indigo-border); background-color: var(--indigo-soft); color: var(--indigo-dark); }
+    .callout.is-amber  { border-color: var(--amber-border); background-color: var(--amber-soft); color: var(--amber-dark); }
+    .callout.is-rose   { border-color: var(--rose-border); background-color: var(--rose-soft); color: var(--rose-dark); }
+
+    /* =========================================================================
+       5. TAB 1: 4-ROW SUMMARY SPEC TABLE
+       ========================================================================= */
+    .spec-table {
+      flex-shrink: 0;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .spec-table th, .spec-table td {
+      border: 1px solid var(--border-soft);
+      padding: 5px 9px;
+      text-align: left;
+    }
+    .spec-table th {
+      width: 108px;
+      background-color: var(--slate-soft);
+      font-weight: 800;
+      color: var(--cobalt);
+    }
+    .spec-table td {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       6. TAB 2: STEP LEDGER CARDS
+       ========================================================================= */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .step-card-btn {
+      width: 100%;
+      text-align: left;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: all 0.13s ease;
+    }
+    .step-card-btn:hover { border-color: var(--cobalt); background-color: var(--cobalt-soft); }
+    .step-card-btn.done { border-color: var(--teal-border); background-color: var(--teal-soft); color: var(--teal-dark); }
+    .step-card-btn.active { border-color: var(--cobalt); background-color: var(--cobalt); color: #FFFFFF; }
+
+    .step-num-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--slate-soft);
+      color: var(--ink-secondary);
+      font-size: 0.71rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-card-btn.done .step-num-dot { background-color: var(--teal); color: #FFFFFF; }
+    .step-card-btn.active .step-num-dot { background-color: #FFFFFF; color: var(--cobalt); }
+
+    /* =========================================================================
+       7. TAB 3: CHIP GRID FOR BÀI 4.12
+       ========================================================================= */
+    .chip-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .chip-grid-3 .pill {
+      text-align: center;
+      font-weight: 800;
+      padding: 6px 4px;
+    }
+
+    /* =========================================================================
+       8. FIXED 1-LINE FOOTER (28px)
+       ========================================================================= */
+    .hpedu-footer {
+      flex-shrink: 0;
+      height: 28px;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR (56px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= -->
+  <header class="hpedu-nav">
+    <div class="hpedu-brand">
+      <div class="hpedu-logo-badge" aria-hidden="true">
+        <!-- LOCKED OFFICIAL VECTOR LOGO: HP_Symbol_Navy_Coral (viewBox 0 0 100 112) -->
+        <svg viewBox="0 0 100 112" width="28" height="30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 23 24 L 6 34 L 6 86 L 50 110 L 94 86 L 94 33 L 83 27 L 76 31 L 86 37 L 86 81 L 50 101 L 14 81 L 14 38 L 29 29 Z" fill="#0B2B4D" />
+          <polygon points="50,4 81,21 50,38 19,21" fill="#0B2B4D" />
+          <path d="M 72 24 L 75 23 L 76 34 L 77 36 L 78 43 L 71 43 L 72 36 L 73 34 Z" fill="#0B2B4D" />
+          <polygon points="34,33 49.5,42 49.5,51.5 34,42.5" fill="#FF6036" />
+          <polygon points="50.5,42 66,33 66,42.5 50.5,51.5" fill="#0B2B4D" />
+          <polygon points="20,41 29,36 29,63 40,63 40,51 49,56 49,97 40,92 40,72 29,72 29,85 20,80" fill="#0B2B4D" />
+          <path fill-rule="evenodd" d="M 51 56 L 75 45 L 82 49 L 82 72 L 75 78 L 60 78 L 60 92 L 51 97 Z M 62 60 L 73 54 L 73 69 L 62 69 Z" fill="#FF6036" />
+        </svg>
+      </div>
+      <span class="hpedu-wordmark"><span class="wm-coral">HPEdu</span><span class="wm-white">Verse</span></span>
+      <span class="hpedu-nav-sep" aria-hidden="true"></span>
+      <span class="hpedu-breadcrumb">MathLab ▸ Toán 6 (KNTT) ▸ Bài 19</span>
+    </div>
+
+    <div class="hpedu-nav-right">
+      <nav class="hpedu-tabs" role="tablist" aria-label="Các mô phỏng Bài 19">
+        <button type="button" role="tab" class="hpedu-tab active" data-tab="tab1" aria-selected="true">1. Khám phá &amp; Đo đạc</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab2" aria-selected="false">2. Vẽ hình từng bước</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab3" aria-selected="false">3. Gấp, Cắt &amp; Ghép hình</button>
+      </nav>
+      <button type="button" class="hpedu-reset-btn" id="globalResetBtn" title="Đặt lại toàn bộ bài học" aria-label="Đặt lại">↻</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       FULL-VIEWPORT WORKSPACE (MATHLAB SUBJECT PALETTE ONLY)
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: KHÁM PHÁ & ĐO ĐẠC (HĐ2, HĐ4, HĐ6, HĐ8 & LUYỆN TẬP TR. 88)
+         ======================================================================= -->
+    <section id="tab1" class="tab-panel" role="tabpanel">
+      <!-- LEFT CONTROLS (~31%, max 390px) -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">1. Chọn 1 trong 4 tứ giác chuẩn (tr. 83–88)</p>
+          <div class="shape-grid-2x2" id="t1ShapeGrid">
+            <button type="button" class="pill active" data-shape="rect">Hình chữ nhật</button>
+            <button type="button" class="pill" data-shape="rhom">Hình thoi</button>
+            <button type="button" class="pill" data-shape="para">Hình bình hành</button>
+            <button type="button" class="pill" data-shape="trap">Hình thang cân</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="t1GridModeBtn" style="width:100%; margin-top:6px;">
+            🔍 Luyện tập lưới ô vuông (tr. 88)
+          </button>
+        </div>
+
+        <!-- Standard Quadrilaterals Sliders & Instruments -->
+        <div id="t1StdControls" style="display:flex; flex-direction:column; gap:7px;">
+          <div id="t1SlidersHost" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+          <div class="divider"></div>
+
+          <div>
+            <p class="sec-label">2. Học cụ đo đạc vector phẳng</p>
+            <!-- Ruler 3-mode selector -->
+            <div class="seg-group cols-3" id="t1RulerModeGroup" style="margin-bottom:5px;">
+              <button type="button" class="seg-btn" data-rm="off">Tắt thước</button>
+              <button type="button" class="seg-btn active" data-rm="side">Đo cạnh</button>
+              <button type="button" class="seg-btn" data-rm="diag">Đo 2 đường chéo</button>
+            </div>
+            <div id="t1RulerPickBox" class="sub-selector-box" style="margin-bottom:6px;">
+              <span style="font-size:0.69rem; font-weight:800; color:var(--cobalt);" id="t1RulerPickLbl">Đặt thước đo đoạn thẳng:</span>
+              <div class="btn-row tabular" id="t1RulerPickBtns"></div>
+            </div>
+
+            <!-- Protractor Toggle + Vertex/O Picker -->
+            <label class="toggle-row" style="margin-bottom:5px;">
+              <span>📐 Thước đo góc bán nguyệt (0°–180°)</span>
+              <input type="checkbox" id="t1ProtChk" checked />
+            </label>
+            <div id="t1ProtPickBox" class="sub-selector-box" style="margin-bottom:6px;">
+              <span style="font-size:0.69rem; font-weight:800; color:var(--teal-dark);">Đặt tâm thước đo góc tại:</span>
+              <div class="btn-row tabular" id="t1ProtPickBtns"></div>
+            </div>
+
+            <!-- Geometric Markings Toggle -->
+            <label class="toggle-row">
+              <span>Kí hiệu hình học (cạnh bằng, song song, góc)</span>
+              <input type="checkbox" id="t1MarksChk" checked />
+            </label>
+          </div>
+        </div>
+
+        <!-- Luyện tập tr. 88 Grid Controls -->
+        <div id="t1GridControls" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+          <p class="sec-label">Chọn 1 trong 3 hình trên giấy ô vuông (tr. 88)</p>
+          <div class="preset-stack tabular" id="t1GridPickBtns">
+            <button type="button" class="pill active" data-gshape="MNPQ"><span>Hình 1: Tứ giác MNPQ</span><span class="p-sub">2 cạnh bên lệch</span></button>
+            <button type="button" class="pill" data-gshape="DEFG"><span>Hình 2: Tứ giác DEFG</span><span class="p-sub">Thang vuông</span></button>
+            <button type="button" class="pill" data-gshape="HIJK"><span>Hình 3: Tứ giác HIJK</span><span class="p-sub">★ Thang cân</span></button>
+          </div>
+          <div class="callout is-amber tabular" id="t1GridExplain" style="font-size:0.78rem;"></div>
+          <button type="button" class="btn btn-primary btn-sm" id="t1ExitGridBtn">← Quay lại 4 tứ giác chuẩn</button>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t1HeroTitle">Hình chữ nhật ABCD · a = 5,0 cm, b = 3,0 cm</div>
+          <span class="hero-pill hp-teal" id="t1HeroBadge">4 góc vuông 90° · Cạnh đối &amp; đường chéo bằng nhau</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t1StageSvg" class="stage-svg" viewBox="0 0 860 360" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sân khấu khám phá và đo đạc tứ giác"></svg>
+        </div>
+
+        <table class="spec-table tabular" id="t1SpecTable"></table>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: VẼ HÌNH TỪNG BƯỚC (THỰC HÀNH 1, 2, 3 — TR. 84–87)
+         ======================================================================= -->
+    <section id="tab2" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">1. Chọn bài Thực hành SGK (tr. 84–87)</p>
+          <div class="preset-stack tabular" id="t2ProcBtns">
+            <button type="button" class="pill active" data-proc="th1_eke">
+              <span>TH1 (SGK): Hình chữ nhật (5×3 cm) · Ê ke</span>
+              <span class="p-sub">4 bước</span>
+            </button>
+            <button type="button" class="pill" data-proc="th1_compa">
+              <span>TH1 (Cách 2): Hình chữ nhật · Compa</span>
+              <span class="p-sub">4 bước</span>
+            </button>
+            <button type="button" class="pill" data-proc="th2_rhom">
+              <span>TH2 (SGK): Hình thoi cạnh 3 cm</span>
+              <span class="p-sub">4 bước</span>
+            </button>
+            <button type="button" class="pill" data-proc="th3_para">
+              <span>TH3 (SGK): Hình bình hành (5×3 cm)</span>
+              <span class="p-sub">3 bước</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+          <p class="sec-label">2. Điều khiển từng bước</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" id="t2PrevBtn" style="flex:1;">◀ Bước trước</button>
+            <button type="button" class="btn btn-primary btn-sm" id="t2NextBtn" style="flex:1;">Bước tiếp ▶</button>
+          </div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button type="button" class="btn btn-teal btn-sm" id="t2AutoBtn" style="flex:1;">▶ Chạy tự động</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t2ResetBtn">↺ Làm lại</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="sec-label">3. Danh sách các bước dựng hình</p>
+          <div class="step-list tabular" id="t2StepList"></div>
+        </div>
+
+        <button type="button" class="btn btn-amber" id="t2VerifyBtn" style="margin-top:auto;">✓ Kiểm tra hình vừa vẽ</button>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t2HeroTitle">Thực hành 1 (tr. 84): Vẽ hình chữ nhật ABCD (5 cm × 3 cm)</div>
+          <span class="hero-pill hp-cobalt" id="t2HeroBadge">Bước 1 / 4</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t2DrawSvg" class="stage-svg" viewBox="0 0 860 390" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mô phỏng dụng cụ vẽ hình kỹ thuật từng bước"></svg>
+        </div>
+
+        <div class="callout is-teal tabular" id="t2InstructionBar"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: GẤP, CẮT & GHÉP HÌNH (TH2 MỤC 2, TH4, BÀI 4.14 & BÀI 4.12)
+         ======================================================================= -->
+    <section id="tab3" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chọn hoạt động thực hành</p>
+          <div class="seg-group cols-3" role="group" aria-label="Chọn hoạt động Tab 3">
+            <button type="button" class="seg-btn active t3-mode-btn" data-mode="rhom_fold">3A. Gấp Hình thoi</button>
+            <button type="button" class="seg-btn t3-mode-btn" data-mode="trap_fold">3B. Gấp Thang cân</button>
+            <button type="button" class="seg-btn t3-mode-btn" data-mode="adv">3C. Bài 4.14 &amp; 4.12</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- MODE 3A: FOLD & CUT RHOMBUS (TH2 mục 2, tr. 86) -->
+        <div id="t3CtrlRhomFold" style="display:flex; flex-direction:column; gap:8px;">
+          <p class="sec-label">Thực hành 2 · Mục 2 (tr. 86): 4 bước gấp cắt</p>
+          <div class="step-list" id="t3RhomSteps"></div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Vị trí cắt trên cạnh đứng (OM)</span>
+              <span class="val-pill tabular" id="t3RhomYVal">4,5 cm</span>
+            </div>
+            <input type="range" id="t3RhomYSlider" min="3" max="6.5" step="0.5" value="4.5" />
+
+            <div class="param-top" style="margin-top:3px;">
+              <span class="param-name">Vị trí cắt trên cạnh ngang (ON)</span>
+              <span class="val-pill tabular" id="t3RhomXVal">7,0 cm</span>
+            </div>
+            <input type="range" id="t3RhomXSlider" min="4" max="9" step="0.5" value="7" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="t3RhomNextBtn" style="flex:1;">Bước tiếp ▶</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t3RhomResetBtn">↺ Từ đầu</button>
+          </div>
+        </div>
+
+        <!-- MODE 3B: FOLD & CUT ISOSCELES TRAPEZOID (TH4, tr. 89) -->
+        <div id="t3CtrlTrapFold" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+          <p class="sec-label">Thực hành 4 (tr. 89): Gấp &amp; cắt Hình thang cân</p>
+          <div class="step-list" id="t3TrapSteps"></div>
+
+          <div class="param-box">
+            <div class="param-top">
+              <span class="param-name">Nửa đáy nhỏ trên (OP)</span>
+              <span class="val-pill tabular" id="t3TrapTopVal">3,0 cm</span>
+            </div>
+            <input type="range" id="t3TrapTopSlider" min="2" max="5" step="0.5" value="3" />
+
+            <div class="param-top" style="margin-top:3px;">
+              <span class="param-name">Nửa đáy lớn dưới (OQ)</span>
+              <span class="val-pill tabular" id="t3TrapBotVal">7,5 cm</span>
+            </div>
+            <input type="range" id="t3TrapBotSlider" min="5.5" max="9" step="0.5" value="7.5" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="t3TrapNextBtn" style="flex:1;">Bước tiếp ▶</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t3TrapResetBtn">↺ Từ đầu</button>
+          </div>
+        </div>
+
+        <!-- MODE 3C: BÀI 4.14 & BÀI 4.12 (TR. 89) -->
+        <div id="t3CtrlAdv" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+          <div>
+            <p class="sec-label">Chọn bài tập thực hành (SGK tr. 89)</p>
+            <div class="seg-group" id="t3AdvSubGroup">
+              <button type="button" class="seg-btn active" data-adv="b414">Bài 4.14: Thoi → HCN</button>
+              <button type="button" class="seg-btn" data-adv="b412">Bài 4.12: Lục giác đều</button>
+            </div>
+          </div>
+
+          <!-- Bài 4.14 Controls -->
+          <div id="t3B414Ctrl" style="display:flex; flex-direction:column; gap:8px;">
+            <div class="param-box">
+              <div class="param-top">
+                <span class="param-name">Tiến trình trượt ghép 4 mảnh</span>
+                <span class="val-pill tabular" id="t3MorphVal">0%</span>
+              </div>
+              <input type="range" id="t3MorphSlider" min="0" max="100" value="0" />
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-teal" id="t3MorphPlayBtn" style="flex:1;">▶ Ghép thành Hình chữ nhật</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="t3MorphResetBtn">↺ Hình thoi</button>
+            </div>
+            <div class="callout" style="font-size:0.77rem;">
+              <strong>Bài 4.14 (SGK tr. 89):</strong> Cắt hình thoi theo hai đường chéo được <strong>4 tam giác vuông bằng nhau</strong>. Xoay ghép 2 mảnh phía trên vào 2 mảnh phía dưới ta được một <strong>hình chữ nhật</strong>!
+            </div>
+          </div>
+
+          <!-- Bài 4.12 Controls -->
+          <div id="t3B412Ctrl" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+            <div>
+              <p class="sec-label">6 Hình thang cân trong lục giác đều ABCDEF</p>
+              <div class="chip-grid-3 tabular" id="t3TrapListBtns"></div>
+            </div>
+            <div>
+              <p class="sec-label">3 Hình chữ nhật trong lục giác đều ABCDEF</p>
+              <div class="chip-grid-3 tabular" id="t3RectListBtns"></div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="t3Clear412Btn">Bỏ chọn tô sáng</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar tabular">
+          <div class="hero-title" id="t3HeroTitle">Thực hành 2 · Mục 2 (tr. 86): Gấp và cắt hình thoi từ tờ giấy chữ nhật</div>
+          <span class="hero-pill hp-teal" id="t3HeroBadge">Bước 1 / 4</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t3StageSvg" class="stage-svg" viewBox="0 0 860 390" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sân khấu gấp cắt và ghép hình"></svg>
+        </div>
+
+        <div class="callout is-teal tabular" id="t3Conclusion"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FIXED 1-LINE FOOTER (28px) -->
+  <footer class="hpedu-footer">
+    HPEduVerse · MathLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT — ZERO EXTERNAL DEPENDENCIES · HPEDU CORE READY
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. SHARED GEOMETRY HELPERS & HPEDU CORE EVENT BRIDGE
+         ===================================================================== */
+      const FILENAME = 'toan-06-kntt-b19-s01-hinh-chu-nhat-hinh-thoi-hinh-binh-hanh-hinh-thang-can.html';
+      const DEG = Math.PI / 180;
+
+      function emitCoreEvent(action, detail) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'HPEDU_SIM_EVENT',
+              module: 'MathLab',
+              lesson: 'toan-06-kntt-b19',
+              payload: { action, ...detail }
+            }, '*');
+          }
+        } catch (_) {
+          /* Safe standalone fallback */
+        }
+      }
+
+      function fmtCm(val) {
+        return Number(val).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1').replace('.', ',');
+      }
+
+      function ptsStr(pts) {
+        return pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      }
+
+      function polar(cx, cy, r, deg) {
+        const rad = deg * DEG;
+        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+      }
+
+      /* =====================================================================
+         1. TOP NAVIGATION TABS & GLOBAL RESET
+         ===================================================================== */
+      const TAB_IDS = ['tab1', 'tab2', 'tab3'];
+      let activeTab = 'tab1';
+
+      function stopAllTimers() {
+        if (t2.autoTimer) { clearInterval(t2.autoTimer); t2.autoTimer = null; }
+        document.getElementById('t2AutoBtn').textContent = '▶ Chạy tự động';
+        if (t3.morphRaf) { cancelAnimationFrame(t3.morphRaf); t3.morphRaf = null; }
+      }
+
+      function switchTab(tabId) {
+        if (!TAB_IDS.includes(tabId)) return;
+        stopAllTimers();
+        activeTab = tabId;
+
+        document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+          const on = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', String(on));
+        });
+        TAB_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+        emitCoreEvent('tab_change', { tabId });
+      }
+
+      document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* =====================================================================
+         2. TAB 1: KHÁM PHÁ & ĐO ĐẠC (4 TỨ GIÁC + LUYỆN TẬP LƯỚI Ô VUÔNG TR. 88)
+         ===================================================================== */
+      const t1 = {
+        shape: 'rect',        // 'rect' | 'rhom' | 'para' | 'trap'
+        gridMode: false,      // Luyện tập lưới ô vuông tr. 88
+        gridShape: 'HIJK',    // 'MNPQ' | 'DEFG' | 'HIJK'
+        // Dimensions
+        rectA: 5.0, rectB: 3.0,
+        rhomA: 3.5, rhomAng: 60,
+        paraA: 5.0, paraB: 3.0, paraAng: 60,
+        trapA: 2.5, trapB: 5.0, trapH: 2.5,
+        // Instruments
+        rulerMode: 'side',    // 'off' | 'side' | 'diag'
+        rulerSeg: 'AB',
+        showProt: true,
+        protTarget: 'A',      // 'A' | 'B' | 'C' | 'D' | 'O'
+        showMarks: true
+      };
+
+      const t1HeroTitle = document.getElementById('t1HeroTitle');
+      const t1HeroBadge = document.getElementById('t1HeroBadge');
+      const t1StageSvg = document.getElementById('t1StageSvg');
+      const t1SpecTable = document.getElementById('t1SpecTable');
+      const t1SlidersHost = document.getElementById('t1SlidersHost');
+
+      function buildT1Geometry() {
+        const pxPerCm = 46;
+        const cx = 420, cy = 184;
+
+        if (t1.shape === 'rect') {
+          const a = t1.rectA, b = t1.rectB;
+          const w = a * pxPerCm, h = b * pxPerCm;
+          // SGK H.4.8b: A (bottom-left), B (top-left), C (top-right), D (bottom-right)
+          const A = { name: 'A', x: cx - w / 2, y: cy + h / 2 };
+          const B = { name: 'B', x: cx - w / 2, y: cy - h / 2 };
+          const C = { name: 'C', x: cx + w / 2, y: cy - h / 2 };
+          const D = { name: 'D', x: cx + w / 2, y: cy + h / 2 };
+          const diagCm = Math.hypot(a, b);
+
+          return {
+            title: `Hình chữ nhật ABCD · Dài a = ${fmtCm(a)} cm, Rộng b = ${fmtCm(b)} cm`,
+            badge: '4 góc 90° · Cạnh đối & đường chéo bằng nhau',
+            verts: [A, B, C, D],
+            center: { x: cx, y: cy },
+            sides: [
+              { key: 'AD', p1: A, p2: D, lenCm: a, label: 'AD' },
+              { key: 'BC', p1: B, p2: C, lenCm: a, label: 'BC' },
+              { key: 'AB', p1: A, p2: B, lenCm: b, label: 'AB' },
+              { key: 'DC', p1: D, p2: C, lenCm: b, label: 'DC' }
+            ],
+            diags: [
+              { key: 'AC', p1: A, p2: C, lenCm: diagCm, label: 'AC' },
+              { key: 'BD', p1: B, p2: D, lenCm: diagCm, label: 'BD' }
+            ],
+            angles: { A: 90, B: 90, C: 90, D: 90, O: Math.round((2 * Math.atan2(b, a) * 180) / Math.PI) },
+            rightVerts: ['A', 'B', 'C', 'D'],
+            perpDiags: false,
+            eqSideGroups: [['AD', 'BC'], ['AB', 'DC']],
+            parallelPairs: [[A, D, B, C], [A, B, D, C]],
+            pxPerCm,
+            spec: {
+              side: `Các cạnh đối bằng nhau: <strong>AD = BC = ${fmtCm(a)} cm</strong>; <strong>AB = DC = ${fmtCm(b)} cm</strong>`,
+              angle: `Bốn góc bằng nhau và đều bằng góc vuông <strong>90°</strong>`,
+              diag: `Hai đường chéo bằng nhau: <strong>AC = BD ≈ ${fmtCm(diagCm)} cm</strong>`,
+              par: `Các cạnh đối song song: <strong>AD // BC</strong> và <strong>AB // DC</strong>`
+            }
+          };
+        }
+
+        if (t1.shape === 'rhom') {
+          const a = t1.rhomA, ang = t1.rhomAng;
+          const halfA = (ang / 2) * DEG;
+          const oaCm = a * Math.cos(halfA);
+          const obCm = a * Math.sin(halfA);
+          const oaPx = oaCm * pxPerCm;
+          const obPx = obCm * pxPerCm;
+          // SGK H.4.10b: A (left), B (top), C (right), D (bottom)
+          const A = { name: 'A', x: cx - oaPx, y: cy };
+          const B = { name: 'B', x: cx, y: cy - obPx };
+          const C = { name: 'C', x: cx + oaPx, y: cy };
+          const D = { name: 'D', x: cx, y: cy + obPx };
+
+          return {
+            title: `Hình thoi ABCD · Cạnh a = ${fmtCm(a)} cm, Góc ∠A = ${ang}°`,
+            badge: '4 cạnh bằng nhau · 2 đường chéo vuông góc',
+            verts: [A, B, C, D],
+            center: { x: cx, y: cy },
+            sides: [
+              { key: 'AB', p1: A, p2: B, lenCm: a, label: 'AB' },
+              { key: 'BC', p1: B, p2: C, lenCm: a, label: 'BC' },
+              { key: 'CD', p1: C, p2: D, lenCm: a, label: 'CD' },
+              { key: 'DA', p1: D, p2: A, lenCm: a, label: 'DA' }
+            ],
+            diags: [
+              { key: 'AC', p1: A, p2: C, lenCm: oaCm * 2, label: 'AC' },
+              { key: 'BD', p1: B, p2: D, lenCm: obCm * 2, label: 'BD' }
+            ],
+            angles: { A: ang, B: 180 - ang, C: ang, D: 180 - ang, O: 90 },
+            rightVerts: [],
+            perpDiags: true,
+            eqSideGroups: [['AB', 'BC', 'CD', 'DA']],
+            parallelPairs: [[A, B, D, C], [B, C, A, D]],
+            pxPerCm,
+            spec: {
+              side: `Bốn cạnh bằng nhau: <strong>AB = BC = CD = DA = ${fmtCm(a)} cm</strong>`,
+              angle: `Các góc đối bằng nhau: <strong>∠A = ∠C = ${ang}°</strong>; <strong>∠B = ∠D = ${180 - ang}°</strong>`,
+              diag: `Hai đường chéo <strong>AC</strong> (${fmtCm(oaCm * 2)} cm) và <strong>BD</strong> (${fmtCm(obCm * 2)} cm) <strong>vuông góc với nhau tại O</strong>`,
+              par: `Các cạnh đối song song: <strong>AB // DC</strong> và <strong>AD // BC</strong>`
+            }
+          };
+        }
+
+        if (t1.shape === 'para') {
+          const a = t1.paraA, b = t1.paraB, ang = t1.paraAng;
+          const rad = ang * DEG;
+          const dxPx = b * Math.cos(rad) * pxPerCm;
+          const dyPx = b * Math.sin(rad) * pxPerCm;
+          const wPx = a * pxPerCm;
+          const totalW = wPx + dxPx;
+          // SGK H.4.12b: A (bottom-left), D (bottom-right), B (top-left), C (top-right)
+          const A = { name: 'A', x: cx - totalW / 2, y: cy + dyPx / 2 };
+          const D = { name: 'D', x: A.x + wPx, y: A.y };
+          const B = { name: 'B', x: A.x + dxPx, y: A.y - dyPx };
+          const C = { name: 'C', x: B.x + wPx, y: B.y };
+          const acCm = Math.hypot(C.x - A.x, C.y - A.y) / pxPerCm;
+          const bdCm = Math.hypot(D.x - B.x, D.y - B.y) / pxPerCm;
+
+          return {
+            title: `Hình bình hành ABCD · Đáy a = ${fmtCm(a)} cm, Cạnh bên b = ${fmtCm(b)} cm`,
+            badge: 'Cạnh đối & góc đối bằng nhau · Đường chéo cắt nhau tại trung điểm',
+            verts: [A, B, C, D],
+            center: { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 },
+            sides: [
+              { key: 'AD', p1: A, p2: D, lenCm: a, label: 'AD' },
+              { key: 'BC', p1: B, p2: C, lenCm: a, label: 'BC' },
+              { key: 'AB', p1: A, p2: B, lenCm: b, label: 'AB' },
+              { key: 'DC', p1: D, p2: C, lenCm: b, label: 'DC' }
+            ],
+            diags: [
+              { key: 'AC', p1: A, p2: C, lenCm: acCm, label: 'AC' },
+              { key: 'BD', p1: B, p2: D, lenCm: bdCm, label: 'BD' }
+            ],
+            angles: { A: ang, B: 180 - ang, C: ang, D: 180 - ang, O: Math.round((ang + 25)) },
+            rightVerts: [],
+            perpDiags: false,
+            eqSideGroups: [['AD', 'BC'], ['AB', 'DC']],
+            parallelPairs: [[A, D, B, C], [A, B, D, C]],
+            pxPerCm,
+            spec: {
+              side: `Các cạnh đối bằng nhau: <strong>AD = BC = ${fmtCm(a)} cm</strong>; <strong>AB = DC = ${fmtCm(b)} cm</strong>`,
+              angle: `Các góc đối bằng nhau: <strong>∠A = ∠C = ${ang}°</strong>; <strong>∠B = ∠D = ${180 - ang}°</strong>`,
+              diag: `Hai đường chéo cắt nhau tại trung điểm O của mỗi đường (<strong>OA = OC</strong>, <strong>OB = OD</strong>)`,
+              par: `Các cạnh đối song song: <strong>AD // BC</strong> và <strong>AB // DC</strong>`
+            }
+          };
+        }
+
+        // Isosceles Trapezoid ABCD (SGK H.4.13b: A top-left, B top-right, C bottom-right, D bottom-left)
+        const a = t1.trapA, b = t1.trapB, h = t1.trapH;
+        const wTop = a * pxPerCm, wBot = b * pxPerCm, hPx = h * pxPerCm;
+        const A = { name: 'A', x: cx - wTop / 2, y: cy - hPx / 2 };
+        const B = { name: 'B', x: cx + wTop / 2, y: cy - hPx / 2 };
+        const C = { name: 'C', x: cx + wBot / 2, y: cy + hPx / 2 };
+        const D = { name: 'D', x: cx - wBot / 2, y: cy + hPx / 2 };
+        const legCm = Math.hypot((b - a) / 2, h);
+        const diagCm = Math.hypot((a + b) / 2, h);
+        const baseDeg = Math.round((Math.atan2(h, (b - a) / 2) * 180) / Math.PI);
+        // Intersection O of diagonals AC and BD
+        const ratioTop = a / (a + b);
+        const oy = A.y + ratioTop * hPx;
+
+        return {
+          title: `Hình thang cân ABCD · Đáy nhỏ ${fmtCm(a)} cm, Đáy lớn ${fmtCm(b)} cm`,
+          badge: '2 cạnh bên bằng nhau · 2 đường chéo bằng nhau · 2 góc kề đáy bằng nhau',
+          verts: [A, B, C, D],
+          center: { x: cx, y: oy },
+          sides: [
+            { key: 'AB', p1: A, p2: B, lenCm: a, label: 'Đáy AB' },
+            { key: 'DC', p1: D, p2: C, lenCm: b, label: 'Đáy DC' },
+            { key: 'AD', p1: A, p2: D, lenCm: legCm, label: 'Cạnh bên AD' },
+            { key: 'BC', p1: B, p2: C, lenCm: legCm, label: 'Cạnh bên BC' }
+          ],
+          diags: [
+            { key: 'AC', p1: A, p2: C, lenCm: diagCm, label: 'AC' },
+            { key: 'BD', p1: B, p2: D, lenCm: diagCm, label: 'BD' }
+          ],
+          angles: { A: 180 - baseDeg, B: 180 - baseDeg, C: baseDeg, D: baseDeg, O: 2 * Math.round((Math.atan2((a + b) / 2, h) * 180) / Math.PI) },
+          rightVerts: [],
+          perpDiags: false,
+          eqSideGroups: [['AD', 'BC']],
+          parallelPairs: [[A, B, D, C]],
+          pxPerCm,
+          spec: {
+            side: `Hai cạnh bên bằng nhau: <strong>AD = BC ≈ ${fmtCm(legCm)} cm</strong> (đáy nhỏ ${fmtCm(a)} cm, đáy lớn ${fmtCm(b)} cm)`,
+            angle: `Hai góc kề một đáy bằng nhau: <strong>∠D = ∠C ≈ ${baseDeg}°</strong> và <strong>∠A = ∠B ≈ ${180 - baseDeg}°</strong>`,
+            diag: `Hai đường chéo bằng nhau: <strong>AC = BD ≈ ${fmtCm(diagCm)} cm</strong>`,
+            par: `Hai cạnh đáy song song với nhau: <strong>AB // DC</strong>`
+          }
+        };
+      }
+
+      function renderT1Sliders() {
+        t1SlidersHost.innerHTML = '';
+        const configs = {
+          rect: [
+            { key: 'rectA', label: 'Chiều dài a (3 → 6 cm)', min: 3, max: 6, step: 0.5, unit: ' cm' },
+            { key: 'rectB', label: 'Chiều rộng b (2 → 4,5 cm)', min: 2, max: 4.5, step: 0.5, unit: ' cm' }
+          ],
+          rhom: [
+            { key: 'rhomA', label: 'Độ dài cạnh a (2,5 → 5 cm)', min: 2.5, max: 5, step: 0.5, unit: ' cm' },
+            { key: 'rhomAng', label: 'Góc nhọn ∠A (40° → 80°)', min: 40, max: 80, step: 5, unit: '°' }
+          ],
+          para: [
+            { key: 'paraA', label: 'Cạnh đáy a (3,5 → 6 cm)', min: 3.5, max: 6, step: 0.5, unit: ' cm' },
+            { key: 'paraB', label: 'Cạnh bên b (2 → 4 cm)', min: 2, max: 4, step: 0.5, unit: ' cm' },
+            { key: 'paraAng', label: 'Góc nghiêng ∠A (45° → 75°)', min: 45, max: 75, step: 5, unit: '°' }
+          ],
+          trap: [
+            { key: 'trapA', label: 'Đáy nhỏ a (2 → 4 cm)', min: 2, max: 4, step: 0.5, unit: ' cm' },
+            { key: 'trapB', label: 'Đáy lớn b (4 → 6,5 cm)', min: 4, max: 6.5, step: 0.5, unit: ' cm' },
+            { key: 'trapH', label: 'Chiều cao h (2 → 3,8 cm)', min: 2, max: 3.8, step: 0.2, unit: ' cm' }
+          ]
+        }[t1.shape];
+
+        configs.forEach((cf) => {
+          const val = t1[cf.key];
+          const box = document.createElement('div');
+          box.className = 'param-box';
+          box.innerHTML = `
+            <div class="param-top">
+              <span class="param-name">${cf.label}</span>
+              <span class="val-pill tabular">${cf.unit === '°' ? `${val}°` : `${fmtCm(val)} cm`}</span>
+            </div>
+            <input type="range" min="${cf.min}" max="${cf.max}" step="${cf.step}" value="${val}" />
+          `;
+          box.querySelector('input').addEventListener('input', (e) => {
+            t1[cf.key] = Number(e.target.value);
+            renderT1();
+          });
+          t1SlidersHost.appendChild(box);
+        });
+      }
+
+      /* Realistic Flat Translucent Ruler placed along p1 -> p2 */
+      function buildFlatRulerSvg(p1, p2, lenCm, pxPerCm, badgeColor) {
+        const dx = p2.x - p1.x, dy = p2.y - p1.y;
+        const lenPx = Math.hypot(dx, dy);
+        const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+        const maxCm = Math.ceil(lenCm) + 0.5;
+        const rulerW = Math.max(lenPx + 24, maxCm * pxPerCm + 16);
+        const rulerH = 34;
+
+        let g = `<g transform="translate(${p1.x.toFixed(1)}, ${p1.y.toFixed(1)}) rotate(${angleDeg.toFixed(2)})">`;
+        g += `
+          <rect x="-10" y="2" width="${rulerW.toFixed(1)}" height="${rulerH}" rx="4" fill="#EFF6FF" fill-opacity="0.82" stroke="#1D4ED8" stroke-width="1.3" />
+          <line x1="-8" y1="4" x2="${(rulerW - 12).toFixed(1)}" y2="4" stroke="#FFFFFF" stroke-width="1.1" />
+        `;
+        const totalMm = Math.floor(maxCm * 10);
+        for (let mm = 0; mm <= totalMm; mm++) {
+          const tx = (mm / 10) * pxPerCm;
+          const isCm = mm % 10 === 0;
+          const isHalf = mm % 5 === 0;
+          const tickH = isCm ? 12 : (isHalf ? 8 : 4.5);
+          g += `<line x1="${tx.toFixed(1)}" y1="2" x2="${tx.toFixed(1)}" y2="${2 + tickH}" stroke="#1E40AF" stroke-width="${isCm ? 1.3 : 0.7}" />`;
+          if (isCm) {
+            g += `<text x="${tx.toFixed(1)}" y="25" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">${mm / 10}</text>`;
+          }
+        }
+        g += `
+          <line x1="${lenPx.toFixed(1)}" y1="0" x2="${lenPx.toFixed(1)}" y2="${rulerH + 4}" stroke="#D97706" stroke-width="2" />
+          <circle cx="${lenPx.toFixed(1)}" cy="2" r="3.8" fill="#D97706" />
+        </g>`;
+
+        // Upright measurement badge
+        const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+        const nx = -dy / Math.max(1, lenPx), ny = dx / Math.max(1, lenPx);
+        const bx = Math.max(76, Math.min(784, mx + nx * 46));
+        const by = Math.max(22, Math.min(338, my + ny * 46));
+        const col = badgeColor || '#1D4ED8';
+        g += `
+          <rect x="${(bx - 56).toFixed(1)}" y="${(by - 12).toFixed(1)}" width="112" height="23" rx="11.5" fill="${col}" stroke="#FFFFFF" stroke-width="1.4" />
+          <text x="${bx.toFixed(1)}" y="${(by + 3.5).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">Đo được: ${fmtCm(lenCm)} cm</text>
+        `;
+        return g;
+      }
+
+      /* Realistic Semicircular Protractor 0°–180° at Vertex or Center O */
+      function buildFlatProtractorSvg(centerPt, arm1Pt, arm2Pt, labelName, degVal) {
+        const a1 = Math.atan2(arm1Pt.y - centerPt.y, arm1Pt.x - centerPt.x);
+        const a2 = Math.atan2(arm2Pt.y - centerPt.y, arm2Pt.x - centerPt.x);
+        let diff = a2 - a1;
+        while (diff <= -Math.PI) diff += 2 * Math.PI;
+        while (diff > Math.PI) diff -= 2 * Math.PI;
+
+        const startRad = diff >= 0 ? a1 : a2;
+        const sweepRad = Math.abs(diff);
+        const rotDeg = (startRad * 180) / Math.PI;
+        const R = 76;
+        const endArcX = R * 0.72 * Math.cos(sweepRad);
+        const endArcY = R * 0.72 * Math.sin(sweepRad);
+
+        let g = `<g transform="translate(${centerPt.x.toFixed(1)}, ${centerPt.y.toFixed(1)}) rotate(${rotDeg.toFixed(2)})">`;
+        g += `
+          <path d="M ${-R} 0 A ${R} ${R} 0 0 0 ${R} 0 Z" fill="#F0FDFA" fill-opacity="0.78" stroke="#0D9488" stroke-width="1.5" />
+          <path d="M 0 0 L ${(R * 0.72).toFixed(1)} 0 A ${(R * 0.72).toFixed(1)} ${(R * 0.72).toFixed(1)} 0 0 1 ${endArcX.toFixed(1)} ${endArcY.toFixed(1)} Z" fill="#0D9488" fill-opacity="0.28" stroke="#0D9488" stroke-width="1.8" />
+        `;
+        for (let d = 0; d <= 180; d += 15) {
+          const rad = d * DEG;
+          const maj = d % 30 === 0;
+          const rIn = maj ? R - 11 : R - 6;
+          g += `<line x1="${(rIn * Math.cos(rad)).toFixed(1)}" y1="${(rIn * Math.sin(rad)).toFixed(1)}" x2="${(R * Math.cos(rad)).toFixed(1)}" y2="${(R * Math.sin(rad)).toFixed(1)}" stroke="#0F766E" stroke-width="${maj ? 1.4 : 0.8}" />`;
+          if (maj && d > 0 && d < 180) {
+            g += `<text x="${((R - 20) * Math.cos(rad)).toFixed(1)}" y="${((R - 20) * Math.sin(rad) + 3).toFixed(1)}" text-anchor="middle" fill="#0F766E" font-size="8.5" font-weight="800" font-family="Inter, sans-serif">${d}°</text>`;
+          }
+        }
+        g += `<circle cx="0" cy="0" r="4" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.3" /></g>`;
+
+        const bis = startRad + sweepRad / 2;
+        const bx = Math.max(70, Math.min(790, centerPt.x + Math.cos(bis) * 52));
+        const by = Math.max(22, Math.min(338, centerPt.y + Math.sin(bis) * 52));
+        g += `
+          <rect x="${(bx - 48).toFixed(1)}" y="${(by - 12).toFixed(1)}" width="96" height="23" rx="11.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.4" />
+          <text x="${bx.toFixed(1)}" y="${(by + 3.5).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">Góc ${labelName} = ${degVal}°</text>
+        `;
+        return g;
+      }
+
+      function renderT1() {
+        document.querySelectorAll('#t1ShapeGrid .pill').forEach((b) => {
+          b.classList.toggle('active', !t1.gridMode && b.dataset.shape === t1.shape);
+        });
+        document.getElementById('t1GridModeBtn').className = t1.gridMode ? 'btn btn-amber btn-sm' : 'btn btn-outline btn-sm';
+        document.getElementById('t1StdControls').classList.toggle('hidden', t1.gridMode);
+        document.getElementById('t1GridControls').classList.toggle('hidden', !t1.gridMode);
+
+        if (t1.gridMode) {
+          renderT1GridExercise();
+          return;
+        }
+
+        renderT1Sliders();
+        const geo = buildT1Geometry();
+
+        // Sync Ruler Mode & Target Picker
+        document.querySelectorAll('#t1RulerModeGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.rm === t1.rulerMode));
+        const rPickBox = document.getElementById('t1RulerPickBox');
+        const rPickBtns = document.getElementById('t1RulerPickBtns');
+        rPickBox.classList.toggle('hidden', t1.rulerMode === 'off');
+
+        if (t1.rulerMode === 'side') {
+          document.getElementById('t1RulerPickLbl').textContent = 'Đặt thước đo cạnh:';
+          if (!geo.sides.some((s) => s.key === t1.rulerSeg)) t1.rulerSeg = geo.sides[0].key;
+          rPickBtns.innerHTML = '';
+          geo.sides.forEach((s) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pill' + (s.key === t1.rulerSeg ? ' active' : '');
+            btn.textContent = s.label;
+            btn.addEventListener('click', () => { t1.rulerSeg = s.key; renderT1(); });
+            rPickBtns.appendChild(btn);
+          });
+        } else if (t1.rulerMode === 'diag') {
+          document.getElementById('t1RulerPickLbl').textContent = 'So sánh hai đường chéo AC & BD:';
+          if (!['AC', 'BD', 'BOTH'].includes(t1.rulerSeg)) t1.rulerSeg = 'BOTH';
+          rPickBtns.innerHTML = '';
+          [
+            { k: 'BOTH', t: 'Cả 2 (AC & BD)' },
+            { k: 'AC', t: 'Đo AC' },
+            { k: 'BD', t: 'Đo BD' }
+          ].forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pill' + (opt.k === t1.rulerSeg ? ' active' : '');
+            btn.textContent = opt.t;
+            btn.addEventListener('click', () => { t1.rulerSeg = opt.k; renderT1(); });
+            rPickBtns.appendChild(btn);
+          });
+        }
+
+        // Sync Protractor Picker (A, B, C, D, O)
+        document.getElementById('t1ProtChk').checked = t1.showProt;
+        document.getElementById('t1ProtPickBox').classList.toggle('hidden', !t1.showProt);
+        const pPickBtns = document.getElementById('t1ProtPickBtns');
+        pPickBtns.innerHTML = '';
+        ['A', 'B', 'C', 'D', 'O'].forEach((vk) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill' + (vk === t1.protTarget ? ' active' : '');
+          btn.textContent = vk === 'O' ? 'Giao điểm O' : `Đỉnh ${vk}`;
+          btn.addEventListener('click', () => { t1.protTarget = vk; renderT1(); });
+          pPickBtns.appendChild(btn);
+        });
+
+        document.getElementById('t1MarksChk').checked = t1.showMarks;
+
+        // Hero Bar
+        t1HeroTitle.textContent = geo.title;
+        t1HeroBadge.className = 'hero-pill hp-teal';
+        t1HeroBadge.textContent = geo.badge;
+
+        // Build Technical Drawing SVG
+        const [A, B, C, D] = geo.verts;
+        let svg = `
+          <rect x="4" y="4" width="852" height="352" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <polygon points="${ptsStr(geo.verts)}" fill="#EFF6FF" fill-opacity="0.72" stroke="#1D4ED8" stroke-width="2.8" stroke-linejoin="round" />
+
+          <!-- Diagonals AC & BD -->
+          <line x1="${A.x.toFixed(1)}" y1="${A.y.toFixed(1)}" x2="${C.x.toFixed(1)}" y2="${C.y.toFixed(1)}" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="6 4" />
+          <line x1="${B.x.toFixed(1)}" y1="${B.y.toFixed(1)}" x2="${D.x.toFixed(1)}" y2="${D.y.toFixed(1)}" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="6 4" />
+
+          <!-- Intersection Point O -->
+          <circle cx="${geo.center.x.toFixed(1)}" cy="${geo.center.y.toFixed(1)}" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.6" />
+          <text x="${(geo.center.x + 10).toFixed(1)}" y="${(geo.center.y - 8).toFixed(1)}" fill="#B45309" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">O</text>
+        `;
+
+        // Geometric Markings (Equal ticks, parallel chevrons, right-angle squares)
+        if (t1.showMarks) {
+          // Equal side tick marks
+          const sideMap = {};
+          geo.sides.forEach((s) => { sideMap[s.key] = s; });
+          geo.eqSideGroups.forEach((grp, gIdx) => {
+            const ticks = gIdx + 1;
+            grp.forEach((sk) => {
+              const s = sideMap[sk];
+              if (!s) return;
+              const mx = (s.p1.x + s.p2.x) / 2, my = (s.p1.y + s.p2.y) / 2;
+              const len = Math.max(1, Math.hypot(s.p2.x - s.p1.x, s.p2.y - s.p1.y));
+              const ux = (s.p2.x - s.p1.x) / len, uy = (s.p2.y - s.p1.y) / len;
+              const nx = -uy, ny = ux;
+              for (let t = 0; t < ticks; t++) {
+                const off = (t - (ticks - 1) / 2) * 5;
+                const cxT = mx + ux * off, cyT = my + uy * off;
+                svg += `<line x1="${(cxT - nx * 5).toFixed(1)}" y1="${(cyT - ny * 5).toFixed(1)}" x2="${(cxT + nx * 5).toFixed(1)}" y2="${(cyT + ny * 5).toFixed(1)}" stroke="#0D9488" stroke-width="2" />`;
+              }
+            });
+          });
+
+          // Parallel chevron arrows
+          geo.parallelPairs.forEach((pair, pIdx) => {
+            const drawChev = (p1, p2) => {
+              const mx = (p1.x + p2.x) * 0.35 + p2.x * 0.3;
+              const my = (p1.y + p2.y) * 0.35 + p2.y * 0.3;
+              const ang = (Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180) / Math.PI;
+              const off2 = pIdx === 1 ? -5 : 0;
+              svg += `
+                <g transform="translate(${mx.toFixed(1)}, ${my.toFixed(1)}) rotate(${ang.toFixed(1)})">
+                  <polyline points="-4,-4 2,0 -4,4" fill="none" stroke="#4F46E5" stroke-width="1.8" />
+                  ${pIdx === 1 ? `<polyline points="${off2 - 4},-4 ${off2 + 2},0 ${off2 - 4},4" fill="none" stroke="#4F46E5" stroke-width="1.8" />` : ''}
+                </g>
+              `;
+            };
+            drawChev(pair[0], pair[1]);
+            drawChev(pair[2], pair[3]);
+          });
+
+          // Right-angle corner markers (Rectangle or Rhombus diagonals)
+          geo.rightVerts.forEach((vk) => {
+            const idx = geo.verts.findIndex((v) => v.name === vk);
+            const V = geo.verts[idx];
+            const prev = geo.verts[(idx + 3) % 4];
+            const next = geo.verts[(idx + 1) % 4];
+            const d1 = Math.max(1, Math.hypot(prev.x - V.x, prev.y - V.y));
+            const d2 = Math.max(1, Math.hypot(next.x - V.x, next.y - V.y));
+            const u1x = ((prev.x - V.x) / d1) * 12, u1y = ((prev.y - V.y) / d1) * 12;
+            const u2x = ((next.x - V.x) / d2) * 12, u2y = ((next.y - V.y) / d2) * 12;
+            svg += `<polyline points="${(V.x + u1x).toFixed(1)},${(V.y + u1y).toFixed(1)} ${(V.x + u1x + u2x).toFixed(1)},${(V.y + u1y + u2y).toFixed(1)} ${(V.x + u2x).toFixed(1)},${(V.y + u2y).toFixed(1)}" fill="none" stroke="#0D9488" stroke-width="1.6" />`;
+          });
+
+          if (geo.perpDiags) {
+            svg += `<polyline points="${geo.center.x},${geo.center.y - 11} ${geo.center.x + 11},${geo.center.y - 11} ${geo.center.x + 11},${geo.center.y}" fill="none" stroke="#0D9488" stroke-width="1.8" />`;
+          }
+        }
+
+        // Vertex Dots & Outward Labels
+        geo.verts.forEach((v) => {
+          const vx = v.x - geo.center.x, vy = v.y - geo.center.y;
+          const dist = Math.max(1, Math.hypot(vx, vy));
+          const lx = v.x + (vx / dist) * 20;
+          const ly = v.y + (vy / dist) * 20 + 5;
+          svg += `
+            <circle cx="${v.x.toFixed(1)}" cy="${v.y.toFixed(1)}" r="4.8" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.6" />
+            <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="#0F172A" font-size="14.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">${v.name}</text>
+          `;
+        });
+
+        // Protractor Overlay
+        if (t1.showProt) {
+          if (t1.protTarget === 'O') {
+            svg += buildFlatProtractorSvg(geo.center, B, C, 'O', geo.angles.O);
+          } else {
+            const idx = geo.verts.findIndex((v) => v.name === t1.protTarget);
+            const V = geo.verts[idx];
+            const prev = geo.verts[(idx + 3) % 4];
+            const next = geo.verts[(idx + 1) % 4];
+            svg += buildFlatProtractorSvg(V, prev, next, V.name, geo.angles[V.name]);
+          }
+        }
+
+        // Ruler Overlay
+        if (t1.rulerMode === 'side') {
+          const sObj = geo.sides.find((s) => s.key === t1.rulerSeg) || geo.sides[0];
+          svg += buildFlatRulerSvg(sObj.p1, sObj.p2, sObj.lenCm, geo.pxPerCm, '#1D4ED8');
+        } else if (t1.rulerMode === 'diag') {
+          const dAC = geo.diags[0], dBD = geo.diags[1];
+          if (t1.rulerSeg === 'AC') {
+            svg += buildFlatRulerSvg(dAC.p1, dAC.p2, dAC.lenCm, geo.pxPerCm, '#4F46E5');
+          } else if (t1.rulerSeg === 'BD') {
+            svg += buildFlatRulerSvg(dBD.p1, dBD.p2, dBD.lenCm, geo.pxPerCm, '#4F46E5');
+          } else {
+            svg += buildFlatRulerSvg(dAC.p1, dAC.p2, dAC.lenCm, geo.pxPerCm, '#4F46E5');
+            svg += `
+              <rect x="18" y="16" width="236" height="46" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" />
+              <text x="30" y="35" fill="#4338CA" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Đường chéo AC ≈ ${fmtCm(dAC.lenCm)} cm</text>
+              <text x="30" y="53" fill="#4338CA" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Đường chéo BD ≈ ${fmtCm(dBD.lenCm)} cm</text>
+            `;
+          }
+        }
+
+        t1StageSvg.innerHTML = svg;
+
+        // 4-Row Summary Table
+        t1SpecTable.innerHTML = `
+          <tr><th>Cạnh</th><td>${geo.spec.side}</td><th>Góc</th><td>${geo.spec.angle}</td></tr>
+          <tr><th>Đường chéo</th><td>${geo.spec.diag}</td><th>Song song</th><td>${geo.spec.par}</td></tr>
+        `;
+      }
+
+      /* Luyện tập lưới ô vuông (SGK tr. 88): MNPQ, DEFG, HIJK */
+      function renderT1GridExercise() {
+        const shapes = {
+          MNPQ: {
+            isIsoTrap: false,
+            badge: '✕ MNPQ KHÔNG phải hình thang cân',
+            explain: '<strong>Tứ giác MNPQ:</strong> Có 2 đáy song song <strong>MN // QP</strong> (MN = 2 ô, QP = 5 ô), nhưng cạnh bên <strong>MQ = √5 ≈ 2,24 ô ≠ NP = √8 ≈ 2,83 ô</strong> và hai đường chéo <strong>MP ≠ NQ</strong> ⇒ Không phải hình thang cân.',
+            spec: {
+              side: 'Đáy MN = 2 ô, QP = 5 ô; hai cạnh bên không bằng nhau: <strong>MQ ≈ 2,24 ô ≠ NP ≈ 2,83 ô</strong>',
+              diag: 'Hai đường chéo không bằng nhau: <strong>MP ≈ 4,47 ô ≠ NQ ≈ 3,61 ô</strong>'
+            }
+          },
+          DEFG: {
+            isIsoTrap: false,
+            badge: '✕ DEFG là hình thang vuông (không cân)',
+            explain: '<strong>Tứ giác DEFG:</strong> Có 2 đáy thẳng đứng song song <strong>DE // GF</strong> (DE = 2 ô, GF = 4 ô), nhưng cạnh bên <strong>DG = 3 ô ≠ EF = √13 ≈ 3,61 ô</strong> (hai góc kề đáy là 90° và góc nhọn) ⇒ Không phải hình thang cân.',
+            spec: {
+              side: 'Đáy DE = 2 ô, GF = 4 ô; hai cạnh bên không bằng nhau: <strong>DG = 3 ô ≠ EF ≈ 3,61 ô</strong>',
+              diag: 'Hai đường chéo không bằng nhau: <strong>DF = √13 ≈ 3,61 ô ≠ EG = 5 ô</strong>'
+            }
+          },
+          HIJK: {
+            isIsoTrap: true,
+            badge: '★ HIJK LÀ HÌNH THANG CÂN!',
+            explain: '<strong>✓ Tứ giác HIJK LÀ hình thang cân:</strong> Có hai đáy thẳng đứng song song <strong>JI // HK</strong> (JI = 4 ô, HK = 2 ô), hai cạnh bên bằng nhau <strong>JH = IK = √5 ≈ 2,24 ô</strong> và hai đường chéo bằng nhau <strong>JK = IH = √13 ≈ 3,61 ô</strong>!',
+            spec: {
+              side: 'Đáy lớn JI = 4 ô // đáy nhỏ HK = 2 ô; hai cạnh bên bằng nhau: <strong>JH = IK = √5 ≈ 2,24 ô</strong>',
+              diag: 'Hai đường chéo bằng nhau: <strong>JK = IH = √13 ≈ 3,61 ô</strong>'
+            }
+          }
+        };
+
+        const cur = shapes[t1.gridShape];
+        document.querySelectorAll('#t1GridPickBtns .pill').forEach((p) => {
+          p.classList.toggle('active', p.dataset.gshape === t1.gridShape);
+        });
+        document.getElementById('t1GridExplain').innerHTML = cur.explain;
+
+        t1HeroTitle.textContent = 'Luyện tập (SGK tr. 88): Hình nào trong các hình sau là hình thang cân?';
+        t1HeroBadge.className = `hero-pill ${cur.isIsoTrap ? 'hp-teal' : 'hp-rose'}`;
+        t1HeroBadge.textContent = cur.badge;
+
+        // Render 15 cols × 7 rows grid paper (each square = 46px)
+        const cell = 46;
+        const x0 = 85, y0 = 18;
+        const cols = 15, rows = 7;
+        const gPt = (gx, gy) => ({ x: x0 + gx * cell, y: y0 + gy * cell });
+
+        let svg = `<rect x="4" y="4" width="852" height="352" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+        for (let r = 0; r <= rows; r++) {
+          svg += `<line x1="${x0}" y1="${y0 + r * cell}" x2="${x0 + cols * cell}" y2="${y0 + r * cell}" stroke="#CBD5E1" stroke-width="1" />`;
+        }
+        for (let c = 0; c <= cols; c++) {
+          svg += `<line x1="${x0 + c * cell}" y1="${y0}" x2="${x0 + c * cell}" y2="${y0 + rows * cell}" stroke="#CBD5E1" stroke-width="1" />`;
+        }
+
+        const polys = [
+          {
+            key: 'MNPQ',
+            pts: [gPt(2, 1), gPt(4, 1), gPt(6, 3), gPt(1, 3)],
+            lbls: [
+              { t: 'M', p: gPt(2, 1), dx: -10, dy: -8 },
+              { t: 'N', p: gPt(4, 1), dx: 10, dy: -8 },
+              { t: 'P', p: gPt(6, 3), dx: 12, dy: 14 },
+              { t: 'Q', p: gPt(1, 3), dx: -12, dy: 14 }
+            ],
+            ok: false
+          },
+          {
+            key: 'DEFG',
+            pts: [gPt(2, 5), gPt(5, 3), gPt(5, 7), gPt(2, 7)],
+            lbls: [
+              { t: 'E', p: gPt(2, 5), dx: -12, dy: -4 },
+              { t: 'F', p: gPt(5, 3), dx: 12, dy: -6 },
+              { t: 'G', p: gPt(5, 7), dx: 12, dy: 12 },
+              { t: 'D', p: gPt(2, 7), dx: -12, dy: 12 }
+            ],
+            ok: false
+          },
+          {
+            key: 'HIJK',
+            pts: [gPt(10, 1), gPt(13, 2), gPt(13, 5), gPt(10, 6)],
+            lbls: [
+              { t: 'J', p: gPt(10, 1), dx: -10, dy: -8 },
+              { t: 'H', p: gPt(13, 2), dx: 12, dy: -6 },
+              { t: 'K', p: gPt(13, 5), dx: 12, dy: 12 },
+              { t: 'I', p: gPt(10, 6), dx: -10, dy: 14 }
+            ],
+            ok: true
+          }
+        ];
+
+        polys.forEach((pl) => {
+          const isSel = pl.key === t1.gridShape;
+          const fill = isSel ? (pl.ok ? '#F0FDFA' : '#FEF2F2') : '#F8FAFC';
+          const stroke = isSel ? (pl.ok ? '#0D9488' : '#DC2626') : '#64748B';
+          svg += `
+            <g class="grid-quad-hit" data-gshape="${pl.key}" style="cursor:pointer;">
+              <polygon points="${ptsStr(pl.pts)}" fill="${fill}" fill-opacity="0.82" stroke="${stroke}" stroke-width="${isSel ? 3.2 : 2}" stroke-linejoin="round" />
+              ${isSel ? `
+                <line x1="${pl.pts[0].x}" y1="${pl.pts[0].y}" x2="${pl.pts[2].x}" y2="${pl.pts[2].y}" stroke="${stroke}" stroke-width="1.6" stroke-dasharray="5 3" />
+                <line x1="${pl.pts[1].x}" y1="${pl.pts[1].y}" x2="${pl.pts[3].x}" y2="${pl.pts[3].y}" stroke="${stroke}" stroke-width="1.6" stroke-dasharray="5 3" />
+              ` : ''}
+              ${pl.lbls.map((lb) => `
+                <circle cx="${lb.p.x}" cy="${lb.p.y}" r="4.5" fill="${stroke}" />
+                <text x="${lb.p.x + lb.dx}" y="${lb.p.y + lb.dy}" text-anchor="middle" fill="${isSel ? stroke : '#1D4ED8'}" font-size="13.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">${lb.t}</text>
+              `).join('')}
+            </g>
+          `;
+        });
+
+        t1StageSvg.innerHTML = svg;
+        t1StageSvg.querySelectorAll('.grid-quad-hit').forEach((g) => {
+          g.addEventListener('click', () => { t1.gridShape = g.dataset.gshape; renderT1GridExercise(); });
+        });
+
+        t1SpecTable.innerHTML = `
+          <tr><th>Cạnh &amp; Đáy</th><td>${cur.spec.side}</td><th>Đường chéo</th><td>${cur.spec.diag}</td></tr>
+        `;
+      }
+
+      // Bind Tab 1 Events
+      document.querySelectorAll('#t1ShapeGrid .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t1.gridMode = false;
+          t1.shape = btn.dataset.shape;
+          t1.rulerSeg = 'AB';
+          t1.protTarget = 'A';
+          renderT1();
+          emitCoreEvent('tab1_shape', { shape: t1.shape });
+        });
+      });
+      document.getElementById('t1GridModeBtn').addEventListener('click', () => { t1.gridMode = true; renderT1(); });
+      document.getElementById('t1ExitGridBtn').addEventListener('click', () => { t1.gridMode = false; renderT1(); });
+      document.querySelectorAll('#t1GridPickBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.gridShape = btn.dataset.gshape; renderT1GridExercise(); });
+      });
+      document.querySelectorAll('#t1RulerModeGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.rulerMode = btn.dataset.rm; renderT1(); });
+      });
+      document.getElementById('t1ProtChk').addEventListener('change', (e) => { t1.showProt = e.target.checked; renderT1(); });
+      document.getElementById('t1MarksChk').addEventListener('change', (e) => { t1.showMarks = e.target.checked; renderT1(); });
+
+      /* =====================================================================
+         3. TAB 2: VẼ HÌNH TỪNG BƯỚC (TH1, TH2, TH3 — TR. 84–87)
+         ===================================================================== */
+      const T2_PROCEDURES = {
+        th1_eke: {
+          title: 'Thực hành 1 (tr. 84): Vẽ hình chữ nhật ABCD (5 cm × 3 cm) bằng Thước & Ê ke',
+          steps: [
+            'Bước 1: Dùng thước thẳng vẽ đoạn thẳng AB = 5 cm.',
+            'Bước 2: Vẽ đường thẳng vuông góc với AB tại A. Trên đường thẳng đó lấy điểm D sao cho AD = 3 cm.',
+            'Bước 3: Vẽ đường thẳng vuông góc với AB tại B. Trên đường thẳng đó lấy điểm C sao cho BC = 3 cm.',
+            'Bước 4: Dùng thước thẳng nối D với C ta được hình chữ nhật ABCD.'
+          ]
+        },
+        th1_compa: {
+          title: 'Thực hành 1 · Cách 2 (Bóng nói tr. 84): Vẽ hình chữ nhật ABCD bằng Compa',
+          steps: [
+            'Bước 1: Dùng ê ke vẽ góc vuông tại A; lấy B trên cạnh ngang (AB = 5 cm) và D trên cạnh đứng (AD = 3 cm).',
+            'Bước 2: Mở compa bằng AD = 3 cm, đặt kim nhọn tại B quay một cung tròn bán kính 3 cm.',
+            'Bước 3: Mở compa bằng AB = 5 cm, đặt kim nhọn tại D quay cung tròn bán kính 5 cm cắt cung trên tại C.',
+            'Bước 4: Dùng thước thẳng nối B với C và D với C, ta được hình chữ nhật ABCD.'
+          ]
+        },
+        th2_rhom: {
+          title: 'Thực hành 2 (tr. 85): Vẽ hình thoi ABCD cạnh 3 cm bằng Thước trượt song song',
+          steps: [
+            'Bước 1: Dùng thước thẳng vẽ đoạn thẳng AB = 3 cm.',
+            'Bước 2: Vẽ đường thẳng đi qua B (tạo góc nhọn), lấy điểm C trên đường thẳng đó sao cho BC = 3 cm.',
+            'Bước 3: Dùng bộ thước thẳng – ê ke trượt song song: vẽ đường thẳng qua C song song với AB và qua A song song với BC.',
+            'Bước 4: Hai đường thẳng cắt nhau tại D, ta được hình thoi ABCD cạnh 3 cm.'
+          ]
+        },
+        th3_para: {
+          title: 'Thực hành 3 (tr. 87): Vẽ hình bình hành ABCD (AB = 5 cm, BC = 3 cm)',
+          steps: [
+            'Bước 1: Dùng thước thẳng vẽ đoạn thẳng AB = 5 cm.',
+            'Bước 2: Vẽ đường thẳng đi qua B, trên đường thẳng đó lấy điểm C sao cho BC = 3 cm.',
+            'Bước 3: Vẽ đường thẳng qua A song song với BC và qua C song song với AB; chúng cắt nhau tại D tạo hình bình hành ABCD.'
+          ]
+        }
+      };
+
+      const t2 = {
+        proc: 'th1_eke',
+        step: 1,
+        verified: false,
+        autoTimer: null
+      };
+
+      const t2DrawSvg = document.getElementById('t2DrawSvg');
+      const t2HeroTitle = document.getElementById('t2HeroTitle');
+      const t2HeroBadge = document.getElementById('t2HeroBadge');
+      const t2StepList = document.getElementById('t2StepList');
+      const t2InstructionBar = document.getElementById('t2InstructionBar');
+
+      function drawRulerTool(x1, y1, x2, y2, cmTotal) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
+        const pxPerCm = len / cmTotal;
+        let g = `<g transform="translate(${x1.toFixed(1)}, ${y1.toFixed(1)}) rotate(${ang.toFixed(2)})">`;
+        g += `<rect x="-12" y="3" width="${(len + 24).toFixed(1)}" height="32" rx="4" fill="#EFF6FF" fill-opacity="0.84" stroke="#1D4ED8" stroke-width="1.4" />`;
+        for (let mm = 0; mm <= cmTotal * 10; mm++) {
+          const tx = (mm / 10) * pxPerCm;
+          const isCm = mm % 10 === 0;
+          g += `<line x1="${tx.toFixed(1)}" y1="3" x2="${tx.toFixed(1)}" y2="${isCm ? 14 : 9}" stroke="#1E40AF" stroke-width="${isCm ? 1.3 : 0.7}" />`;
+          if (isCm) {
+            g += `<text x="${tx.toFixed(1)}" y="27" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">${mm / 10}</text>`;
+          }
+        }
+        g += '</g>';
+        return g;
+      }
+
+      function drawSetSquareTool(vx, vy, rotDeg, flipX) {
+        const scX = flipX ? -1 : 1;
+        return `
+          <g transform="translate(${vx.toFixed(1)}, ${vy.toFixed(1)}) rotate(${rotDeg.toFixed(1)}) scale(${scX}, 1)">
+            <polygon points="0,0 165,0 0,-165" fill="#FEF3C7" fill-opacity="0.78" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round" />
+            <polygon points="22,-18 102,-18 22,-102" fill="#FFFFFF" fill-opacity="0.82" stroke="#F59E0B" stroke-width="1.1" />
+            <polyline points="0,-18 18,-18 18,0" fill="none" stroke="#0D9488" stroke-width="1.6" />
+          </g>
+        `;
+      }
+
+      function drawCompassTool(cx, cy, px, py) {
+        const mx = (cx + px) / 2, my = (cy + py) / 2;
+        const dx = px - cx, dy = py - cy;
+        const dist = Math.max(1, Math.hypot(dx, dy));
+        const nx = dy / dist, ny = -dx / dist;
+        const apexX = mx + nx * 108, apexY = my + ny * 108;
+        return `
+          <g>
+            <line x1="${apexX.toFixed(1)}" y1="${apexY.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="#475569" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5" fill="#0F172A" />
+            <line x1="${apexX.toFixed(1)}" y1="${apexY.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#475569" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5" fill="#1D4ED8" />
+            <circle cx="${apexX.toFixed(1)}" cy="${apexY.toFixed(1)}" r="8.5" fill="#94A3B8" stroke="#334155" stroke-width="1.8" />
+            <rect x="${(apexX - 3.5).toFixed(1)}" y="${(apexY - 22).toFixed(1)}" width="7" height="15" rx="3" fill="#334155" />
+          </g>
+        `;
+      }
+
+      function drawPencilTool(tx, ty, tiltDeg) {
+        return `
+          <g transform="translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) rotate(${tiltDeg})">
+            <polygon points="0,0 5,-13 -5,-13" fill="#1E293B" />
+            <polygon points="5,-13 9,-24 -9,-24 -5,-13" fill="#FDE68A" stroke="#D97706" stroke-width="0.9" />
+            <rect x="-9" y="-98" width="18" height="74" fill="#F59E0B" stroke="#B45309" stroke-width="1.2" />
+            <rect x="-9" y="-106" width="18" height="8" fill="#CBD5E1" stroke="#64748B" stroke-width="1" />
+            <rect x="-9" y="-117" width="18" height="11" rx="3.5" fill="#FDA4AF" stroke="#E11D48" stroke-width="1" />
+          </g>
+        `;
+      }
+
+      /* Sliding Parallel Set-Square + Fixed Ruler Assembly (for TH2 & TH3!) */
+      function drawParallelSlideRig(pStart, pTarget, lineDirDeg) {
+        // Fixed guide ruler perpendicular to lineDirDeg at pStart, and amber set-square slid along it to pTarget!
+        const perpDeg = lineDirDeg + 90;
+        const g1 = polar(pStart.x, pStart.y, -45, perpDeg);
+        const g2 = polar(pTarget.x, pTarget.y, 45, perpDeg);
+        return `
+          <!-- Fixed Straightedge Guide -->
+          ${drawRulerTool(g1.x, g1.y, g2.x, g2.y, 4)}
+          <!-- Slid Amber Set-Square positioned at pTarget -->
+          ${drawSetSquareTool(pTarget.x, pTarget.y, lineDirDeg, false)}
+        `;
+      }
+
+      function renderT2Draw() {
+        const cfg = T2_PROCEDURES[t2.proc];
+        const maxS = cfg.steps.length;
+        if (t2.step > maxS) t2.step = maxS;
+        if (t2.step < 1) t2.step = 1;
+        const s = t2.step;
+
+        document.querySelectorAll('#t2ProcBtns .pill').forEach((p) => p.classList.toggle('active', p.dataset.proc === t2.proc));
+        document.getElementById('t2PrevBtn').disabled = s <= 1;
+        document.getElementById('t2NextBtn').disabled = s >= maxS;
+        document.getElementById('t2VerifyBtn').disabled = s < maxS;
+        document.getElementById('t2VerifyBtn').className = t2.verified ? 'btn btn-teal' : 'btn btn-amber';
+        document.getElementById('t2VerifyBtn').textContent = t2.verified ? '✓ Đã kiểm chứng chính xác!' : '✓ Kiểm tra hình vừa vẽ';
+
+        t2HeroTitle.textContent = cfg.title;
+        t2HeroBadge.className = `hero-pill ${s === maxS ? 'hp-teal' : 'hp-cobalt'}`;
+        t2HeroBadge.textContent = `Bước ${s} / ${maxS}`;
+
+        t2StepList.innerHTML = '';
+        cfg.steps.forEach((txt, idx) => {
+          const stNum = idx + 1;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-card-btn' + (stNum === s ? ' active' : (stNum < s ? ' done' : ''));
+          btn.innerHTML = `<span class="step-num-dot">${stNum}</span><span>${txt}</span>`;
+          btn.addEventListener('click', () => { stopAllTimers(); t2.step = stNum; t2.verified = false; renderT2Draw(); });
+          t2StepList.appendChild(btn);
+        });
+
+        t2InstructionBar.className = `callout ${t2.verified ? 'is-teal' : 'is-indigo'} tabular`;
+        t2InstructionBar.innerHTML = t2.verified
+          ? '<strong>✓ Kết quả kiểm tra:</strong> Các cạnh đối bằng nhau, song song và các góc đúng yêu cầu — hình vẽ hoàn toàn chính xác!'
+          : `<strong>${cfg.steps[s - 1]}</strong>`;
+
+        let svg = `<rect x="4" y="4" width="852" height="382" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        if (t2.proc === 'th1_eke') {
+          // Rectangle 5cm x 3cm (56px/cm -> 280 x 168)
+          const A = { x: 290, y: 292 }, B = { x: 570, y: 292 };
+          const C = { x: 570, y: 124 }, D = { x: 290, y: 124 };
+
+          svg += `
+            <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#1D4ED8" stroke-width="3" />
+            <circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#1D4ED8" /><circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#1D4ED8" />
+            <text x="${A.x - 16}" y="${A.y + 6}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">A</text>
+            <text x="${B.x + 12}" y="${B.y + 6}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">B</text>
+            <text x="430" y="${A.y + 24}" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">5 cm</text>
+          `;
+          if (s === 1) { svg += drawRulerTool(A.x, A.y, B.x, B.y, 5) + drawPencilTool(B.x, B.y, 26); }
+
+          if (s >= 2) {
+            svg += `
+              <line x1="${A.x}" y1="${A.y}" x2="${D.x}" y2="${D.y}" stroke="#1D4ED8" stroke-width="3" />
+              <polyline points="${A.x},${A.y - 14} ${A.x + 14},${A.y - 14} ${A.x + 14},${A.y}" fill="none" stroke="#0D9488" stroke-width="1.8" />
+              <circle cx="${D.x}" cy="${D.y}" r="4.5" fill="#0D9488" />
+              <text x="${D.x - 16}" y="${D.y + 4}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">D</text>
+              <text x="${A.x - 28}" y="208" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">3 cm</text>
+            `;
+            if (s === 2) { svg += drawSetSquareTool(A.x, A.y, 0, false) + drawPencilTool(D.x, D.y, 24); }
+          }
+
+          if (s >= 3) {
+            svg += `
+              <line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="#1D4ED8" stroke-width="3" />
+              <polyline points="${B.x},${B.y - 14} ${B.x - 14},${B.y - 14} ${B.x - 14},${B.y}" fill="none" stroke="#0D9488" stroke-width="1.8" />
+              <circle cx="${C.x}" cy="${C.y}" r="4.5" fill="#0D9488" />
+              <text x="${C.x + 12}" y="${C.y + 4}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">C</text>
+              <text x="${B.x + 28}" y="208" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">3 cm</text>
+            `;
+            if (s === 3) { svg += drawSetSquareTool(B.x, B.y, 0, true) + drawPencilTool(C.x, C.y, 24); }
+          }
+
+          if (s >= 4) {
+            svg += `<polygon points="${ptsStr([A, B, C, D])}" fill="#EFF6FF" fill-opacity="0.52" stroke="#1D4ED8" stroke-width="3" />`;
+            if (!t2.verified) svg += drawRulerTool(D.x, D.y, C.x, C.y, 5);
+          }
+
+          if (t2.verified) {
+            svg += `
+              <line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5 4" />
+              <line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5 4" />
+              <text x="430" y="96" text-anchor="middle" fill="#0F766E" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">4 góc vuông 90° · Cạnh đối bằng nhau (5 cm, 3 cm) · AC = BD ✓</text>
+            `;
+          }
+        } else if (t2.proc === 'th1_compa') {
+          const A = { x: 290, y: 292 }, B = { x: 570, y: 292 };
+          const C = { x: 570, y: 124 }, D = { x: 290, y: 124 };
+
+          svg += `
+            <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#1D4ED8" stroke-width="3" />
+            <line x1="${A.x}" y1="${A.y}" x2="${D.x}" y2="${D.y}" stroke="#1D4ED8" stroke-width="3" />
+            <polyline points="${A.x},${A.y - 14} ${A.x + 14},${A.y - 14} ${A.x + 14},${A.y}" fill="none" stroke="#0D9488" stroke-width="1.8" />
+            <circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#1D4ED8" />
+            <circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#1D4ED8" />
+            <circle cx="${D.x}" cy="${D.y}" r="4.5" fill="#1D4ED8" />
+            <text x="${A.x - 16}" y="${A.y + 6}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">A</text>
+            <text x="${B.x + 12}" y="${B.y + 6}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">B</text>
+            <text x="${D.x - 16}" y="${D.y + 4}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">D</text>
+          `;
+          if (s === 1) svg += drawSetSquareTool(A.x, A.y, 0, false);
+          if (s >= 2) {
+            svg += `<path d="M ${C.x - 38} ${C.y + 5} A 168 168 0 0 1 ${C.x + 36} ${C.y + 4}" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5 4" />`;
+            if (s === 2) svg += drawCompassTool(B.x, B.y, C.x, C.y);
+          }
+          if (s >= 3) {
+            svg += `
+              <path d="M ${C.x - 4} ${C.y - 38} A 280 280 0 0 1 ${C.x - 5} ${C.y + 42}" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 4" />
+              <circle cx="${C.x}" cy="${C.y}" r="5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.6" />
+              <text x="${C.x + 12}" y="${C.y + 4}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">C</text>
+            `;
+            if (s === 3) svg += drawCompassTool(D.x, D.y, C.x, C.y);
+          }
+          if (s >= 4) {
+            svg += `<polygon points="${ptsStr([A, B, C, D])}" fill="#EFF6FF" fill-opacity="0.52" stroke="#1D4ED8" stroke-width="3" />`;
+            if (!t2.verified) svg += drawPencilTool(C.x, C.y, 24);
+          }
+          if (t2.verified) {
+            svg += `<text x="430" y="96" text-anchor="middle" fill="#0F766E" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">BC = AD = 3 cm · DC = AB = 5 cm · 4 góc vuông 90° ✓</text>`;
+          }
+        } else if (t2.proc === 'th2_rhom') {
+          // Rhombus ABCD side 3cm (180px = 3cm -> 60px/cm), slanted at -35°
+          const A = { x: 270, y: 280 }, B = { x: 450, y: 280 };
+          const off = polar(0, 0, 180, -38);
+          const C = { x: B.x + off.x, y: B.y + off.y };
+          const D = { x: A.x + off.x, y: A.y + off.y };
+
+          svg += `
+            <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#1D4ED8" stroke-width="3" />
+            <circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#1D4ED8" /><circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#1D4ED8" />
+            <text x="${A.x - 16}" y="${A.y + 6}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">A</text>
+            <text x="${B.x + 12}" y="${B.y + 8}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">B</text>
+            <text x="360" y="${A.y + 24}" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">3 cm</text>
+          `;
+          if (s === 1) svg += drawRulerTool(A.x, A.y, B.x, B.y, 3) + drawPencilTool(B.x, B.y, 26);
+          if (s >= 2) {
+            svg += `
+              <line x1="${B.x}" y1="${B.y}" x2="${C.x.toFixed(1)}" y2="${C.y.toFixed(1)}" stroke="#1D4ED8" stroke-width="3" />
+              <circle cx="${C.x.toFixed(1)}" cy="${C.y.toFixed(1)}" r="4.5" fill="#1D4ED8" />
+              <text x="${(C.x + 14).toFixed(1)}" y="${(C.y + 4).toFixed(1)}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">C</text>
+              <text x="${((B.x + C.x) / 2 + 24).toFixed(1)}" y="${((B.y + C.y) / 2 + 8).toFixed(1)}" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">3 cm</text>
+            `;
+            if (s === 2) svg += drawRulerTool(B.x, B.y, C.x, C.y, 3) + drawPencilTool(C.x, C.y, 24);
+          }
+          if (s >= 3) {
+            const pCExt = polar(C.x, C.y, -210, 0);
+            const pAExt = polar(A.x, A.y, 210, -38);
+            svg += `
+              <line x1="${C.x.toFixed(1)}" y1="${C.y.toFixed(1)}" x2="${pCExt.x.toFixed(1)}" y2="${pCExt.y.toFixed(1)}" stroke="#0D9488" stroke-width="2" stroke-dasharray="6 4" />
+              <line x1="${A.x}" y1="${A.y}" x2="${pAExt.x.toFixed(1)}" y2="${pAExt.y.toFixed(1)}" stroke="#0D9488" stroke-width="2" stroke-dasharray="6 4" />
+            `;
+            if (s === 3) svg += drawParallelSlideRig(A, D, 0);
+          }
+          if (s >= 4) {
+            svg += `
+              <polygon points="${ptsStr([A, B, C, D])}" fill="#EFF6FF" fill-opacity="0.55" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" />
+              <circle cx="${D.x.toFixed(1)}" cy="${D.y.toFixed(1)}" r="5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.6" />
+              <text x="${(D.x - 16).toFixed(1)}" y="${(D.y - 4).toFixed(1)}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">D</text>
+            `;
+          }
+          if (t2.verified) {
+            svg += `<text x="430" y="88" text-anchor="middle" fill="#0F766E" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">AB = BC = CD = DA = 3 cm · Hai đường chéo vuông góc ✓</text>`;
+          }
+        } else {
+          // TH3: Parallelogram ABCD (AB = 5cm -> 250px, BC = 3cm -> 150px at -50°)
+          const A = { x: 250, y: 286 }, B = { x: 500, y: 286 };
+          const off = polar(0, 0, 150, -52);
+          const C = { x: B.x + off.x, y: B.y + off.y };
+          const D = { x: A.x + off.x, y: A.y + off.y };
+
+          svg += `
+            <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#1D4ED8" stroke-width="3" />
+            <circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#1D4ED8" /><circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#1D4ED8" />
+            <text x="${A.x - 16}" y="${A.y + 6}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">A</text>
+            <text x="${B.x + 12}" y="${B.y + 8}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">B</text>
+            <text x="375" y="${A.y + 24}" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">5 cm</text>
+          `;
+          if (s === 1) svg += drawRulerTool(A.x, A.y, B.x, B.y, 5) + drawPencilTool(B.x, B.y, 26);
+          if (s >= 2) {
+            svg += `
+              <line x1="${B.x}" y1="${B.y}" x2="${C.x.toFixed(1)}" y2="${C.y.toFixed(1)}" stroke="#1D4ED8" stroke-width="3" />
+              <circle cx="${C.x.toFixed(1)}" cy="${C.y.toFixed(1)}" r="4.5" fill="#1D4ED8" />
+              <text x="${(C.x + 14).toFixed(1)}" y="${(C.y + 4).toFixed(1)}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">C</text>
+              <text x="${((B.x + C.x) / 2 + 24).toFixed(1)}" y="${((B.y + C.y) / 2 + 6).toFixed(1)}" fill="#1D4ED8" font-size="12" font-weight="800" font-family="Inter, sans-serif">3 cm</text>
+            `;
+            if (s === 2) svg += drawRulerTool(B.x, B.y, C.x, C.y, 3) + drawPencilTool(C.x, C.y, 24);
+          }
+          if (s >= 3) {
+            svg += `
+              <polygon points="${ptsStr([A, B, C, D])}" fill="#EFF6FF" fill-opacity="0.55" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round" />
+              <circle cx="${D.x.toFixed(1)}" cy="${D.y.toFixed(1)}" r="5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.6" />
+              <text x="${(D.x - 16).toFixed(1)}" y="${(D.y - 4).toFixed(1)}" fill="#0F172A" font-size="15" font-weight="800" font-style="italic" font-family="Inter, sans-serif">D</text>
+            `;
+            if (!t2.verified) svg += drawParallelSlideRig(A, D, 0);
+          }
+          if (t2.verified) {
+            svg += `<text x="430" y="98" text-anchor="middle" fill="#0F766E" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">AB = DC = 5 cm · AD = BC = 3 cm · Các cạnh đối song song ✓</text>`;
+          }
+        }
+
+        t2DrawSvg.innerHTML = svg;
+      }
+
+      // Bind Tab 2 Events
+      document.querySelectorAll('#t2ProcBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAllTimers();
+          t2.proc = btn.dataset.proc;
+          t2.step = 1;
+          t2.verified = false;
+          renderT2Draw();
+        });
+      });
+      document.getElementById('t2PrevBtn').addEventListener('click', () => {
+        stopAllTimers();
+        if (t2.step > 1) { t2.step--; t2.verified = false; renderT2Draw(); }
+      });
+      document.getElementById('t2NextBtn').addEventListener('click', () => {
+        stopAllTimers();
+        const maxS = T2_PROCEDURES[t2.proc].steps.length;
+        if (t2.step < maxS) { t2.step++; renderT2Draw(); }
+      });
+      document.getElementById('t2AutoBtn').addEventListener('click', () => {
+        if (t2.autoTimer) { stopAllTimers(); return; }
+        const maxS = T2_PROCEDURES[t2.proc].steps.length;
+        if (t2.step >= maxS) { t2.step = 1; t2.verified = false; renderT2Draw(); }
+        document.getElementById('t2AutoBtn').textContent = '⏸ Tạm dừng';
+        t2.autoTimer = setInterval(() => {
+          if (t2.step >= maxS) {
+            stopAllTimers();
+            emitCoreEvent('tab2_draw_complete', { proc: t2.proc });
+            return;
+          }
+          t2.step++;
+          renderT2Draw();
+        }, 1050);
+      });
+      document.getElementById('t2ResetBtn').addEventListener('click', () => {
+        stopAllTimers(); t2.step = 1; t2.verified = false; renderT2Draw();
+      });
+      document.getElementById('t2VerifyBtn').addEventListener('click', () => {
+        t2.verified = !t2.verified; renderT2Draw();
+      });
+
+      /* =====================================================================
+         4. TAB 3: GẤP, CẮT & GHÉP HÌNH (TH2 MỤC 2, TH4, BÀI 4.14 & BÀI 4.12)
+         ===================================================================== */
+      const RHOM_FOLD_STEPS = [
+        'Bước 1: Chuẩn bị tờ giấy thủ công hình chữ nhật.',
+        'Bước 2: Gấp đôi tờ giấy lần 1, sau đó gấp đôi lần 2 tạo góc vuông với cạnh là hai nếp gấp.',
+        'Bước 3: Vẽ đoạn thẳng nối hai điểm trên hai cạnh của góc vuông và dùng kéo cắt theo đường vừa vẽ.',
+        'Bước 4: Mở tờ giấy ra, ta được một hình thoi có hai đường chéo chính là hai nếp gấp vuông góc!'
+      ];
+
+      const TRAP_FOLD_STEPS = [
+        'Bước 1: Chuẩn bị tờ giấy thủ công hình chữ nhật.',
+        'Bước 2: Gấp đôi tờ giấy theo trục đối xứng dọc (cạnh bên trái là nếp gấp).',
+        'Bước 3: Vẽ một đoạn thẳng nối hai điểm trên hai cạnh đối diện không chứa nếp gấp và cắt theo đường đó.',
+        'Bước 4: Mở tờ giấy ra, ta được một hình thang cân nhận nếp gấp làm trục đối xứng!'
+      ];
+
+      const HEX_TRAPEZOIDS = [
+        { name: 'ABCD', idx: [0, 1, 2, 3], diag: [0, 3], desc: 'Đáy nhỏ BC // đáy lớn AD; hai cạnh bên AB = CD' },
+        { name: 'BCDE', idx: [1, 2, 3, 4], diag: [1, 4], desc: 'Đáy nhỏ CD // đáy lớn BE; hai cạnh bên BC = DE' },
+        { name: 'CDEF', idx: [2, 3, 4, 5], diag: [2, 5], desc: 'Đáy nhỏ DE // đáy lớn CF; hai cạnh bên CD = EF' },
+        { name: 'DEFA', idx: [3, 4, 5, 0], diag: [3, 0], desc: 'Đáy nhỏ EF // đáy lớn DA; hai cạnh bên DE = FA' },
+        { name: 'EFAB', idx: [4, 5, 0, 1], diag: [4, 1], desc: 'Đáy nhỏ FA // đáy lớn EB; hai cạnh bên EF = AB' },
+        { name: 'FABC', idx: [5, 0, 1, 2], diag: [5, 2], desc: 'Đáy nhỏ AB // đáy lớn FC; hai cạnh bên FA = BC' }
+      ];
+
+      const HEX_RECTANGLES = [
+        { name: 'ABDE', idx: [0, 1, 3, 4], desc: 'Hai cạnh đối AB = DE, hai đường chéo phụ BD = EA, bốn góc vuông 90°' },
+        { name: 'BCEF', idx: [1, 2, 4, 5], desc: 'Hai cạnh đối BC = EF, hai đường chéo phụ CE = FB, bốn góc vuông 90°' },
+        { name: 'CDFA', idx: [2, 3, 5, 0], desc: 'Hai cạnh đối CD = FA, hai đường chéo phụ DF = AC, bốn góc vuông 90°' }
+      ];
+
+      const t3 = {
+        mode: 'rhom_fold',   // 'rhom_fold' | 'trap_fold' | 'adv'
+        // 3A: Rhombus Folding
+        rhomStep: 4,
+        rhomCutY: 4.5,       // 3..6.5 cm
+        rhomCutX: 7.0,       // 4..9 cm
+        // 3B: Trapezoid Folding
+        trapStep: 4,
+        trapTopX: 3.0,       // 2..5 cm
+        trapBotX: 7.5,       // 5.5..9 cm
+        // 3C: Advanced (Bài 4.14 & 4.12)
+        advSub: 'b414',      // 'b414' | 'b412'
+        morphPct: 0,
+        morphRaf: null,
+        b412Type: 'trap',    // 'trap' | 'rect' | null
+        b412Idx: 0
+      };
+
+      const t3StageSvg = document.getElementById('t3StageSvg');
+      const t3HeroTitle = document.getElementById('t3HeroTitle');
+      const t3HeroBadge = document.getElementById('t3HeroBadge');
+      const t3Conclusion = document.getElementById('t3Conclusion');
+
+      function drawScissorsIcon(x, y, angDeg) {
+        return `
+          <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angDeg.toFixed(1)})">
+            <line x1="-18" y1="-5" x2="14" y2="4" stroke="#475569" stroke-width="2.4" stroke-linecap="round" />
+            <line x1="-18" y1="5" x2="14" y2="-4" stroke="#475569" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="0" cy="0" r="2.2" fill="#0F172A" />
+            <circle cx="-22" cy="-7" r="5.5" fill="none" stroke="#DC2626" stroke-width="2" />
+            <circle cx="-22" cy="7" r="5.5" fill="none" stroke="#DC2626" stroke-width="2" />
+          </g>
+        `;
+      }
+
+      function renderT3() {
+        document.querySelectorAll('.t3-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === t3.mode));
+        document.getElementById('t3CtrlRhomFold').classList.toggle('hidden', t3.mode !== 'rhom_fold');
+        document.getElementById('t3CtrlTrapFold').classList.toggle('hidden', t3.mode !== 'trap_fold');
+        document.getElementById('t3CtrlAdv').classList.toggle('hidden', t3.mode !== 'adv');
+
+        if (t3.mode === 'rhom_fold') renderT3RhomFold();
+        else if (t3.mode === 'trap_fold') renderT3TrapFold();
+        else renderT3Adv();
+      }
+
+      /* --- MODE 3A: FOLD & CUT RHOMBUS (TH2 MỤC 2, TR. 86) --- */
+      function renderT3RhomFold() {
+        const s = t3.rhomStep;
+        document.getElementById('t3RhomYVal').textContent = `${fmtCm(t3.rhomCutY)} cm`;
+        document.getElementById('t3RhomXVal').textContent = `${fmtCm(t3.rhomCutX)} cm`;
+        document.getElementById('t3RhomYSlider').value = String(t3.rhomCutY);
+        document.getElementById('t3RhomXSlider').value = String(t3.rhomCutX);
+        document.getElementById('t3RhomNextBtn').disabled = s >= 4;
+
+        const host = document.getElementById('t3RhomSteps');
+        host.innerHTML = '';
+        RHOM_FOLD_STEPS.forEach((txt, idx) => {
+          const n = idx + 1;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-card-btn' + (n === s ? ' active' : (n < s ? ' done' : ''));
+          btn.innerHTML = `<span class="step-num-dot">${n}</span><span>${txt}</span>`;
+          btn.addEventListener('click', () => { t3.rhomStep = n; renderT3RhomFold(); });
+          host.appendChild(btn);
+        });
+
+        t3HeroTitle.textContent = 'Thực hành 2 · Mục 2 (tr. 86): Gấp và cắt hình thoi từ tờ giấy chữ nhật';
+        t3HeroBadge.className = `hero-pill ${s === 4 ? 'hp-teal' : 'hp-cobalt'}`;
+        t3HeroBadge.textContent = `Bước ${s} / 4`;
+
+        const cx = 430, cy = 195;
+        const scale = 20; // 20px/cm -> full sheet 20×14cm = 400×280px
+        const halfW = 10 * scale; // 200px
+        const halfH = 7 * scale;  // 140px
+        const cutW = t3.rhomCutX * scale;
+        const cutH = t3.rhomCutY * scale;
+
+        let svg = `<rect x="4" y="4" width="852" height="382" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        if (s === 1) {
+          svg += `
+            <rect x="${cx - halfW}" y="${cy - halfH}" width="${halfW * 2}" height="${halfH * 2}" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.2" />
+            <line x1="${cx}" y1="${cy - halfH - 12}" x2="${cx}" y2="${cy + halfH + 12}" stroke="#D97706" stroke-width="2" stroke-dasharray="6 4" />
+            <line x1="${cx - halfW - 12}" y1="${cy}" x2="${cx + halfW + 12}" y2="${cy}" stroke="#D97706" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="${cx}" y="${cy - halfH - 18}" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">Hai đường nếp gấp vuông góc nhau tại tâm O</text>
+          `;
+        } else if (s === 2 || s === 3) {
+          // Folded quarter sheet in top-right quadrant from O=(cx, cy)
+          const ox = cx - halfW / 2;
+          const oy = cy + halfH / 2;
+          svg += `
+            <!-- Ghost outline of full paper -->
+            <rect x="${ox - halfW}" y="${oy - halfH * 2}" width="${halfW * 2}" height="${halfH * 2}" rx="4" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4" />
+            <!-- 4-layer folded quarter sheet -->
+            <rect x="${ox}" y="${oy - halfH}" width="${halfW}" height="${halfH}" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.4" />
+            <!-- Right-angle corner O (2 fold edges!) -->
+            <polyline points="${ox},${oy - 18} ${ox + 18},${oy - 18} ${ox + 18},${oy}" fill="none" stroke="#0D9488" stroke-width="2.2" />
+            <circle cx="${ox}" cy="${oy}" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.6" />
+            <text x="${ox - 16}" y="${oy + 14}" fill="#B45309" font-size="13" font-weight="800" font-family="Inter, sans-serif">Góc vuông O (2 nếp gấp)</text>
+          `;
+          if (s === 3) {
+            const pM = { x: ox, y: oy - cutH };
+            const pN = { x: ox + cutW, y: oy };
+            svg += `
+              <polygon points="${ox},${oy} ${pM.x},${pM.y} ${pN.x},${pN.y}" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+              <line x1="${pM.x}" y1="${pM.y}" x2="${pN.x}" y2="${pN.y}" stroke="#DC2626" stroke-width="2.8" stroke-dasharray="6 4" />
+              <circle cx="${pM.x}" cy="${pM.y}" r="4.5" fill="#DC2626" />
+              <circle cx="${pN.x}" cy="${pN.y}" r="4.5" fill="#DC2626" />
+              <text x="${pM.x - 16}" y="${pM.y + 4}" fill="#B91C1C" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">M</text>
+              <text x="${pN.x}" y="${pN.y + 18}" text-anchor="middle" fill="#B91C1C" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">N</text>
+              ${drawScissorsIcon((pM.x + pN.x) / 2, (pM.y + pN.y) / 2, (Math.atan2(pN.y - pM.y, pN.x - pM.x) * 180) / Math.PI)}
+            `;
+          }
+        } else {
+          // Step 4: Opened Rhombus!
+          const A = { x: cx - cutW, y: cy };
+          const B = { x: cx, y: cy - cutH };
+          const C = { x: cx + cutW, y: cy };
+          const D = { x: cx, y: cy + cutH };
+          const sideCm = Math.hypot(t3.rhomCutX, t3.rhomCutY);
+
+          svg += `
+            <rect x="${cx - halfW}" y="${cy - halfH}" width="${halfW * 2}" height="${halfH * 2}" rx="4" fill="none" stroke="#CBD5E1" stroke-width="1.3" stroke-dasharray="5 4" />
+            <polygon points="${ptsStr([A, B, C, D])}" fill="#F0FDFA" stroke="#0D9488" stroke-width="3" stroke-linejoin="round" />
+            <!-- Two Perpendicular Fold Creases = Diagonals -->
+            <line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#D97706" stroke-width="2" stroke-dasharray="6 4" />
+            <line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="#D97706" stroke-width="2" stroke-dasharray="6 4" />
+            <polyline points="${cx},${cy - 12} ${cx + 12},${cy - 12} ${cx + 12},${cy}" fill="none" stroke="#0D9488" stroke-width="1.8" />
+            <circle cx="${cx}" cy="${cy}" r="4.5" fill="#D97706" />
+
+            <text x="${A.x - 16}" y="${A.y + 5}" fill="#0F172A" font-size="14.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">A</text>
+            <text x="${B.x}" y="${B.y - 10}" text-anchor="middle" fill="#0F172A" font-size="14.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">B</text>
+            <text x="${C.x + 14}" y="${C.y + 5}" fill="#0F172A" font-size="14.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">C</text>
+            <text x="${D.x}" y="${D.y + 18}" text-anchor="middle" fill="#0F172A" font-size="14.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">D</text>
+
+            <text x="${cx}" y="${cy + halfH + 22}" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="800" font-family="Inter, sans-serif">
+              Hình thoi ABCD có 4 cạnh bằng nhau (≈ ${fmtCm(sideCm)} cm) và 2 đường chéo AC ⊥ BD
+            </text>
+          `;
+        }
+
+        t3StageSvg.innerHTML = svg;
+        t3Conclusion.className = 'callout is-teal tabular';
+        t3Conclusion.innerHTML = '<strong>Giải thích toán học (TH2 mục 2, tr. 86):</strong> Vì 4 lớp giấy chồng khít lên nhau nên nhát cắt <strong>MN</strong> tạo ra 4 cạnh bằng nhau <strong>AB = BC = CD = DA</strong> — đó chính là một <strong>hình thoi</strong>!';
+      }
+
+      /* --- MODE 3B: FOLD & CUT ISOSCELES TRAPEZOID (TH4, TR. 89) --- */
+      function renderT3TrapFold() {
+        const s = t3.trapStep;
+        document.getElementById('t3TrapTopVal').textContent = `${fmtCm(t3.trapTopX)} cm`;
+        document.getElementById('t3TrapBotVal').textContent = `${fmtCm(t3.trapBotX)} cm`;
+        document.getElementById('t3TrapTopSlider').value = String(t3.trapTopX);
+        document.getElementById('t3TrapBotSlider').value = String(t3.trapBotX);
+        document.getElementById('t3TrapNextBtn').disabled = s >= 4;
+
+        const host = document.getElementById('t3TrapSteps');
+        host.innerHTML = '';
+        TRAP_FOLD_STEPS.forEach((txt, idx) => {
+          const n = idx + 1;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-card-btn' + (n === s ? ' active' : (n < s ? ' done' : ''));
+          btn.innerHTML = `<span class="step-num-dot">${n}</span><span>${txt}</span>`;
+          btn.addEventListener('click', () => { t3.trapStep = n; renderT3TrapFold(); });
+          host.appendChild(btn);
+        });
+
+        t3HeroTitle.textContent = 'Thực hành 4 (tr. 89): Gấp và cắt hình thang cân từ tờ giấy chữ nhật';
+        t3HeroBadge.className = `hero-pill ${s === 4 ? 'hp-teal' : 'hp-cobalt'}`;
+        t3HeroBadge.textContent = `Bước ${s} / 4`;
+
+        const cx = 430, cy = 195;
+        const scale = 21;
+        const halfW = 10 * scale; // 210px
+        const halfH = 6 * scale;  // 126px
+        const topW = t3.trapTopX * scale;
+        const botW = t3.trapBotX * scale;
+
+        let svg = `<rect x="4" y="4" width="852" height="382" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        if (s === 1) {
+          svg += `
+            <rect x="${cx - halfW}" y="${cy - halfH}" width="${halfW * 2}" height="${halfH * 2}" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.2" />
+            <line x1="${cx}" y1="${cy - halfH - 14}" x2="${cx}" y2="${cy + halfH + 14}" stroke="#D97706" stroke-width="2.4" stroke-dasharray="6 4" />
+            <text x="${cx}" y="${cy - halfH - 20}" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800" font-family="Inter, sans-serif">Đường nếp gấp trục dọc ở chính giữa tờ giấy</text>
+          `;
+        } else if (s === 2 || s === 3) {
+          svg += `
+            <rect x="${cx - halfW}" y="${cy - halfH}" width="${halfW}" height="${halfH * 2}" rx="4" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4" />
+            <rect x="${cx}" y="${cy - halfH}" width="${halfW}" height="${halfH * 2}" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.4" />
+            <line x1="${cx}" y1="${cy - halfH}" x2="${cx}" y2="${cy + halfH}" stroke="#D97706" stroke-width="3.2" />
+            <text x="${cx - 12}" y="${cy}" text-anchor="end" fill="#B45309" font-size="12" font-weight="800" font-family="Inter, sans-serif">Nếp gấp (2 lớp)</text>
+          `;
+          if (s === 3) {
+            const pP = { x: cx + topW, y: cy - halfH };
+            const pQ = { x: cx + botW, y: cy + halfH };
+            svg += `
+              <polygon points="${cx},${cy - halfH} ${pP.x},${pP.y} ${pQ.x},${pQ.y} ${cx},${cy + halfH}" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+              <line x1="${pP.x}" y1="${pP.y}" x2="${pQ.x}" y2="${pQ.y}" stroke="#DC2626" stroke-width="2.8" stroke-dasharray="6 4" />
+              <circle cx="${pP.x}" cy="${pP.y}" r="4.5" fill="#DC2626" />
+              <circle cx="${pQ.x}" cy="${pQ.y}" r="4.5" fill="#DC2626" />
+              <text x="${pP.x}" y="${pP.y - 10}" text-anchor="middle" fill="#B91C1C" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">P</text>
+              <text x="${pQ.x}" y="${pQ.y + 18}" text-anchor="middle" fill="#B91C1C" font-size="13" font-weight="800" font-style="italic" font-family="Inter, sans-serif">Q</text>
+              ${drawScissorsIcon((pP.x + pQ.x) / 2, (pP.y + pQ.y) / 2, (Math.atan2(pQ.y - pP.y, pQ.x - pP.x) * 180) / Math.PI)}
+            `;
+          }
+        } else {
+          // Step 4: Opened Isosceles Trapezoid ABCD!
+          const A = { x: cx - topW, y: cy - halfH };
+          const B = { x: cx + topW, y: cy - halfH };
+          const C = { x: cx + botW, y: cy + halfH };
+          const D = { x: cx - botW, y: cy + halfH };
+
+          svg += `
+            <rect x="${cx - halfW}" y="${cy - halfH}" width="${halfW * 2}" height="${halfH * 2}" rx="4" fill="none" stroke="#CBD5E1" stroke-width="1.3" stroke-dasharray="5 4" />
+            <polygon points="${ptsStr([A, B, C, D])}" fill="#F0FDFA" stroke="#0D9488" stroke-width="3" stroke-linejoin="round" />
+            <line x1="${cx}" y1="${cy - halfH - 10}" x2="${cx}" y2="${cy + halfH + 10}" stroke="#D97706" stroke-width="2" stroke-dasharray="6 4" />
+
+            <text x="${A.x - 12}" y="${A.y - 8}" text-anchor="end" fill="#0F172A" font-size="14.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">A</text>
+            <text x="${B.x + 12}" y="${B.y - 8}" text-anchor="start" fill="#0F172A" font-size="14.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">B</text>
+            <text x="${C.x + 14}" y="${C.y + 12}" text-anchor="start" fill="#0F172A" font-size="14.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">C</text>
+            <text x="${D.x - 14}" y="${D.y + 12}" text-anchor="end" fill="#0F172A" font-size="14.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">D</text>
+
+            <text x="${cx}" y="${cy + halfH + 24}" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="800" font-family="Inter, sans-serif">
+              Hình thang cân ABCD: Đáy nhỏ AB = ${fmtCm(t3.trapTopX * 2)} cm // Đáy lớn DC = ${fmtCm(t3.trapBotX * 2)} cm · AD = BC
+            </text>
+          `;
+        }
+
+        t3StageSvg.innerHTML = svg;
+        t3Conclusion.className = 'callout is-teal tabular';
+        t3Conclusion.innerHTML = '<strong>Giải thích toán học (TH4, tr. 89):</strong> Khi mở đôi tờ giấy đối xứng qua nếp gấp, hai mép cắt trùng khít nhau nên <strong>AD = BC</strong> và hai góc kề đáy bằng nhau (<strong>∠D = ∠C</strong>), tạo thành <strong>hình thang cân ABCD</strong>!';
+      }
+
+      /* --- MODE 3C: BÀI 4.14 (RHOMBUS -> RECTANGLE) & BÀI 4.12 (HEXAGON) --- */
+      function renderT3Adv() {
+        document.querySelectorAll('#t3AdvSubGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.adv === t3.advSub));
+        document.getElementById('t3B414Ctrl').classList.toggle('hidden', t3.advSub !== 'b414');
+        document.getElementById('t3B412Ctrl').classList.toggle('hidden', t3.advSub !== 'b412');
+
+        if (t3.advSub === 'b414') {
+          const p = t3.morphPct / 100; // 0..1
+          document.getElementById('t3MorphVal').textContent = `${t3.morphPct}%`;
+          document.getElementById('t3MorphSlider').value = String(t3.morphPct);
+          document.getElementById('t3MorphPlayBtn').textContent = t3.morphPct >= 100 ? '✓ Đã ghép thành Hình chữ nhật' : '▶ Ghép thành Hình chữ nhật';
+
+          t3HeroTitle.textContent = 'Bài 4.14 (SGK tr. 89): Cắt hình thoi theo 2 đường chéo ghép thành hình chữ nhật';
+          t3HeroBadge.className = `hero-pill ${p >= 0.99 ? 'hp-teal' : 'hp-indigo'}`;
+          t3HeroBadge.textContent = p >= 0.99 ? '✓ Hình chữ nhật d₁ × (d₂/2)' : `Tiến trình biến đổi: ${t3.morphPct}%`;
+
+          // Rhombus half-diagonals: rx = 140px (AC = 280), ry = 95px (BD = 190)
+          const rx = 140, ry = 95;
+          const cx = 430, cy = 195;
+
+          // Target Rectangle centered at (cx, cy) of width = 2*rx = 280, height = ry = 95:
+          // Top-left (cx-rx, cy-ry/2), Top-right (cx+rx, cy-ry/2), Bot-right (cx+rx, cy+ry/2), Bot-left (cx-rx, cy+ry/2)
+          const rectTop = cy - ry / 2;
+          const rectBot = cy + ry / 2;
+          const rectLeft = cx - rx;
+          const rectRight = cx + rx;
+
+          // 4 Right Triangle Pieces:
+          // Piece 1 (Top-Left in Rhombus: O(cx,cy), A(cx-rx,cy), B(cx,cy-ry)) -> slides down to (cx, rectBot), (cx-rx, rectBot), (cx, rectTop)
+          // Piece 4 (Bottom-Left in Rhombus: O(cx,cy), D(cx,cy+ry), A(cx-rx,cy)) -> slides up to (cx, rectBot), (cx, rectTop), (cx-rx, rectTop) — wait let's check hypotenuse match!
+          // Piece 1 has legs (rx along -X, ry along -Y). At target: right angle at (cx, rectBot), legs to (cx-rx, rectBot) and (cx, rectTop) -> hypotenuse from (cx-rx, rectBot) to (cx, rectTop)!
+          // Piece 4 rotated 180° has right angle at (cx-rx, rectTop), legs to (cx, rectTop) and (cx-rx, rectBot) -> hypotenuse matches Piece 1!
+          // Piece 2 (Top-Right in Rhombus: O(cx,cy), B(cx,cy-ry), C(cx+rx,cy)) -> slides down to right angle at (cx, rectBot), legs to (cx, rectTop) and (cx+rx, rectBot)!
+          // Piece 3 (Bottom-Right in Rhombus) rotated 180° -> right angle at (cx+rx, rectTop), legs to (cx, rectTop) and (cx+rx, rectBot)!
+
+          function lerpPt(pA, pB, t) {
+            return { x: pA.x + (pB.x - pA.x) * t, y: pA.y + (pB.y - pA.y) * t };
+          }
+
+          const pieces = [
+            {
+              name: 'Mảnh 1', fill: '#DBEAFE', stroke: '#1D4ED8',
+              start: [{ x: cx, y: cy }, { x: cx - rx, y: cy }, { x: cx, y: cy - ry }],
+              end:   [{ x: cx, y: rectBot }, { x: cx - rx, y: rectBot }, { x: cx, y: rectTop }]
+            },
+            {
+              name: 'Mảnh 4', fill: '#FEF3C7', stroke: '#D97706',
+              start: [{ x: cx, y: cy }, { x: cx, y: cy + ry }, { x: cx - rx, y: cy }],
+              end:   [{ x: cx - rx, y: rectTop }, { x: cx - rx, y: rectBot }, { x: cx, y: rectTop }]
+            },
+            {
+              name: 'Mảnh 2', fill: '#CCFBF1', stroke: '#0D9488',
+              start: [{ x: cx, y: cy }, { x: cx, y: cy - ry }, { x: cx + rx, y: cy }],
+              end:   [{ x: cx, y: rectBot }, { x: cx, y: rectTop }, { x: cx + rx, y: rectBot }]
+            },
+            {
+              name: 'Mảnh 3', fill: '#E0E7FF', stroke: '#4F46E5',
+              start: [{ x: cx, y: cy }, { x: cx + rx, y: cy }, { x: cx, y: cy + ry }],
+              end:   [{ x: cx + rx, y: rectTop }, { x: cx, y: rectTop }, { x: cx + rx, y: rectBot }]
+            }
+          ];
+
+          let svg = `<rect x="4" y="4" width="852" height="382" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+          pieces.forEach((pc) => {
+            const curPts = [0, 1, 2].map((i) => lerpPt(pc.start[i], pc.end[i], p));
+            const gx = (curPts[0].x + curPts[1].x + curPts[2].x) / 3;
+            const gy = (curPts[0].y + curPts[1].y + curPts[2].y) / 3;
+            svg += `
+              <polygon points="${ptsStr(curPts)}" fill="${pc.fill}" stroke="${pc.stroke}" stroke-width="2.2" stroke-linejoin="round" />
+              <text x="${gx.toFixed(1)}" y="${(gy + 4).toFixed(1)}" text-anchor="middle" fill="${pc.stroke}" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">${pc.name}</text>
+            `;
+          });
+
+          if (p >= 0.98) {
+            svg += `
+              <rect x="${rectLeft}" y="${rectTop}" width="${rx * 2}" height="${ry}" fill="none" stroke="#0F172A" stroke-width="2.6" />
+              <text x="${cx}" y="${rectTop - 12}" text-anchor="middle" fill="#1D4ED8" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">Chiều dài = Đường chéo AC</text>
+              <text x="${rectRight + 14}" y="${cy + 4}" text-anchor="start" fill="#0F766E" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">Chiều rộng = ½ BD</text>
+            `;
+          }
+
+          t3StageSvg.innerHTML = svg;
+          t3Conclusion.className = 'callout is-teal tabular';
+          t3Conclusion.innerHTML = '<strong>Kết quả Bài 4.14 (SGK tr. 89):</strong> 4 mảnh tam giác vuông cắt từ hình thoi ghép khít thành <strong>hình chữ nhật</strong> có chiều dài bằng một đường chéo (AC) và chiều rộng bằng nửa đường chéo kia (½ BD)!';
+        } else {
+          // Bài 4.12: Count Isosceles Trapezoids (6) & Rectangles (3) in Regular Hexagon ABCDEF
+          const trapHost = document.getElementById('t3TrapListBtns');
+          const rectHost = document.getElementById('t3RectListBtns');
+          trapHost.innerHTML = '';
+          HEX_TRAPEZOIDS.forEach((tr, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pill' + (t3.b412Type === 'trap' && t3.b412Idx === idx ? ' active' : '');
+            btn.textContent = tr.name;
+            btn.addEventListener('click', () => { t3.b412Type = 'trap'; t3.b412Idx = idx; renderT3Adv(); });
+            trapHost.appendChild(btn);
+          });
+
+          rectHost.innerHTML = '';
+          HEX_RECTANGLES.forEach((rc, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pill' + (t3.b412Type === 'rect' && t3.b412Idx === idx ? ' active' : '');
+            btn.textContent = rc.name;
+            btn.addEventListener('click', () => { t3.b412Type = 'rect'; t3.b412Idx = idx; renderT3Adv(); });
+            rectHost.appendChild(btn);
+          });
+
+          t3HeroTitle.textContent = 'Bài 4.12 (SGK tr. 89): Kể tên các hình thang cân và hình chữ nhật trong lục giác đều ABCDEF';
+          t3HeroBadge.className = 'hero-pill hp-teal';
+          t3HeroBadge.textContent = '6 Hình thang cân · 3 Hình chữ nhật';
+
+          // Build Hexagon matching SGK p. 89 (A left, B top-left, C top-right, D right, E bottom-right, F bottom-left)
+          const cx = 430, cy = 195, R = 144;
+          const names = ['A', 'B', 'C', 'D', 'E', 'F'];
+          const degs = [180, -120, -60, 0, 60, 120];
+          const V = degs.map((d) => polar(cx, cy, R, d));
+
+          let svg = `<rect x="4" y="4" width="852" height="382" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+          // Base Hexagon
+          svg += `<polygon points="${ptsStr(V)}" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round" />`;
+
+          // 3 Main Diagonals
+          for (let i = 0; i < 3; i++) {
+            svg += `<line x1="${V[i].x.toFixed(1)}" y1="${V[i].y.toFixed(1)}" x2="${V[i + 3].x.toFixed(1)}" y2="${V[i + 3].y.toFixed(1)}" stroke="#94A3B8" stroke-width="1.4" />`;
+          }
+          // 6 Sub Diagonals
+          for (let i = 0; i < 6; i++) {
+            const next2 = V[(i + 2) % 6];
+            svg += `<line x1="${V[i].x.toFixed(1)}" y1="${V[i].y.toFixed(1)}" x2="${next2.x.toFixed(1)}" y2="${next2.y.toFixed(1)}" stroke="#CBD5E1" stroke-width="1.3" />`;
+          }
+
+          // Highlight Selected Quadrilateral!
+          let infoDesc = 'Bấm vào tên bất kỳ hình thang cân hoặc hình chữ nhật ở cột trái để tô sáng trực tiếp trên hình.';
+          if (t3.b412Type === 'trap') {
+            const item = HEX_TRAPEZOIDS[t3.b412Idx];
+            const pts = item.idx.map((vi) => V[vi]);
+            svg += `<polygon points="${ptsStr(pts)}" fill="#0D9488" fill-opacity="0.28" stroke="#0D9488" stroke-width="3.6" stroke-linejoin="round" />`;
+            infoDesc = `<strong>Hình thang cân ${item.name}:</strong> ${item.desc}.`;
+          } else if (t3.b412Type === 'rect') {
+            const item = HEX_RECTANGLES[t3.b412Idx];
+            const pts = item.idx.map((vi) => V[vi]);
+            svg += `<polygon points="${ptsStr(pts)}" fill="#1D4ED8" fill-opacity="0.25" stroke="#1D4ED8" stroke-width="3.6" stroke-linejoin="round" />`;
+            infoDesc = `<strong>Hình chữ nhật ${item.name}:</strong> ${item.desc}.`;
+          }
+
+          // Vertices & Center O
+          names.forEach((nm, i) => {
+            const lp = polar(cx, cy, R + 20, degs[i]);
+            svg += `
+              <circle cx="${V[i].x.toFixed(1)}" cy="${V[i].y.toFixed(1)}" r="4.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5" />
+              <text x="${lp.x.toFixed(1)}" y="${(lp.y + 5).toFixed(1)}" text-anchor="middle" fill="#0F172A" font-size="14.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">${nm}</text>
+            `;
+          });
+          svg += `
+            <circle cx="${cx}" cy="${cy}" r="4.5" fill="#D97706" />
+            <text x="${cx}" y="${cy + 18}" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="800" font-style="italic" font-family="Inter, sans-serif">O</text>
+          `;
+
+          t3StageSvg.innerHTML = svg;
+          t3Conclusion.className = 'callout is-teal tabular';
+          t3Conclusion.innerHTML = infoDesc;
+        }
+      }
+
+      // Bind Tab 3 Events
+      document.querySelectorAll('.t3-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAllTimers();
+          t3.mode = btn.dataset.mode;
+          renderT3();
+          emitCoreEvent('tab3_mode', { mode: t3.mode });
+        });
+      });
+
+      document.getElementById('t3RhomYSlider').addEventListener('input', (e) => { t3.rhomCutY = Number(e.target.value); renderT3RhomFold(); });
+      document.getElementById('t3RhomXSlider').addEventListener('input', (e) => { t3.rhomCutX = Number(e.target.value); renderT3RhomFold(); });
+      document.getElementById('t3RhomNextBtn').addEventListener('click', () => { if (t3.rhomStep < 4) { t3.rhomStep++; renderT3RhomFold(); } });
+      document.getElementById('t3RhomResetBtn').addEventListener('click', () => { t3.rhomStep = 1; renderT3RhomFold(); });
+
+      document.getElementById('t3TrapTopSlider').addEventListener('input', (e) => { t3.trapTopX = Number(e.target.value); renderT3TrapFold(); });
+      document.getElementById('t3TrapBotSlider').addEventListener('input', (e) => { t3.trapBotX = Number(e.target.value); renderT3TrapFold(); });
+      document.getElementById('t3TrapNextBtn').addEventListener('click', () => { if (t3.trapStep < 4) { t3.trapStep++; renderT3TrapFold(); } });
+      document.getElementById('t3TrapResetBtn').addEventListener('click', () => { t3.trapStep = 1; renderT3TrapFold(); });
+
+      document.querySelectorAll('#t3AdvSubGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { stopAllTimers(); t3.advSub = btn.dataset.adv; renderT3Adv(); });
+      });
+
+      document.getElementById('t3MorphSlider').addEventListener('input', (e) => {
+        stopAllTimers();
+        t3.morphPct = Number(e.target.value);
+        renderT3Adv();
+      });
+
+      document.getElementById('t3MorphPlayBtn').addEventListener('click', () => {
+        stopAllTimers();
+        const startPct = t3.morphPct >= 100 ? 0 : t3.morphPct;
+        const startTs = performance.now();
+        const dur = 950;
+        function frame(now) {
+          const u = Math.min(1, (now - startTs) / dur);
+          const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+          t3.morphPct = Math.round(startPct + (100 - startPct) * ease);
+          renderT3Adv();
+          if (u < 1) {
+            t3.morphRaf = requestAnimationFrame(frame);
+          } else {
+            t3.morphPct = 100;
+            t3.morphRaf = null;
+            renderT3Adv();
+            emitCoreEvent('tab3_b414_morphed', {});
+          }
+        }
+        t3.morphRaf = requestAnimationFrame(frame);
+      });
+      document.getElementById('t3MorphResetBtn').addEventListener('click', () => { stopAllTimers(); t3.morphPct = 0; renderT3Adv(); });
+
+      document.getElementById('t3Clear412Btn').addEventListener('click', () => {
+        t3.b412Type = null;
+        renderT3Adv();
+      });
+
+      /* =====================================================================
+         5. HPEDU CORE PUBLIC API & INITIALIZATION
+         ===================================================================== */
+      function resetAllModules() {
+        stopAllTimers();
+
+        t1.shape = 'rect'; t1.gridMode = false; t1.gridShape = 'HIJK';
+        t1.rectA = 5.0; t1.rectB = 3.0;
+        t1.rhomA = 3.5; t1.rhomAng = 60;
+        t1.paraA = 5.0; t1.paraB = 3.0; t1.paraAng = 60;
+        t1.trapA = 2.5; t1.trapB = 5.0; t1.trapH = 2.5;
+        t1.rulerMode = 'side'; t1.rulerSeg = 'AB'; t1.showProt = true; t1.protTarget = 'A'; t1.showMarks = true;
+        renderT1();
+
+        t2.proc = 'th1_eke'; t2.step = 1; t2.verified = false;
+        renderT2Draw();
+
+        t3.mode = 'rhom_fold';
+        t3.rhomStep = 4; t3.rhomCutY = 4.5; t3.rhomCutX = 7.0;
+        t3.trapStep = 4; t3.trapTopX = 3.0; t3.trapBotX = 7.5;
+        t3.advSub = 'b414'; t3.morphPct = 0; t3.b412Type = 'trap'; t3.b412Idx = 0;
+        renderT3();
+
+        switchTab('tab1');
+        emitCoreEvent('reset_all', {});
+      }
+
+      document.getElementById('globalResetBtn').addEventListener('click', resetAllModules);
+
+      window.HPEduSimAPI = {
+        getInfo() {
+          return {
+            brand: 'HPEduVerse',
+            branch: 'HPEdu Learn',
+            module: 'MathLab',
+            grade: 6,
+            book: 'Kết nối tri thức với cuộc sống (Tập 1)',
+            lesson: 'toan-06-kntt-b19',
+            filename: FILENAME,
+            title: 'Bài 19: Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân',
+            tabs: TAB_IDS,
+            currentTab
+          };
+        },
+        setTab(tabId) {
+          switchTab(tabId);
+        },
+        reset() {
+          resetAllModules();
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderT1();
+          renderT2Draw();
+          renderT3();
+        } catch (err) {
+          console.error('MathLab Bai 19 init error:', err);
+        }
+      });
+    })();
+  </script>
+<script src="../../../js/ve-trang-chu.js" data-home="../../../index.html" data-pos="bl" defer></script>
+</body>
+</html>

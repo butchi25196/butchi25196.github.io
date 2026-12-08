@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse MathLab · Toán 6 (KNTT) — Bài 39: Bảng thống kê và biểu đồ tranh</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STRICT BRAND NAV vs. MATHLAB SUBJECT PALETTE
+       Flat Geometric Minimalist · ZERO Gradients · 100% Offline-First
+       ========================================================================= */
+    :root {
+      /* --- EXCLUSIVE NAVIGATION BRAND TOKENS (#0B2B4D & #FF6036) --- */
+      --nav-navy: #0B2B4D;
+      --nav-border: #163A5F;
+      --nav-coral: #FF6036;
+      --nav-white: #FFFFFF;
+      --nav-muted: #CBD5E1;
+
+      /* --- MATHLAB WORKSPACE & SUBJECT PALETTE --- */
+      --bg-canvas: #F8FAFC;
+      --bg-sub: #F1F5F9;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --ink-muted: #64748B;
+
+      /* Primary Data & Full Symbol — Cobalt */
+      --cobalt: #2563EB;
+      --cobalt-dark: #1D4ED8;
+      --cobalt-soft: #DBEAFE;
+      --cobalt-tint: #EFF6FF;
+
+      /* Half Symbol / Tally / Milestone — Amber */
+      --amber: #D97706;
+      --amber-bright: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-tint: #FFFBEB;
+
+      /* Verified / Match / Total — Emerald */
+      --emerald: #059669;
+      --emerald-bright: #10B981;
+      --emerald-dark: #047857;
+      --emerald-soft: #D1FAE5;
+      --emerald-tint: #ECFDF5;
+
+      /* Alert / Comparison Diff — Rose */
+      --rose: #E11D48;
+      --rose-dark: #BE123C;
+      --rose-soft: #FFE4E6;
+      --rose-tint: #FFF1F2;
+
+      /* Secondary — Indigo */
+      --indigo: #4338CA;
+      --indigo-soft: #E0E7FF;
+      --indigo-tint: #EEF2FF;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      /* Flat 24px × 24px technical graph grid (ZERO gradients) */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%23E3EAF3' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 24px 24px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 1024px) {
+      html, body {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       2. TOP NAVIGATION BAR (54px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= */
+    .hpedu-nav {
+      flex-shrink: 0;
+      height: 54px;
+      background-color: var(--nav-navy);
+      color: var(--nav-white);
+      border-bottom: 2px solid var(--nav-border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .hpedu-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    /* Locked White Badge with HP_Symbol_Navy_Coral ONLY */
+    .hpedu-logo-badge {
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      background-color: var(--nav-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-wordmark {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+      flex-shrink: 0;
+    }
+    .hpedu-wordmark .wm-coral { color: var(--nav-coral); }
+    .hpedu-wordmark .wm-white { color: var(--nav-white); }
+
+    .hpedu-nav-sep {
+      width: 1px;
+      height: 20px;
+      background-color: rgba(203, 213, 225, 0.34);
+      flex-shrink: 0;
+    }
+
+    .hpedu-lesson-tag {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--nav-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hpedu-lesson-tag .hi-coral { color: var(--nav-coral); }
+
+    .hpedu-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hpedu-tabs::-webkit-scrollbar { display: none; }
+
+    .hpedu-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background-color: rgba(255, 255, 255, 0.07);
+      color: var(--nav-muted);
+      font-size: 0.79rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .hpedu-tab:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--nav-white);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .hpedu-tab.active {
+      background-color: var(--nav-coral);
+      border-color: var(--nav-coral);
+      color: var(--nav-white);
+      font-weight: 700;
+    }
+
+    .hpedu-reset-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--nav-white);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hpedu-reset-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 1280px) {
+      .hpedu-lesson-tag { max-width: 210px; }
+    }
+
+    @media (max-width: 1023px) {
+      .hpedu-nav {
+        height: auto;
+        min-height: 54px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hpedu-nav-right { width: 100%; justify-content: space-between; }
+      .hpedu-tabs { flex: 1; }
+      .hpedu-tab { flex: 1 1 auto; padding: 8px 9px; font-size: 0.76rem; }
+      .hpedu-lesson-tag { max-width: none; font-size: 0.74rem; }
+    }
+
+    /* =========================================================================
+       3. FULL-VIEWPORT WORKSPACE (LEFT CONTROLS + RIGHT INTERACTIVE STAGE)
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+    }
+
+    .tab-panel {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 1024px) {
+      .tab-panel {
+        grid-template-columns: clamp(340px, 29vw, 395px) 1fr;
+        overflow: hidden;
+      }
+    }
+
+    .ctrl-pane {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .stage-pane {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .ctrl-pane, .stage-pane {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #CBD5E1 transparent;
+      }
+    }
+
+    .sec-label {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 4px;
+    }
+
+    .divider {
+      height: 1.5px;
+      background-color: var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4. SHARED FLAT MATHLAB CONTROLS
+       ========================================================================= */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--bg-sub);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-group.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-btn {
+      padding: 6px 5px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .seg-btn:hover:not(.active) {
+      color: var(--cobalt);
+    }
+    .seg-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cobalt-dark);
+      border-color: var(--cobalt-dark);
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background-color: var(--emerald-dark);
+      border-color: var(--emerald-dark);
+    }
+
+    .btn-amber {
+      background-color: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+    .btn-amber:hover:not(:disabled) {
+      background-color: var(--amber-dark);
+      border-color: var(--amber-dark);
+    }
+
+    .btn-rose {
+      background-color: var(--rose);
+      border-color: var(--rose);
+      color: #FFFFFF;
+    }
+    .btn-rose:hover:not(:disabled) {
+      background-color: var(--rose-dark);
+      border-color: var(--rose-dark);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--cobalt-tint);
+    }
+
+    .btn-ghost {
+      background-color: var(--bg-sub);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #E2E8F0;
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      padding: 5px 8px;
+      font-size: 0.72rem;
+    }
+
+    .pill {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-tint);
+    }
+    .pill.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .preset-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .preset-stack .pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      text-align: left;
+    }
+    .pill .p-sub {
+      font-size: 0.67rem;
+      opacity: 0.85;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .param-box {
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .param-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Hero Bar, Stage & Callout */
+    .hero-bar {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .hero-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .hp-emerald { background-color: var(--emerald); color: #FFFFFF; }
+    .hp-cobalt  { background-color: var(--cobalt); color: #FFFFFF; }
+    .hp-indigo  { background-color: var(--indigo); color: #FFFFFF; }
+    .hp-amber   { background-color: var(--amber); color: #FFFFFF; }
+    .hp-rose    { background-color: var(--rose); color: #FFFFFF; }
+
+    .svg-stage-wrap {
+      flex: 1;
+      min-height: 225px;
+      background-color: var(--bg-canvas);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    .callout {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cobalt);
+      background-color: var(--cobalt-tint);
+      color: var(--ink);
+      font-size: 0.79rem;
+      font-weight: 500;
+      line-height: 1.42;
+    }
+    .callout.is-emerald { border-color: var(--emerald); background-color: var(--emerald-tint); color: var(--emerald-dark); }
+    .callout.is-indigo  { border-color: var(--indigo); background-color: var(--indigo-tint); color: var(--indigo-dark); }
+    .callout.is-amber   { border-color: var(--amber); background-color: var(--amber-tint); color: var(--amber-dark); }
+    .callout.is-rose    { border-color: var(--rose); background-color: var(--rose-tint); color: var(--rose-dark); }
+
+    /* =========================================================================
+       5. TAB 1: RAW BALLOT GRID & STATISTICAL TABLE
+       ========================================================================= */
+    .ballot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .ballot-btn {
+      padding: 5px 4px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.1s ease;
+    }
+    .ballot-btn:hover {
+      border-color: var(--cobalt);
+      background-color: var(--cobalt-tint);
+    }
+    .ballot-btn.counted {
+      border-color: var(--emerald);
+      background-color: var(--emerald-tint);
+      color: var(--emerald-dark);
+    }
+
+    .math-table-wrap {
+      flex: 1;
+      min-height: 185px;
+      overflow: auto;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: #FFFFFF;
+    }
+    .math-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    .math-table th, .math-table td {
+      border: 1px solid var(--border-soft);
+      padding: 7px 10px;
+      text-align: left;
+    }
+    .math-table th {
+      background-color: var(--bg-sub);
+      font-weight: 800;
+      color: var(--ink-secondary);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+    }
+    .math-table tr.is-max td {
+      background-color: var(--emerald-tint);
+    }
+    .math-table tr.is-min td {
+      background-color: var(--amber-tint);
+    }
+
+    .tally-str {
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--amber-dark);
+    }
+
+    .mini-stats-bar {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-card {
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-card.sc-emerald { border-color: var(--emerald); background-color: var(--emerald-tint); }
+    .stat-card.sc-amber   { border-color: var(--amber); background-color: var(--amber-tint); }
+    .stat-card.sc-cobalt  { border-color: var(--cobalt); background-color: var(--cobalt-tint); }
+    .sc-lbl { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; color: var(--ink-muted); }
+    .sc-val { font-size: 0.88rem; font-weight: 800; color: var(--ink); }
+
+    /* =========================================================================
+       6. TAB 2B & TAB 3: BUILDER CONTROLS & SPLIT LAYOUT
+       ========================================================================= */
+    .build-row-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .dual-sync-grid {
+      flex: 1;
+      min-height: 235px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 820px) {
+      .dual-sync-grid {
+        grid-template-columns: 0.92fr 1.25fr;
+      }
+    }
+
+    .stepper-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .stepper-mini button {
+      width: 24px;
+      height: 22px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .stepper-mini button:hover {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       7. FIXED 1-LINE FOOTER (28px)
+       ========================================================================= */
+    .hpedu-footer {
+      flex-shrink: 0;
+      height: 28px;
+      background-color: var(--surface);
+      border-top: 1.5px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR (54px) — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= -->
+  <header class="hpedu-nav">
+    <div class="hpedu-brand">
+      <div class="hpedu-logo-badge" aria-hidden="true">
+        <!-- LOCKED OFFICIAL VECTOR LOGO: HP_Symbol_Navy_Coral (Flat Geometric SVG, ZERO gradients) -->
+        <svg viewBox="0 0 100 112" width="28" height="30" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 23 24 L 6 34 L 6 86 L 50 110 L 94 86 L 94 33 L 83 27 L 76 31 L 86 37 L 86 81 L 50 101 L 14 81 L 14 38 L 29 29 Z" fill="#0B2B4D" />
+          <polygon points="50,4 81,21 50,38 19,21" fill="#0B2B4D" />
+          <path d="M 72 24 L 75 23 L 76 34 L 77 36 L 78 43 L 71 43 L 72 36 L 73 34 Z" fill="#0B2B4D" />
+          <polygon points="34,33 49.5,42 49.5,51.5 34,42.5" fill="#FF6036" />
+          <polygon points="50.5,42 66,33 66,42.5 50.5,51.5" fill="#0B2B4D" />
+          <polygon points="20,41 29,36 29,63 40,63 40,51 49,56 49,97 40,92 40,72 29,72 29,85 20,80" fill="#0B2B4D" />
+          <path fill-rule="evenodd" d="M 51 56 L 75 45 L 82 49 L 82 72 L 75 78 L 60 78 L 60 92 L 51 97 Z M 62 60 L 73 54 L 73 69 L 62 69 Z" fill="#FF6036" />
+        </svg>
+      </div>
+      <span class="hpedu-wordmark"><span class="wm-coral">HPEdu</span><span class="wm-white">Verse</span></span>
+      <span class="hpedu-nav-sep" aria-hidden="true"></span>
+      <span class="hpedu-lesson-tag"><span class="hi-coral">MathLab</span> · Toán 6 KNTT · Bài 39: Bảng thống kê và biểu đồ tranh (tr. 73–76)</span>
+    </div>
+
+    <div class="hpedu-nav-right">
+      <nav class="hpedu-tabs" role="tablist" aria-label="Các mô phỏng Bài 39">
+        <button type="button" role="tab" class="hpedu-tab active" data-tab="tab1" aria-selected="true">1. Bảng thống kê</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab2" aria-selected="false">2. Biểu đồ tranh</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab3" aria-selected="false">3. Chuyển đổi &amp; Vận dụng</button>
+      </nav>
+      <button type="button" class="hpedu-reset-btn" id="globalResetBtn" title="Đặt lại toàn bộ bài học" aria-label="Đặt lại">↻</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       FULL-VIEWPORT WORKSPACE (LEFT CONTROLS + RIGHT INTERACTIVE STAGE)
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: LẬP & ĐỌC BẢNG THỐNG KÊ (MỞ ĐẦU, HĐ1, VD1, LT1, BÀI 9.6)
+         ======================================================================= -->
+    <section id="tab1" class="tab-panel" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 1">
+            <button type="button" class="seg-btn active t1-sub-btn" data-sub="1a">1A. Dữ liệu thô → Bảng</button>
+            <button type="button" class="seg-btn t1-sub-btn" data-sub="1b">1B. Phân tích Bảng thống kê</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="sec-label">Bộ dữ liệu chuẩn SGK (tr. 73–74, 76)</p>
+          <div class="preset-stack mono" id="t1Presets">
+            <button type="button" class="pill active" data-dk="vd1"><span>Ví dụ 1 (tr. 73): Môn thể thao lớp 6A</span><span class="p-sub">20 phiếu</span></button>
+            <button type="button" class="pill" data-dk="lt1"><span>Luyện tập 1 (tr. 74): Xếp loại học lực 6B</span><span class="p-sub">24 HS</span></button>
+            <button type="button" class="pill" data-dk="b96"><span>Bài 9.6 (tr. 76): Hoa quả yêu thích tổ 1</span><span class="p-sub">16 phiếu</span></button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 1A: CLICK RAW BALLOTS -->
+        <div id="t1Ctrl1A" style="display:flex; flex-direction:column; gap:6px; flex:1; min-height:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span class="sec-label" style="margin:0;">Bấm từng phiếu để kiểm đếm (卌 |||):</span>
+          </div>
+          <div class="ballot-grid mono" id="t1BallotGrid"></div>
+          <div class="btn-row" style="margin-top:auto;">
+            <button type="button" class="btn btn-emerald btn-sm" id="t1AutoTallyBtn" style="flex:1;">⚡ Tự động kiểm đếm toàn bộ</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t1ResetBallotBtn">↺ Đặt lại phiếu</button>
+          </div>
+        </div>
+
+        <!-- SUB-MODE 1B: COMPARE TWO ROWS IN TABLE -->
+        <div id="t1Ctrl1B" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">So sánh số liệu giữa hai đối tượng:</p>
+          <div class="param-box mono" id="t1CompareSelectors"></div>
+          <div class="callout is-indigo" style="font-size:0.74rem; margin-top:auto;">
+            <strong>Lợi ích của Bảng thống kê (SGK tr. 73):</strong><br />
+            Từ dãy dữ liệu thô ban đầu, bảng thống kê giúp ta dễ dàng đọc được số lượng từng loại, tổng số phiếu và so sánh đối tượng nhiều nhất / ít nhất.
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar mono">
+          <div class="hero-title" id="t1HeroTitle">Ví dụ 1 (SGK tr. 73): Lập bảng thống kê môn thể thao yêu thích của lớp 6A</div>
+          <span class="hero-pill hp-cobalt" id="t1HeroBadge">Đã kiểm đếm: 0 / 20 phiếu</span>
+        </div>
+
+        <!-- Quick Analytics Strip (Total, Max, Min) -->
+        <div class="mini-stats-bar mono" id="t1StatsStrip"></div>
+
+        <!-- Statistical Table -->
+        <div class="math-table-wrap mono">
+          <table class="math-table" id="t1StatTable"></table>
+        </div>
+
+        <div class="callout is-emerald mono" id="t1Conclusion"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: BIỂU ĐỒ TRANH & QUY ƯỚC BIỂU TƯỢNG (HĐ2–3, VD2, LT2, BÀI 9.7)
+         ======================================================================= -->
+    <section id="tab2" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 2">
+            <button type="button" class="seg-btn active t2-sub-btn" data-sub="2a">2A. Đọc &amp; Đổi quy ước</button>
+            <button type="button" class="seg-btn t2-sub-btn" data-sub="2b">2B. Tự tay dựng biểu đồ</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 2A: READ & CHANGE ICON SCALE -->
+        <div id="t2Ctrl2A" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Biểu đồ tranh chuẩn SGK (tr. 74–76)</p>
+          <div class="preset-stack mono" id="t2Presets2A">
+            <button type="button" class="pill active" data-pk="vd2"><span>Ví dụ 2 (tr. 74): Học sinh đạt điểm 10</span><span class="p-sub">1 mặt cười = 3 HS</span></button>
+            <button type="button" class="pill" data-pk="lt2"><span>Luyện tập 2 (tr. 75): Số ô tô bán được</span><span class="p-sub">1 xe = 10; ½ xe = 5</span></button>
+            <button type="button" class="pill" data-pk="b97"><span>Bài 9.7 (tr. 76): Số cây hoa 4 tổ trồng</span><span class="p-sub">1 hoa = 5; ½ hoa = ?</span></button>
+          </div>
+
+          <div class="param-box mono">
+            <span class="param-name">Thử đổi giá trị quy ước 1 biểu tượng:</span>
+            <div class="seg-group cols-3" id="t2ScaleGroup">
+              <button type="button" class="seg-btn" data-sc="2">1 icon = 2</button>
+              <button type="button" class="seg-btn active" data-sc="3">1 icon = 3</button>
+              <button type="button" class="seg-btn" data-sc="5">1 icon = 5</button>
+            </div>
+            <div class="seg-group" style="margin-top:2px;" id="t2ScaleGroup2">
+              <button type="button" class="seg-btn" data-sc="10">1 icon = 10</button>
+              <button type="button" class="seg-btn" data-sc="default">Khôi phục quy ước SGK</button>
+            </div>
+          </div>
+
+          <div class="callout is-amber" style="font-size:0.74rem; margin-top:auto;">
+            <strong>Quy tắc đọc Biểu đồ tranh (SGK tr. 74–75):</strong><br />
+            • Xem phần <strong>chú thích quy ước</strong> xem 1 biểu tượng (và nửa biểu tượng) ứng với bao nhiêu đơn vị.<br />
+            • Giá trị = <strong>(Số biểu tượng nguyên + 0,5 × Số nửa biểu tượng) × Giá trị 1 biểu tượng</strong>.
+          </div>
+        </div>
+
+        <!-- SUB-MODE 2B: BUILD PICTOGRAM INTERACTIVELY -->
+        <div id="t2Ctrl2B" class="hidden" style="display:flex; flex-direction:column; gap:6px; flex:1; min-height:0;">
+          <div class="param-box mono">
+            <span class="param-name">Chọn quy ước 1 ngôi sao (⭐):</span>
+            <div class="seg-group" id="t2BuildUnitGroup">
+              <button type="button" class="seg-btn active" data-bu="10">1 ⭐ = 10 quyển (½ ⭐ = 5)</button>
+              <button type="button" class="seg-btn" data-bu="5">1 ⭐ = 5 quyển (½ ⭐ = 2,5)</button>
+            </div>
+          </div>
+
+          <div id="t2BuilderRows" style="display:flex; flex-direction:column; gap:5px; overflow-y:auto;"></div>
+
+          <div class="btn-row" style="margin-top:auto;">
+            <button type="button" class="btn btn-emerald btn-sm" id="t2VerifyBuildBtn" style="flex:1;">✓ Kiểm tra biểu đồ vừa dựng</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t2ClearBuildBtn">↺ Xóa hết</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar mono">
+          <div class="hero-title" id="t2HeroTitle">Ví dụ 2 (SGK tr. 74): Số học sinh khối 6 đạt điểm 10 môn Toán trong tuần</div>
+          <span class="hero-pill hp-amber" id="t2HeroBadge">Quy ước: 1 biểu tượng = 3 học sinh</span>
+        </div>
+
+        <div class="svg-stage-wrap">
+          <svg id="t2PictoSvg" class="stage-svg" viewBox="0 0 860 340" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ tranh trực quan bằng đồ họa vector phẳng"></svg>
+        </div>
+
+        <div class="callout is-emerald mono" id="t2Conclusion"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: CHUYỂN ĐỔI BẢNG THỐNG KÊ ↔ BIỂU ĐỒ TRANH & VẬN DỤNG (TR. 75–76)
+         ======================================================================= -->
+    <section id="tab3" class="tab-panel hidden" role="tabpanel">
+      <!-- LEFT CONTROLS -->
+      <aside class="ctrl-pane">
+        <div>
+          <p class="sec-label">Chế độ thực hành</p>
+          <div class="seg-group" role="group" aria-label="Chọn chế độ Tab 3">
+            <button type="button" class="seg-btn active t3-sub-btn" data-sub="3a">3A. Chuyển đổi Bảng ↔ Biểu đồ</button>
+            <button type="button" class="seg-btn t3-sub-btn" data-sub="3b">3B. Vận dụng &amp; Bài 9.8</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUB-MODE 3A: LIVE SYNC TABLE <-> PICTOGRAM -->
+        <div id="t3Ctrl3A" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Bộ dữ liệu đồng bộ (Ví dụ 3 &amp; Luyện tập 3 — tr. 75)</p>
+          <div class="seg-group" id="t3SyncPresetGroup">
+            <button type="button" class="seg-btn active" data-sp="books">Sách quyên góp (1 icon = 10)</button>
+            <button type="button" class="seg-btn" data-sp="apples">Sản lượng táo (1 icon = 10 tạ)</button>
+          </div>
+
+          <div class="param-box mono" id="t3SyncEditorHost"></div>
+
+          <div class="callout is-indigo" style="font-size:0.74rem; margin-top:auto;">
+            <strong>Công thức quy đổi (SGK tr. 75):</strong><br />
+            • Số biểu tượng = <strong>Số liệu : Giá trị 1 biểu tượng</strong>.<br />
+            • Nếu dư <strong>0,5</strong>, ta vẽ thêm <strong>nửa biểu tượng</strong>!
+          </div>
+        </div>
+
+        <!-- SUB-MODE 3B: VẬN DỤNG TR. 76 & BÀI 9.8 -->
+        <div id="t3Ctrl3B" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="sec-label">Chọn bài toán thực tế SGK (tr. 76)</p>
+          <div class="seg-group" id="t3AppPresetGroup">
+            <button type="button" class="seg-btn active" data-ap="transport">Vận dụng (tr. 76): Phương tiện</button>
+            <button type="button" class="seg-btn" data-ap="tv98">Bài 9.8 (tr. 76): Số tivi bán được</button>
+          </div>
+
+          <div class="param-box mono" id="t3QuizCard"></div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STAGE -->
+      <div class="stage-pane">
+        <div class="hero-bar mono">
+          <div class="hero-title" id="t3HeroTitle">Ví dụ 3 (tr. 75): Chuyển đổi Bảng thống kê số sách quyên góp sang Biểu đồ tranh</div>
+          <span class="hero-pill hp-cobalt" id="t3HeroBadge">1 quyển sách = 10 cuốn · ½ quyển = 5 cuốn</span>
+        </div>
+
+        <!-- STAGE 3A: SPLIT TABLE + LIVE PICTOGRAM -->
+        <div id="t3Stage3A" class="dual-sync-grid">
+          <div class="math-table-wrap mono">
+            <table class="math-table" id="t3SyncTable"></table>
+          </div>
+          <div class="svg-stage-wrap" style="min-height:220px;">
+            <svg id="t3SyncSvg" class="stage-svg" viewBox="0 0 520 310" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ tranh đồng bộ từ bảng thống kê"></svg>
+          </div>
+        </div>
+
+        <!-- STAGE 3B: REAL WORLD PICTOGRAM -->
+        <div id="t3Stage3B" class="hidden svg-stage-wrap">
+          <svg id="t3AppSvg" class="stage-svg" viewBox="0 0 860 330" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ tranh bài toán vận dụng thực tế"></svg>
+        </div>
+
+        <div class="callout is-emerald mono" id="t3Conclusion"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FIXED 1-LINE FOOTER (28px) -->
+  <footer class="hpedu-footer">
+    HPEduVerse · MathLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT — ZERO EXTERNAL LIBS · 100% OFFLINE-FIRST
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. SHARED HELPERS & FLAT GEOMETRIC VECTOR SYMBOL RENDERER
+         ===================================================================== */
+      const FILENAME = 'toan-06-kntt-b39-s01-bang-thong-ke-va-bieu-do-tranh.html';
+
+      function emitCoreEvent(action, detail) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'HPEDU_SIM_EVENT',
+              module: 'MathLab',
+              lesson: 'toan-06-kntt-b39-s01',
+              payload: { action, ...detail }
+            }, '*');
+          }
+        } catch (_) {
+          /* Safe standalone fallback */
+        }
+      }
+
+      function formatTallyMarks(count) {
+        const n = Math.max(0, Math.trunc(count));
+        if (n === 0) return '—';
+        const groups = Math.floor(n / 5);
+        const rem = n % 5;
+        const parts = [];
+        for (let g = 0; g < groups; g++) parts.push('卌');
+        if (rem > 0) parts.push('|'.repeat(rem));
+        return parts.join(' ');
+      }
+
+      function fmtNum(val) {
+        const n = Math.round(Number(val) * 10) / 10;
+        const parts = String(n).split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        return parts.length > 1 ? `${parts[0]},${parts[1]}` : parts[0];
+      }
+
+      /* Flat Geometric Vector Pictogram Icons (Zero gradients, crisp half-clipping support) */
+      function drawVectorIcon(type, cx, cy, isHalf, uid) {
+        const clipId = `halfClip_${uid}`;
+        let inner = '';
+
+        if (type === 'smile') {
+          inner = `
+            <circle cx="${cx}" cy="${cy}" r="13" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+            <circle cx="${cx - 4.5}" cy="${cy - 3.5}" r="1.7" fill="#92400E" />
+            <circle cx="${cx + 4.5}" cy="${cy - 3.5}" r="1.7" fill="#92400E" />
+            <path d="M ${cx - 5.5} ${cy + 2.5} Q ${cx} ${cy + 8.5} ${cx + 5.5} ${cy + 2.5}" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" />
+          `;
+        } else if (type === 'car') {
+          inner = `
+            <rect x="${cx - 14}" y="${cy - 3}" width="28" height="10" rx="3" fill="#2563EB" />
+            <polygon points="${cx - 9},${cy - 3} ${cx - 5},${cy - 10} ${cx + 5},${cy - 10} ${cx + 9},${cy - 3}" fill="#60A5FA" />
+            <circle cx="${cx - 8}" cy="${cy + 8}" r="3.5" fill="#0F172A" />
+            <circle cx="${cx + 8}" cy="${cy + 8}" r="3.5" fill="#0F172A" />
+          `;
+        } else if (type === 'flower') {
+          inner = `
+            <circle cx="${cx}" cy="${cy - 7}" r="4.5" fill="#E11D48" />
+            <circle cx="${cx + 7}" cy="${cy}" r="4.5" fill="#E11D48" />
+            <circle cx="${cx}" cy="${cy + 7}" r="4.5" fill="#E11D48" />
+            <circle cx="${cx - 7}" cy="${cy}" r="4.5" fill="#E11D48" />
+            <circle cx="${cx}" cy="${cy}" r="4.2" fill="#F59E0B" />
+          `;
+        } else if (type === 'star') {
+          inner = `
+            <polygon points="${cx},${cy - 13} ${cx + 3.8},${cy - 4.2} ${cx + 13},${cy - 3.2} ${cx + 6},${cy + 2.8} ${cx + 8},${cy + 12} ${cx},${cy + 7.2} ${cx - 8},${cy + 12} ${cx - 6},${cy + 2.8} ${cx - 13},${cy - 3.2} ${cx - 3.8},${cy - 4.2}" fill="#F59E0B" stroke="#B45309" stroke-width="1.3" />
+          `;
+        } else if (type === 'book') {
+          inner = `
+            <rect x="${cx - 11}" y="${cy - 12}" width="22" height="24" rx="3" fill="#2563EB" stroke="#1E40AF" stroke-width="1.4" />
+            <rect x="${cx - 7}" y="${cy - 12}" width="3" height="24" fill="#93C5FD" />
+            <line x1="${cx - 1}" y1="${cy - 5}" x2="${cx + 7}" y2="${cy - 5}" stroke="#FFFFFF" stroke-width="1.6" />
+            <line x1="${cx - 1}" y1="${cy}" x2="${cx + 7}" y2="${cy}" stroke="#FFFFFF" stroke-width="1.6" />
+          `;
+        } else if (type === 'apple') {
+          inner = `
+            <circle cx="${cx}" cy="${cy + 2}" r="11" fill="#059669" />
+            <path d="M ${cx} ${cy - 9} L ${cx + 2} ${cy - 14}" stroke="#78350F" stroke-width="2" stroke-linecap="round" />
+            <ellipse cx="${cx + 5}" cy="${cy - 11}" rx="4" ry="2.2" fill="#10B981" />
+          `;
+        } else if (type === 'tv') {
+          inner = `
+            <rect x="${cx - 13}" y="${cy - 10}" width="26" height="18" rx="2.5" fill="#0F172A" stroke="#334155" stroke-width="1.5" />
+            <rect x="${cx - 10}" y="${cy - 7}" width="20" height="12" fill="#DBEAFE" />
+            <line x1="${cx - 6}" y1="${cy + 11}" x2="${cx + 6}" y2="${cy + 11}" stroke="#0F172A" stroke-width="2.2" />
+          `;
+        } else {
+          // Person icon
+          inner = `
+            <circle cx="${cx}" cy="${cy - 6}" r="5.5" fill="#2563EB" />
+            <path d="M ${cx - 10} ${cy + 12} A 10 10 0 0 1 ${cx + 10} ${cy + 12} Z" fill="#2563EB" />
+          `;
+        }
+
+        if (!isHalf) return `<g>${inner}</g>`;
+
+        return `
+          <defs><clipPath id="${clipId}"><rect x="${cx - 16}" y="${cy - 16}" width="16" height="32" /></clipPath></defs>
+          <g opacity="0.22">${inner}</g>
+          <g clip-path="url(#${clipId})">${inner}</g>
+          <line x1="${cx}" y1="${cy - 14}" x2="${cx}" y2="${cy + 14}" stroke="#D97706" stroke-width="1.6" stroke-dasharray="3 2" />
+        `;
+      }
+
+      /* =====================================================================
+         1. TOP NAVIGATION TABS & GLOBAL RESET
+         ===================================================================== */
+      const TAB_IDS = ['tab1', 'tab2', 'tab3'];
+      let activeTab = 'tab1';
+
+      function switchTab(tabId) {
+        if (!TAB_IDS.includes(tabId)) return;
+        activeTab = tabId;
+
+        document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+          const on = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', String(on));
+        });
+        TAB_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+        emitCoreEvent('tab_change', { tabId });
+      }
+
+      document.querySelectorAll('.hpedu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* =====================================================================
+         2. TAB 1: LẬP & ĐỌC BẢNG THỐNG KÊ (TR. 73–74, 76)
+         ======================================================================= */
+      const T1_DATASETS = {
+        vd1: {
+          title: 'Ví dụ 1 (SGK tr. 73): Môn thể thao yêu thích của học sinh lớp 6A',
+          catHeader: 'Môn thể thao',
+          valHeader: 'Số học sinh',
+          categories: ['Bóng đá', 'Cầu lông', 'Bóng bàn', 'Đá cầu', 'Bơi'],
+          ballots: [0, 1, 0, 2, 3, 0, 1, 4, 0, 2, 0, 1, 3, 0, 1, 4, 0, 2, 1, 0]
+        },
+        lt1: {
+          title: 'Luyện tập 1 (SGK tr. 74): Xếp loại học lực học kì I của tổ 1 & tổ 2',
+          catHeader: 'Xếp loại học lực',
+          valHeader: 'Số học sinh',
+          categories: ['Tốt', 'Khá', 'Đạt', 'Chưa đạt'],
+          ballots: [0, 1, 0, 1, 2, 0, 1, 1, 0, 2, 1, 0, 1, 3, 0, 1, 2, 1, 0, 1, 0, 2, 1, 1]
+        },
+        b96: {
+          title: 'Bài 9.6 (SGK tr. 76): Loại quả yêu thích của các bạn tổ 1',
+          catHeader: 'Loại quả',
+          valHeader: 'Số bạn chọn',
+          categories: ['Cam', 'Xoài', 'Chuối', 'Táo'],
+          ballots: [0, 1, 2, 0, 1, 3, 0, 1, 0, 2, 1, 3, 0, 1, 2, 0]
+        }
+      };
+
+      const t1 = {
+        sub: '1a',            // '1a' | '1b'
+        dsKey: 'vd1',
+        countedSet: new Set(),
+        cmpIdx1: 0,
+        cmpIdx2: 1
+      };
+
+      function renderT1() {
+        document.querySelectorAll('.t1-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t1.sub));
+        document.querySelectorAll('#t1Presets .pill').forEach((p) => p.classList.toggle('active', p.dataset.dk === t1.dsKey));
+        document.getElementById('t1Ctrl1A').classList.toggle('hidden', t1.sub !== '1a');
+        document.getElementById('t1Ctrl1B').classList.toggle('hidden', t1.sub !== '1b');
+
+        const ds = T1_DATASETS[t1.dsKey];
+        const totalBallots = ds.ballots.length;
+
+        // In Mode 1B, automatically use full tallied counts so student can analyze immediately
+        const counts = Array(ds.categories.length).fill(0);
+        if (t1.sub === '1b') {
+          ds.ballots.forEach((cIdx) => { counts[cIdx]++; });
+        } else {
+          t1.countedSet.forEach((bIdx) => { counts[ds.ballots[bIdx]]++; });
+        }
+
+        const countedTotal = counts.reduce((a, b) => a + b, 0);
+
+        // Render Ballot Grid in 1A
+        if (t1.sub === '1a') {
+          const grid = document.getElementById('t1BallotGrid');
+          grid.innerHTML = '';
+          ds.ballots.forEach((catIdx, bIdx) => {
+            const done = t1.countedSet.has(bIdx);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `ballot-btn ${done ? 'counted' : ''}`;
+            btn.textContent = `${done ? '✓ ' : ''}${ds.categories[catIdx]}`;
+            btn.addEventListener('click', () => {
+              if (t1.countedSet.has(bIdx)) t1.countedSet.delete(bIdx);
+              else t1.countedSet.add(bIdx);
+              renderT1();
+            });
+            grid.appendChild(btn);
+          });
+        } else {
+          // Render 2-category comparison selectors in 1B
+          const cmpHost = document.getElementById('t1CompareSelectors');
+          cmpHost.innerHTML = `
+            <div class="param-top">
+              <span class="param-name">Đối tượng 1:</span>
+              <select id="t1Sel1" style="padding:3px 6px; border-radius:5px; border:1px solid var(--border); font-weight:700;">
+                ${ds.categories.map((c, i) => `<option value="${i}" ${i === t1.cmpIdx1 ? 'selected' : ''}>${c} (${counts[i]})</option>`).join('')}
+              </select>
+            </div>
+            <div class="param-top">
+              <span class="param-name">Đối tượng 2:</span>
+              <select id="t1Sel2" style="padding:3px 6px; border-radius:5px; border:1px solid var(--border); font-weight:700;">
+                ${ds.categories.map((c, i) => `<option value="${i}" ${i === t1.cmpIdx2 ? 'selected' : ''}>${c} (${counts[i]})</option>`).join('')}
+              </select>
+            </div>
+          `;
+          document.getElementById('t1Sel1').addEventListener('change', (e) => { t1.cmpIdx1 = Number(e.target.value); renderT1(); });
+          document.getElementById('t1Sel2').addEventListener('change', (e) => { t1.cmpIdx2 = Number(e.target.value); renderT1(); });
+        }
+
+        // Hero Bar
+        document.getElementById('t1HeroTitle').textContent = ds.title;
+        const badge = document.getElementById('t1HeroBadge');
+        badge.className = `hero-pill ${countedTotal === totalBallots ? 'hp-emerald' : 'hp-cobalt'}`;
+        badge.textContent = `Đã kiểm đếm: ${countedTotal} / ${totalBallots} phiếu`;
+
+        // Analytics Strip
+        const maxVal = Math.max(...counts);
+        const minVal = Math.min(...counts);
+        const maxNames = ds.categories.filter((_, i) => counts[i] === maxVal && maxVal > 0).join(', ') || '—';
+        const minNames = ds.categories.filter((_, i) => counts[i] === minVal && countedTotal > 0).join(', ') || '—';
+
+        document.getElementById('t1StatsStrip').innerHTML = `
+          <div class="stat-card sc-cobalt"><span class="sc-lbl">Tổng số phiếu</span><span class="sc-val">${countedTotal} / ${totalBallots}</span></div>
+          <div class="stat-card sc-emerald"><span class="sc-lbl">Nhiều nhất (${maxVal})</span><span class="sc-val">${maxNames}</span></div>
+          <div class="stat-card sc-amber"><span class="sc-lbl">Ít nhất (${minVal})</span><span class="sc-val">${minNames}</span></div>
+        `;
+
+        // Render Statistical Table
+        const tbl = document.getElementById('t1StatTable');
+        let html = `
+          <thead>
+            <tr>
+              <th>${ds.catHeader}</th>
+              <th>Kiểm đếm (Tally)</th>
+              <th>${ds.valHeader}</th>
+              <th>Tỉ lệ %</th>
+            </tr>
+          </thead>
+          <tbody>
+        `;
+
+        ds.categories.forEach((cat, idx) => {
+          const v = counts[idx];
+          const pct = countedTotal > 0 ? Math.round((v / countedTotal) * 1000) / 10 : 0;
+          const isMax = countedTotal > 0 && v === maxVal && maxVal > 0;
+          const isMin = countedTotal > 0 && v === minVal && maxVal !== minVal;
+          html += `
+            <tr class="${isMax ? 'is-max' : (isMin ? 'is-min' : '')}">
+              <td style="font-weight:800;">${cat}</td>
+              <td class="tally-str">${formatTallyMarks(v)}</td>
+              <td style="font-weight:800; color:var(--cobalt);">${v}</td>
+              <td style="color:var(--ink-secondary);">${fmtNum(pct)}%</td>
+            </tr>
+          `;
+        });
+
+        html += `
+            <tr style="background-color:var(--bg-sub);">
+              <td colspan="2" style="font-weight:800;">TỔNG CỘNG</td>
+              <td style="font-weight:800; color:var(--emerald-dark); font-size:0.95rem;">${countedTotal}</td>
+              <td style="font-weight:800;">${countedTotal > 0 ? '100%' : '0%'}</td>
+            </tr>
+          </tbody>
+        `;
+        tbl.innerHTML = html;
+
+        // Conclusion Callout
+        const concl = document.getElementById('t1Conclusion');
+        if (t1.sub === '1b') {
+          const i1 = Math.min(t1.cmpIdx1, ds.categories.length - 1);
+          const i2 = Math.min(t1.cmpIdx2, ds.categories.length - 1);
+          const v1 = counts[i1], v2 = counts[i2];
+          const diff = Math.abs(v1 - v2);
+          concl.className = 'callout is-indigo mono';
+          concl.innerHTML = v1 === v2
+            ? `<strong>So sánh trực tiếp:</strong> Số lượng <strong>${ds.categories[i1]}</strong> (${v1}) bằng số lượng <strong>${ds.categories[i2]}</strong> (${v2}).`
+            : `<strong>So sánh trực tiếp:</strong> <strong>${ds.categories[i1]}</strong> (${v1}) ${v1 > v2 ? 'nhiều hơn' : 'ít hơn'} <strong>${ds.categories[i2]}</strong> (${v2}) là <strong>${diff}</strong> đơn vị.`;
+        } else {
+          concl.className = 'callout is-emerald mono';
+          concl.innerHTML = countedTotal === totalBallots
+            ? `<strong>✓ Bảng thống kê hoàn chỉnh:</strong> Tổng các số liệu trong bảng bằng đúng tổng số phiếu điều tra ban đầu (<strong>${totalBallots}</strong>).`
+            : 'Bấm lần lượt vào các phiếu khảo sát ở cột trái (hoặc bấm <strong>"⚡ Tự động kiểm đếm toàn bộ"</strong>) để hoàn thiện bảng thống kê.';
+        }
+      }
+
+      // Bind Tab 1 Events
+      document.querySelectorAll('.t1-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t1.sub = btn.dataset.sub; renderT1(); });
+      });
+      document.querySelectorAll('#t1Presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t1.dsKey = btn.dataset.dk;
+          t1.countedSet.clear();
+          t1.cmpIdx1 = 0; t1.cmpIdx2 = 1;
+          renderT1();
+        });
+      });
+      document.getElementById('t1AutoTallyBtn').addEventListener('click', () => {
+        const ds = T1_DATASETS[t1.dsKey];
+        ds.ballots.forEach((_, i) => t1.countedSet.add(i));
+        renderT1();
+      });
+      document.getElementById('t1ResetBallotBtn').addEventListener('click', () => {
+        t1.countedSet.clear(); renderT1();
+      });
+
+      /* =====================================================================
+         3. TAB 2: BIỂU ĐỒ TRANH & QUY ƯỚC BIỂU TƯỢNG (TR. 74–76)
+         ======================================================================= */
+      const PICTO_PRESETS = {
+        vd2: {
+          title: 'Ví dụ 2 (SGK tr. 74): Số học sinh khối 6 đạt điểm 10 môn Toán trong tuần',
+          icon: 'smile',
+          iconLabel: 'mặt cười',
+          unitWord: 'học sinh',
+          defaultScale: 3,
+          rows: [
+            { label: 'Thứ Hai', val: 9 },
+            { label: 'Thứ Ba',  val: 6 },
+            { label: 'Thứ Tư',  val: 15 },
+            { label: 'Thứ Năm', val: 12 },
+            { label: 'Thứ Sáu', val: 6 }
+          ],
+          note: '<strong>Ví dụ 2 (SGK tr. 74):</strong> Mỗi mặt cười ứng với 3 học sinh. Thứ Tư có 5 mặt cười nên có <strong>5 · 3 = 15 học sinh</strong> đạt điểm 10.'
+        },
+        lt2: {
+          title: 'Luyện tập 2 (SGK tr. 75): Số ô tô bán được của một cửa hàng qua các năm',
+          icon: 'car',
+          iconLabel: 'ô tô',
+          unitWord: 'xe',
+          defaultScale: 10,
+          rows: [
+            { label: 'Năm 2016', val: 20 },
+            { label: 'Năm 2017', val: 35 },
+            { label: 'Năm 2018', val: 30 },
+            { label: 'Năm 2019', val: 45 },
+            { label: 'Năm 2020', val: 50 }
+          ],
+          note: '<strong>Luyện tập 2 (SGK tr. 75):</strong> 1 ô tô = 10 xe, nửa ô tô = 5 xe. Năm 2019 có 4 ô tô và 1 nửa ô tô ⇒ <strong>4 · 10 + 5 = 45 xe</strong>.'
+        },
+        b97: {
+          title: 'Bài 9.7 (SGK tr. 76): Số cây hoa trồng được của 4 tổ lớp 6A',
+          icon: 'flower',
+          iconLabel: 'bông hoa',
+          unitWord: 'cây',
+          defaultScale: 5,
+          rows: [
+            { label: 'Tổ 1', val: 15 },
+            { label: 'Tổ 2', val: 20 },
+            { label: 'Tổ 3', val: 10 },
+            { label: 'Tổ 4', val: 25 }
+          ],
+          note: '<strong>Bài 9.7 (SGK tr. 76):</strong> Mỗi bông hoa ứng với 5 cây hoa. Cả 4 tổ trồng được 3 + 4 + 2 + 5 = 14 bông hoa ⇒ <strong>14 · 5 = 70 cây hoa</strong>.'
+        }
+      };
+
+      const BUILDER_TARGET = {
+        title: 'Thực hành dựng biểu đồ tranh: Số sách quyên góp của 4 lớp khối 6',
+        rows: [
+          { label: 'Lớp 6A1', val: 30 },
+          { label: 'Lớp 6A2', val: 25 },
+          { label: 'Lớp 6A3', val: 40 },
+          { label: 'Lớp 6A4', val: 35 }
+        ]
+      };
+
+      const t2 = {
+        sub: '2a',            // '2a' | '2b'
+        presetKey: 'vd2',
+        scaleVal: 3,
+        // 2B Builder
+        buildUnit: 10,        // 10 | 5
+        userIcons: [0, 0, 0, 0], // can have .5 increments!
+        verifiedBuild: false
+      };
+
+      function renderT2() {
+        document.querySelectorAll('.t2-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t2.sub));
+        document.getElementById('t2Ctrl2A').classList.toggle('hidden', t2.sub !== '2a');
+        document.getElementById('t2Ctrl2B').classList.toggle('hidden', t2.sub !== '2b');
+
+        if (t2.sub === '2a') renderT2A();
+        else renderT2B();
+      }
+
+      function renderT2A() {
+        const pr = PICTO_PRESETS[t2.presetKey];
+        const sc = t2.scaleVal;
+
+        document.querySelectorAll('#t2Presets2A .pill').forEach((p) => p.classList.toggle('active', p.dataset.pk === t2.presetKey));
+        document.querySelectorAll('#t2ScaleGroup .seg-btn, #t2ScaleGroup2 .seg-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.sc !== 'default' && Number(b.dataset.sc) === sc);
+        });
+
+        document.getElementById('t2HeroTitle').textContent = pr.title;
+        document.getElementById('t2HeroBadge').className = 'hero-pill hp-amber';
+        document.getElementById('t2HeroBadge').textContent = `1 ${pr.iconLabel} = ${sc} ${pr.unitWord} (½ = ${fmtNum(sc / 2)} ${pr.unitWord})`;
+
+        // Render Pictogram SVG (860 × 340)
+        let svg = `<rect x="4" y="4" width="852" height="332" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />`;
+
+        // Legend Bar at Top
+        svg += `
+          <rect x="24" y="14" width="812" height="40" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4" />
+          ${drawVectorIcon(pr.icon, 56, 34, false, 'leg_full')}
+          <text x="80" y="39" fill="#92400E" font-size="12.5" font-weight="800" font-family="monospace">= ${sc} ${pr.unitWord}</text>
+
+          ${drawVectorIcon(pr.icon, 260, 34, true, 'leg_half')}
+          <text x="284" y="39" fill="#92400E" font-size="12.5" font-weight="800" font-family="monospace">= ${fmtNum(sc / 2)} ${pr.unitWord} (Nửa biểu tượng)</text>
+        `;
+
+        const rowH = Math.min(50, 250 / pr.rows.length);
+        pr.rows.forEach((rw, rIdx) => {
+          const yTop = 66 + rIdx * rowH;
+          const cy = yTop + rowH / 2;
+          const exactIcons = rw.val / sc;
+          const fullCnt = Math.floor(exactIcons + 1e-6);
+          const rem = exactIcons - fullCnt;
+          const hasHalf = rem >= 0.45;
+
+          svg += `
+            <rect x="24" y="${yTop.toFixed(1)}" width="812" height="${(rowH - 4).toFixed(1)}" rx="6" fill="${rIdx % 2 === 0 ? '#F8FAFC' : '#FFFFFF'}" stroke="#E2E8F0" stroke-width="1" />
+            <text x="42" y="${(cy + 4).toFixed(1)}" fill="#0F172A" font-size="13" font-weight="800" font-family="system-ui, sans-serif">${rw.label}</text>
+            <line x1="156" y1="${(yTop + 4).toFixed(1)}" x2="156" y2="${(yTop + rowH - 8).toFixed(1)}" stroke="#CBD5E1" stroke-width="1.4" />
+          `;
+
+          const maxDraw = Math.min(15, fullCnt);
+          for (let k = 0; k < maxDraw; k++) {
+            svg += drawVectorIcon(pr.icon, 184 + k * 34, cy, false, `r${rIdx}_f${k}`);
+          }
+          if (hasHalf && maxDraw < 15) {
+            svg += drawVectorIcon(pr.icon, 184 + maxDraw * 34, cy, true, `r${rIdx}_h`);
+          }
+
+          // Right Value Callout
+          svg += `
+            <text x="820" y="${(cy + 4).toFixed(1)}" text-anchor="end" fill="#1D4ED8" font-size="12.5" font-weight="800" font-family="monospace">
+              ${rw.val} ${pr.unitWord} (${fmtNum(fullCnt + (hasHalf ? 0.5 : 0))} icon)
+            </text>
+          `;
+        });
+
+        document.getElementById('t2PictoSvg').innerHTML = svg;
+        document.getElementById('t2Conclusion').className = 'callout is-emerald mono';
+        document.getElementById('t2Conclusion').innerHTML = sc === pr.defaultScale
+          ? pr.note
+          : `<strong>Thí nghiệm đổi quy ước:</strong> Khi chọn <strong>1 biểu tượng = ${sc} ${pr.unitWord}</strong>, hệ thống tự động tính số biểu tượng mỗi dòng bằng phép chia <strong>Số liệu : ${sc}</strong>.`;
+      }
+
+      function renderT2B() {
+        const u = t2.buildUnit;
+        document.querySelectorAll('#t2BuildUnitGroup .seg-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.bu) === u));
+
+        const rowsHost = document.getElementById('t2BuilderRows');
+        rowsHost.innerHTML = '';
+        let allCorrect = true;
+
+        BUILDER_TARGET.rows.forEach((rw, idx) => {
+          const targetIcons = rw.val / u;
+          const curIcons = t2.userIcons[idx];
+          if (Math.abs(curIcons - targetIcons) > 1e-6) allCorrect = false;
+
+          const rowEl = document.createElement('div');
+          rowEl.className = 'build-row-ctrl mono';
+          rowEl.innerHTML = `
+            <span>${rw.label}: <strong style="color:var(--cobalt);">${rw.val} cuốn</strong> (${fmtNum(curIcons)} ⭐)</span>
+            <div class="btn-row" style="gap:3px;">
+              <button type="button" class="btn btn-primary btn-sm" data-act="add1" style="padding:3px 7px;">+1 ⭐</button>
+              <button type="button" class="btn btn-amber btn-sm" data-act="add05" style="padding:3px 7px;">+½ ⭐</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-act="sub" style="padding:3px 6px;">−</button>
+            </div>
+          `;
+          rowEl.querySelector('[data-act="add1"]').addEventListener('click', () => {
+            t2.userIcons[idx] = Math.min(12, t2.userIcons[idx] + 1);
+            t2.verifiedBuild = false;
+            renderT2B();
+          });
+          rowEl.querySelector('[data-act="add05"]').addEventListener('click', () => {
+            t2.userIcons[idx] = Math.min(12, t2.userIcons[idx] + 0.5);
+            t2.verifiedBuild = false;
+            renderT2B();
+          });
+          rowEl.querySelector('[data-act="sub"]').addEventListener('click', () => {
+            t2.userIcons[idx] = Math.max(0, t2.userIcons[idx] - 0.5);
+            t2.verifiedBuild = false;
+            renderT2B();
+          });
+          rowsHost.appendChild(rowEl);
+        });
+
+        document.getElementById('t2HeroTitle').textContent = BUILDER_TARGET.title;
+        const badge = document.getElementById('t2HeroBadge');
+        if (t2.verifiedBuild) {
+          badge.className = `hero-pill ${allCorrect ? 'hp-emerald' : 'hp-rose'}`;
+          badge.textContent = allCorrect ? '★ Biểu đồ tranh chính xác 100%!' : '✕ Chưa khớp số liệu bảng!';
+        } else {
+          badge.className = 'hero-pill hp-cobalt';
+          badge.textContent = `Quy ước: 1 ⭐ = ${u} quyển (½ ⭐ = ${fmtNum(u / 2)} quyển)`;
+        }
+
+        // Render User's Built Pictogram SVG
+        let svg = `
+          <rect x="4" y="4" width="852" height="332" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <rect x="24" y="14" width="812" height="40" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4" />
+          ${drawVectorIcon('star', 56, 34, false, 'b_leg1')}
+          <text x="80" y="39" fill="#92400E" font-size="12.5" font-weight="800" font-family="monospace">= ${u} quyển sách</text>
+          ${drawVectorIcon('star', 270, 34, true, 'b_leg2')}
+          <text x="294" y="39" fill="#92400E" font-size="12.5" font-weight="800" font-family="monospace">= ${fmtNum(u / 2)} quyển sách</text>
+        `;
+
+        BUILDER_TARGET.rows.forEach((rw, rIdx) => {
+          const yTop = 68 + rIdx * 62;
+          const cy = yTop + 29;
+          const cur = t2.userIcons[rIdx];
+          const full = Math.floor(cur);
+          const half = (cur - full) >= 0.45;
+          const curVal = cur * u;
+
+          svg += `
+            <rect x="24" y="${yTop}" width="812" height="56" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+            <text x="42" y="${cy + 4}" fill="#0F172A" font-size="13.5" font-weight="800" font-family="system-ui, sans-serif">${rw.label}</text>
+            <line x1="145" y1="${yTop + 6}" x2="145" y2="${yTop + 50}" stroke="#CBD5E1" stroke-width="1.4" />
+          `;
+
+          for (let k = 0; k < full; k++) {
+            svg += drawVectorIcon('star', 175 + k * 36, cy, false, `ub_${rIdx}_${k}`);
+          }
+          if (half) {
+            svg += drawVectorIcon('star', 175 + full * 36, cy, true, `ub_${rIdx}_h`);
+          }
+
+          svg += `
+            <text x="818" y="${cy + 4}" text-anchor="end" fill="#0F766E" font-size="12.5" font-weight="800" font-family="monospace">
+              Đã vẽ: ${fmtNum(curVal)} / ${rw.val} cuốn
+            </text>
+          `;
+        });
+
+        document.getElementById('t2PictoSvg').innerHTML = svg;
+        const concl = document.getElementById('t2Conclusion');
+        if (t2.verifiedBuild) {
+          concl.className = `callout ${allCorrect ? 'is-emerald' : 'is-rose'} mono`;
+          concl.innerHTML = allCorrect
+            ? '<strong>✓ Tuyệt vời!</strong> Em đã quy đổi chính xác từng số liệu sang số ngôi sao nguyên và nửa ngôi sao tương ứng.'
+            : '<strong>Chưa khớp số liệu:</strong> Hãy kiểm tra phép chia <strong>Số sách : ' + u + '</strong> ở từng lớp và điều chỉnh lại số ngôi sao!';
+        } else {
+          concl.className = 'callout is-indigo mono';
+          concl.innerHTML = `Bấm các nút <strong>+1 ⭐</strong> hoặc <strong>+½ ⭐</strong> bên trái để dựng biểu đồ tranh khớp với cột số liệu, sau đó bấm <strong>"✓ Kiểm tra biểu đồ vừa dựng"</strong>.`;
+        }
+      }
+
+      // Bind Tab 2 Events
+      document.querySelectorAll('.t2-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t2.sub = btn.dataset.sub; renderT2(); });
+      });
+      document.querySelectorAll('#t2Presets2A .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t2.presetKey = btn.dataset.pk;
+          t2.scaleVal = PICTO_PRESETS[t2.presetKey].defaultScale;
+          renderT2A();
+        });
+      });
+      document.querySelectorAll('#t2ScaleGroup .seg-btn, #t2ScaleGroup2 .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.sc === 'default') t2.scaleVal = PICTO_PRESETS[t2.presetKey].defaultScale;
+          else t2.scaleVal = Number(btn.dataset.sc);
+          renderT2A();
+        });
+      });
+      document.querySelectorAll('#t2BuildUnitGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t2.buildUnit = Number(btn.dataset.bu);
+          t2.userIcons = [0, 0, 0, 0];
+          t2.verifiedBuild = false;
+          renderT2B();
+        });
+      });
+      document.getElementById('t2VerifyBuildBtn').addEventListener('click', () => {
+        t2.verifiedBuild = true; renderT2B();
+      });
+      document.getElementById('t2ClearBuildBtn').addEventListener('click', () => {
+        t2.userIcons = [0, 0, 0, 0]; t2.verifiedBuild = false; renderT2B();
+      });
+
+      /* =====================================================================
+         4. TAB 3: CHUYỂN ĐỔI BẢNG ↔ BIỂU ĐỒ TRANH & VẬN DỤNG (TR. 75–76)
+         ======================================================================= */
+      const SYNC_DATASETS = {
+        books: {
+          title: 'Ví dụ 3 (tr. 75): Chuyển đổi Bảng thống kê số sách quyên góp sang Biểu đồ tranh',
+          badge: '1 quyển sách = 10 cuốn · ½ quyển = 5 cuốn',
+          icon: 'book',
+          unitVal: 10,
+          stepVal: 5,
+          unitWord: 'cuốn',
+          rows: [
+            { label: 'Lớp 6A1', val: 40 },
+            { label: 'Lớp 6A2', val: 35 },
+            { label: 'Lớp 6A3', val: 50 },
+            { label: 'Lớp 6A4', val: 45 }
+          ]
+        },
+        apples: {
+          title: 'Luyện tập 3 (tr. 75): Sản lượng táo thu hoạch của các trang trại',
+          badge: '1 quả táo = 10 tạ · ½ quả táo = 5 tạ',
+          icon: 'apple',
+          unitVal: 10,
+          stepVal: 5,
+          unitWord: 'tạ',
+          rows: [
+            { label: 'Trang trại A', val: 30 },
+            { label: 'Trang trại B', val: 45 },
+            { label: 'Trang trại C', val: 25 },
+            { label: 'Trang trại D', val: 40 }
+          ]
+        }
+      };
+
+      const APP_SCENARIOS_3B = {
+        transport: {
+          title: 'Vận dụng (SGK tr. 76): Phương tiện đi học của học sinh lớp 6A',
+          badge: '1 hình người = 4 học sinh · ½ hình = 2 học sinh',
+          icon: 'person',
+          unitVal: 4,
+          unitWord: 'HS',
+          rows: [
+            { label: 'Đi bộ',         val: 12 },
+            { label: 'Xe đạp',        val: 16 },
+            { label: 'Xe máy chở',    val: 10 },
+            { label: 'Xe buýt',       val: 4 }
+          ],
+          questions: [
+            { q: '1. Tổng số học sinh được khảo sát của lớp 6A là bao nhiêu?', ans: 'Tổng = 12 + 16 + 10 + 4 = 42 học sinh (ứng với 10,5 biểu tượng).' },
+            { q: '2. Phương tiện nào được nhiều học sinh sử dụng nhất?', ans: 'Xe đạp nhiều nhất với 16 học sinh (4 biểu tượng nguyên).' },
+            { q: '3. Số bạn đi xe đạp nhiều hơn số bạn đi bộ bao nhiêu?', ans: '16 − 12 = 4 học sinh (1 biểu tượng).' }
+          ]
+        },
+        tv98: {
+          title: 'Bài 9.8 (SGK tr. 76): Số ti vi bán được của siêu thị điện máy qua các năm',
+          badge: '1 ti vi = 500 chiếc · ½ ti vi = 250 chiếc',
+          icon: 'tv',
+          unitVal: 500,
+          unitWord: 'chiếc',
+          rows: [
+            { label: 'Năm 2017', val: 1000 },
+            { label: 'Năm 2018', val: 1500 },
+            { label: 'Năm 2019', val: 1250 },
+            { label: 'Năm 2020', val: 2250 }
+          ],
+          questions: [
+            { q: '1. Năm nào siêu thị bán được nhiều ti vi nhất và bao nhiêu chiếc?', ans: 'Năm 2020 bán nhiều nhất: 4,5 biểu tượng × 500 = 2 250 chiếc.' },
+            { q: '2. Năm 2020 bán nhiều hơn năm 2017 bao nhiêu chiếc ti vi?', ans: '2 250 − 1 000 = 1 250 chiếc ti vi.' },
+            { q: '3. Tổng số ti vi bán được trong cả 4 năm là bao nhiêu?', ans: '1 000 + 1 500 + 1 250 + 2 250 = 6 000 chiếc ti vi.' }
+          ]
+        }
+      };
+
+      const t3 = {
+        sub: '3a',            // '3a' | '3b'
+        syncKey: 'books',
+        syncData: SYNC_DATASETS.books.rows.map((r) => ({ ...r })),
+        appKey: 'transport',
+        selectedQIdx: 0
+      };
+
+      function renderT3() {
+        document.querySelectorAll('.t3-sub-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === t3.sub));
+        document.getElementById('t3Ctrl3A').classList.toggle('hidden', t3.sub !== '3a');
+        document.getElementById('t3Stage3A').classList.toggle('hidden', t3.sub !== '3a');
+        document.getElementById('t3Ctrl3B').classList.toggle('hidden', t3.sub !== '3b');
+        document.getElementById('t3Stage3B').classList.toggle('hidden', t3.sub !== '3b');
+
+        if (t3.sub === '3a') renderT3A();
+        else renderT3B();
+      }
+
+      function renderT3A() {
+        const cfg = SYNC_DATASETS[t3.syncKey];
+        document.querySelectorAll('#t3SyncPresetGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.sp === t3.syncKey));
+
+        document.getElementById('t3HeroTitle').textContent = cfg.title;
+        document.getElementById('t3HeroBadge').className = 'hero-pill hp-cobalt';
+        document.getElementById('t3HeroBadge').textContent = cfg.badge;
+
+        // Editor in Left Controls
+        const edHost = document.getElementById('t3SyncEditorHost');
+        edHost.innerHTML = '<span class="param-name">Chỉnh sửa số liệu trực tiếp (±5):</span>';
+        t3.syncData.forEach((rw, idx) => {
+          const row = document.createElement('div');
+          row.className = 'param-top';
+          row.innerHTML = `
+            <span>${rw.label}:</span>
+            <div class="stepper-mini">
+              <button type="button" data-d="-1">−</button>
+              <strong style="min-width:52px; text-align:center; color:var(--cobalt);">${rw.val} ${cfg.unitWord}</strong>
+              <button type="button" data-d="1">+</button>
+            </div>
+          `;
+          row.querySelector('[data-d="-1"]').addEventListener('click', () => {
+            t3.syncData[idx].val = Math.max(5, t3.syncData[idx].val - cfg.stepVal);
+            renderT3A();
+          });
+          row.querySelector('[data-d="1"]').addEventListener('click', () => {
+            t3.syncData[idx].val = Math.min(80, t3.syncData[idx].val + cfg.stepVal);
+            renderT3A();
+          });
+          edHost.appendChild(row);
+        });
+
+        // Left Table in Stage
+        const tbl = document.getElementById('t3SyncTable');
+        const totVal = t3.syncData.reduce((s, r) => s + r.val, 0);
+        tbl.innerHTML = `
+          <thead><tr><th>Đối tượng</th><th>Số liệu (${cfg.unitWord})</th><th>Phép chia quy ước</th></tr></thead>
+          <tbody>
+            ${t3.syncData.map((r) => `
+              <tr>
+                <td style="font-weight:800;">${r.label}</td>
+                <td style="font-weight:800; color:var(--cobalt);">${r.val}</td>
+                <td style="color:var(--ink-secondary);">${r.val} : ${cfg.unitVal} = <strong>${fmtNum(r.val / cfg.unitVal)}</strong></td>
+              </tr>
+            `).join('')}
+            <tr style="background-color:var(--bg-sub);">
+              <td style="font-weight:800;">TỔNG</td>
+              <td style="font-weight:800; color:var(--emerald-dark);">${totVal}</td>
+              <td style="font-weight:800;">${fmtNum(totVal / cfg.unitVal)} icon</td>
+            </tr>
+          </tbody>
+        `;
+
+        // Right Synchronized Pictogram SVG (520 × 310)
+        let svg = `
+          <rect x="2" y="2" width="516" height="306" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+          <rect x="14" y="12" width="492" height="34" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2" />
+          ${drawVectorIcon(cfg.icon, 38, 29, false, 'sy_leg1')}
+          <text x="58" y="33" fill="#1D4ED8" font-size="11.5" font-weight="800" font-family="monospace">= ${cfg.unitVal} ${cfg.unitWord}</text>
+          ${drawVectorIcon(cfg.icon, 210, 29, true, 'sy_leg2')}
+          <text x="230" y="33" fill="#B45309" font-size="11.5" font-weight="800" font-family="monospace">= ${cfg.unitVal / 2} ${cfg.unitWord}</text>
+        `;
+
+        t3.syncData.forEach((rw, rIdx) => {
+          const yTop = 56 + rIdx * 60;
+          const cy = yTop + 28;
+          const ratio = rw.val / cfg.unitVal;
+          const full = Math.floor(ratio);
+          const half = (ratio - full) >= 0.45;
+
+          svg += `
+            <rect x="14" y="${yTop}" width="492" height="54" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.1" />
+            <text x="26" y="${cy + 4}" fill="#0F172A" font-size="12" font-weight="800" font-family="system-ui, sans-serif">${rw.label}</text>
+            <line x1="120" y1="${yTop + 6}" x2="120" y2="${yTop + 48}" stroke="#CBD5E1" stroke-width="1.3" />
+          `;
+
+          for (let k = 0; k < full; k++) {
+            svg += drawVectorIcon(cfg.icon, 146 + k * 34, cy, false, `sy_${rIdx}_${k}`);
+          }
+          if (half) {
+            svg += drawVectorIcon(cfg.icon, 146 + full * 34, cy, true, `sy_${rIdx}_h`);
+          }
+        });
+
+        document.getElementById('t3SyncSvg').innerHTML = svg;
+        document.getElementById('t3Conclusion').className = 'callout is-emerald mono';
+        document.getElementById('t3Conclusion').innerHTML =
+          `<strong>Đồng bộ 2 chiều:</strong> Khi thay đổi số liệu trong bảng bên trái, biểu đồ tranh bên phải lập tức vẽ lại theo công thức <strong>Số biểu tượng = Số liệu : ${cfg.unitVal}</strong>.`;
+      }
+
+      function renderT3B() {
+        const sc = APP_SCENARIOS_3B[t3.appKey];
+        document.querySelectorAll('#t3AppPresetGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.ap === t3.appKey));
+
+        document.getElementById('t3HeroTitle').textContent = sc.title;
+        document.getElementById('t3HeroBadge').className = 'hero-pill hp-amber';
+        document.getElementById('t3HeroBadge').textContent = sc.badge;
+
+        const qHost = document.getElementById('t3QuizCard');
+        qHost.innerHTML = '<span class="param-name">Bấm từng câu hỏi đọc biểu đồ (SGK tr. 76):</span>';
+        sc.questions.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `pill ${t3.selectedQIdx === idx ? 'active' : ''}`;
+          btn.style.marginTop = '3px';
+          btn.textContent = item.q;
+          btn.addEventListener('click', () => { t3.selectedQIdx = idx; renderT3B(); });
+          qHost.appendChild(btn);
+        });
+
+        let svg = `
+          <rect x="4" y="4" width="852" height="322" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+          <rect x="24" y="14" width="812" height="40" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4" />
+          ${drawVectorIcon(sc.icon, 56, 34, false, 'ap_leg1')}
+          <text x="80" y="39" fill="#1D4ED8" font-size="12.5" font-weight="800" font-family="monospace">= ${fmtNum(sc.unitVal)} ${sc.unitWord}</text>
+          ${drawVectorIcon(sc.icon, 280, 34, true, 'ap_leg2')}
+          <text x="304" y="39" fill="#B45309" font-size="12.5" font-weight="800" font-family="monospace">= ${fmtNum(sc.unitVal / 2)} ${sc.unitWord}</text>
+        `;
+
+        sc.rows.forEach((rw, rIdx) => {
+          const yTop = 66 + rIdx * 62;
+          const cy = yTop + 29;
+          const ratio = rw.val / sc.unitVal;
+          const full = Math.floor(ratio);
+          const half = (ratio - full) >= 0.45;
+
+          svg += `
+            <rect x="24" y="${yTop}" width="812" height="56" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+            <text x="42" y="${cy + 4}" fill="#0F172A" font-size="13.5" font-weight="800" font-family="system-ui, sans-serif">${rw.label}</text>
+            <line x1="175" y1="${yTop + 6}" x2="175" y2="${yTop + 50}" stroke="#CBD5E1" stroke-width="1.4" />
+          `;
+
+          for (let k = 0; k < full; k++) {
+            svg += drawVectorIcon(sc.icon, 206 + k * 38, cy, false, `ap_${rIdx}_${k}`);
+          }
+          if (half) {
+            svg += drawVectorIcon(sc.icon, 206 + full * 38, cy, true, `ap_${rIdx}_h`);
+          }
+
+          svg += `
+            <text x="818" y="${cy + 4}" text-anchor="end" fill="#0F766E" font-size="13" font-weight="800" font-family="monospace">
+              ${fmtNum(rw.val)} ${sc.unitWord}
+            </text>
+          `;
+        });
+
+        document.getElementById('t3AppSvg').innerHTML = svg;
+        document.getElementById('t3Conclusion').className = 'callout is-emerald mono';
+        document.getElementById('t3Conclusion').innerHTML =
+          `<strong>Giải đáp:</strong> ${sc.questions[t3.selectedQIdx].ans}`;
+      }
+
+      // Bind Tab 3 Events
+      document.querySelectorAll('.t3-sub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { t3.sub = btn.dataset.sub; renderT3(); });
+      });
+      document.querySelectorAll('#t3SyncPresetGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t3.syncKey = btn.dataset.sp;
+          t3.syncData = SYNC_DATASETS[t3.syncKey].rows.map((r) => ({ ...r }));
+          renderT3A();
+        });
+      });
+      document.querySelectorAll('#t3AppPresetGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t3.appKey = btn.dataset.ap;
+          t3.selectedQIdx = 0;
+          renderT3B();
+        });
+      });
+
+      /* =====================================================================
+         5. HPEDU CORE PUBLIC API & INITIALIZATION
+         ===================================================================== */
+      function resetAllModules() {
+        t1.sub = '1a'; t1.dsKey = 'vd1'; t1.countedSet.clear(); t1.cmpIdx1 = 0; t1.cmpIdx2 = 1;
+        renderT1();
+
+        t2.sub = '2a'; t2.presetKey = 'vd2'; t2.scaleVal = 3;
+        t2.buildUnit = 10; t2.userIcons = [0, 0, 0, 0]; t2.verifiedBuild = false;
+        renderT2();
+
+        t3.sub = '3a'; t3.syncKey = 'books';
+        t3.syncData = SYNC_DATASETS.books.rows.map((r) => ({ ...r }));
+        t3.appKey = 'transport'; t3.selectedQIdx = 0;
+        renderT3();
+
+        switchTab('tab1');
+        emitCoreEvent('reset_all', {});
+      }
+
+      document.getElementById('globalResetBtn').addEventListener('click', resetAllModules);
+
+      window.HPEduSimAPI = {
+        getInfo() {
+          return {
+            brand: 'HPEduVerse',
+            branch: 'HPEdu Learn',
+            module: 'MathLab',
+            grade: 6,
+            book: 'Kết nối tri thức với cuộc sống (Tập 2)',
+            lesson: 'toan-06-kntt-b39-s01',
+            filename: FILENAME,
+            title: 'Bài 39: Bảng thống kê và biểu đồ tranh',
+            tabs: TAB_IDS,
+            currentTab
+          };
+        },
+        setTab(tabId) {
+          switchTab(tabId);
+        },
+        reset() {
+          resetAllModules();
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          renderT1();
+          renderT2();
+          renderT3();
+        } catch (err) {
+          console.error('MathLab Bai 39 init error:', err);
+        }
+      });
+    })();
+  </script>
+<script src="../../../js/ve-trang-chu.js" data-home="../../../index.html" data-pos="bl" defer></script>
+</body>
+</html>

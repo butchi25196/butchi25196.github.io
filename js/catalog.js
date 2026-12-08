@@ -21,8 +21,10 @@
       if (!items.length) return '';
       return '<section class="grade"><h2>Lớp ' + g + '</h2><ol>' + items.map(function (x) {
         var href = base + x.path.split('/').map(encodeURIComponent).join('/');
-        return '<li><a href="' + href + '"><span class="no">' + (x.bai ? 'Bài ' + x.bai : '') + '</span><span class="t">' + esc(x.ten) + '</span>' +
-          (x.thucHanh ? '<span class="pill">Thực hành</span>' : '') + '</a></li>';
+        return '<li><a href="' + href + '">' +
+          (x.anh ? '<span class="th"><img src="../assets/thumbs/' + esc(x.anh) + '" width="480" height="300" alt="" loading="lazy" decoding="async"></span>' : '') +
+          '<span class="meta"><span class="no">' + (x.bai ? 'Bài ' + x.bai : '') + '</span>' +
+          (x.thucHanh ? '<span class="pill">Thực hành</span>' : '') + '</span><span class="t">' + esc(x.ten) + '</span></a></li>';
       }).join('') + '</ol></section>';
     }).join('');
     $('#list').innerHTML = html || '<p class="none">Không có bài nào khớp với từ khóa.</p>';

@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPEduVerse · MathLab — Toán 6 · Bài 1: Tập hợp</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STRICT BRAND NAV vs. MATHLAB SUBJECT PALETTE
+       Flat Geometric Minimalist · ZERO Gradients · 100% Offline-First
+       ========================================================================= */
+    :root {
+      /* --- EXCLUSIVE NAVIGATION MENU BRAND TOKENS (NEVER USED IN WORKSPACE) --- */
+      --nav-navy: #0B2B4D;
+      --nav-coral: #FF6036;
+      --nav-white: #FFFFFF;
+      --nav-muted: #CBD5E1;
+
+      /* --- MATHLAB WORKSPACE & SUBJECT PALETTE --- */
+      --bg-canvas: #F4F7FB;
+      --bg-grid-line: #E6EDF6;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+
+      /* Primary — Royal Cobalt */
+      --cobalt: #1D4ED8;
+      --cobalt-hover: #1E40AF;
+      --cobalt-soft: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+
+      /* Positive / Belongs / Result — Emerald Teal */
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      /* Secondary Set / Structure — Indigo */
+      --indigo: #4F46E5;
+      --indigo-dark: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      /* Special Note / 0 / Duplicate — Amber */
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      /* Not Belongs / Rule Violation — Rose */
+      --rose: #DC2626;
+      --rose-dark: #B91C1C;
+      --rose-soft: #FEF2F2;
+      --rose-border: #FECACA;
+
+      --slate-soft: #F1F5F9;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      /* 24px × 24px flat vector math graph paper (ZERO CSS gradients, ZERO base64) */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%23E6EDF6' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 24px 24px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input { font-family: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       2. TOP NAVIGATION MENU — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= */
+    .hpedu-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--nav-navy);
+      color: var(--nav-white);
+      border-bottom: 1px solid #071F3A;
+    }
+
+    .hpedu-nav-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 16px;
+      min-height: 58px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 18px;
+    }
+
+    .hpedu-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      flex-shrink: 0;
+    }
+
+    .hpedu-logo-tile {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background-color: var(--nav-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .hpedu-wordmark {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .hpedu-wordmark .wm-coral { color: var(--nav-coral); }
+    .hpedu-wordmark .wm-white { color: var(--nav-white); }
+
+    .hpedu-nav-sep {
+      width: 1px;
+      height: 18px;
+      background-color: rgba(203, 213, 225, 0.32);
+    }
+
+    .hpedu-breadcrumb {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--nav-muted);
+      white-space: nowrap;
+    }
+
+    .hpedu-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .hpedu-tabs::-webkit-scrollbar { display: none; }
+
+    .hpedu-tab {
+      display: inline-flex;
+      align-items: center;
+      padding: 17px 14px 14px;
+      border: none;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--nav-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .hpedu-tab:hover {
+      color: var(--nav-white);
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .hpedu-tab.active {
+      color: var(--nav-white);
+      font-weight: 700;
+      border-bottom-color: var(--nav-coral);
+      background-color: rgba(255, 96, 54, 0.12);
+    }
+
+    @media (max-width: 860px) {
+      .hpedu-nav-inner { padding: 4px 12px 0; gap: 2px; }
+      .hpedu-tabs { width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+      .hpedu-tab { padding: 11px 10px 9px; font-size: 0.79rem; flex: 1; justify-content: center; }
+    }
+
+    /* =========================================================================
+       3. WORKSPACE LAYOUT & SHARED MATHLAB COMPONENTS
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 16px 16px 26px;
+    }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Standard 30% Controls / 70% Visual Stage Desktop Grid */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .split-layout {
+        grid-template-columns: 3fr 7fr;
+      }
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+    }
+
+    .card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sec-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 6px;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .stage-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Buttons & Pills */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+    }
+
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--cobalt-hover);
+      border-color: var(--cobalt-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--cobalt);
+      border-color: var(--cobalt-border);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--cobalt-soft);
+      border-color: var(--cobalt);
+    }
+
+    .btn-ghost {
+      background-color: var(--slate-soft);
+      color: var(--ink-secondary);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #E2E8F0;
+      color: var(--ink);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+    .btn-teal:hover:not(:disabled) {
+      background-color: var(--teal-dark);
+    }
+
+    .btn-sm { padding: 6px 10px; font-size: 0.77rem; }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .pill:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+    .pill.active {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Segmented Toggle */
+    .seg-group {
+      display: inline-flex;
+      background-color: var(--slate-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      padding: 7px 12px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+
+    .seg-btn.active {
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Inputs & Sliders */
+    .text-input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      background-color: var(--surface);
+      outline: none;
+    }
+    .text-input:focus {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px var(--cobalt-soft);
+    }
+
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .slider-val {
+      padding: 2px 8px;
+      border-radius: 5px;
+      background-color: var(--cobalt-soft);
+      color: var(--cobalt);
+      font-weight: 800;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border-soft);
+      margin: 2px 0;
+    }
+
+    /* Feedback / Math Conclusion Banner */
+    .feedback-bar {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--cobalt-border);
+      background-color: var(--cobalt-soft);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .feedback-bar.is-teal {
+      border-color: var(--teal-border);
+      background-color: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+    .feedback-bar.is-rose {
+      border-color: var(--rose-border);
+      background-color: var(--rose-soft);
+      color: var(--rose-dark);
+    }
+    .feedback-bar.is-amber {
+      border-color: var(--amber-border);
+      background-color: var(--amber-soft);
+      color: var(--amber-dark);
+    }
+    .feedback-bar.is-indigo {
+      border-color: var(--indigo-border);
+      background-color: var(--indigo-soft);
+      color: var(--indigo-dark);
+    }
+
+    /* =========================================================================
+       4. TAB 1: BIỂU ĐỒ VEN TẬP HỢP & KÍ HIỆU ∈ / ∉
+       ========================================================================= */
+    .venn-stage-box {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      position: relative;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .venn-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 350px;
+    }
+
+    .venn-node {
+      cursor: grab;
+    }
+    .venn-node:active { cursor: grabbing; }
+
+    .notation-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1.5px solid transparent;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .chip-btn:hover { transform: translateY(-1px); }
+    .chip-in {
+      background-color: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal-dark);
+    }
+    .chip-out {
+      background-color: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose-dark);
+    }
+    .chip-btn.focused {
+      box-shadow: 0 0 0 2.5px var(--cobalt);
+    }
+
+    .set-repr-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--cobalt);
+      background-color: var(--cobalt-soft);
+    }
+
+    .set-repr-eq {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--cobalt);
+      word-break: break-word;
+    }
+
+    .count-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--cobalt);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    @keyframes pulseRing {
+      0%   { stroke-width: 2; opacity: 1; }
+      50%  { stroke-width: 6; opacity: 0.45; }
+      100% { stroke-width: 2; opacity: 1; }
+    }
+    .pulse-ring {
+      animation: pulseRing 0.55s ease-in-out 2;
+    }
+
+    /* =========================================================================
+       5. TAB 2: HAI CÁCH MÔ TẢ TẬP HỢP (ℕ vs ℕ*) & QUY TẮC KHÔNG LẶP
+       ========================================================================= */
+    .mode-toolbar {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .base-set-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .base-btn {
+      padding: 9px 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+
+    .base-btn strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+
+    .base-btn span {
+      display: block;
+      font-size: 0.72rem;
+      margin-top: 2px;
+    }
+
+    .base-btn.active {
+      border-color: var(--cobalt);
+      background-color: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+    .base-btn.active strong { color: var(--cobalt); }
+
+    /* Number Strip 0..15 */
+    .num-grid-16 {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 560px) {
+      .num-grid-16 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .num-tile {
+      position: relative;
+      padding: 14px 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .num-tile:hover { transform: translateY(-1px); border-color: var(--cobalt); }
+
+    .num-tile.match {
+      background-color: var(--teal);
+      border-color: var(--teal-dark);
+      color: #FFFFFF;
+    }
+
+    .num-tile.is-zero {
+      border-width: 2px;
+      border-color: var(--amber);
+    }
+
+    .zero-tag {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: var(--amber);
+      color: #FFFFFF;
+      font-size: 0.65rem;
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    .two-ways-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .two-ways-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .way-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .way-card.way-list { border-color: var(--teal-border); background-color: var(--teal-soft); }
+    .way-card.way-rule { border-color: var(--cobalt-border); background-color: var(--cobalt-soft); }
+
+    .way-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .way-formula {
+      font-size: 1.06rem;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    /* Mode B: Letter Scanning */
+    .word-tiles-stage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 14px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      min-height: 92px;
+    }
+
+    .word-gap {
+      width: 14px;
+      height: 10px;
+      flex-shrink: 0;
+    }
+
+    .letter-tile {
+      position: relative;
+      min-width: 44px;
+      height: 50px;
+      padding: 0 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .letter-tile:hover { border-color: var(--cobalt); transform: translateY(-1px); }
+
+    .letter-tile.st-new {
+      background-color: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .letter-tile.st-dup {
+      background-color: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose-dark);
+    }
+
+    .letter-tile.st-dup .lt-char {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+
+    .letter-tile.st-current {
+      box-shadow: 0 0 0 3px var(--amber);
+    }
+
+    .lt-badge {
+      font-size: 0.62rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .set-bucket {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 2px dashed var(--teal);
+      background-color: var(--teal-soft);
+      min-height: 60px;
+    }
+
+    .bucket-item {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--teal);
+      color: #FFFFFF;
+      font-size: 0.94rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .compare-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .compare-row {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .compare-row.wrong {
+      background-color: var(--rose-soft);
+      border-color: var(--rose-border);
+    }
+
+    .compare-row.right {
+      background-color: var(--teal-soft);
+      border-color: var(--teal-border);
+    }
+
+    .dup-mark {
+      display: inline-block;
+      padding: 0 4px;
+      border-radius: 4px;
+      background-color: var(--rose);
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       6. TAB 3: GIAO CỦA HAI TẬP HỢP A ∩ B
+       ========================================================================= */
+    .custom-tick-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+    }
+
+    .custom-tick-table th {
+      text-align: center;
+      padding: 5px 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .custom-tick-table td {
+      padding: 4px 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .tick-btn {
+      width: 100%;
+      padding: 4px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tick-btn.on-a {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .tick-btn.on-b {
+      background-color: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .venn3-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 700px) {
+      .venn3-cards { grid-template-columns: 1fr 1fr 1.15fr; }
+    }
+
+    .res-mini-card {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+    }
+    .res-mini-card.c-a { border-color: var(--cobalt-border); background-color: var(--cobalt-soft); }
+    .res-mini-card.c-b { border-color: var(--indigo-border); background-color: var(--indigo-soft); }
+    .res-mini-card.c-ab { border-color: var(--teal); background-color: var(--teal-soft); border-width: 2px; }
+
+    .res-mini-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .res-mini-eq {
+      font-size: 0.94rem;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    /* =========================================================================
+       7. MINIMAL 1-LINE LIGHT FOOTER
+       ========================================================================= */
+    .hpedu-footer {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 11px 16px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION MENU — EXCLUSIVE BRAND ZONE (#0B2B4D & #FF6036)
+       ========================================================================= -->
+  <header class="hpedu-nav">
+    <div class="hpedu-nav-inner">
+      <div class="hpedu-brand">
+        <div class="hpedu-logo-tile" aria-hidden="true">
+          <!-- Exact Geometric Flat Vector Logo: HP_Symbol_Navy_Coral -->
+          <svg viewBox="0 0 442 510" width="28" height="31" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 102 108 L 28 151 L 28 386 L 221 497 L 414 386 L 414 148 L 366 120 L 336 138 L 380 163 L 380 366 L 221 458 L 62 366 L 62 170 L 130 130 Z" fill="#0B2B4D" />
+            <polygon points="225,18 358,95 225,171 92,95" fill="#0B2B4D" />
+            <path d="M 320 110 L 332 103 L 335 152 L 338 158 L 340 190 L 316 190 L 318 158 L 321 152 Z" fill="#0B2B4D" />
+            <polygon points="151,148 221,188 221,231 151,191" fill="#FF6036" />
+            <polygon points="223,188 294,148 294,191 223,231" fill="#0B2B4D" />
+            <polygon points="88,187 126,165 126,284 179,284 179,227 216,249 216,437 179,415 179,324 126,324 126,383 88,361" fill="#0B2B4D" />
+            <path fill-rule="evenodd" d="M 224 249 L 330 199 L 360 217 L 360 321 L 329 348 L 263 348 L 263 414 L 224 436 Z M 272 269 L 321 241 L 321 307 L 272 307 Z" fill="#FF6036" />
+          </svg>
+        </div>
+        <span class="hpedu-wordmark">
+          <span class="wm-coral">HPEdu</span><span class="wm-white">Verse</span>
+        </span>
+        <span class="hpedu-nav-sep" aria-hidden="true"></span>
+        <span class="hpedu-breadcrumb">MathLab ▸ Toán 6 ▸ Bài 1: Tập hợp</span>
+      </div>
+
+      <nav class="hpedu-tabs" role="tablist" aria-label="Các mô phỏng Bài 1">
+        <button type="button" role="tab" class="hpedu-tab active" data-tab="tab1" aria-selected="true">1. Tập hợp &amp; Kí hiệu ∈ / ∉</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab2" aria-selected="false">2. Mô tả tập hợp &amp; ℕ, ℕ*</button>
+        <button type="button" role="tab" class="hpedu-tab" data-tab="tab3" aria-selected="false">3. Giao hai tập hợp A ∩ B</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN WORKSPACE — MATHLAB SUBJECT PALETTE ONLY
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: TẬP HỢP & KÍ HIỆU ∈ / ∉ (SGK HÌNH 1.3, TR. 6)
+         ======================================================================= -->
+    <section id="tab1" class="tab-panel" role="tabpanel">
+      <div class="split-layout">
+        <!-- LEFT CONTROL PANEL (~30%) -->
+        <aside class="card card-stack">
+          <div>
+            <p class="sec-label">Mẫu nhanh SGK</p>
+            <div class="btn-row" id="t1Presets">
+              <button type="button" class="pill active" data-preset="h13">Hình 1.3 (SGK)</button>
+              <button type="button" class="pill" data-preset="h14">Số tự nhiên &lt; 6 (H.1.4)</button>
+              <button type="button" class="pill" data-preset="custom">Tùy chỉnh</button>
+            </div>
+          </div>
+
+          <!-- Custom Element Adder (visible in Custom mode) -->
+          <div id="t1CustomBox" class="hidden" style="background:var(--bg-canvas); border:1px solid var(--border); border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:8px;">
+            <label for="t1NewVal" style="font-size:0.78rem; font-weight:700; color:var(--ink-secondary);">Thêm phần tử mới (số hoặc chữ):</label>
+            <input type="text" id="t1NewVal" class="text-input tabular" maxlength="5" placeholder="VD: 10, a, x..." />
+            <div class="btn-row">
+              <button type="button" class="btn btn-teal btn-sm" id="t1AddIn" style="flex:1;">+ Vào trong (∈)</button>
+              <button type="button" class="btn btn-outline btn-sm" id="t1AddOut" style="flex:1;">+ Ra ngoài (∉)</button>
+            </div>
+            <div id="t1CustomMsg" class="hidden" style="font-size:0.75rem; font-weight:600; color:var(--amber-dark);"></div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" id="t1ShuffleBtn" style="flex:1;">⇄ Xáo trộn thứ tự</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="t1ResetBtn">↺ Đặt lại</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div>
+            <p class="sec-label">Kiểm tra kí hiệu tự động (bấm để định vị)</p>
+            <div class="notation-chips tabular" id="t1Chips"></div>
+          </div>
+        </aside>
+
+        <!-- RIGHT VISUAL STAGE (~70%) -->
+        <div class="card card-stack">
+          <div class="stage-header">
+            <div>
+              <h2 class="stage-title" id="t1StageTitle">Biểu đồ Ven — Tập hợp M (Hình 1.3, SGK tr. 6)</h2>
+              <span class="stage-sub">Kéo thả phần tử vào/ra vòng tròn, hoặc bấm nhanh vào phần tử để đổi trạng thái ∈ / ∉.</span>
+            </div>
+          </div>
+
+          <div class="venn-stage-box">
+            <svg id="t1Svg" class="venn-svg" viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ Ven tương tác tập hợp"></svg>
+          </div>
+
+          <!-- Instant Set Representation -->
+          <div class="set-repr-box">
+            <div class="set-repr-eq tabular" id="t1SetEq">M = { 1; 4; 8; 9 }</div>
+            <span class="count-badge tabular" id="t1CountBadge">4 phần tử</span>
+          </div>
+
+          <div class="feedback-bar tabular" id="t1Feedback">
+            Các số 1; 4; 8; 9 nằm trong đường kín <strong>M</strong> nên thuộc M. Số <strong>7</strong> nằm ngoài nên viết <strong>7 ∉ M</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: HAI CÁCH MÔ TẢ TẬP HỢP & ℕ VỚI ℕ* (SGK TR. 6–7)
+         ======================================================================= -->
+    <section id="tab2" class="tab-panel hidden" role="tabpanel">
+      <!-- Mode Switcher Bar -->
+      <div class="mode-toolbar">
+        <div class="seg-group" role="group" aria-label="Chế độ Tab 2">
+          <button type="button" class="seg-btn active t2-mode-btn" data-mode="modeA">Chế độ A: Liệt kê ↔ Dấu hiệu đặc trưng (ℕ vs ℕ*)</button>
+          <button type="button" class="seg-btn t2-mode-btn" data-mode="modeB">Chế độ B: Quy tắc viết 1 lần (Bạn Nam – SGK tr. 7)</button>
+        </div>
+        <span class="stage-sub" id="t2ModeHint">So sánh trực quan hai cách mô tả tập hợp và sự khác biệt của số 0 giữa ℕ và ℕ*.</span>
+      </div>
+
+      <!-- MODE A: Liệt kê <-> Dấu hiệu đặc trưng -->
+      <div id="t2ModeA" class="split-layout">
+        <aside class="card card-stack">
+          <div>
+            <p class="sec-label">1. Chọn tập nền</p>
+            <div class="base-set-toggle tabular">
+              <button type="button" class="base-btn active" data-base="N">
+                <strong>ℕ</strong>
+                <span>{0; 1; 2; 3; ...}</span>
+              </button>
+              <button type="button" class="base-btn" data-base="N*">
+                <strong>ℕ*</strong>
+                <span>{1; 2; 3; ...}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div>
+            <p class="sec-label">2. Chọn dạng điều kiện</p>
+            <div class="btn-row" id="t2CondBtns">
+              <button type="button" class="pill active" data-cond="lt">x &lt; n</button>
+              <button type="button" class="pill" data-cond="between">a &lt; x &lt; b</button>
+              <button type="button" class="pill" data-cond="div">x chia hết cho k</button>
+            </div>
+          </div>
+
+          <!-- Condition A: x < n -->
+          <div id="t2CtrlLt" class="card-stack">
+            <div class="slider-wrap">
+              <div class="slider-head">
+                <span>Giá trị n (x &lt; n)</span>
+                <span class="slider-val tabular" id="t2LtVal">6</span>
+              </div>
+              <input type="range" id="t2LtSlider" min="1" max="12" value="6" />
+            </div>
+            <div>
+              <p class="sec-label">Gợi ý nhanh SGK</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline btn-sm t2-quick-lt" data-n="6" data-base="N">Hình 1.4: x &lt; 6</button>
+                <button type="button" class="btn btn-outline btn-sm t2-quick-lt" data-n="5" data-base="N">LT 2 (A): x ∈ ℕ, x &lt; 5</button>
+                <button type="button" class="btn btn-outline btn-sm t2-quick-lt" data-n="5" data-base="N*">LT 2 (B): x ∈ ℕ*, x &lt; 5</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Condition B: a < x < b -->
+          <div id="t2CtrlBetween" class="card-stack hidden">
+            <div class="slider-wrap">
+              <div class="slider-head">
+                <span>Chặn dưới a</span>
+                <span class="slider-val tabular" id="t2BetAVal">6</span>
+              </div>
+              <input type="range" id="t2BetASlider" min="0" max="12" value="6" />
+            </div>
+            <div class="slider-wrap">
+              <div class="slider-head">
+                <span>Chặn trên b</span>
+                <span class="slider-val tabular" id="t2BetBVal">10</span>
+              </div>
+              <input type="range" id="t2BetBSlider" min="2" max="15" value="10" />
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="t2QuickLT3">Luyện tập 3: 6 &lt; x &lt; 10</button>
+          </div>
+
+          <!-- Condition C: x chia hết cho k -->
+          <div id="t2CtrlDiv" class="card-stack hidden">
+            <div class="slider-wrap">
+              <div class="slider-head">
+                <span>Số chia k (x ⋮ k)</span>
+                <span class="slider-val tabular" id="t2DivVal">3</span>
+              </div>
+              <input type="range" id="t2DivSlider" min="2" max="6" value="3" />
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="t2QuickB12">Bài 1.2 (SGK): x ∈ ℕ, x ⋮ 3</button>
+          </div>
+        </aside>
+
+        <div class="card card-stack">
+          <div class="stage-header">
+            <div>
+              <h2 class="stage-title">Dãy số tự nhiên từ 0 đến 15</h2>
+              <span class="stage-sub">Ô màu xanh ngọc thỏa mãn điều kiện. Bấm vào bất kỳ số nào để kiểm tra chi tiết.</span>
+            </div>
+          </div>
+
+          <div class="num-grid-16 tabular" id="t2NumGrid"></div>
+
+          <div class="two-ways-grid tabular">
+            <div class="way-card way-list">
+              <span class="way-title" style="color:var(--teal-dark);">Cách 1 — Liệt kê các phần tử</span>
+              <div class="way-formula" style="color:var(--teal-dark);" id="t2WayList">P = {0; 1; 2; 3; 4; 5}</div>
+            </div>
+            <div class="way-card way-rule">
+              <span class="way-title" style="color:var(--cobalt);">Cách 2 — Nêu dấu hiệu đặc trưng</span>
+              <div class="way-formula" style="color:var(--cobalt);" id="t2WayRule">P = {x ∈ ℕ | x &lt; 6}</div>
+            </div>
+          </div>
+
+          <div class="feedback-bar is-teal tabular" id="t2FeedbackA"></div>
+        </div>
+      </div>
+
+      <!-- MODE B: Quy tắc mỗi phần tử chỉ viết 1 lần -->
+      <div id="t2ModeB" class="split-layout hidden">
+        <aside class="card card-stack">
+          <div>
+            <p class="sec-label">Từ mẫu SGK</p>
+            <div class="btn-row" id="t2WordPresets">
+              <button type="button" class="pill active" data-word="NHA TRANG">NHA TRANG (tr. 7)</button>
+              <button type="button" class="pill" data-word="ĐIỆN BIÊN PHỦ">ĐIỆN BIÊN PHỦ (1.3c)</button>
+              <button type="button" class="pill" data-word="TOÁN HỌC">TOÁN HỌC</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <label for="t2CustomWord" class="sec-label" style="margin:0;">Hoặc nhập từ tự do (tối đa 16 kí tự)</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="t2CustomWord" class="text-input" maxlength="16" placeholder="VD: QUẢNG TRỊ" />
+              <button type="button" class="btn btn-outline btn-sm" id="t2ApplyWord">Dùng</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="card-stack" style="gap:8px;">
+            <button type="button" class="btn btn-primary" id="t2ScanStepBtn">▶ Quét từng chữ cái</button>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="t2ScanAllBtn" style="flex:1;">Quét ngay</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="t2ScanResetBtn">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <div class="feedback-bar is-amber" style="font-size:0.79rem;">
+            <strong>Quy tắc SGK (tr. 6–7):</strong> Các phần tử của tập hợp viết trong dấu <code>{}</code>, cách nhau bởi dấu <code>;</code>, thứ tự tùy ý nhưng <strong>mỗi phần tử chỉ viết một lần</strong>.
+          </div>
+        </aside>
+
+        <div class="card card-stack">
+          <div class="stage-header">
+            <div>
+              <h2 class="stage-title" id="t2WordTitle">Tình huống bạn Nam — Tập hợp chữ cái trong "NHA TRANG"</h2>
+              <span class="stage-sub">Bấm "Quét từng chữ cái" hoặc chạm trực tiếp vào từng ô chữ bên dưới.</span>
+            </div>
+          </div>
+
+          <div class="word-tiles-stage" id="t2WordTiles"></div>
+
+          <div>
+            <p class="sec-label">Tập hợp L các chữ cái đã thu nhận (không lặp)</p>
+            <div class="set-bucket" id="t2SetBucket"></div>
+          </div>
+
+          <div class="feedback-bar" id="t2ScanFeedback">Bấm "Quét từng chữ cái" để xem phần tử nào được nhận và phần tử nào bị lặp.</div>
+
+          <div class="compare-box">
+            <div class="compare-row wrong">
+              <div>
+                <strong style="color:var(--rose-dark);" id="t2WrongLabel">Cách viết sai (bạn Nam):</strong>
+                <span id="t2WrongText" style="margin-left:6px; font-weight:700;"></span>
+              </div>
+              <span style="font-size:0.76rem; font-weight:700; color:var(--rose-dark);" id="t2WrongReason">Viết lặp phần tử</span>
+            </div>
+            <div class="compare-row right">
+              <div>
+                <strong style="color:var(--teal-dark);">Cách viết đúng:</strong>
+                <span id="t2RightText" style="margin-left:6px; font-weight:800; color:var(--teal-dark);"></span>
+              </div>
+              <span style="font-size:0.76rem; font-weight:700; color:var(--teal-dark);" id="t2RightCount"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: GIAO CỦA HAI TẬP HỢP A ∩ B (SGK "EM CÓ BIẾT?", TR. 8 & BÀI 1.1)
+         ======================================================================= -->
+    <section id="tab3" class="tab-panel hidden" role="tabpanel">
+      <div class="split-layout">
+        <!-- LEFT CONTROL PANEL (~30%) -->
+        <aside class="card card-stack">
+          <div>
+            <p class="sec-label">Bộ dữ liệu mẫu</p>
+            <div class="btn-row" id="t3Presets">
+              <button type="button" class="pill active" data-preset="b11">Bài 1.1 (SGK tr. 7)</button>
+              <button type="button" class="pill" data-preset="div23">Chia hết cho 2 &amp; 3</button>
+              <button type="button" class="pill" data-preset="custom">Tự xây dựng</button>
+            </div>
+          </div>
+
+          <!-- Custom Builder Table -->
+          <div id="t3CustomBox" class="hidden" style="background:var(--bg-canvas); border:1px solid var(--border); border-radius:8px; padding:8px;">
+            <p class="sec-label" style="margin-bottom:4px;">Bật/tắt phần tử thuộc A và B</p>
+            <table class="custom-tick-table tabular">
+              <thead>
+                <tr>
+                  <th>Phần tử</th>
+                  <th style="color:var(--cobalt);">Thuộc A</th>
+                  <th style="color:var(--indigo);">Thuộc B</th>
+                </tr>
+              </thead>
+              <tbody id="t3TickBody"></tbody>
+            </table>
+          </div>
+
+          <div class="divider"></div>
+
+          <div>
+            <p class="sec-label">Làm nổi bật vùng</p>
+            <div class="btn-row" id="t3RegionBtns">
+              <button type="button" class="pill active" data-region="all">Tất cả</button>
+              <button type="button" class="pill" data-region="onlyA">Chỉ thuộc A</button>
+              <button type="button" class="pill" data-region="onlyB">Chỉ thuộc B</button>
+              <button type="button" class="pill" data-region="inter">Giao A ∩ B</button>
+            </div>
+          </div>
+
+          <div class="slider-wrap">
+            <div class="slider-head">
+              <span>Mức độ giao nhau</span>
+              <span class="slider-val tabular" id="t3OverlapVal">75%</span>
+            </div>
+            <input type="range" id="t3OverlapSlider" min="0" max="100" value="75" />
+          </div>
+
+          <div class="feedback-bar is-teal" style="font-size:0.79rem;">
+            <strong>Giao của hai tập hợp (SGK tr. 8):</strong> Tập hợp C gồm các phần tử <strong>chung</strong> của A và B gọi là giao của A và B, kí hiệu <strong>C = A ∩ B</strong>.
+          </div>
+        </aside>
+
+        <!-- RIGHT VISUAL STAGE (~70%) -->
+        <div class="card card-stack">
+          <div class="stage-header">
+            <div>
+              <h2 class="stage-title" id="t3StageTitle">Biểu đồ Ven — Giao của hai tập hợp A và B (Bài 1.1, SGK tr. 7)</h2>
+              <span class="stage-sub">Bấm vào bất kỳ phần tử nào trên biểu đồ để kiểm tra quan hệ thuộc A, thuộc B và A ∩ B.</span>
+            </div>
+          </div>
+
+          <div class="venn-stage-box" style="touch-action:auto;">
+            <svg id="t3Svg" class="venn-svg" viewBox="0 0 680 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ Ven giao hai tập hợp A và B"></svg>
+          </div>
+
+          <div class="feedback-bar is-teal tabular" id="t3InspectBar">
+            Bấm vào một phần tử trên biểu đồ (ví dụ: <strong>b</strong> hoặc <strong>a</strong>) để xem kết luận toán học tức thì.
+          </div>
+
+          <div class="venn3-cards tabular">
+            <div class="res-mini-card c-a">
+              <div class="res-mini-title" style="color:var(--cobalt);">Tập hợp A</div>
+              <div class="res-mini-eq" style="color:var(--cobalt);" id="t3SetA">A = {a; b; c; x; y}</div>
+            </div>
+            <div class="res-mini-card c-b">
+              <div class="res-mini-title" style="color:var(--indigo-dark);">Tập hợp B</div>
+              <div class="res-mini-eq" style="color:var(--indigo-dark);" id="t3SetB">B = {b; d; y; t; u; v}</div>
+            </div>
+            <div class="res-mini-card c-ab">
+              <div class="res-mini-title" style="color:var(--teal-dark);">Giao C = A ∩ B</div>
+              <div class="res-mini-eq" style="color:var(--teal-dark);" id="t3SetAB">C = A ∩ B = {b; y}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal 1-line light footer -->
+  <footer class="hpedu-footer">
+    HPEduVerse · MathLab · Dự án của học sinh Trường PTNT TH&amp;THCS Hướng Phùng, tỉnh Quảng Trị · hpeduverse.io.vn
+  </footer>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT — ZERO EXTERNAL DEPENDENCIES · HPEDU CORE READY
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. HPEDU CORE EVENT BRIDGE
+         ===================================================================== */
+      function emitCoreEvent(action, detail) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'HPEDU_SIM_EVENT',
+              module: 'MathLab',
+              lesson: 'toan6_bai1',
+              payload: { action, ...detail }
+            }, '*');
+          }
+        } catch (err) {
+          /* Safe standalone fallback */
+        }
+      }
+
+      /* =====================================================================
+         1. TOP NAVIGATION TABS
+         ===================================================================== */
+      const navTabs = document.querySelectorAll('.hpedu-tab');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      let currentTab = 'tab1';
+
+      function switchTab(tabId) {
+        if (!['tab1', 'tab2', 'tab3'].includes(tabId)) return;
+        stopWordScan();
+        currentTab = tabId;
+        navTabs.forEach((btn) => {
+          const active = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        tabPanels.forEach((p) => p.classList.toggle('hidden', p.id !== tabId));
+        emitCoreEvent('tab_change', { tabId });
+      }
+
+      navTabs.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+      /* =====================================================================
+         2. TAB 1: TẬP HỢP & KÍ HIỆU ∈ / ∉ (SGK HÌNH 1.3 & 1.4)
+         ===================================================================== */
+      const T1_ELLIPSE = { cx: 310, cy: 170, rx: 195, ry: 112 };
+
+      const T1_PRESETS = {
+        h13: {
+          setName: 'M',
+          title: 'Biểu đồ Ven — Tập hợp M (Hình 1.3, SGK tr. 6)',
+          items: [
+            { label: '4', x: 195, y: 145, inside: true },
+            { label: '1', x: 315, y: 115, inside: true },
+            { label: '9', x: 265, y: 228, inside: true },
+            { label: '8', x: 432, y: 208, inside: true },
+            { label: '7', x: 548, y: 78,  inside: false },
+            { label: '2', x: 585, y: 162, inside: false },
+            { label: '5', x: 562, y: 254, inside: false }
+          ]
+        },
+        h14: {
+          setName: 'P',
+          title: 'Biểu đồ Ven — Tập hợp P các số tự nhiên nhỏ hơn 6 (Hình 1.4, SGK tr. 6)',
+          items: [
+            { label: '0', x: 205, y: 140, inside: true },
+            { label: '1', x: 285, y: 108, inside: true },
+            { label: '2', x: 382, y: 122, inside: true },
+            { label: '3', x: 215, y: 218, inside: true },
+            { label: '4', x: 315, y: 232, inside: true },
+            { label: '5', x: 412, y: 206, inside: true },
+            { label: '6', x: 560, y: 92,  inside: false },
+            { label: '7', x: 595, y: 176, inside: false },
+            { label: '8', x: 556, y: 258, inside: false }
+          ]
+        },
+        custom: {
+          setName: 'A',
+          title: 'Biểu đồ Ven — Tự xây dựng tập hợp A',
+          items: [
+            { label: 'a', x: 230, y: 148, inside: true },
+            { label: 'b', x: 345, y: 132, inside: true },
+            { label: '5', x: 300, y: 222, inside: true },
+            { label: 'x', x: 565, y: 115, inside: false },
+            { label: '9', x: 580, y: 228, inside: false }
+          ]
+        }
+      };
+
+      const t1 = {
+        preset: 'h13',
+        setName: 'M',
+        items: [],
+        highlightedId: null,
+        dragging: null, // { id, startClientX, startClientY, moved, overInside }
+        uid: 1
+      };
+
+      const t1Svg = document.getElementById('t1Svg');
+      const t1Chips = document.getElementById('t1Chips');
+      const t1SetEq = document.getElementById('t1SetEq');
+      const t1CountBadge = document.getElementById('t1CountBadge');
+      const t1Feedback = document.getElementById('t1Feedback');
+      const t1StageTitle = document.getElementById('t1StageTitle');
+      const t1CustomBox = document.getElementById('t1CustomBox');
+      const t1NewVal = document.getElementById('t1NewVal');
+      const t1CustomMsg = document.getElementById('t1CustomMsg');
+
+      function isInsideT1Ellipse(x, y) {
+        const dx = (x - T1_ELLIPSE.cx) / (T1_ELLIPSE.rx - 14);
+        const dy = (y - T1_ELLIPSE.cy) / (T1_ELLIPSE.ry - 14);
+        return (dx * dx + dy * dy) <= 1;
+      }
+
+      function clampToStage(x, y) {
+        return {
+          x: Math.max(32, Math.min(648, x)),
+          y: Math.max(32, Math.min(298, y))
+        };
+      }
+
+      function findFreeSpot(inside) {
+        const candidates = inside
+          ? [
+              [225, 130], [320, 118], [412, 142], [200, 198],
+              [310, 180], [418, 212], [265, 238], [360, 238], [260, 165]
+            ]
+          : [
+              [552, 76], [596, 138], [558, 198], [608, 256],
+              [538, 276], [620, 82], [68, 258], [68, 92]
+            ];
+        for (const [cx, cy] of candidates) {
+          const busy = t1.items.some((it) => Math.hypot(it.x - cx, it.y - cy) < 42);
+          if (!busy) return { x: cx, y: cy };
+        }
+        const [fx, fy] = candidates[t1.items.length % candidates.length];
+        return { x: fx + ((t1.items.length % 3) - 1) * 14, y: fy };
+      }
+
+      function loadT1Preset(key) {
+        const cfg = T1_PRESETS[key] || T1_PRESETS.h13;
+        t1.preset = key;
+        t1.setName = cfg.setName;
+        t1.highlightedId = null;
+        t1.dragging = null;
+        t1.items = cfg.items.map((it) => ({
+          id: t1.uid++,
+          label: it.label,
+          x: it.x,
+          y: it.y,
+          inside: it.inside
+        }));
+        t1StageTitle.textContent = cfg.title;
+        t1CustomBox.classList.toggle('hidden', key !== 'custom');
+        t1CustomMsg.classList.add('hidden');
+
+        document.querySelectorAll('#t1Presets .pill').forEach((b) => {
+          b.classList.toggle('active', b.dataset.preset === key);
+        });
+
+        setT1Feedback('', `Các phần tử nằm trong đường kín <strong>${t1.setName}</strong> viết bằng kí hiệu <strong>∈</strong>, nằm ngoài viết bằng kí hiệu <strong>∉</strong>.`);
+        renderT1();
+      }
+
+      function setT1Feedback(kind, html) {
+        t1Feedback.className = 'feedback-bar tabular' + (kind ? ` ${kind}` : '');
+        t1Feedback.innerHTML = html;
+      }
+
+      function clientToSvg(svgEl, clientX, clientY) {
+        const pt = svgEl.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        const ctm = svgEl.getScreenCTM();
+        if (!ctm) return { x: 340, y: 165 };
+        const res = pt.matrixTransform(ctm.inverse());
+        return { x: res.x, y: res.y };
+      }
+
+      function renderT1() {
+        const { cx, cy, rx, ry } = T1_ELLIPSE;
+        const insideItems = t1.items.filter((i) => i.inside);
+
+        // Determine ellipse stroke feedback during drag
+        let ellipseStroke = '#1D4ED8';
+        let ellipseFill = '#EFF6FF';
+        if (t1.dragging && t1.dragging.moved) {
+          ellipseStroke = t1.dragging.overInside ? '#0D9488' : '#DC2626';
+          ellipseFill = t1.dragging.overInside ? '#F0FDFA' : '#EFF6FF';
+        }
+
+        let svg = `
+          <!-- Subtle Zone Labels -->
+          <text x="590" y="28" text-anchor="middle" fill="#64748B" font-size="12" font-weight="700" font-family="Inter, sans-serif">BÊN NGOÀI (∉ ${t1.setName})</text>
+
+          <!-- Main Closed Curve (SGK Hình 1.3 style) -->
+          <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${ellipseFill}" stroke="${ellipseStroke}" stroke-width="2.6" />
+
+          <!-- Set Name Tag with Pointer Line (like Hình 1.3) -->
+          <line x1="158" y1="88" x2="112" y2="76" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round" />
+          <rect x="74" y="57" width="38" height="34" rx="8" fill="#1D4ED8" />
+          <text x="93" y="80" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800" font-style="italic" font-family="Inter, sans-serif">${t1.setName}</text>
+
+          <text x="${cx}" y="${cy + ry - 14}" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="700" opacity="0.72" font-family="Inter, sans-serif">BÊN TRONG (${t1.setName})</text>
+        `;
+
+        // Draw elements (dragged element last so it renders on top)
+        const ordered = [...t1.items].sort((a, b) => {
+          if (t1.dragging && a.id === t1.dragging.id) return 1;
+          if (t1.dragging && b.id === t1.dragging.id) return -1;
+          return 0;
+        });
+
+        ordered.forEach((item) => {
+          const isDrag = t1.dragging && t1.dragging.id === item.id;
+          const curIn = isDrag ? t1.dragging.overInside : item.inside;
+          const fill = curIn ? '#0D9488' : '#DC2626';
+          const soft = curIn ? '#F0FDFA' : '#FEF2F2';
+          const isFocused = t1.highlightedId === item.id;
+          const fontSize = item.label.length >= 3 ? 13 : 15;
+
+          svg += `
+            <g class="venn-node" data-id="${item.id}" transform="translate(${item.x}, ${item.y})">
+              ${isFocused ? `<circle cx="0" cy="0" r="27" fill="none" stroke="#1D4ED8" stroke-width="3" class="pulse-ring" />` : ''}
+              <circle cx="0" cy="0" r="22" fill="${soft}" stroke="${fill}" stroke-width="${isDrag ? 3 : 2}" />
+              <circle cx="0" cy="-12" r="3" fill="${fill}" />
+              <text x="0" y="9" text-anchor="middle" fill="${fill}" font-size="${fontSize}" font-weight="800" font-family="Inter, sans-serif">${escapeXml(item.label)}</text>
+            </g>
+          `;
+        });
+
+        t1Svg.innerHTML = svg;
+
+        // Bind pointer drag & tap events
+        t1Svg.querySelectorAll('.venn-node').forEach((g) => {
+          g.addEventListener('pointerdown', onT1PointerDown);
+        });
+
+        // Update set representation text (SGK semicolon-separated)
+        const listStr = insideItems.map((i) => i.label).join('; ');
+        t1SetEq.textContent = insideItems.length > 0
+          ? `${t1.setName} = { ${listStr} }`
+          : `${t1.setName} = { } (chưa có phần tử nào)`;
+        t1CountBadge.textContent = `${insideItems.length} phần tử`;
+
+        // Update auto-check chips
+        t1Chips.innerHTML = '';
+        t1.items.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `chip-btn ${item.inside ? 'chip-in' : 'chip-out'}` + (t1.highlightedId === item.id ? ' focused' : '');
+          btn.textContent = item.inside ? `${item.label} ∈ ${t1.setName}` : `${item.label} ∉ ${t1.setName}`;
+          btn.addEventListener('click', () => {
+            t1.highlightedId = item.id;
+            if (item.inside) {
+              setT1Feedback('is-teal', `Phần tử <strong>${escapeXml(item.label)}</strong> nằm trong đường kín ${t1.setName} ⇒ viết <strong>${escapeXml(item.label)} ∈ ${t1.setName}</strong> (đọc là "${escapeXml(item.label)} thuộc ${t1.setName}").`);
+            } else {
+              setT1Feedback('is-rose', `Phần tử <strong>${escapeXml(item.label)}</strong> nằm ngoài đường kín ${t1.setName} ⇒ viết <strong>${escapeXml(item.label)} ∉ ${t1.setName}</strong> (đọc là "${escapeXml(item.label)} không thuộc ${t1.setName}").`);
+            }
+            renderT1();
+          });
+          t1Chips.appendChild(btn);
+        });
+      }
+
+      function onT1PointerDown(e) {
+        e.preventDefault();
+        const id = Number(e.currentTarget.dataset.id);
+        const item = t1.items.find((i) => i.id === id);
+        if (!item) return;
+
+        t1.highlightedId = id;
+        t1.dragging = {
+          id,
+          startClientX: e.clientX,
+          startClientY: e.clientY,
+          moved: false,
+          overInside: item.inside
+        };
+
+        try { t1Svg.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+
+      t1Svg.addEventListener('pointermove', (e) => {
+        if (!t1.dragging) return;
+        const item = t1.items.find((i) => i.id === t1.dragging.id);
+        if (!item) return;
+
+        const dist = Math.hypot(e.clientX - t1.dragging.startClientX, e.clientY - t1.dragging.startClientY);
+        if (dist > 5) t1.dragging.moved = true;
+        if (!t1.dragging.moved) return;
+
+        const pt = clampToStage(...Object.values(clientToSvg(t1Svg, e.clientX, e.clientY)));
+        item.x = pt.x;
+        item.y = pt.y;
+        t1.dragging.overInside = isInsideT1Ellipse(item.x, item.y);
+        renderT1();
+      });
+
+      function finishT1Drag(e) {
+        if (!t1.dragging) return;
+        const item = t1.items.find((i) => i.id === t1.dragging.id);
+        const wasMoved = t1.dragging.moved;
+        t1.dragging = null;
+
+        try { if (e && e.pointerId != null) t1Svg.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        if (!item) { renderT1(); return; }
+
+        if (!wasMoved) {
+          // Quick click/tap toggles inside <-> outside smoothly
+          item.inside = !item.inside;
+          const spot = findFreeSpot(item.inside);
+          item.x = spot.x;
+          item.y = spot.y;
+        } else {
+          item.inside = isInsideT1Ellipse(item.x, item.y);
+        }
+
+        if (item.inside) {
+          setT1Feedback('is-teal', `Phần tử <strong>${escapeXml(item.label)}</strong> nằm trong đường kín ${t1.setName} ⇒ viết <strong>${escapeXml(item.label)} ∈ ${t1.setName}</strong> (đọc là "${escapeXml(item.label)} thuộc ${t1.setName}").`);
+        } else {
+          setT1Feedback('is-rose', `Phần tử <strong>${escapeXml(item.label)}</strong> nằm ngoài đường kín ${t1.setName} ⇒ viết <strong>${escapeXml(item.label)} ∉ ${t1.setName}</strong> (đọc là "${escapeXml(item.label)} không thuộc ${t1.setName}").`);
+        }
+
+        emitCoreEvent('tab1_toggle_element', { set: t1.setName, element: item.label, inside: item.inside });
+        renderT1();
+      }
+
+      t1Svg.addEventListener('pointerup', finishT1Drag);
+      t1Svg.addEventListener('pointercancel', finishT1Drag);
+
+      document.querySelectorAll('#t1Presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => loadT1Preset(btn.dataset.preset));
+      });
+
+      function addCustomT1Element(inside) {
+        const raw = t1NewVal.value.trim();
+        if (!raw) {
+          t1CustomMsg.textContent = 'Hãy nhập 1 số hoặc 1 chữ cái.';
+          t1CustomMsg.classList.remove('hidden');
+          return;
+        }
+        if (t1.items.some((i) => i.label.toLowerCase() === raw.toLowerCase())) {
+          t1CustomMsg.textContent = `Phần tử "${raw}" đã có sẵn (mỗi phần tử chỉ xuất hiện 1 lần).`;
+          t1CustomMsg.classList.remove('hidden');
+          return;
+        }
+        if (t1.items.length >= 14) {
+          t1CustomMsg.textContent = 'Đã đạt tối đa 14 phần tử để giữ biểu đồ rõ nét.';
+          t1CustomMsg.classList.remove('hidden');
+          return;
+        }
+        t1CustomMsg.classList.add('hidden');
+        const spot = findFreeSpot(inside);
+        const newItem = { id: t1.uid++, label: raw, x: spot.x, y: spot.y, inside };
+        t1.items.push(newItem);
+        t1.highlightedId = newItem.id;
+        t1NewVal.value = '';
+        setT1Feedback(
+          inside ? 'is-teal' : 'is-rose',
+          inside
+            ? `Đã thêm <strong>${escapeXml(raw)}</strong> vào trong tập ${t1.setName} ⇒ <strong>${escapeXml(raw)} ∈ ${t1.setName}</strong>.`
+            : `Đã thêm <strong>${escapeXml(raw)}</strong> ra ngoài tập ${t1.setName} ⇒ <strong>${escapeXml(raw)} ∉ ${t1.setName}</strong>.`
+        );
+        renderT1();
+      }
+
+      document.getElementById('t1AddIn').addEventListener('click', () => addCustomT1Element(true));
+      document.getElementById('t1AddOut').addEventListener('click', () => addCustomT1Element(false));
+      t1NewVal.addEventListener('keydown', (e) => { if (e.key === 'Enter') addCustomT1Element(true); });
+
+      document.getElementById('t1ShuffleBtn').addEventListener('click', () => {
+        // Shuffle array order & swap positions among inside elements
+        const insideIndices = [];
+        const insideCoords = [];
+        t1.items.forEach((it, idx) => {
+          if (it.inside) {
+            insideIndices.push(idx);
+            insideCoords.push({ x: it.x, y: it.y });
+          }
+        });
+        if (insideIndices.length > 1) {
+          // Fisher-Yates shuffle of inside items' order and coordinates
+          const insideObjs = insideIndices.map((idx) => t1.items[idx]);
+          for (let i = insideObjs.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [insideObjs[i], insideObjs[j]] = [insideObjs[j], insideObjs[i]];
+          }
+          insideIndices.forEach((idx, k) => {
+            insideObjs[k].x = insideCoords[k].x;
+            insideObjs[k].y = insideCoords[k].y;
+            t1.items[idx] = insideObjs[k];
+          });
+        }
+        t1.highlightedId = null;
+        setT1Feedback('', `<strong>Đã xáo trộn thứ tự!</strong> Các phần tử của tập ${t1.setName} có thể viết theo thứ tự tùy ý mà không làm thay đổi tập hợp.`);
+        renderT1();
+      });
+
+      document.getElementById('t1ResetBtn').addEventListener('click', () => loadT1Preset(t1.preset));
+
+      /* =====================================================================
+         3. TAB 2: HAI CÁCH MÔ TẢ TẬP HỢP (ℕ vs ℕ*) & QUY TẮC VIẾT 1 LẦN
+         ===================================================================== */
+      const t2 = {
+        mode: 'modeA', // 'modeA' | 'modeB'
+        base: 'N',     // 'N' | 'N*'
+        cond: 'lt',    // 'lt' | 'between' | 'div'
+        ltN: 6,
+        betA: 6,
+        betB: 10,
+        divK: 3,
+        // Mode B state
+        word: 'NHA TRANG',
+        tokens: [],    // [{ rawChar, baseLetter, isSpace, status: 'idle'|'new'|'dup' }]
+        scanIdx: 0,
+        scanTimer: null
+      };
+
+      const t2ModeAEl = document.getElementById('t2ModeA');
+      const t2ModeBEl = document.getElementById('t2ModeB');
+      const t2ModeHint = document.getElementById('t2ModeHint');
+      const t2NumGrid = document.getElementById('t2NumGrid');
+      const t2WayList = document.getElementById('t2WayList');
+      const t2WayRule = document.getElementById('t2WayRule');
+      const t2FeedbackA = document.getElementById('t2FeedbackA');
+
+      const t2CtrlLt = document.getElementById('t2CtrlLt');
+      const t2CtrlBetween = document.getElementById('t2CtrlBetween');
+      const t2CtrlDiv = document.getElementById('t2CtrlDiv');
+      const t2LtSlider = document.getElementById('t2LtSlider');
+      const t2LtVal = document.getElementById('t2LtVal');
+      const t2BetASlider = document.getElementById('t2BetASlider');
+      const t2BetBSlider = document.getElementById('t2BetBSlider');
+      const t2BetAVal = document.getElementById('t2BetAVal');
+      const t2BetBVal = document.getElementById('t2BetBVal');
+      const t2DivSlider = document.getElementById('t2DivSlider');
+      const t2DivVal = document.getElementById('t2DivVal');
+
+      function checkT2Condition(x) {
+        if (t2.base === 'N*' && x === 0) return false;
+        if (t2.cond === 'lt') return x < t2.ltN;
+        if (t2.cond === 'between') return x > t2.betA && x < t2.betB;
+        if (t2.cond === 'div') return x % t2.divK === 0;
+        return false;
+      }
+
+      function renderT2ModeA() {
+        document.querySelectorAll('.base-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.base === t2.base);
+        });
+        document.querySelectorAll('#t2CondBtns .pill').forEach((b) => {
+          b.classList.toggle('active', b.dataset.cond === t2.cond);
+        });
+
+        t2CtrlLt.classList.toggle('hidden', t2.cond !== 'lt');
+        t2CtrlBetween.classList.toggle('hidden', t2.cond !== 'between');
+        t2CtrlDiv.classList.toggle('hidden', t2.cond !== 'div');
+
+        t2LtSlider.value = String(t2.ltN);
+        t2LtVal.textContent = String(t2.ltN);
+        t2BetASlider.value = String(t2.betA);
+        t2BetBSlider.value = String(t2.betB);
+        t2BetAVal.textContent = String(t2.betA);
+        t2BetBVal.textContent = String(t2.betB);
+        t2DivSlider.value = String(t2.divK);
+        t2DivVal.textContent = String(t2.divK);
+
+        const matches = [];
+        t2NumGrid.innerHTML = '';
+
+        for (let x = 0; x <= 15; x++) {
+          const ok = checkT2Condition(x);
+          if (ok) matches.push(x);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'num-tile' + (ok ? ' match' : '') + (x === 0 ? ' is-zero' : '');
+          btn.innerHTML = (x === 0
+            ? `<span class="zero-tag">${t2.base === 'N' ? '0 ∈ ℕ' : '0 ∉ ℕ*'}</span>`
+            : '') + `<span>${x}</span>`;
+
+          btn.addEventListener('click', () => inspectT2Number(x, ok));
+          t2NumGrid.appendChild(btn);
+        }
+
+        // Set name & formulas matching SGK conventions
+        let setLetter = 'P';
+        let ruleStr = '';
+        let listStr = '';
+
+        if (t2.cond === 'lt') {
+          setLetter = t2.ltN === 5 ? (t2.base === 'N' ? 'A' : 'B') : 'P';
+          ruleStr = `${setLetter} = {x ∈ ${t2.base} | x < ${t2.ltN}}`;
+          listStr = `${setLetter} = {${matches.join('; ')}}`;
+        } else if (t2.cond === 'between') {
+          setLetter = 'M';
+          ruleStr = `${setLetter} = {x ∈ ${t2.base} | ${t2.betA} < x < ${t2.betB}}`;
+          listStr = `${setLetter} = {${matches.join('; ')}}`;
+        } else {
+          setLetter = 'U';
+          ruleStr = `${setLetter} = {x ∈ ${t2.base} | x chia hết cho ${t2.divK}}`;
+          listStr = `${setLetter} = {${matches.join('; ')}; ...}`;
+        }
+
+        t2WayList.textContent = listStr;
+        t2WayRule.textContent = ruleStr;
+
+        // Concise 1-sentence conclusion
+        if (t2.cond === 'div') {
+          const zeroNote = t2.base === 'N'
+            ? 'Lưu ý: 0 chia hết cho mọi số khác 0 nên 0 ∈ U.'
+            : 'Vì tập nền là ℕ* (không chứa 0) nên 0 ∉ U.';
+          setT2FeedbackA('is-teal', `Trong phạm vi 0–15 có <strong>${matches.length} số</strong> thỏa mãn (tập ${setLetter} vô hạn). ${zeroNote}`);
+        } else {
+          const zeroNote = t2.base === 'N'
+            ? (matches.includes(0) ? 'Số <strong>0 có mặt</strong> vì 0 ∈ ℕ và thỏa mãn điều kiện.' : 'Tập nền ℕ có chứa số 0 nhưng 0 không thỏa mãn điều kiện đang chọn.')
+            : 'Số <strong>0 bị loại</strong> vì tập ℕ* chỉ gồm các số tự nhiên khác 0.';
+          setT2FeedbackA('is-teal', `Tập ${setLetter} có <strong>${matches.length} phần tử</strong>. ${zeroNote}`);
+        }
+      }
+
+      function setT2FeedbackA(kind, html) {
+        t2FeedbackA.className = 'feedback-bar tabular' + (kind ? ` ${kind}` : '');
+        t2FeedbackA.innerHTML = html;
+      }
+
+      function inspectT2Number(x, ok) {
+        if (x === 0 && t2.base === 'N*') {
+          setT2FeedbackA('is-amber', `Kiểm tra số <strong>0</strong>: Vì <strong>0 ∉ ℕ*</strong> nên số 0 không thuộc tập hợp này.`);
+          return;
+        }
+        let condDesc = '';
+        if (t2.cond === 'lt') condDesc = x < t2.ltN ? `${x} < ${t2.ltN} (đúng)` : `${x} < ${t2.ltN} (sai)`;
+        else if (t2.cond === 'between') condDesc = (x > t2.betA && x < t2.betB) ? `${t2.betA} < ${x} < ${t2.betB} (đúng)` : `không nằm giữa ${t2.betA} và ${t2.betB}`;
+        else condDesc = x % t2.divK === 0 ? `${x} chia hết cho ${t2.divK} (đúng)` : `${x} không chia hết cho ${t2.divK}`;
+
+        setT2FeedbackA(
+          ok ? 'is-teal' : 'is-rose',
+          `Kiểm tra số <strong>${x}</strong>: ${x} ∈ ${t2.base} và ${condDesc} ⇒ <strong>${ok ? 'thuộc tập hợp (∈)' : 'không thuộc tập hợp (∉)'}</strong>.`
+        );
+      }
+
+      // Bind Mode A controls
+      document.querySelectorAll('.base-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t2.base = btn.dataset.base;
+          renderT2ModeA();
+        });
+      });
+
+      document.querySelectorAll('#t2CondBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t2.cond = btn.dataset.cond;
+          renderT2ModeA();
+        });
+      });
+
+      t2LtSlider.addEventListener('input', () => { t2.ltN = Number(t2LtSlider.value); renderT2ModeA(); });
+      document.querySelectorAll('.t2-quick-lt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t2.cond = 'lt';
+          t2.ltN = Number(btn.dataset.n);
+          t2.base = btn.dataset.base;
+          renderT2ModeA();
+        });
+      });
+
+      t2BetASlider.addEventListener('input', () => {
+        t2.betA = Number(t2BetASlider.value);
+        if (t2.betB <= t2.betA + 1) t2.betB = Math.min(15, t2.betA + 2);
+        renderT2ModeA();
+      });
+      t2BetBSlider.addEventListener('input', () => {
+        t2.betB = Number(t2BetBSlider.value);
+        if (t2.betA >= t2.betB - 1) t2.betA = Math.max(0, t2.betB - 2);
+        renderT2ModeA();
+      });
+      document.getElementById('t2QuickLT3').addEventListener('click', () => {
+        t2.cond = 'between'; t2.base = 'N'; t2.betA = 6; t2.betB = 10; renderT2ModeA();
+      });
+
+      t2DivSlider.addEventListener('input', () => { t2.divK = Number(t2DivSlider.value); renderT2ModeA(); });
+      document.getElementById('t2QuickB12').addEventListener('click', () => {
+        t2.cond = 'div'; t2.base = 'N'; t2.divK = 3; renderT2ModeA();
+      });
+
+      /* --- MODE B: QUY TẮC MỖI PHẦN TỬ CHỈ VIẾT 1 LẦN --- */
+      const t2WordTitle = document.getElementById('t2WordTitle');
+      const t2WordTiles = document.getElementById('t2WordTiles');
+      const t2SetBucket = document.getElementById('t2SetBucket');
+      const t2ScanFeedback = document.getElementById('t2ScanFeedback');
+      const t2WrongLabel = document.getElementById('t2WrongLabel');
+      const t2WrongText = document.getElementById('t2WrongText');
+      const t2WrongReason = document.getElementById('t2WrongReason');
+      const t2RightText = document.getElementById('t2RightText');
+      const t2RightCount = document.getElementById('t2RightCount');
+      const t2ScanStepBtn = document.getElementById('t2ScanStepBtn');
+      const t2CustomWord = document.getElementById('t2CustomWord');
+
+      // Strip Vietnamese tone marks ONLY while preserving distinct Vietnamese letters (Ă, Â, Đ, Ê, Ô, Ơ, Ư)
+      const VN_TONE_MAP = {
+        'Á': 'A', 'À': 'A', 'Ả': 'A', 'Ã': 'A', 'Ạ': 'A',
+        'Ắ': 'Ă', 'Ằ': 'Ă', 'Ẳ': 'Ă', 'Ẵ': 'Ă', 'Ặ': 'Ă',
+        'Ấ': 'Â', 'Ầ': 'Â', 'Ẩ': 'Â', 'Ẫ': 'Â', 'Ậ': 'Â',
+        'É': 'E', 'È': 'E', 'Ẻ': 'E', 'Ẽ': 'E', 'Ẹ': 'E',
+        'Ế': 'Ê', 'Ề': 'Ê', 'Ể': 'Ê', 'Ễ': 'Ê', 'Ệ': 'Ê',
+        'Í': 'I', 'Ì': 'I', 'Ỉ': 'I', 'Ĩ': 'I', 'Ị': 'I',
+        'Ó': 'O', 'Ò': 'O', 'Ỏ': 'O', 'Õ': 'O', 'Ọ': 'O',
+        'Ố': 'Ô', 'Ồ': 'Ô', 'Ổ': 'Ô', 'Ỗ': 'Ô', 'Ộ': 'Ô',
+        'Ớ': 'Ơ', 'Ờ': 'Ơ', 'Ở': 'Ơ', 'Ỡ': 'Ơ', 'Ợ': 'Ơ',
+        'Ú': 'U', 'Ù': 'U', 'Ủ': 'U', 'Ũ': 'U', 'Ụ': 'U',
+        'Ứ': 'Ư', 'Ừ': 'Ư', 'Ử': 'Ư', 'Ữ': 'Ư', 'Ự': 'Ư',
+        'Ý': 'Y', 'Ỳ': 'Y', 'Ỷ': 'Y', 'Ỹ': 'Y', 'Ỵ': 'Y'
+      };
+
+      function toVietnameseLetter(ch) {
+        const up = ch.toUpperCase();
+        return VN_TONE_MAP[up] || up;
+      }
+
+      function stopWordScan() {
+        if (t2.scanTimer) {
+          clearTimeout(t2.scanTimer);
+          t2.scanTimer = null;
+        }
+        t2ScanStepBtn.textContent = '▶ Quét từng chữ cái';
+      }
+
+      function initT2Word(word) {
+        stopWordScan();
+        const cleaned = word.trim().toUpperCase().slice(0, 16) || 'NHA TRANG';
+        t2.word = cleaned;
+        t2.scanIdx = 0;
+        t2.tokens = [];
+
+        for (const ch of cleaned) {
+          if (ch === ' ') {
+            t2.tokens.push({ rawChar: ' ', baseLetter: '', isSpace: true, status: 'space' });
+          } else {
+            t2.tokens.push({ rawChar: ch, baseLetter: toVietnameseLetter(ch), isSpace: false, status: 'idle' });
+          }
+        }
+
+        document.querySelectorAll('#t2WordPresets .pill').forEach((b) => {
+          b.classList.toggle('active', b.dataset.word === cleaned);
+        });
+
+        const setName = cleaned === 'ĐIỆN BIÊN PHỦ' ? 'M' : 'L';
+        t2WordTitle.textContent = cleaned === 'NHA TRANG'
+          ? 'Tình huống bạn Nam — Tập hợp L các chữ cái trong "NHA TRANG"'
+          : `Tập hợp ${setName} các chữ cái tiếng Việt trong "${cleaned}"`;
+
+        setT2ScanFeedback('', `Bấm <strong>Quét từng chữ cái</strong> hoặc bấm lần lượt từng ô chữ để lọc vào tập hợp ${setName}.`);
+        renderT2ModeB();
+      }
+
+      function setT2ScanFeedback(kind, html) {
+        t2ScanFeedback.className = 'feedback-bar' + (kind ? ` ${kind}` : '');
+        t2ScanFeedback.innerHTML = html;
+      }
+
+      function processTokenAt(idx) {
+        const tok = t2.tokens[idx];
+        if (!tok || tok.isSpace || tok.status !== 'idle') return;
+
+        const seen = new Set();
+        t2.tokens.forEach((tk) => {
+          if (tk.status === 'new') seen.add(tk.baseLetter);
+        });
+
+        const setName = t2.word === 'ĐIỆN BIÊN PHỦ' ? 'M' : 'L';
+        if (seen.has(tok.baseLetter)) {
+          tok.status = 'dup';
+          setT2ScanFeedback('is-rose', `Chữ cái <strong>${tok.baseLetter}</strong> đã có trong ${setName} — <strong>không viết lặp!</strong>`);
+        } else {
+          tok.status = 'new';
+          const noteTone = tok.rawChar !== tok.baseLetter ? ` (bỏ dấu thanh từ "${tok.rawChar}")` : '';
+          setT2ScanFeedback('is-teal', `Nhận chữ cái mới <strong>${tok.baseLetter}</strong>${noteTone} vào tập hợp ${setName}.`);
+        }
+        renderT2ModeB(idx);
+      }
+
+      function renderT2ModeB(activeIdx) {
+        const setName = t2.word === 'ĐIỆN BIÊN PHỦ' ? 'M' : 'L';
+        t2WordTiles.innerHTML = '';
+
+        t2.tokens.forEach((tok, idx) => {
+          if (tok.isSpace) {
+            const gap = document.createElement('span');
+            gap.className = 'word-gap';
+            t2WordTiles.appendChild(gap);
+            return;
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'letter-tile';
+          let badge = '';
+          if (tok.status === 'new') { cls += ' st-new'; badge = '✓ Mới'; }
+          else if (tok.status === 'dup') { cls += ' st-dup'; badge = '✕ Lặp'; }
+          if (idx === activeIdx) cls += ' st-current';
+
+          btn.className = cls;
+          btn.innerHTML = `<span class="lt-char">${escapeXml(tok.baseLetter)}</span>${badge ? `<span class="lt-badge">${badge}</span>` : ''}`;
+          btn.addEventListener('click', () => {
+            stopWordScan();
+            processTokenAt(idx);
+          });
+          t2WordTiles.appendChild(btn);
+        });
+
+        // Bucket of accepted unique letters
+        const accepted = t2.tokens.filter((tk) => tk.status === 'new').map((tk) => tk.baseLetter);
+        t2SetBucket.innerHTML = accepted.length > 0
+          ? `<strong style="color:var(--teal-dark); font-size:0.94rem; margin-right:4px;">${setName} =</strong>` +
+            accepted.map((ch) => `<span class="bucket-item">${escapeXml(ch)}</span>`).join('')
+          : `<span style="font-size:0.81rem; color:var(--teal-dark); font-weight:600;">Tập hợp ${setName} đang trống — hãy quét hoặc bấm vào các ô chữ ở trên.</span>`;
+
+        // Comparison box (all letters vs unique letters)
+        const allLetters = t2.tokens.filter((tk) => !tk.isSpace).map((tk) => tk.baseLetter);
+        const seenAll = new Set();
+        const uniqueAll = [];
+        let dupCount = 0;
+
+        const wrongParts = allLetters.map((ch) => {
+          if (seenAll.has(ch)) {
+            dupCount++;
+            return `<span class="dup-mark">${escapeXml(ch)}</span>`;
+          }
+          seenAll.add(ch);
+          uniqueAll.push(ch);
+          return escapeXml(ch);
+        });
+
+        t2WrongLabel.textContent = t2.word === 'NHA TRANG'
+          ? 'Cách viết của bạn Nam (Sai):'
+          : 'Cách viết sai (nếu giữ chữ lặp):';
+        t2WrongText.innerHTML = `${setName} = { ${wrongParts.join('; ')} }`;
+        t2WrongReason.textContent = dupCount > 0 ? `Có ${dupCount} chữ bị lặp` : 'Từ này không có chữ lặp';
+
+        t2RightText.textContent = `${setName} = { ${uniqueAll.join('; ')} }`;
+        t2RightCount.textContent = `Chỉ gồm ${uniqueAll.length} chữ cái khác nhau`;
+      }
+
+      document.querySelectorAll('.t2-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopWordScan();
+          t2.mode = btn.dataset.mode;
+          document.querySelectorAll('.t2-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === t2.mode));
+          t2ModeAEl.classList.toggle('hidden', t2.mode !== 'modeA');
+          t2ModeBEl.classList.toggle('hidden', t2.mode !== 'modeB');
+          t2ModeHint.textContent = t2.mode === 'modeA'
+            ? 'So sánh trực quan hai cách mô tả tập hợp và sự khác biệt của số 0 giữa ℕ và ℕ*.'
+            : 'Kiểm chứng quy tắc mỗi phần tử chỉ được viết một lần qua tình huống bạn Nam (SGK tr. 7).';
+          emitCoreEvent('tab2_mode_change', { mode: t2.mode });
+        });
+      });
+
+      document.querySelectorAll('#t2WordPresets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => initT2Word(btn.dataset.word));
+      });
+
+      document.getElementById('t2ApplyWord').addEventListener('click', () => {
+        if (t2CustomWord.value.trim()) initT2Word(t2CustomWord.value);
+      });
+      t2CustomWord.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && t2CustomWord.value.trim()) initT2Word(t2CustomWord.value);
+      });
+
+      t2ScanStepBtn.addEventListener('click', () => {
+        if (t2.scanTimer) {
+          stopWordScan();
+          return;
+        }
+        // If already all scanned, restart
+        const hasIdle = t2.tokens.some((tk) => tk.status === 'idle');
+        if (!hasIdle) initT2Word(t2.word);
+
+        t2ScanStepBtn.textContent = '⏸ Tạm dừng quét';
+
+        function stepNext() {
+          const nextIdx = t2.tokens.findIndex((tk) => tk.status === 'idle');
+          if (nextIdx === -1) {
+            stopWordScan();
+            const setName = t2.word === 'ĐIỆN BIÊN PHỦ' ? 'M' : 'L';
+            const uniq = t2.tokens.filter((tk) => tk.status === 'new').map((tk) => tk.baseLetter);
+            setT2ScanFeedback('is-teal', `<strong>Quét xong!</strong> Tập hợp ${setName} = { ${uniq.join('; ')} } gồm đúng <strong>${uniq.length} phần tử</strong> khác nhau.`);
+            emitCoreEvent('tab2_word_scan_complete', { word: t2.word, count: uniq.length });
+            return;
+          }
+          processTokenAt(nextIdx);
+          t2.scanTimer = setTimeout(stepNext, 520);
+        }
+        stepNext();
+      });
+
+      document.getElementById('t2ScanAllBtn').addEventListener('click', () => {
+        stopWordScan();
+        const seen = new Set();
+        t2.tokens.forEach((tk) => {
+          if (tk.isSpace) return;
+          if (seen.has(tk.baseLetter)) tk.status = 'dup';
+          else { seen.add(tk.baseLetter); tk.status = 'new'; }
+        });
+        const setName = t2.word === 'ĐIỆN BIÊN PHỦ' ? 'M' : 'L';
+        const uniq = Array.from(seen);
+        setT2ScanFeedback('is-teal', `<strong>Hoàn tất!</strong> Đã loại bỏ các chữ cái trùng lặp: ${setName} = { ${uniq.join('; ')} } (${uniq.length} phần tử).`);
+        renderT2ModeB();
+      });
+
+      document.getElementById('t2ScanResetBtn').addEventListener('click', () => initT2Word(t2.word));
+
+      /* =====================================================================
+         4. TAB 3: GIAO CỦA HAI TẬP HỢP A ∩ B (SGK TR. 8 & BÀI 1.1)
+         ===================================================================== */
+      const T3_PRESETS = {
+        b11: {
+          title: 'Biểu đồ Ven — Giao của hai tập hợp A và B (Bài 1.1, SGK tr. 7)',
+          pool: ['a', 'b', 'c', 'x', 'y', 'd', 't', 'u', 'v'],
+          inA: ['a', 'b', 'c', 'x', 'y'],
+          inB: ['b', 'd', 'y', 't', 'u', 'v']
+        },
+        div23: {
+          title: 'Biểu đồ Ven — Số chia hết cho 2 (tập A) và chia hết cho 3 (tập B) ≤ 12',
+          pool: ['0', '2', '3', '4', '6', '8', '9', '10', '12'],
+          inA: ['0', '2', '4', '6', '8', '10', '12'],
+          inB: ['0', '3', '6', '9', '12']
+        },
+        custom: {
+          title: 'Biểu đồ Ven — Tự xây dựng tập A, B và quan sát giao A ∩ B',
+          pool: ['1', '2', '3', '4', '5', '6', '7', '8'],
+          inA: ['1', '2', '3', '4', '5'],
+          inB: ['4', '5', '6', '7']
+        }
+      };
+
+      const t3 = {
+        preset: 'b11',
+        pool: [],
+        setA: new Set(),
+        setB: new Set(),
+        region: 'all', // 'all' | 'onlyA' | 'onlyB' | 'inter'
+        overlap: 75,   // 0..100
+        selectedItem: null
+      };
+
+      const t3Svg = document.getElementById('t3Svg');
+      const t3StageTitle = document.getElementById('t3StageTitle');
+      const t3CustomBox = document.getElementById('t3CustomBox');
+      const t3TickBody = document.getElementById('t3TickBody');
+      const t3OverlapSlider = document.getElementById('t3OverlapSlider');
+      const t3OverlapVal = document.getElementById('t3OverlapVal');
+      const t3InspectBar = document.getElementById('t3InspectBar');
+      const t3SetA = document.getElementById('t3SetA');
+      const t3SetB = document.getElementById('t3SetB');
+      const t3SetAB = document.getElementById('t3SetAB');
+
+      function loadT3Preset(key) {
+        const cfg = T3_PRESETS[key] || T3_PRESETS.b11;
+        t3.preset = key;
+        t3.pool = [...cfg.pool];
+        t3.setA = new Set(cfg.inA);
+        t3.setB = new Set(cfg.inB);
+        t3.region = 'all';
+        t3.overlap = 75;
+        t3.selectedItem = null;
+
+        t3StageTitle.textContent = cfg.title;
+        t3CustomBox.classList.toggle('hidden', key !== 'custom');
+        t3OverlapSlider.value = '75';
+        t3OverlapVal.textContent = '75%';
+
+        document.querySelectorAll('#t3Presets .pill').forEach((b) => {
+          b.classList.toggle('active', b.dataset.preset === key);
+        });
+        document.querySelectorAll('#t3RegionBtns .pill').forEach((b) => {
+          b.classList.toggle('active', b.dataset.region === 'all');
+        });
+
+        setT3Inspect('is-teal', 'Bấm vào một phần tử trên biểu đồ Ven để xem kết luận quan hệ với A, B và <strong>A ∩ B</strong>.');
+        renderT3CustomTable();
+        renderT3();
+      }
+
+      function setT3Inspect(kind, html) {
+        t3InspectBar.className = 'feedback-bar tabular' + (kind ? ` ${kind}` : '');
+        t3InspectBar.innerHTML = html;
+      }
+
+      function renderT3CustomTable() {
+        if (t3.preset !== 'custom') return;
+        t3TickBody.innerHTML = '';
+        t3.pool.forEach((el) => {
+          const tr = document.createElement('tr');
+          const inA = t3.setA.has(el);
+          const inB = t3.setB.has(el);
+
+          tr.innerHTML = `
+            <td style="font-weight:800; color:var(--ink);">${escapeXml(el)}</td>
+            <td><button type="button" class="tick-btn ${inA ? 'on-a' : ''}" data-el="${escapeXml(el)}" data-set="A">${inA ? '∈ A' : '∉ A'}</button></td>
+            <td><button type="button" class="tick-btn ${inB ? 'on-b' : ''}" data-el="${escapeXml(el)}" data-set="B">${inB ? '∈ B' : '∉ B'}</button></td>
+          `;
+          t3TickBody.appendChild(tr);
+        });
+
+        t3TickBody.querySelectorAll('.tick-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const el = btn.dataset.el;
+            const target = btn.dataset.set === 'A' ? t3.setA : t3.setB;
+            if (target.has(el)) target.delete(el);
+            else target.add(el);
+            t3.selectedItem = el;
+            inspectT3Element(el);
+            renderT3CustomTable();
+            renderT3();
+          });
+        });
+      }
+
+      function inspectT3Element(el) {
+        const inA = t3.setA.has(el);
+        const inB = t3.setB.has(el);
+        if (inA && inB) {
+          setT3Inspect('is-teal', `<strong>${escapeXml(el)} ∈ A</strong> và <strong>${escapeXml(el)} ∈ B</strong> &nbsp;⇒&nbsp; <strong>${escapeXml(el)} ∈ A ∩ B</strong> (phần tử chung).`);
+        } else if (inA && !inB) {
+          setT3Inspect('', `<strong>${escapeXml(el)} ∈ A</strong> nhưng <strong>${escapeXml(el)} ∉ B</strong> &nbsp;⇒&nbsp; <strong>${escapeXml(el)} ∉ A ∩ B</strong>.`);
+        } else if (!inA && inB) {
+          setT3Inspect('is-indigo', `<strong>${escapeXml(el)} ∉ A</strong> nhưng <strong>${escapeXml(el)} ∈ B</strong> &nbsp;⇒&nbsp; <strong>${escapeXml(el)} ∉ A ∩ B</strong>.`);
+        } else {
+          setT3Inspect('is-rose', `<strong>${escapeXml(el)} ∉ A</strong> và <strong>${escapeXml(el)} ∉ B</strong> &nbsp;⇒&nbsp; nằm ngoài cả hai tập hợp.`);
+        }
+      }
+
+      function layoutRegionPoints(items, centerX, centerY, spreadX, spreadY) {
+        const n = items.length;
+        if (n === 0) return [];
+        const cols = n <= 3 ? 1 : 2;
+        const rows = Math.ceil(n / cols);
+        return items.map((label, idx) => {
+          const r = Math.floor(idx / cols);
+          const c = idx % cols;
+          const itemsInRow = (r === rows - 1 && n % cols !== 0) ? (n % cols) : cols;
+          const x = itemsInRow === 1 ? centerX : centerX + (c === 0 ? -spreadX : spreadX);
+          const stepY = rows > 1 ? Math.min(46, (spreadY * 2) / (rows - 1)) : 0;
+          const startY = centerY - ((rows - 1) * stepY) / 2;
+          return { label, x, y: startY + r * stepY };
+        });
+      }
+
+      function renderT3() {
+        const onlyA = t3.pool.filter((x) => t3.setA.has(x) && !t3.setB.has(x));
+        const inter = t3.pool.filter((x) => t3.setA.has(x) && t3.setB.has(x));
+        const onlyB = t3.pool.filter((x) => !t3.setA.has(x) && t3.setB.has(x));
+        const listA = t3.pool.filter((x) => t3.setA.has(x));
+        const listB = t3.pool.filter((x) => t3.setB.has(x));
+
+        // Circle geometry controlled smoothly by overlap slider (0% = separated, 100% = deep overlap)
+        const R = 122;
+        const cy = 166;
+        // Distance between centers: at 0% -> 266 (disjoint gap 22px), at 75% -> 146 (spacious lens), at 100% -> 114
+        const d = Math.round(266 - (t3.overlap / 100) * 152);
+        const cxA = Math.round(340 - d / 2);
+        const cxB = Math.round(340 + d / 2);
+        const isDisjointVisual = d >= 2 * R;
+
+        // Flat region colors based on active highlight filter (NO muddy opacity overlays)
+        const reg = t3.region;
+        const fillA = (reg === 'all' || reg === 'onlyA') ? '#EFF6FF' : '#F8FAFC';
+        const fillB = (reg === 'all' || reg === 'onlyB') ? '#EEF2FF' : '#F8FAFC';
+        const fillInter = reg === 'inter' ? '#99F6E4' : (reg === 'all' ? '#CCFBF1' : '#F8FAFC');
+        const strokeA = (reg === 'onlyB' || reg === 'inter') ? '#CBD5E1' : '#1D4ED8';
+        const strokeB = (reg === 'onlyA' || reg === 'inter') ? '#CBD5E1' : '#4F46E5';
+
+        // Compute clean element coordinates
+        const leftShift = Math.max(44, Math.min(82, d * 0.42));
+        const ptsOnlyA = layoutRegionPoints(onlyA, cxA - (isDisjointVisual ? 0 : leftShift * 0.62), cy, 28, 66);
+        const ptsOnlyB = layoutRegionPoints(onlyB, cxB + (isDisjointVisual ? 0 : leftShift * 0.62), cy, 28, 66);
+
+        let ptsInter = [];
+        if (isDisjointVisual) {
+          // If visually pulled apart, place common items cleanly on a dashed bridge in middle
+          ptsInter = layoutRegionPoints(inter, 340, cy, 0, 56);
+        } else {
+          const lensSpreadX = t3.overlap >= 70 && inter.length > 3 ? 22 : 0;
+          ptsInter = layoutRegionPoints(inter, 340, cy, lensSpreadX, 62);
+        }
+
+        let svg = `
+          <defs>
+            <clipPath id="clipCircleA">
+              <circle cx="${cxA}" cy="${cy}" r="${R}" />
+            </clipPath>
+          </defs>
+
+          <!-- Circle A & B Flat Base Fills -->
+          <circle cx="${cxA}" cy="${cy}" r="${R}" fill="${fillA}" />
+          <circle cx="${cxB}" cy="${cy}" r="${R}" fill="${fillB}" />
+
+          <!-- Crisp Flat Intersection Lens using clipPath (ZERO muddy opacity) -->
+          ${!isDisjointVisual ? `<circle cx="${cxB}" cy="${cy}" r="${R}" fill="${fillInter}" clip-path="url(#clipCircleA)" />` : ''}
+
+          <!-- Sharp Outlines on Top -->
+          <circle cx="${cxA}" cy="${cy}" r="${R}" fill="none" stroke="${strokeA}" stroke-width="${reg === 'onlyA' ? 3.2 : 2.4}" />
+          <circle cx="${cxB}" cy="${cy}" r="${R}" fill="none" stroke="${strokeB}" stroke-width="${reg === 'onlyB' ? 3.2 : 2.4}" />
+
+          <!-- Set Labels -->
+          <rect x="${cxA - 22}" y="14" width="44" height="26" rx="7" fill="#1D4ED8" />
+          <text x="${cxA}" y="32" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800" font-family="Inter, sans-serif">A</text>
+
+          <rect x="${cxB - 22}" y="14" width="44" height="26" rx="7" fill="#4F46E5" />
+          <text x="${cxB}" y="32" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800" font-family="Inter, sans-serif">B</text>
+
+          ${!isDisjointVisual ? `
+            <rect x="292" y="290" width="96" height="22" rx="6" fill="#0D9488" />
+            <text x="340" y="305" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">C = A ∩ B</text>
+          ` : `
+            <text x="340" y="304" text-anchor="middle" fill="#64748B" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Kéo thanh trượt để hai tập hợp giao nhau</text>
+          `}
+        `;
+
+        function drawElNode(pt, group) {
+          const isSelected = t3.selectedItem === pt.label;
+          let muted = false;
+          if (reg === 'onlyA' && group !== 'onlyA') muted = true;
+          if (reg === 'onlyB' && group !== 'onlyB') muted = true;
+          if (reg === 'inter' && group !== 'inter') muted = true;
+
+          const color = group === 'inter' ? '#0F766E' : (group === 'onlyA' ? '#1D4ED8' : '#4F46E5');
+          const bg = group === 'inter' ? '#FFFFFF' : '#FFFFFF';
+          const op = muted ? '0.28' : '1';
+
+          return `
+            <g class="t3-node" data-el="${escapeXml(pt.label)}" opacity="${op}" style="cursor:pointer;">
+              ${isSelected ? `<circle cx="${pt.x}" cy="${pt.y}" r="22" fill="none" stroke="#D97706" stroke-width="3" />` : ''}
+              <circle cx="${pt.x}" cy="${pt.y}" r="17" fill="${bg}" stroke="${color}" stroke-width="2.2" />
+              <text x="${pt.x}" y="${pt.y + 5}" text-anchor="middle" fill="${color}" font-size="14" font-weight="800" font-family="Inter, sans-serif">${escapeXml(pt.label)}</text>
+            </g>
+          `;
+        }
+
+        ptsOnlyA.forEach((pt) => { svg += drawElNode(pt, 'onlyA'); });
+        ptsOnlyB.forEach((pt) => { svg += drawElNode(pt, 'onlyB'); });
+        ptsInter.forEach((pt) => { svg += drawElNode(pt, 'inter'); });
+
+        t3Svg.innerHTML = svg;
+
+        t3Svg.querySelectorAll('.t3-node').forEach((g) => {
+          g.addEventListener('click', () => {
+            const el = g.dataset.el;
+            t3.selectedItem = el;
+            inspectT3Element(el);
+            renderT3();
+            emitCoreEvent('tab3_inspect_element', { element: el, inIntersection: t3.setA.has(el) && t3.setB.has(el) });
+          });
+        });
+
+        // Update 3 horizontal result cards
+        t3SetA.textContent = listA.length ? `A = {${listA.join('; ')}}` : 'A = { }';
+        t3SetB.textContent = listB.length ? `B = {${listB.join('; ')}}` : 'B = { }';
+        t3SetAB.textContent = inter.length ? `C = A ∩ B = {${inter.join('; ')}}` : 'C = A ∩ B = { } (không có phần tử chung)';
+      }
+
+      document.querySelectorAll('#t3Presets .pill').forEach((btn) => {
+        btn.addEventListener('click', () => loadT3Preset(btn.dataset.preset));
+      });
+
+      document.querySelectorAll('#t3RegionBtns .pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t3.region = btn.dataset.region;
+          document.querySelectorAll('#t3RegionBtns .pill').forEach((b) => {
+            b.classList.toggle('active', b.dataset.region === t3.region);
+          });
+          renderT3();
+        });
+      });
+
+      t3OverlapSlider.addEventListener('input', () => {
+        t3.overlap = Number(t3OverlapSlider.value);
+        t3OverlapVal.textContent = `${t3.overlap}%`;
+        renderT3();
+      });
+
+      /* =====================================================================
+         5. HELPER & HPEDU CORE PUBLIC API
+         ===================================================================== */
+      function escapeXml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      window.HPEduSimAPI = {
+        getInfo() {
+          return {
+            brand: 'HPEduVerse',
+            branch: 'HPEdu Learn',
+            module: 'MathLab',
+            grade: 6,
+            book: 'Kết nối tri thức với cuộc sống (Tập 1)',
+            lesson: 'toan6_bai1',
+            title: 'Bài 1: Tập hợp',
+            tabs: ['tab1', 'tab2', 'tab3'],
+            currentTab
+          };
+        },
+        setTab(tabId) {
+          switchTab(tabId);
+        },
+        reset() {
+          stopWordScan();
+          loadT1Preset('h13');
+          t2.mode = 'modeA';
+          t2.base = 'N';
+          t2.cond = 'lt';
+          t2.ltN = 6;
+          t2.betA = 6;
+          t2.betB = 10;
+          t2.divK = 3;
+          document.querySelectorAll('.t2-mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === 'modeA'));
+          t2ModeAEl.classList.remove('hidden');
+          t2ModeBEl.classList.add('hidden');
+          renderT2ModeA();
+          initT2Word('NHA TRANG');
+          loadT3Preset('b11');
+          emitCoreEvent('reset_all', {});
+        }
+      };
+
+      /* =====================================================================
+         6. INITIALIZATION
+         ===================================================================== */
+      window.addEventListener('DOMContentLoaded', () => {
+        loadT1Preset('h13');
+        renderT2ModeA();
+        initT2Word('NHA TRANG');
+        loadT3Preset('b11');
+      });
+    })();
+  </script>
+<script src="../../../js/ve-trang-chu.js" data-home="../../../index.html" data-pos="bl" defer></script>
+</body>
+</html>
